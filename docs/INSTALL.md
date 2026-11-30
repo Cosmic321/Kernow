@@ -40,6 +40,28 @@ the known limitations.
 * A `.mod` file outside the folder — the launcher generates it from
   `descriptor.mod`.
 
+## Reading your `error.log`
+
+The game writes `Documents/Paradox Interactive/Hearts of Iron IV/logs/error.log`.
+Before reporting anything from it, check that the file named in the message is one
+this mod actually ships:
+
+* `history/states/1-bedfordshire.txt`, `338-Gloucestershire.txt` and the like are
+  **not** Kernow's — this mod ships four regional state files
+  (`01_england_states.txt` … `04_ireland_states.txt`). Those names come from an
+  older build, or from a second state mod loading alongside this one. Delete every
+  other mod that touches `history/states`, or start a fresh mod folder.
+* `Malformed token` on a number above 403 is a vanilla province id belonging to
+  another mod's states; this mod's provinces are numbered 1–403.
+* Temperature-interval, `bel_fr_idle_001 already added`, `aus_de_*`, `ui_raid_*`
+  and DLC checksum messages come from the base game and its DLC. This mod ships no
+  weather data, no sound files and no `.asset` files, so it cannot cause them.
+* A genuine Kernow error names a file in `history/`, `common/`, `events/` or
+  `localisation/` that exists in this repository. `python3 tools/validate.py`,
+  `tools/check_focus.py` and `tools/audit.py` catch most of those statically.
+
+`docs/BUGCHECK.md` Cycle 11 walks through a real log line by line.
+
 ## Known limitations
 
 | Limitation | Why | Workaround |
