@@ -410,6 +410,88 @@ def launch(exe, args, timeout, success_after):
             return "hung", None, elapsed
 
 
+
+# --------------------------------------------------------------------------- #
+# bisect: which piece of our own content kills it
+# --------------------------------------------------------------------------- #
+BISECT_GROUPS = [
+    ("characters", ["common/characters"]),
+    ("focus-trees", ["common/national_focus"]),
+    ("decisions-events", ["common/decisions", "events"]),
+    ("interface-gfx", ["gfx/interface", "interface"]),
+    ("armies", ["history/units", "common/units"]),
+    ("tech-doctrine", ["common/technologies", "common/doctrines"]),
+    ("ai-scripting", ["common/ai_strategy", "common/ai_strategy_plans",
+                      "common/on_actions", "common/scripted_effects"]),
+    ("spirits", ["common/ideas/00_kernow_spirits.txt"]),
+]
+
+
+def bisect(exe, launch_args, userdir, args):
+    """One launch per content group with that group taken out of the mod.
+
+    By the time this is worth running, the log says nothing: every run is
+    identical and no line names a Kernow file, so the crash is inside the mod's
+    own content and elimination is the only honest method.  Each group is moved
+    to .bisect/ and put back, whatever the run does, so the repository is left
+    exactly as it was found.
+    """
+    hold = os.path.join(ROOT, ".bisect")
+    results = []
+    for name, paths in BISECT_GROUPS:
+        missing = [p for p in paths if not os.path.exists(os.path.join(ROOT, p))]
+        if missing:
+            log(f"\n--- {name}: skipped, not present: {', '.join(missing)}")
+            continue
+        log(f"\n--- {name}: taking out {', '.join(paths)}")
+        stash = os.path.join(hold, name)
+        os.makedirs(stash, exist_ok=True)
+        moved = []
+        try:
+            for rel in paths:
+                src = os.path.join(ROOT, rel)
+                dst = os.path.join(stash, rel.replace("/", os.sep))
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.move(src, dst)
+                moved.append((rel, dst))
+            started = time.time()
+            outcome, code, elapsed = launch(exe, launch_args, args.timeout,
+                                            args.success_after)
+            text = ""
+            err = os.path.join(userdir, "logs", "error.log")
+            if os.path.exists(err):
+                text = open(err, encoding="utf-8-sig", errors="replace").read()
+            cdir = crash_dir(userdir, started)
+            address = ""
+            if cdir and os.path.exists(os.path.join(cdir, "exception.txt")):
+                m = re.search(r"at address (0x[0-9A-Fa-f]+)",
+                              open(os.path.join(cdir, "exception.txt"),
+                                   encoding="utf-8-sig", errors="replace").read())
+                address = m.group(1) if m else ""
+            results.append((name, outcome, elapsed, len(text.splitlines()), address))
+            log(f"    {outcome} after {elapsed:.0f}s, {len(text.splitlines())} lines"
+                + (f", address {address}" if address else ""))
+        finally:
+            for rel, dst in moved:
+                src = os.path.join(ROOT, rel)
+                os.makedirs(os.path.dirname(src) or ROOT, exist_ok=True)
+                if os.path.exists(src):
+                    shutil.rmtree(src) if os.path.isdir(src) else os.remove(src)
+                shutil.move(dst, src)
+            shutil.rmtree(stash, ignore_errors=True)
+        if results and results[-1][1] == "alive":
+            log(f"\n*** WITHOUT {name} the game survives - that is the culprit. ***")
+            break
+
+    log("\n=== bisect summary ===")
+    for name, outcome, elapsed, lines, address in results:
+        log(f"  without {name:<18} {outcome:<7} {elapsed:3.0f}s {lines:5d} lines  {address}")
+    if results and all(r[1] != "alive" for r in results):
+        log("\nNo group alone fixes it: either it is outside these groups (map, states,")
+        log("localisation, country history) or two things interact.  Send this table.")
+    return 0
+
+
 # --------------------------------------------------------------------------- #
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Launch Kernow, read the log, fix, relaunch.")
@@ -431,6 +513,9 @@ def main(argv=None):
     ap.add_argument("--keep-session", action="store_true",
                     help="do not clear session_persistence before each launch")
     ap.add_argument("--dry-run", action="store_true", help="one run, report, no commits")
+    ap.add_argument("--bisect", action="store_true",
+                    help="take one content group out of the mod per launch, then put "
+                         "it back; names the culprit by elimination")
     ap.add_argument("--classify", metavar="ERROR_LOG",
                     help="offline: classify an existing error.log and show what the "
                          "loop would stub, then exit (no game, no launch)")
@@ -497,7 +582,10 @@ def main(argv=None):
     launch_args = ["-debug", "-crash_data_log", f"-mod={mod_arg}"]
     launch_args += [a for a in args.extra_args.split() if a]
 
-    runs = os.path.join(ROOT, "runs")
+    if args.bisect:
+        return bisect(exe, launch_args, userdir, args)
+
+    runs = os.path.join(ROOT, "RUN")
     os.makedirs(runs, exist_ok=True)
     previous = set()
     stall = 0
@@ -615,7 +703,7 @@ def main(argv=None):
             log("  mounted after the mod.  Re-run with --disable-dlcs to take it out.")
         if stall >= 2:
             log("\nnothing mechanical left: two runs with the same errors and no fix")
-            log("available.  runs/ is on disk for an agent or a human; see")
+            log("available.  RUN/ is on disk for an agent or a human - upload it; see")
             log("docs/AUTOTEST.md for what it should look at first.")
             return 3
 
