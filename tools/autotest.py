@@ -424,6 +424,9 @@ BISECT_GROUPS = [
     ("ai-scripting", ["common/ai_strategy", "common/ai_strategy_plans",
                       "common/on_actions", "common/scripted_effects"]),
     ("spirits", ["common/ideas/00_kernow_spirits.txt"]),
+    ("bookmarks", ["common/bookmarks"]),
+    ("country-history", ["history/countries"]),
+    ("localisation", ["localisation"]),
 ]
 
 
@@ -533,48 +536,55 @@ def launch_once(exe, mod_arg, userdir, args, label):
 
 
 def bisect_replaces(exe, userdir, args, modfile):
-    """Binary search the replace_path list.
+    """Binary search the replace_path list, comparing crash fingerprints.
 
-    The content bisect exonerated characters, focus trees, decisions, interface,
-    armies, technology, AI scripting and spirits: taking each out changed nothing.
-    What is left is not *content* but *structure* - the 54 folders the mod tells the
-    engine not to look in.  Testing all of them, none of them, then half at a time
-    finds a single fatal line in about seven launches.
+    Every subset crashes - with 54 replacements at 0x...EBCD03BD and 6,235 log
+    lines, with none at 0x...ECD2304 and 24,098 - so "it crashed" is not evidence
+    of anything.  What matters is whether a subset reproduces *this* crash, so a
+    subset counts as positive only when it dies at the same address.
     """
-    all_paths = stubs.replaced_folders()
+    all_paths = sorted(stubs.replaced_folders())
     log(f"{len(all_paths)} replace_path entries")
     mod_arg = "mod/" + os.path.basename(modfile)
 
-    # baseline: everything, then nothing
     write_mod_subset(modfile, set(all_paths))
-    base = launch_once(exe, mod_arg, userdir, args, "all replaced")
+    outcome, seconds, lines, address = launch_once(exe, mod_arg, userdir, args,
+                                                   "all replaced")
+    if outcome == "alive":
+        log("the mod launches with every folder replaced - nothing to bisect")
+        return 0
+    target = address or f"~{lines} lines"
+    log(f"target crash: {target}, {lines} lines")
+
     write_mod_subset(modfile, set())
-    none = launch_once(exe, mod_arg, userdir, args, "none replaced")
-    if none[0] == "alive":
-        log("\n*** with NO folder replaced the game survives: a replace_path line is fatal ***")
-    elif base[3] == none[3] and base[2] == none[2]:
-        log("\nNeither extreme differs - the replace_path list is not the cause either.")
-        log("Next suspects: map/, history/states, country_tags+countries, bookmarks.")
+    outcome, seconds, lines_none, address_none = launch_once(
+        exe, mod_arg, userdir, args, "none replaced")
+    if outcome != "alive" and (address_none or "") == (address or ""):
+        log("\nRemoving every replacement reproduces the same crash: the")
+        log("replace_path list is not the cause.  Next suspects: map/, history/states,")
+        log("country_tags + countries, bookmarks.")
         write_mod_subset(modfile, set(all_paths))
         return 0
+
+    def same_crash(res):
+        return res[0] != "alive" and (res[3] or "") == (address or "")
 
     keep = set(all_paths)
     while len(keep) > 1:
         half = sorted(keep)[: len(keep) // 2]
         write_mod_subset(modfile, set(half))
-        outcome = launch_once(exe, mod_arg, userdir, args,
-                              f"{len(half)} of {len(keep)} replaced")
-        if outcome[0] == "alive":
-            # survived without the second half: the culprit is not in the half we
-            # just tested, so drop it and keep looking in the rest
-            keep = keep - set(half)
-            log(f"    survives without those; {len(keep)} still in play")
-        else:
-            # crashed with only this half present: the culprit is inside it
+        res = launch_once(exe, mod_arg, userdir, args,
+                          f"{len(half)} of {len(keep)} replaced")
+        if same_crash(res):
             keep = set(half)
-            log(f"    crashes with those; {len(keep)} still in play")
-    log(f"\n*** the fatal replace_path entry is: {sorted(keep)[0]} ***")
+            log(f"    same crash; the culprit is in these {len(keep)}")
+        else:
+            keep = keep - set(half)
+            log(f"    crash changed or vanished; {len(keep)} still in play")
     write_mod_subset(modfile, set(all_paths))
+    if len(keep) == 1:
+        log(f"\n*** replacing only {sorted(keep)[0]} reproduces the crash ***")
+        log("    It is either that folder's absence or something inside it.")
     return 0
 
 

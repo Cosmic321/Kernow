@@ -6,7 +6,7 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.6.5"
+version="0.6.6"
 supported_version="1.20.*"
 
 # Total conversion: these folders are replaced outright so that no vanilla 1936
@@ -21,6 +21,7 @@ replace_path="history/provinces"
 replace_path="history/technologies"
 replace_path="common/technologies"
 replace_path="common/doctrines"
+replace_path="common/ideas"
 replace_path="common/units/names"
 replace_path="common/units/names_ships"
 replace_path="common/units/names_divisions"

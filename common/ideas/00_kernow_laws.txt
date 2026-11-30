@@ -1,0 +1,305 @@
+# Kernow: the vanilla laws, owned by the mod.
+#
+# common/ideas is replaced (see kernow.mod).  Until 0.6.6 the base game's ideas
+# were left in place because the economy, trade and recruitment laws live in that
+# folder - at the cost of ~580 error lines and, more importantly, of vanilla ideas
+# calling scripted triggers and effects that this conversion removes.  The laws are
+# restated here, with every id the history files use, and nothing else: no on_add
+# effects, no availability triggers, no country-specific modifiers.
+#
+# Two spellings are defined where the versions differ (early_mobilisation and
+# low_economic_mobilisation), so the id the history files use always resolves.
+
+ideas = {
+	economy = {
+		law = yes
+		use_list_view = yes
+		undisturbed_isolation = {
+			level = 0
+			allowed = { always = yes }
+			modifier = {
+				consumer_goods_expected_value = 0.50
+				production_speed_industrial_complex_factor = -0.5
+				production_speed_arms_factory_factor = -0.5
+				production_speed_dockyard_factor = -0.5
+				conversion_cost_civ_to_mil_factor = 0.5
+				conversion_cost_mil_to_civ_factor = 0.5
+				generate_wargoal_tension = 1.00
+				lend_lease_tension = 0.50
+				send_volunteers_tension = 0.50
+				guarantee_tension = 0.75
+				max_fuel_factor = -0.45
+				fuel_gain_factor = -0.6
+				agency_upgrade_time = 1.0
+				factory_energy_consumption = -0.3
+			}
+			ai_will_do = { factor = 0 }
+		}
+		civilian_economy = {
+			level = 1
+			allowed = { always = yes }
+			modifier = {
+				political_power_gain = 0.15
+				consumer_goods_expected_value = 0.35
+				production_speed_industrial_complex_factor = -0.3
+				production_speed_arms_factory_factor = -0.3
+				conversion_cost_civ_to_mil_factor = 0.3
+				conversion_cost_mil_to_civ_factor = 0.3
+				max_fuel_factor = -0.25
+				fuel_gain_factor = -0.4
+				factory_energy_consumption = -0.3
+			}
+			ai_will_do = { factor = 0 }
+		}
+		early_mobilisation = {
+			level = 2
+			allowed = { always = yes }
+			modifier = {
+				political_power_gain = 0.1
+				unit_limit_law_bonus = 4
+				consumer_goods_expected_value = 0.3
+				production_speed_industrial_complex_factor = -0.1
+				production_speed_arms_factory_factor = -0.1
+				fuel_gain_factor = -0.25
+				factory_energy_consumption = -0.15
+			}
+			ai_will_do = { factor = 0 }
+		}
+		partial_mobilisation = {
+			level = 3
+			allowed = { always = yes }
+			modifier = {
+				political_power_gain = 0.05
+				unit_limit_law_bonus = 8
+				consumer_goods_expected_value = 0.25
+				production_speed_arms_factory_factor = 0.1
+				conversion_cost_civ_to_mil_factor = -0.1
+				conversion_cost_mil_to_civ_factor = -0.1
+				fuel_gain_factor = -0.1
+			}
+			ai_will_do = { factor = 0 }
+		}
+		war_economy = {
+			level = 4
+			allowed = { always = yes }
+			modifier = {
+				unit_limit_law_bonus = 12
+				consumer_goods_expected_value = 0.2
+				production_speed_arms_factory_factor = 0.2
+				conversion_cost_civ_to_mil_factor = -0.2
+				conversion_cost_mil_to_civ_factor = -0.2
+				factory_energy_consumption = 0.25
+			}
+			ai_will_do = { factor = 0 }
+		}
+		total_economy = {
+			level = 5
+			allowed = { always = yes }
+			modifier = {
+				political_power_gain = -0.1
+				unit_limit_law_bonus = 20
+				consumer_goods_expected_value = 0.15
+				conscription = -0.03
+				production_speed_arms_factory_factor = 0.3
+				conversion_cost_civ_to_mil_factor = -0.3
+				conversion_cost_mil_to_civ_factor = -0.3
+				factory_energy_consumption = 0.5
+			}
+			ai_will_do = { factor = 0 }
+		}
+		low_economic_mobilisation = {
+			level = 6
+			allowed = { always = yes }
+			modifier = {
+				political_power_gain = 0.1
+				unit_limit_law_bonus = 4
+				consumer_goods_expected_value = 0.3
+				production_speed_industrial_complex_factor = -0.1
+				production_speed_arms_factory_factor = -0.1
+				fuel_gain_factor = -0.25
+				factory_energy_consumption = -0.15
+			}
+			ai_will_do = { factor = 0 }
+		}
+		partial_economic_mobilisation = {
+			level = 7
+			allowed = { always = yes }
+			modifier = {
+				political_power_gain = 0.05
+				unit_limit_law_bonus = 8
+				consumer_goods_expected_value = 0.25
+				production_speed_arms_factory_factor = 0.1
+				conversion_cost_civ_to_mil_factor = -0.1
+				conversion_cost_mil_to_civ_factor = -0.1
+				fuel_gain_factor = -0.1
+			}
+			ai_will_do = { factor = 0 }
+		}
+		tot_economic_mobilisation = {
+			level = 8
+			allowed = { always = yes }
+			modifier = {
+				political_power_gain = -0.1
+				unit_limit_law_bonus = 20
+				consumer_goods_expected_value = 0.15
+				conscription = -0.03
+				production_speed_arms_factory_factor = 0.3
+				conversion_cost_civ_to_mil_factor = -0.3
+				conversion_cost_mil_to_civ_factor = -0.3
+				factory_energy_consumption = 0.5
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+	trade_laws = {
+		law = yes
+		use_list_view = yes
+		uncontrolled_exports = {
+			level = 0
+			allowed = { always = yes }
+			modifier = {
+				min_export = 0.25
+				consumer_goods_expected_value = 0.05
+				civilian_intel_to_others = 40.0
+				navy_intel_to_others = 40.0
+				agency_upgrade_time = 0.15
+				cic_construction_boost = 0.15
+			}
+			ai_will_do = { factor = 0 }
+		}
+		free_trade = {
+			level = 1
+			allowed = { always = yes }
+			modifier = {
+				min_export = 0.8
+				industrial_capacity_factory = 0.15
+				industrial_capacity_dockyard = 0.15
+				production_speed_buildings_factor = 0.15
+				research_speed_factor = 0.1
+				civilian_intel_to_others = 40.0
+				navy_intel_to_others = 20.0
+				cic_construction_boost_factor = 0.05
+			}
+			ai_will_do = { factor = 0 }
+		}
+		export_focus = {
+			level = 2
+			allowed = { always = yes }
+			modifier = {
+				min_export = 0.5
+				industrial_capacity_factory = 0.1
+				industrial_capacity_dockyard = 0.1
+				production_speed_buildings_factor = 0.1
+				research_speed_factor = 0.05
+				civilian_intel_to_others = 20.0
+				navy_intel_to_others = 10.0
+				cic_construction_boost_factor = 0.1
+			}
+			ai_will_do = { factor = 0 }
+		}
+		limited_exports = {
+			level = 3
+			allowed = { always = yes }
+			modifier = {
+				min_export = 0.25
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				production_speed_buildings_factor = 0.05
+				research_speed_factor = 0.01
+				civilian_intel_to_others = 10.0
+				navy_intel_to_others = 5
+				lend_lease_tension = 0.20
+				cic_construction_boost = -0.05
+			}
+			ai_will_do = { factor = 0 }
+		}
+		closed_economy = {
+			level = 4
+			allowed = { always = yes }
+			modifier = {
+				#min_export = 0
+				lend_lease_tension = 0.40
+				cic_construction_boost = -0.1
+			}
+			rule = {
+				can_access_market = no
+				desc = can_not_access_market_closed_economy
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+	mobilization_laws = {
+		law = yes
+		use_list_view = yes
+		disarmed_nation = {
+			level = 0
+			allowed = { always = yes }
+			modifier = {
+				conscription = 0.01
+			}
+			ai_will_do = { factor = 0 }
+		}
+		volunteer_only = {
+			level = 1
+			allowed = { always = yes }
+			modifier = {
+				conscription = 0.015
+			}
+			ai_will_do = { factor = 0 }
+		}
+		limited_conscription = {
+			level = 2
+			allowed = { always = yes }
+			modifier = {
+				conscription = 0.025
+			}
+			ai_will_do = { factor = 0 }
+		}
+		extensive_conscription = {
+			level = 3
+			allowed = { always = yes }
+			modifier = {
+				conscription = 0.05
+				training_time_factor = 0.1
+			}
+			ai_will_do = { factor = 0 }
+		}
+		service_by_requirement = {
+			level = 4
+			allowed = { always = yes }
+			modifier = {
+				conscription = 0.1
+				industrial_capacity_factory = -0.1
+				industrial_capacity_dockyard = -0.1
+				production_speed_buildings_factor = -0.1
+				training_time_factor = 0.2
+			}
+			ai_will_do = { factor = 0 }
+		}
+		all_adults_serve = {
+			level = 5
+			allowed = { always = yes }
+			modifier = {
+				conscription = 0.2
+				industrial_capacity_factory = -0.3
+				industrial_capacity_dockyard = -0.3
+				production_speed_buildings_factor = -0.3
+				#XP from reinforcement penalty (small)
+				training_time_factor = 0.3
+			}
+			ai_will_do = { factor = 0 }
+		}
+		scraping_the_barrel = {
+			level = 6
+			allowed = { always = yes }
+			modifier = {
+				conscription = 0.25
+				industrial_capacity_factory = -0.4
+				industrial_capacity_dockyard = -0.4
+				production_speed_buildings_factor = -0.4
+				training_time_factor = 0.5
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+}

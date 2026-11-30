@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.6.6 — vanilla runs, so the mod is the problem: the laws are ours now
+
+The control run is the news: `--no-mod` reached the main menu and stayed there for
+150 seconds. **The game, the drivers and the installation are fine.** Everything
+that has crashed for eight rounds is inside this mod.
+
+The replace_path bisect then showed the shape of it. With all 55 replacements the
+mod dies at `0x7FF6BECD03BD` after 6,235 log lines; with none of them it dies at
+`0x7FF6EBCD2304` after 24,098 - so the replacements change *which* crash happens,
+and half-and-half subsets kept flipping between the two. (The "fatal entry:
+common/ai_equipment" printed by the previous build was an artefact: that bisect
+treated "crashed" as evidence without checking *where* it crashed. It now compares
+crash fingerprints, and says so plainly when every subset crashes.)
+
+### What was left standing
+
+`common/ideas` was the one folder we deliberately did **not** replace, because the
+economy, trade and recruitment laws live in it. But the mod replaces
+`common/scripted_triggers`, `common/scripted_effects` and
+`common/scripted_localisation` - and the vanilla ideas call into exactly those. Left
+in place, they are 580 error lines *and* a pile of calls to scripted triggers and
+effects that no longer exist, evaluated at game initialisation.
+
+So the laws are restated in `common/ideas/00_kernow_laws.txt` (21 laws: economy,
+trade, mobilisation, both spellings of the ids that differ between versions) and
+`replace_path="common/ideas"` joins the list - 55 entries. The vanilla ideas, their
+dangling triggers and their 580 error lines are gone.
+
+The law blocks were taken from Kaiserreich's `00 Laws.txt`, which is the same
+approach every total conversion takes: keep the ids the history files use, drop the
+`on_add` effects, availability triggers and country-specific modifiers.
+
+### Tools
+
+* `--no-mod` control run (vanilla, no mods at all);
+* `--bisect-replaces` compares crash fingerprints instead of merely crashing;
+* `--bisect` gained bookmarks, country history and localisation groups;
+* logs: `system.log` is copied too, not just `error.log`.
+
 ## 0.6.5 — twenty identical runs: the stubs lose to the DLCs, and the resistance crash
 
 `RUN/` says it plainly: twenty launches, **7,504 lines every time, 541 distinct

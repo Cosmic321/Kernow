@@ -36,9 +36,11 @@ launch.
 * **Every folder named by `replace_path` must exist in the mod.** A replaced folder
   that is absent silently loses its marker file and the engine starts mixing
   vanilla 1936 content into a 1642 conversion.
-* **`common/ideas` is replaced on purpose but must keep the vanilla laws.** The
-  history files set `volunteer_only`, `civilian_economy`, `free_trade` by name; the
-  567 `common/ideas` errors in the logs are that trade-off, not a bug.
+* **`common/ideas` is replaced, and the laws live in `common/ideas/00_kernow_laws.txt`.**
+  The history files set `volunteer_only`, `civilian_economy`, `free_trade` by name,
+  so every id they use must be defined there (both spellings where the vanilla ids
+  differ between versions). Leaving the vanilla ideas in place - the old approach -
+  meant 580 error lines and vanilla ideas calling scripted triggers this mod deletes.
 * **Never edit the map geometry** (`provinces.bmp`, `definition.csv`, `states`) to
   chase a log line without saying so first; `tools/repair_map.py` and
   `tools/build_map.py` exist for that and are reversible.
@@ -65,8 +67,9 @@ launch.
 
 ## What "success" looks like
 
-The process staying alive past the loading screen and into the main menu, then a
-new game starting in 1642 with England, Scotland, Ireland, the Royalists and the
+The process staying alive past the loading screen and into the main menu (vanilla
+reaches it in 20 s on this machine, so anything less means the mod), then a new game
+starting in 1642 with England, Scotland, Ireland, the Royalists and the
 four other tags on the map. The loop treats alive-after-150-seconds as success;
 confirm by actually starting a campaign and checking:
 states own the right provinces, the seven countries have their focus trees, no
