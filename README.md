@@ -11,12 +11,14 @@ history/states/           121 county states, 1640 / 1641 / 1642 history
 history/countries/        the seven factions
 history/units/            historical orders of battle
 common/ideologies/        five period ideologies (no fascism/democracy/communism)
-common/characters/        leaders, generals, admirals, 38 advisors
+common/characters/        69 leaders, generals, admirals and advisors
+common/ai_templates/      the AI's period division templates (vanilla's are replaced)
 common/country_leader/    advisor traits
 common/unit_leader/       commander traits
 common/doctrines/         five period grand doctrines, 26 subdoctrines
 common/national_focus/    292 focuses across seven trees
-common/decisions/         22 political actions
+common/decisions/         24 political actions
+gfx/loadingscreens/       five real period paintings as loading screens
 events/                   the war, the rebellion, the Covenant
 tools/                    generators + three checkers
 docs/                     player guide, design notes, stage tracker
@@ -27,17 +29,17 @@ docs/                     player guide, design notes, stage tracker
 | Stage | Content | State |
 |---|---|---|
 | 1 | Map: 121 county states, 403 provinces, VPs, resources, strategic regions | **done** |
-| 2 | 7 factions, 5 ideologies, 63 characters, 38 advisors, 9 commander traits | **done** |
-| 3 | Seven focus trees (292 focuses), 108 events, 15 news events, 22 decisions | **done** |
+| 2 | 7 factions, 5 ideologies, 69 characters, 39 advisors, 9 commander traits | **done** |
+| 3 | Seven focus trees (292 focuses), 125 events, 15 news events, 24 decisions | **done** |
 | 4 | 81 period technologies; tanks, aircraft and 1944 doctrines removed | **done** |
 | 5 | 9 pike-and-shot units, 9 equipment types, era org/speed/supply, war weariness | **done** |
 | 6 | War declarations, AI, art, 5 doctrines, 6 cosmetic tags, 160 ship names | **done** except music |
 
 Run `python3 tools/validate.py`, `python3 tools/check_focus.py` and
 `python3 tools/audit.py` before shipping; all three currently report no errors
-(121 states, 403 provinces, 63 characters, 38 advisors, 7 countries, 292 focuses, 108 events,
-85 divisions, 20 ships, 81 technologies, 5 grand doctrines with 13 tracks and
-26 subdoctrines).
+(121 states, 403 provinces, 69 characters, 39 advisors, 7 countries, 292 focuses,
+125 events, 85 divisions, 20 ships, 81 technologies, 5 grand doctrines with 13
+tracks and 26 subdoctrines, 10 AI division templates).
 
 New to the mod? Start with **`docs/GAMEPLAY.md`** — a player's guide to the seven
 factions, the doctrine system, the cabinet and the historical timeline. Recent
@@ -109,6 +111,6 @@ Edit the data files, never the generated output — the next build overwrites it
 
 ## Roadmap
 
-Stages 3, 4 and 5 are complete and Stage 6 is partially done: seven focus trees (292 focuses), 72 period technologies, nine period sub-units and nine equipment types, 102 events and five decisions. Stage 6's remaining items (AI weighting, news, art, music, fleets) are listed in docs/STAGES.md.
+Stages 3, 4 and 5 are complete and Stage 6 is nearly done: seven focus trees (292 focuses), 81 period technologies, nine period sub-units and nine equipment types, 125 events and 24 decisions, five real period paintings for the loading screens, 21 real portraits, and the AI's own division templates. What is left is music — which needs `.ogg` tracks that cannot be generated here — and a per-county second pass on the orders of battle. The whole list is in docs/STAGES.md.
 focuses per branch, four mutually exclusive decision points per tree, merge and
 cross-branch links, and a self-check table for every tree. See `docs/STAGES.md`.
