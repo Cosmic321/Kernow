@@ -543,6 +543,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SCO_the_engagement }
 		mutually_exclusive = { focus = SCO_the_kirk_party }
 		completion_reward = {
+			set_cosmetic_tag = SCO_covenant_kingdom
 			add_stability = 0.10
 			add_political_power = 100
 			set_country_flag = sco_covenanted_kingdom

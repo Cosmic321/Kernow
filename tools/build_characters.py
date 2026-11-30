@@ -36,6 +36,25 @@ ADVISOR_COST = {
     "high_command": 100,
 }
 
+# cosmetic tags: a second name and flag for the same tag after a decisive focus
+COSMETIC_FLAGS = {
+    "ENG_commonwealth": ("ormond", (150, 26, 34), (240, 240, 240)),
+    "ENG_protectorate": ("ormond", (90, 60, 40), (226, 190, 90)),
+    "SCO_covenant_kingdom": ("covenanter", (28, 62, 130), (240, 240, 240)),
+    "IRE_confederation": ("confederate", (26, 110, 62), (226, 190, 90)),
+    "ULS_protestant_kingdom": ("ulster", (238, 236, 230), (150, 26, 34)),
+    "SCT_kings_scotland": ("royalist_scot", (28, 62, 130), (176, 34, 44)),
+}
+
+COSMETIC_LOC = {
+    "ENG_commonwealth": ("The Commonwealth of England", "the Commonwealth", "English"),
+    "ENG_protectorate": ("The Protectorate", "the Protectorate", "English"),
+    "SCO_covenant_kingdom": ("The Covenanted Kingdom", "the Covenanted Kingdom", "Scottish"),
+    "IRE_confederation": ("The Confederation of Kilkenny", "the Confederation", "Irish"),
+    "ULS_protestant_kingdom": ("The Protestant Kingdom", "the Protestant Kingdom", "Ulster"),
+    "SCT_kings_scotland": ("The King's Scotland", "the King's Scotland", "Scottish"),
+}
+
 FLAG_SPECS = {
     "ENG": ("parliament", (214, 122, 32), (245, 238, 220)),
     "ROY": ("royalist", (150, 26, 34), (232, 196, 90)),
@@ -138,6 +157,14 @@ def main():
                       "radical_parliamentarian", "covenanter", "catholic_confederate"):
             img.save(os.path.join(ROOT, "gfx", "flags", f"{tag}_{ideol}.tga"))
 
+    # -------------------------------------------------------- cosmetic flags
+    for ctag, (kind, bg, fg) in COSMETIC_FLAGS.items():
+        img = make_flag(ctag, kind, bg, fg)
+        img.save(os.path.join(ROOT, "gfx", "flags", f"{ctag}.tga"))
+        for ideol in ("absolutist_royalist", "moderate_parliamentarian",
+                      "radical_parliamentarian", "covenanter", "catholic_confederate"):
+            img.save(os.path.join(ROOT, "gfx", "flags", f"{ctag}_{ideol}.tga"))
+
     # -------------------------------------------------------------- portraits
     sprites = []
     loc = ['l_english:']
@@ -215,9 +242,19 @@ def main():
                            "kernow_characters_l_english.yml"), "w", encoding="utf-8-sig") as f:
         f.write("\n".join(loc) + "\n")
 
+    cloc = ["l_english:"]
+    for ctag, (name, definite, adj) in COSMETIC_LOC.items():
+        cloc.append(f' {ctag}:0 "{name}"')
+        cloc.append(f' {ctag}_DEF:0 "{definite}"')
+        cloc.append(f' {ctag}_ADJ:0 "{adj}"')
+    with open(os.path.join(ROOT, "localisation", "english",
+                           "kernow_cosmetic_l_english.yml"), "w", encoding="utf-8-sig") as f:
+        f.write("\n".join(cloc) + "\n")
+
     print(f"flags: {len(TAGS)} (+ ideology variants)")
     print(f"characters: {len(CHARACTERS)} across {len(TAGS)} tags")
     print(f"portraits: {len(CHARACTERS)}")
+    print(f"cosmetic tags: {len(COSMETIC_FLAGS)}")
 
 
 if __name__ == "__main__":

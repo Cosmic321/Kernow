@@ -489,6 +489,7 @@ focus_tree = {
 		desc = SCT_the_kingdom_won_desc
 		prerequisite = { focus = SCT_the_royalist_rising }
 		completion_reward = {
+			set_cosmetic_tag = SCT_kings_scotland
 			add_political_power = 120
 			add_stability = 0.10
 			country_event = { id = kernow_sct.11 days = 5 }

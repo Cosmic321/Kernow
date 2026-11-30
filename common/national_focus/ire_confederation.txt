@@ -20,6 +20,7 @@ focus_tree = {
 		title = IRE_the_confederation_of_kilkenny
 		desc = IRE_the_confederation_of_kilkenny_desc
 		completion_reward = {
+			set_cosmetic_tag = IRE_confederation
 			add_ideas = kernow_confederation
 			add_war_support = 0.05
 			add_stability = 0.05

@@ -151,6 +151,7 @@ focus_tree = {
 		prerequisite = { focus = ULS_a_protestant_ulster }
 		available = { date > 1652.1.1 }
 		completion_reward = {
+			set_cosmetic_tag = ULS_protestant_kingdom
 			add_political_power = 90
 			add_stability = 0.1
 			country_event = { id = kernow_uls.9 days = 5 }

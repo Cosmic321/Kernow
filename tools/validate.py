@@ -335,6 +335,33 @@ ADVISOR_SLOTS = {
 }
 
 
+def check_cosmetic(loc_keys):
+    """Cosmetic tags: defined, named, flagged, and every set_cosmetic_tag target."""
+    p = path("common", "countries", "cosmetic.txt")
+    defined = set()
+    if os.path.exists(p):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for key, _, level in brace_blocks(text):
+            if level == 0:
+                defined.add(key)
+    for ctag in sorted(defined):
+        for suffix in ("", "_DEF", "_ADJ"):
+            if f"{ctag}{suffix}" not in loc_keys:
+                err(f"cosmetic tag {ctag} missing localisation {ctag}{suffix}")
+        if not os.path.exists(path("gfx", "flags", f"{ctag}.tga")):
+            err(f"cosmetic tag {ctag} has no flag gfx/flags/{ctag}.tga")
+    used = 0
+    for folder in ("common/national_focus", "events", "common/decisions"):
+        for f in glob.glob(path(folder, "*.txt")):
+            text = strip_comments(open(f, encoding="utf-8-sig").read())
+            for m in re.finditer(r"set_cosmetic_tag\s*=\s*([A-Za-z0-9_]+)", text):
+                used += 1
+                if m.group(1) not in defined:
+                    err(f"{os.path.basename(f)}: set_cosmetic_tag {m.group(1)} "
+                        f"is not defined in common/countries/cosmetic.txt")
+    return len(defined), used
+
+
 def check_leader_traits(loc_keys):
     """Commander traits: defined, localised, used, and on the right arm."""
     traits = {}
@@ -929,6 +956,8 @@ def main():
 
     ltraits, lused = check_leader_traits(loc_keys)
 
+    cosmetics, cos_used = check_cosmetic(loc_keys)
+
     units, equipment = check_units_and_equipment(loc_keys)
 
     decisions = check_decisions(loc_keys)
@@ -982,6 +1011,7 @@ def main():
     print(f"sub-units: {len(units)}   equipment: {len(equipment)}   decisions: {decisions}   news events: {news}")
     print(f"advisors: {advisors} in {traits} period traits")
     print(f"commander traits: {ltraits} defined, {lused} in use")
+    print(f"cosmetic tags: {cosmetics} defined, {cos_used} set by focus")
     print(f"doctrines: {doctrines['grand']} grand, {doctrines['tracks']} tracks, "
           f"{doctrines['subdoctrines']} subdoctrines, {doctrines['rewards']} rewards")
     return report(verbose)

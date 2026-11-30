@@ -273,6 +273,27 @@ eight news events with four generated period paintings registered as sprites; an
 strategy file (arms-works and dockyard weighting, no air bases); and starting
 experience, equipment and manpower factors on every division template.
 
+## Stage 6n — Cosmetic tags — DONE
+
+A focus that decides what the country *is* should change what it is called.
+`common/countries/cosmetic.txt` defines six cosmetic tags, each set by
+`set_cosmetic_tag` in the completion reward of the focus that earns it:
+
+| Tag set | Focus | Name |
+|---|---|---|
+| Parliament | `ENG_the_commonwealth` | The Commonwealth of England |
+| Parliament | `ENG_the_protectorate` | The Protectorate |
+| Covenanters | `SCO_a_covenanted_kingdom` | The Covenanted Kingdom |
+| Confederates | `IRE_the_confederation_of_kilkenny` | The Confederation of Kilkenny |
+| Ulster | `ULS_the_protestant_kingdom` | The Protestant Kingdom |
+| Montrose | `SCT_the_kingdom_won` | The King's Scotland |
+
+Each has a colour, its own flags (base plus the five ideology variants, generated
+by `tools/build_characters.py`) and the three localisation keys the game asks for
+(`<tag>`, `<tag>_DEF`, `<tag>_ADJ`). `validate.py` checks that no focus sets a
+cosmetic tag that is not defined, and that every defined tag has its name keys
+and its flag file.
+
 ## Stage 6m — Decisions — DONE
 
 The mod had five generic war measures. `common/decisions/kernow_tag_decisions.txt`
