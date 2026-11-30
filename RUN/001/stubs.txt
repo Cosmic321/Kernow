@@ -1,0 +1,11 @@
+common/doctrines/tracks/special_forces_tracks.txt
+common/factions/goals/faction_manifests.txt
+common/factions/rules/joining_rules.txt
+common/military_industrial_organization/organizations/00_generic_organization.txt
+common/military_industrial_organization/organizations/CHI_organization.txt
+common/military_industrial_organization/organizations/ENG_organization.txt
+common/military_industrial_organization/organizations/GER_organization.txt
+common/military_industrial_organization/organizations/ITA_organization.txt
+common/military_industrial_organization/organizations/SPR_organization.txt
+common/military_industrial_organization/policies/_general_policies.txt
+common/raids/categories/raid_categories.txt
