@@ -88,7 +88,6 @@ technologies = {
 
 	motorised_infantry = {
 		supply_consumption_factor = -0.05
-		enable_equipments = { kw_wagon }
 		path = {
 			leads_to_tech = kw_pack_train
 			research_cost_coeff = 1

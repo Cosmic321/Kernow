@@ -439,7 +439,6 @@ UNLOCKS = {
     "gw_artillery": ["enable_equipments = { kw_culverin_eq }", "enable_subunits = { kw_ordnance }"],
     "kw_saker": ["enable_equipments = { kw_saker_eq }"],
     "kw_siege_mortar": ["enable_equipments = { kw_siege_mortar_eq }"],
-    "motorised_infantry": ["enable_equipments = { kw_wagon }"],
     "early_ship_hull_light": ["enable_equipments = { ship_hull_light_1 ship_light_battery_1 light_ship_engine_1 }"],
 }
 

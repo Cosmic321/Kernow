@@ -48,7 +48,7 @@ equipments = {
 
 	kw_pikes = {
 		year = 1642
-		archetype = support_equipment
+		archetype = infantry_equipment
 		is_buildable = yes
 		priority = 100
 		build_cost_ic = 1.2
@@ -63,7 +63,7 @@ equipments = {
 
 	kw_swords_and_pistols = {
 		year = 1642
-		archetype = support_equipment
+		archetype = infantry_equipment
 		is_buildable = yes
 		priority = 90
 		build_cost_ic = 1.8
@@ -123,20 +123,5 @@ equipments = {
 		hardness = 0
 		reliability = 0.75
 		weight = 24
-	}
-
-	# ------------------------------------------------------------------ transport
-	kw_wagon = {
-		year = 1642
-		archetype = motorized_equipment
-		is_buildable = yes
-		priority = 100
-		build_cost_ic = 2.5
-		resources = { steel = 1 }
-		soft_attack = 0
-		defense = 0
-		hardness = 0
-		reliability = 0.9
-		weight = 1
 	}
 }
