@@ -5,7 +5,8 @@ Irish civil wars. The map covers **Great Britain and Ireland only** — 121 stat
 387 land provinces, 16 sea zones.
 
 ```
-descriptor.mod            mod manifest
+descriptor.mod            mod manifest (inside the folder)
+kernow.mod                launcher manifest + replace_path list (goes in mod/)
 map/                      custom 2048x2048 map (provinces, heightmap, terrain, regions)
 history/states/           121 county states, 1640 / 1641 / 1642 history
 history/countries/        the seven factions
@@ -54,8 +55,11 @@ tabs now carry period doctrines of their own.
 ## Installing
 
 1. Copy this folder to `Documents/Paradox Interactive/Hearts of Iron IV/mod/kernow`.
-2. The launcher reads `descriptor.mod`; enable **Kernow: The Wars of the Three Kingdoms**.
-3. Start a new game and pick *The Standard at Nottingham* (22 August 1642) or
+2. Copy `kernow.mod` to `Documents/Paradox Interactive/Hearts of Iron IV/mod/kernow.mod`
+   — it carries the `replace_path` list, without which vanilla's 1936 content
+   loads on top of ours.
+3. Enable **Kernow: The Wars of the Three Kingdoms** in the launcher.
+4. Start a new game and pick *The Standard at Nottingham* (22 August 1642) or
    *The Long Parliament* (1 November 1640).
 
 ## Rebuilding the generated content

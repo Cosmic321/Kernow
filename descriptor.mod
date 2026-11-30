@@ -1,5 +1,4 @@
 name="Kernow: The Wars of the Three Kingdoms"
-path="mod/kernow"
 tags={
 	"Alternative History"
 	"Historical"
@@ -7,8 +6,8 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.5.4"
-supported_version="1.16.*"
+version="0.5.5"
+supported_version="1.20.*"
 
 # Total conversion: these folders are replaced outright so that no vanilla 1936
 # country, state, order of battle, focus tree, event or technology is loaded
@@ -21,6 +20,7 @@ replace_path="history/technologies"
 replace_path="common/technologies"
 replace_path="common/doctrines"
 replace_path="common/units/names_ships"
+replace_path="common/units/names_divisions"
 replace_path="common/national_focus"
 replace_path="common/characters"
 replace_path="common/countries"

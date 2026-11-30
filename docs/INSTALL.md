@@ -3,10 +3,21 @@
 ## Player install
 
 1. Copy the repository contents to
-   `Documents/Paradox Interactive/Hearts of Iron IV/mod/kernow`
-   (the `descriptor.mod` inside sets `path="mod/kernow"`).
-2. Launch Hearts of Iron IV, open the launcher's mod list and enable
+   `Documents/Paradox Interactive/Hearts of Iron IV/mod/kernow`.
+2. Copy `kernow.mod` (the file of that name, not `descriptor.mod`) to
+   `Documents/Paradox Interactive/Hearts of Iron IV/mod/kernow.mod`.
+3. Launch Hearts of Iron IV, open the launcher's mod list and enable
    **Kernow: The Wars of the Three Kingdoms**.
+
+Step 2 is not optional, and getting it wrong is the difference between the mod
+working and a broken map. The launcher only reads `mod/*.mod` files, and the
+`replace_path` lines in that file are what tell the game to drop vanilla's
+states, countries, focus trees and technologies. A folder dropped into `mod/`
+without the matching `.mod` file loads as a plain mod: vanilla keeps its 1936
+content and the game ends up with two countries per province, two states per
+province id, and a map that cannot be initialised. If `error.log` contains
+`Both "Worcestershire" and "South Tyrol"`, or hundreds of `prov N has no
+continent` lines, the `.mod` file is missing.
 3. Start a new game and choose a bookmark:
    * *The Standard at Nottingham* — 22 August 1642, the war already begun.
    * *The Long Parliament* — 1 November 1640, the Bishops' Wars and the Irish
@@ -37,8 +48,9 @@ the known limitations.
 
 * Music — no `.ogg` assets; the hook is a `music/*.asset` entry once audio exists.
 * Loading-screen fonts or new UI skin — the mod uses the vanilla interface.
-* A `.mod` file outside the folder — the launcher generates it from
-  `descriptor.mod`.
+* Workshop-only metadata — the repository ships both `descriptor.mod` (inside the
+  folder, read by the launcher's mod detail pane) and `kernow.mod` (outside it,
+  read by the launcher's mod list, and the file that carries `replace_path`).
 
 ## Reading your `error.log`
 
