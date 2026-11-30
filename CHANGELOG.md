@@ -17,6 +17,14 @@ already have; `--dry-run` launches once and reports; `--no-fix` only observes.
 It never edits the mod's own script: errors in a Kernow file are reported in
 `runs\NNN\summary.md` for an agent, not guessed at.
 
+The first real run on a machine with the game — 7,504 log lines, 541 errors, none
+of them in our own script, and the game surviving 54 s instead of 19 — ended with a
+crash `meta.yml` whose `LastRead` was
+`session_persistence/equipment_designs/equipment_designs.txt`: state the game
+carries between launches, not content. The loop now moves that folder aside before
+each launch (backed up once per session, `--keep-session` to disable), and says so
+when a crash's `LastRead` points into it.
+
 `AGENT.md` at the repository root is the instruction file for a local coding agent
 (Claude Code, Codex CLI, Cursor) on the machine with the game: the invariants, the
 rules learned the hard way, and the shape of a good iteration. `docs/AUTOTEST.md`

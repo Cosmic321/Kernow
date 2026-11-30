@@ -172,6 +172,32 @@ def crash_dir(userdir, since):
     return best if best and best_t >= since - 5 else None
 
 
+SESSION = "session_persistence"
+
+
+def clear_session(userdir, keep_backup=True):
+    """Move (or delete) the user directory's session_persistence folder.
+
+    That folder is state the game carries between launches - equipment designs,
+    and whatever else the UI offers to save.  A crash whose meta.yml ends
+
+        LastRead: session_persistence/equipment_designs/equipment_designs.txt (9)
+
+    says the engine died reading exactly that state, which is worth one launch
+    with it gone: designs from a vanilla or older-mod session can reference
+    equipment this conversion does not have.  The folder is regenerated.
+    """
+    src = os.path.join(userdir, SESSION)
+    if not os.path.isdir(src):
+        return None
+    if keep_backup:
+        dst = f"{src}.bak-{time.strftime('%Y%m%d_%H%M%S')}"
+        shutil.move(src, dst)
+        return dst
+    shutil.rmtree(src, ignore_errors=True)
+    return "(deleted)"
+
+
 def parse_meta(meta):
     """Crash metadata is the only place that states which mods were loaded.
 
@@ -353,6 +379,8 @@ def main(argv=None):
     ap.add_argument("--success-after", type=int, default=150,
                     help="alive this long means it reached the menu (default 150)")
     ap.add_argument("--no-fix", action="store_true", help="classify only, change nothing")
+    ap.add_argument("--keep-session", action="store_true",
+                    help="do not clear session_persistence before each launch")
     ap.add_argument("--dry-run", action="store_true", help="one run, report, no commits")
     ap.add_argument("--classify", metavar="ERROR_LOG",
                     help="offline: classify an existing error.log and show what the "
@@ -410,9 +438,18 @@ def main(argv=None):
     previous = set()
     stall = 0
 
+    backed_up = False
+    prev_lastread = ""
     for n in range(1, args.max_runs + 1):
         started = time.time()
         log(f"\n=== run {n} ===")
+        session_fix = False
+        if not args.keep_session:
+            moved = clear_session(userdir, keep_backup=not backed_up)
+            if moved:
+                backed_up = True
+                log(f"  stale session state moved aside: {os.path.basename(moved)}")
+                session_fix = SESSION in prev_lastread
         outcome, code, elapsed = launch(exe, launch_args, args.timeout, args.success_after)
         rd = os.path.join(runs, f"{n:03d}")
         os.makedirs(rd, exist_ok=True)
@@ -448,8 +485,12 @@ def main(argv=None):
             loaded = info.get("Mods", "") + " " + info.get("HasMods", "")
             log(f"  meta: HasMods={info.get('HasMods', '?')} "
                 f"Mods={info.get('Mods', '?')}")
+            prev_lastread = info.get("LastRead", "")
             if info.get("LastRead"):
                 log(f"  meta: LastRead={info['LastRead']}")
+                if SESSION in info["LastRead"]:
+                    log("  the engine died reading session state, not content - "
+                        "it is cleared before the next launch")
             if "kernow" not in loaded.lower():
                 log("  STOPPING: the crash metadata does not list the mod, so this")
                 log("  run tested vanilla, not Kernow.  Enable the mod in the launcher")
@@ -479,7 +520,7 @@ def main(argv=None):
         write_summary(rd, summary(n, outcome, elapsed, text, sigs, new, ours, stuck, meta))
 
         previous |= set(sigs)
-        if not fixes:
+        if not fixes and not session_fix:
             stall += 1
         else:
             stall = 0
