@@ -48,6 +48,14 @@ This release is the port.
   block, so a state with two victory points needs two commands. The 21 errors were
   the second pair in each multi-VP state; `build_map.py` now emits one line per
   point. 139 victory points, unchanged.
+* **Every grand doctrine was rejected.** `Grand doctrine kw_war_of_posts has
+  mismatched number of tracks and milestones`, and the same for all five of ours
+  (the naval one is `kw_letters_of_marque`, the name that surfaced in the crash
+  dump). A milestone is the reward for *finishing a track* and the engine pairs
+  `milestone[i]` with `track[i]`, so a doctrine with three tracks must list three
+  milestones — ours listed four. Each doctrine now has one milestone per track,
+  matched to the arm it belongs to, with the dropped effects folded into the
+  doctrine's own activation bonus. The generator refuses a mismatch outright.
 * **`map/continent.txt` is a list, not a table.** 1.20 lists the continents and each
   province gives its continent as a 1-based index in the eighth column of
   `definition.csv`. Ours was still the old province table, so all 387 land provinces
@@ -61,7 +69,13 @@ This release is the port.
   folder on its own is not an install. 16 replaced folders.
 * **Two localisation files lost their BOM** to a shell append; `fix_localisation.py`
   restored them.
-* **`validate.py` grew seven guards** so none of the above can come back quietly:
+* **The loading screens were checked, not changed.** The crash dump had
+  `kernow_load_0.dds` and `kernow_load_2.dds` in memory, so all 21 textures were
+  examined: every one is DDS, none carries a DX10 header, and the five 1280×720
+  DXT1 screens are exactly 460,928 bytes each — the size their dimensions imply.
+  Nothing to fix; `validate.py` now checks the format and payload size of every
+  `.dds` so that this stays true.
+* **`validate.py` grew nine guards** so none of the above can come back quietly:
   tag-file format, BOM on every `.yml`, `kw_`-prefixed unit files, sub-unit
   categories, equipment archetypes, ideology rules outside `types`, two-parameter
   `victory_points`, continent indices, and `kernow.mod` agreeing with

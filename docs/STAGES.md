@@ -589,6 +589,7 @@ the 0.5.5 entry in `CHANGELOG.md`.
 | `navy_morale_factor`, `navy_coordination_factor`, `category_infantry` in doctrines, `defence` inside a category block | `naval_*`, `category_conventional_infantry`, `defense` | 26 |
 | one `victory_points = { … }` block holding several pairs | one two-parameter command per victory point | 21 |
 | `map/continent.txt` as a province→continent table | a bare list of continents; index in `definition.csv` column 8 | 387 |
+| all five grand doctrines | — (our own data): one milestone per track, in track order | 5 doctrines, none loaded |
 
 Two things were not version changes but plain omissions, and both are now
 structural:

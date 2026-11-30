@@ -70,9 +70,10 @@ this mod actually ships:
   missing: vanilla's 1936 states, provinces and division-name files are loading
   beside ours. See the install steps above.
 * `Unexpected token: navy_morale_factor`, `Invalid subunit category`,
-  `Malformed token: support_equipment` and `set victory points takes 2 parameters`
-  were version-change bugs, fixed in 0.5.5 for 1.20; if you see them you are
-  running an older build against the newer game.
+  `Malformed token: support_equipment`, `set victory points takes 2 parameters` and
+  `has mismatched number of tracks and milestones` were bugs of ours against 1.20,
+  fixed in 0.5.5; if you see them you are running an older build against the newer
+  game.
 * Temperature-interval, `bel_fr_idle_001 already added`, `aus_de_*`, `ui_raid_*`
   and DLC checksum messages come from the base game and its DLC. This mod ships no
   weather data, no sound files and no `.asset` files, so it cannot cause them.

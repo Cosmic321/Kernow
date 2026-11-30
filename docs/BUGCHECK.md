@@ -397,6 +397,26 @@ against `git ls-files` before believing it is ours.
   `province value` pairs. In 1.20 the block is a history *command* with exactly two
   parameters, so only the first pair of each block survived. `build_map.py` now
   emits one command per victory point; 139 points, unchanged.
+* **Five × `Grand doctrine … has mismatched number of tracks and milestones`.**
+  `kw_war_of_posts`, `kw_war_of_motion`, `kw_new_model`, `kw_narrow_seas` and
+  `kw_letters_of_marque` — all five grand doctrines, and *none of them loaded*.
+  This class was missed in the first pass for a mechanical reason worth recording:
+  the message carries no `in file:` path, only a doctrine id, so the pass that
+  matched paths against `git ls-files` skipped it, and the shape histogram buried
+  five lines under 12,663. A crash dump later surfaced `kw_letters_of_marque`
+  (truncated as `…f_marque`), which is what sent us back to the log.
+
+  The cause is our own data, not a version change: a milestone is the reward for
+  *completing* a track and the engine pairs `milestone[i]` with `track[i]`, so a
+  doctrine with N tracks must list exactly N milestones in the same order — the
+  1.20 doctrine documentation in Millennium Dawn says so in one line ("milestones
+  are in the same order as the tracks"). Ours were written as a schedule of four
+  (land) and three (naval) rewards for three- and two-track doctrines, so every
+  one was one milestone too long. They are now one-per-track, matched to the arm
+  each track covers, with the effects that had to go folded into the doctrine's
+  activation bonus. `gen_doctrines.py` refuses a mismatch and `validate.py` counts
+  both lists in the emitted files.
+
 * **`map/continent.txt` — 387 × `prov N has no continent`.** The file is no longer
   a province→continent table; 1.20 lists the continents by name and each province
   names one by 1-based index in the eighth column of `definition.csv`. Good example
@@ -421,6 +441,17 @@ loaded on top of ours. `kernow.mod` now ships with the same sixteen
 do not ship), and both install guides say plainly that copying the folder alone is
 not an install. Re-running with the `.mod` file in place should delete that entire
 class of message — if it does not, the install is still wrong, not the tree.
+
+**Two suspects that were investigated and cleared.** A crash dump named
+`gfx/loadingscreens/kernow_load_0.dds` and `kernow_load_2.dds`, and badly formed
+DDS files are a classic cause of exactly this access violation, so all 21 textures
+were checked byte by byte: every one is a DDS, none carries a DX10 header (BC7 and
+later), and the five 1280×720 DXT1 loading screens are 460,928 bytes each — 128
+bytes of header plus 1280×720÷2, precisely what their dimensions imply. The format
+is not the cause, and `validate.py` now enforces it. Likewise `mods_registry.json`
+at 0 bytes in the dump is the *launcher's* file in `Documents/…/Hearts of Iron
+IV/mod/`, not something this repository ships or can repair; deleting it lets the
+launcher rebuild it.
 
 The lesson this time is narrower than Cycle 11's and worth writing down: *a total
 conversion's worst enemy is a folder copy.* Every symptom that looked like a map
