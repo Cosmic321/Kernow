@@ -135,6 +135,12 @@ Additional findings and fixes this cycle:
   province (Dublin) silently got no naval base. The generator now falls back to a
   coastal province of the same county, which is what allowed Royalist Ireland to be
   given its squadron.
+* **Doctrine technologies were dead content** — twelve drill technologies were
+  written as `doctrine = yes` techs in the land doctrine folder. Since HOI4 1.14
+  doctrines live in `common/doctrines/` (folders, grand doctrines, tracks,
+  subdoctrines, mastery), so they would never have appeared on the doctrine tab. Removed
+  rather than shipped broken; drill and discipline remain in the Foot tree, and the
+  doctrine tabs are documented as empty.
 * **Three invalid law ids** — the starting laws used `early_mobilisation`,
   `partial_mobilisation` and `totally_mobilised`, none of which are real HOI4 economy
   laws; they would have failed silently at load and left those countries on the
