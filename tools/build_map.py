@@ -775,8 +775,12 @@ with open(os.path.join(ROOT, "map", "terrain.txt"), "w") as f:
         f.write(f"\t\t{tname} = {{\n\t\t\tcolor = {{ {r} {g} {b} }}\n\t\t}}\n")
     f.write("\t}\n}\n")
 
+# 1.20 removed max_provinces from default.map - the province count comes from
+# definition.csv - and the engine aborts the whole file on the first unknown key,
+# which leaves it with no province table at all.  Keep the key order the 1.20
+# vanilla file uses; files we do not ship (adjacency_rules, ambient_object,
+# seasons) are read from the base game, which is how a partial map folder works.
 with open(os.path.join(ROOT, "map", "default.map"), "w") as f:
-    f.write(f"max_provinces = {max(prov_names) + 50}\n\n")
     f.write('definitions = "definition.csv"\n')
     f.write('provinces = "provinces.bmp"\n')
     f.write('positions = "positions.txt"\n')
@@ -785,7 +789,13 @@ with open(os.path.join(ROOT, "map", "default.map"), "w") as f:
     f.write('heightmap = "heightmap.bmp"\n')
     f.write('tree_definition = "trees.bmp"\n')
     f.write('continent = "continent.txt"\n')
+    f.write('adjacency_rules = "adjacency_rules.txt"\n')
     f.write('adjacencies = "adjacencies.csv"\n')
+    f.write('ambient_object = "ambient_object.txt"\n')
+    f.write('seasons = "seasons.txt"\n')
+    f.write("\n")
+    f.write("# Palette indices in trees.bmp that count as trees\n")
+    f.write("tree = { 3 4 7 10 }\n")
 
 # ----------------------------------------------------------------------------
 # positions

@@ -1,5 +1,3 @@
-max_provinces = 453
-
 definitions = "definition.csv"
 provinces = "provinces.bmp"
 positions = "positions.txt"
@@ -8,4 +6,10 @@ rivers = "rivers.bmp"
 heightmap = "heightmap.bmp"
 tree_definition = "trees.bmp"
 continent = "continent.txt"
+adjacency_rules = "adjacency_rules.txt"
 adjacencies = "adjacencies.csv"
+ambient_object = "ambient_object.txt"
+seasons = "seasons.txt"
+
+# Palette indices in trees.bmp that count as trees
+tree = { 3 4 7 10 }
