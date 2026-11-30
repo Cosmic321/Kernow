@@ -67,6 +67,24 @@ on_actions = {
 				limit = { date > 1641.10.20 date < 1642.8.20 }
 				IRE = { country_event = { id = kernow_events.3 days = 0 } }
 			}
+			# Doctrine experience: every tag opens the war with enough army and navy
+			# experience to buy one grand doctrine, so the doctrine screen is live
+			# from the first day instead of after a year of fighting.
+			every_country = {
+				limit = {
+					OR = {
+						tag = ENG
+						tag = ROY
+						tag = SCO
+						tag = SCT
+						tag = IRE
+						tag = IRL
+						tag = ULS
+					}
+				}
+				army_experience = 25
+				navy_experience = 10
+			}
 		}
 	}
 	on_monthly = {

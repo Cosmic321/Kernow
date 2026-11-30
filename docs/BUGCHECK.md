@@ -138,7 +138,9 @@ Additional findings and fixes this cycle:
 * **Doctrine technologies were dead content** — twelve drill technologies were
   written as `doctrine = yes` techs in the land doctrine folder. Since HOI4 1.14
   doctrines live in `common/doctrines/` (folders, grand doctrines, tracks,
-  subdoctrines, mastery), so they would never have appeared on the doctrine tab. Removed
+  subdoctrines, mastery), so they would never have appeared on the doctrine tab.
+  Replaced by a real implementation (Stage 6j): `common/doctrines` is now a
+  `replace_path`, with 5 grand doctrines, 13 tracks and 26 subdoctrines. Removed
   rather than shipped broken; drill and discipline remain in the Foot tree, and the
   doctrine tabs are documented as empty.
 * **Political cross-references** — the validator now also checks that every ruling
@@ -174,3 +176,27 @@ art and music hooks (both need binary assets — a `.dds` loading screen and `.o
 tracks — which cannot be generated here); a second OOB pass against troop strengths
 per county rather than per regiment; naval starting fleets (needs the exact MTG
 module equipment ids, which cannot be verified without the game files).
+
+* **Doctrine system** — `common/doctrines` is replaced outright and only the `land`
+  and `naval` folders are defined. Consequences worth remembering: vanilla grand
+  doctrines (Mobile Warfare and the rest) no longer exist, so any vanilla file that
+  tries `set_grand_doctrine` — vanilla AI strategy plans, for instance — will log an
+  unknown-grand-doctrine error and do nothing. That is the price of a total
+  conversion and is cheaper than leaving 1944 doctrine content in the game.
+* **Mastery needs a category that units actually carry** — a track whose
+  `mastery = { categories = { … } }` names a category no sub-unit declares accrues
+  nothing, so a subdoctrine bought with XP would never unlock a single reward.
+  `validate.py` now checks each land category against the `categories` blocks in
+  `common/units/*.txt`. Naval tracks use the `screen_ship` equipment type instead,
+  which is what the frigates are (`ship_hull_light_1`).
+* **Fleets were only ever counted, never checked** — `audit.py` counted ships with
+  `grep -c "ship = {"`, which cannot tell a working fleet from one whose ships have
+  no hull, an unowned equipment line or a version name no country creates. It now
+  parses every fleet: port must be a coastal province, task-force location should
+  match the fleet base, each ship needs a hull definition and an equipment line owned
+  by its own tag, each `version_name` must match a `create_equipment_variant` in that
+  country's history, and no two ships in a fleet may share a name.
+* **`common/doctrines` was not replaced** — the descriptor replaced twelve folders
+  and not this one, so the doctrine screen mixed vanilla 1944 doctrines with the new
+  period ones. Thirteen `replace_path` entries now, and `audit_descriptor()` fails if
+  any of the essential ones goes missing.

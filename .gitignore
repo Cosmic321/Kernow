@@ -2,3 +2,4 @@ tools/build/
 __pycache__/
 *.pyc
 gfx/loadingscreens/*.psd
+art_src/

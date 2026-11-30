@@ -7,6 +7,7 @@
 empty or duplicated rewards, event option counts, period dates, focus-tree width,
 ideology totals and starting army sizes. Run it as part of every review cycle.
 """
+import csv
 import glob
 import json
 import os
@@ -157,8 +158,9 @@ def audit_descriptor():
         return 0
     text = open(path, encoding="utf-8-sig", errors="replace").read()
     needed = ["history/states", "history/countries", "history/units",
-              "history/provinces", "common/technologies", "common/national_focus",
-              "common/characters", "common/countries", "common/country_tags", "events"]
+              "history/provinces", "common/technologies", "common/doctrines",
+              "common/national_focus", "common/characters", "common/countries",
+              "common/country_tags", "events"]
     missing = [n for n in needed if f'replace_path="{n}"' not in text]
     if missing:
         err("descriptor.mod does not replace: " + ", ".join(missing))
@@ -242,6 +244,93 @@ def audit_oob():
     return total
 
 
+def balanced_blocks(text, key):
+    """Yield (name, body) for every `key = { ... }` block, braces balanced."""
+    for m in re.finditer(r"\b" + key + r"\s*=\s*\{", text):
+        start = m.end() - 1
+        depth = 0
+        for i in range(start, len(text)):
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    yield text[start + 1:i]
+                    break
+
+
+def audit_fleets():
+    """Fleets: hulls, variants, ports and duplicate ship names.
+
+    The fleets used to be counted with a bare `grep -c "ship = {"`, which says
+    nothing about whether the ships can actually be built, based or named.
+    """
+    coastal = {}
+    with open(os.path.join(ROOT, "map", "definition.csv"), encoding="utf-8") as f:
+        rows = csv.reader(f, delimiter=";")
+        next(rows)
+        for row in rows:
+            if row and row[0].strip():
+                coastal[int(row[0])] = row[5].strip().lower() == "true"
+    variants = {}
+    for p in glob.glob(os.path.join(ROOT, "history", "countries", "*.txt")):
+        tag = os.path.basename(p)[:3]
+        text = comment_strip(open(p, encoding="utf-8-sig").read())
+        variants[tag] = set(re.findall(
+            r"create_equipment_variant\s*=\s*\{[^}]*?name = \"([^\"]+)\"", text, re.S))
+    ships = 0
+    fleets = 0
+    for p in sorted(glob.glob(os.path.join(ROOT, "history", "units", "*.txt"))):
+        tag = os.path.basename(p)[:3]
+        text = comment_strip(open(p, encoding="utf-8-sig").read())
+        for body in balanced_blocks(text, "fleet"):
+            fleets += 1
+            fname = re.search(r'name = "([^"]+)"', body)
+            label = fname.group(1) if fname else f"{tag} fleet"
+            base = re.search(r"naval_base = (\d+)", body)
+            if not base:
+                err(f"{tag}: fleet {label} has no naval base")
+                port = None
+            else:
+                port = int(base.group(1))
+                if not coastal.get(port, False):
+                    err(f"{tag}: fleet {label} is based at inland province {port}")
+            for tf in balanced_blocks(body, "task_force"):
+                m = re.search(r"location = (\d+)", tf)
+                if m and port is not None and int(m.group(1)) != port:
+                    warn(f"{tag}: fleet {label} task force sails from "
+                         f"{m.group(1)} but the fleet is based at {port}")
+            names = []
+            for ship in balanced_blocks(body, "ship"):
+                ships += 1
+                sname = re.search(r'name = "([^"]+)"', ship)
+                sn = sname.group(1) if sname else "(unnamed)"
+                names.append(sn)
+                definition = re.search(r"definition = ([a-z_0-9]+)", ship)
+                if not definition:
+                    err(f"{tag}: ship {sn} has no hull definition")
+                elif not definition.group(1).startswith("ship_hull"):
+                    err(f"{tag}: ship {sn} uses non-hull definition "
+                        f"{definition.group(1)}")
+                eq = re.search(r"equipment\s*=\s*\{([^}]*)\}", ship)
+                if not eq:
+                    err(f"{tag}: ship {sn} has no equipment")
+                    continue
+                owner = re.search(r"owner = ([A-Z]{3})", eq.group(1))
+                if not owner or owner.group(1) != tag:
+                    err(f"{tag}: ship {sn} equipment is not owned by {tag}")
+                ver = re.search(r'version_name = "([^"]+)"', eq.group(1))
+                if ver and ver.group(1) not in variants.get(tag, set()):
+                    err(f"{tag}: ship {sn} is a \"{ver.group(1)}\" but {tag} never "
+                        f"creates that equipment variant")
+            dupes = {n for n in names if names.count(n) > 1}
+            for d in dupes:
+                err(f"{tag}: two ships named {d} in {label}")
+            if not names:
+                err(f"{tag}: fleet {label} has no ships")
+    return fleets, ships
+
+
 def main():
     verbose = "--verbose" in sys.argv
     ids = audit_focus()
@@ -250,7 +339,9 @@ def main():
     wars = audit_wars()
     replaces = audit_descriptor()
     divisions = audit_oob()
+    fleets, ships = audit_fleets()
     print(f"focuses: {len(ids)}   events: {len(events)}   starting divisions: {divisions}   war declarations: {wars}   replaced folders: {replaces}")
+    print(f"fleets: {fleets}   ships: {ships}")
     print()
     if PROBLEMS["warn"]:
         print(f"{len(PROBLEMS['warn'])} warning(s)")

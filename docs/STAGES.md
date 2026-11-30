@@ -171,13 +171,10 @@ aircraft and the 1944 doctrines are overwritten with empty `technologies = { }`
 blocks — the only mechanism HOI4 gives a mod for deleting a technology. 21 files are
 blanked this way (`armor.txt` is the one exception: it now carries the Horse tree).
 Consequence: tank and aircraft equipment can no longer be unlocked by any
-technology. The Air tab is reused for Siegecraft, so only the two doctrine tabs
-remain empty. Drill and discipline are delivered as ordinary technologies inside the
-Foot tree (`kw_drill_and_discipline`, `kw_veteran_regiments`) rather than as
-doctrines: from HOI4 1.14 the doctrine system moved to `common/doctrines/` with grand
-doctrines, tracks, subdoctrines and mastery, and a proper period implementation of
-that system is future work rather than something to fake with `doctrine = yes`
-technologies that no longer render.
+technology, and the Air tab is reused for Siegecraft. Drill and discipline are
+delivered as ordinary technologies inside the Foot tree
+(`kw_drill_and_discipline`, `kw_veteran_regiments`); doctrines proper are a separate
+system of their own, implemented in Stage 6j below.
 
 Every tag starts with the 1642 baseline (`set_technology` in `history/countries/`,
 3 research slots): pike and shot, small arms, engineers, logistics, baggage,
@@ -186,8 +183,8 @@ the four naval roots. Scotland and Montrose additionally start with Highland lev
 Parliament with seaborne raids; Ireland and Ulster with clan levies.
 
 Known limitation: a mod cannot delete the technology *tabs* without shipping a
-replacement `interface/countrytechtreeview.gui`; the Air and doctrine tabs therefore
-open empty. Workaround if that matters later: put the siegecraft technologies into
+replacement `interface/countrytechtreeview.gui`; the Air tab therefore carries
+Siegecraft rather than aircraft. Workaround if that matters later: put the siegecraft technologies into
 the unused `early_fighter` gridbox, which the anchor notes in
 `docs/tech_gui_anchors.txt` describe.
 
@@ -276,11 +273,56 @@ eight news events with four generated period paintings registered as sprites; an
 strategy file (arms-works and dockyard weighting, no air bases); and starting
 experience, equipment and manpower factors on every division template.
 
-Still to do:
+## Stage 6j — Doctrines — DONE
+
+HOI4 1.14 moved doctrines out of the technology tree into `common/doctrines/`:
+a folder holds mutually exclusive grand doctrines, a grand doctrine holds tracks,
+a track is a slot for a subdoctrine, and a subdoctrine hands out rewards as mastery
+accrues. The mod replaces `common/doctrines` outright (13th `replace_path`), so
+Mobile Warfare, Superior Firepower and the rest of the 1944 set are gone, and the
+army and navy doctrine screens carry period content instead of opening empty.
+
+| Folder | Grand doctrines (mutually exclusive) | Tracks | Subdoctrines | Rewards |
+|---|---|---|---|---|
+| Land | The War of Posts, The War of Motion, The New Model | 9 | 18 | 54 |
+| Naval | The Narrow Seas, Letters of Marque | 4 | 8 | 24 |
+| **Total** | **5** | **13** | **26** | **78** |
+
+* **The War of Posts** — garrisons, fortresses and lines of communication:
+  entrenchment, defence, supply. The Oxford and Westminster war of the cautious
+  council.
+* **The War of Motion** — marches, raids and the charge: speed, cavalry attack,
+  planning. Rupert's war.
+* **The New Model** — one paid, uniformed, drilled army: organisation, reinforcements,
+  experience. The answer of the committee men to the ruin of local levies.
+* **The Narrow Seas** — cruisers on station and convoys under escort: screening,
+  spotting, repair.
+* **Letters of Marque** — privateers, fire ships and prize money: cheap, deniable
+  and ruinous to the enemy's trade.
+
+Each grand doctrine carries four (land) or three (naval) milestones, unlocked as its
+tracks complete. Tracks accrue mastery from the arm they watch — `category_infantry`,
+`category_cavalry` and `category_artillery` for the land tracks, and the `screen_ship`
+equipment type for both naval tracks, which is what the mod's frigates are. Each of
+the 26 subdoctrines costs 25–40 XP and hands out three named rewards (shire musters,
+the trot, gunfoundry, convoy escort, hellburners …), 78 in all; grand doctrines cost
+60 army or 50 navy XP. `on_startup` grants every tag 25 army and 10 navy experience so
+the screen is usable on day one.
+
+Content and art are generated: `tools/gen_doctrines.py` holds the whole table and
+writes the folders, grand doctrines, tracks, subdoctrines, localisation and sprite
+definitions, failing the build on an unknown modifier, a dangling track reference, a
+duplicate reward key or a missing sprite. `tools/make_doctrine_art.py` cuts the twelve
+DDS textures (5 grand-doctrine emblems, 5 track icons and 2 parchment bars) from the
+emblems in `docs/previews/doctrine/`. `validate.py` re-reads the generated files and
+checks the same references from the outside, plus that every mastery category is
+actually declared by a sub-unit and every displayed string is localised.
+
+Still to do across the whole mod:
 * music — needs `.ogg` tracks, which cannot be generated here (the hook itself is
   a one-line `music/*.asset` entry once audio exists);
 * a per-county second pass on the starting orders of battle;
 * a second OOB pass against per-county troop strengths rather than per-regiment
-  establishments.
-* The Air and doctrine technology tabs cannot be removed without shipping a
-  replacement `interface/countrytechtreeview.gui`.
+  establishments;
+* an air doctrine folder — deliberately absent, because nothing flies and the tab
+  would be empty content of the kind this stage exists to remove.

@@ -44,7 +44,7 @@ the known limitations.
 
 | Limitation | Why | Workaround |
 |---|---|---|
-| Air and doctrine tabs open empty | a mod cannot remove UI tabs without shipping a replacement `interface/countrytechtreeview.gui` | none needed: no air equipment and no doctrines are unlocked |
-| Royalist Ireland has no fleet | County Dublin contains no naval-base province | add a naval base to a Dublin province, or give Ormond a squadron in an allied port |
+| The Air technology tab carries Siegecraft, not aircraft | a mod cannot remove UI tabs without shipping a replacement `interface/countrytechtreeview.gui`, so the dead Air tab is reused | none needed: there is no air war in 1642 |
+| There is no air doctrine folder | `common/doctrines` is replaced outright and only the land and navy folders are defined | none needed: nothing flies, so nothing needs a doctrine about flying |
 | No music | requires `.ogg` files | add tracks to `music/` and list them in a `.asset` file |
 | Vanilla 1936 equipment still exists in the database | equipment archetypes cannot be deleted, only left unlocked | nothing unlocks them, so they never appear in production |

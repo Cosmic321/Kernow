@@ -263,6 +263,237 @@ def check_units_and_equipment(loc_keys):
     return our_units, our_equipment
 
 
+def brace_blocks(text):
+    """Yield (key, body, level) for every `key = { ... }` block.
+
+    ``level`` is the brace nesting of the block: 0 for a top-level entry.
+    The scan is linear so that the doctrine and technology files (which nest
+    five or six deep) can be read without a recursive parser.
+    """
+    depth = 0
+    pending = None
+    pending_level = 0
+    opener = None
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch == "{":
+            if pending is not None and opener == i:
+                pending_level = depth
+                depth += 1
+                # find the matching close brace
+                d = depth
+                j = i + 1
+                while j < len(text):
+                    if text[j] == "{":
+                        d += 1
+                    elif text[j] == "}":
+                        d -= 1
+                        if d == depth - 1:
+                            break
+                    j += 1
+                yield pending, text[i + 1:j], pending_level
+                pending = None
+                i = j + 1
+                depth -= 1
+                continue
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+        elif ch == "=" and pending is None:
+            m = re.search(r"([A-Za-z0-9_]+)\s*$", text[max(0, i - 80):i])
+            if m:
+                k = i + 1
+                while k < len(text) and text[k] in " \t\r\n":
+                    k += 1
+                if k < len(text) and text[k] == "{":
+                    pending = m.group(1)
+                    opener = k
+        i += 1
+
+
+def block_body(text, key):
+    """Body of the first `key = { ... }` block, braces balanced."""
+    m = re.search(r"\b" + key + r"\s*=\s*\{", text)
+    if not m:
+        return None
+    start = m.end() - 1
+    depth = 0
+    for i in range(start, len(text)):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start + 1:i]
+    return None
+
+
+def check_doctrines(loc_keys):
+    """Doctrine system: folders, grand doctrines, tracks, subdoctrines, art.
+
+    Since 1.14 these live in common/doctrines and are the only way to give a
+    country a doctrine.  The check is structural: every reference has to
+    resolve, every displayed string has to be localised, and every sprite the
+    mod itself names has to exist in an interface file.
+    """
+    sprites = set()
+    for p in glob.glob(path("interface", "*.gfx")) + glob.glob(
+            path("gfx", "**", "*.gfx"), recursive=True):
+        for m in re.finditer(r'\bname\s*=\s*"([A-Za-z0-9_]+)"',
+                             open(p, encoding="utf-8-sig", errors="replace").read()):
+            sprites.add(m.group(1))
+
+    def check_sprite(name, where):
+        if name.startswith("GFX_kw_") and name not in sprites:
+            err(f"{where}: sprite {name} is not defined in any interface/*.gfx")
+
+    def check_loc(key, where):
+        if key and key not in loc_keys:
+            err(f"{where}: missing localisation key {key}")
+
+    counts = {"folders": 0, "grand": 0, "tracks": 0, "subdoctrines": 0, "rewards": 0}
+
+    # 1. folders
+    folders = {}
+    folder_dir = path("common", "doctrines", "folders")
+    for p in glob.glob(os.path.join(folder_dir, "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for key, body, level in brace_blocks(text):
+            if level != 0:
+                continue
+            folders[key] = body
+            counts["folders"] += 1
+            name = re.search(r'\bname\s*=\s*"([^"]+)"', body)
+            if not name:
+                err(f"doctrine folder {key} has no name key")
+            else:
+                check_loc(name.group(1), f"doctrine folder {key}")
+            for field in ("ledger_gfx", "tab_gfx"):
+                m = re.search(field + r"\s*=\s*([A-Za-z0-9_]+)", body)
+                if m:
+                    check_sprite(m.group(1), f"doctrine folder {key}")
+            ledger = re.search(r"\bledger\s*=\s*([a-z]+)", body)
+            if ledger and ledger.group(1) not in ("army", "navy", "air", "hidden"):
+                err(f"doctrine folder {key}: unknown ledger {ledger.group(1)}")
+    if not folders:
+        warn("no doctrine folders defined: the doctrine tabs stay empty")
+
+    # 2. sub-units declare the categories the land tracks track mastery in
+    unit_categories = set()
+    for p in glob.glob(path("common", "units", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"categories\s*=\s*\{([^}]*)\}", text):
+            unit_categories.update(re.findall(r"([a-z_0-9]+)", m.group(1)))
+
+    # 3. tracks
+    tracks = {}
+    for p in glob.glob(path("common", "doctrines", "tracks", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for key, body, level in brace_blocks(text):
+            if level != 0:
+                continue
+            tracks[key] = body
+            counts["tracks"] += 1
+            name = re.search(r"\bname\s*=\s*([A-Za-z0-9_]+)", body)
+            check_loc(name.group(1) if name else None, f"doctrine track {key}")
+            for field in ("background", "icon"):
+                m = re.search(field + r'\s*=\s*"?(GFX_[A-Za-z0-9_]+)"?', body)
+                if m:
+                    check_sprite(m.group(1), f"doctrine track {key}")
+            mastery = block_body(body, "mastery")
+            if not mastery:
+                err(f"doctrine track {key} has no mastery block")
+                continue
+            cats = re.findall(r"(category_[a-z_0-9]+)", mastery)
+            equips = re.search(r"equipment\s*=\s*\{([^}]*)\}", mastery)
+            if not cats and not equips:
+                err(f"doctrine track {key} earns mastery from nothing")
+            for c in cats:
+                if c not in unit_categories:
+                    err(f"doctrine track {key}: category {c} is on no sub-unit")
+            for e in re.findall(r"([a-z_0-9]+)", equips.group(1)) if equips else []:
+                if e not in ("screen_ship", "capital_ship", "carrier", "submarine",
+                             "transport_ship", "transport"):
+                    err(f"doctrine track {key}: unknown equipment type {e}")
+
+    # 4. grand doctrines and subdoctrines
+    track_slots = {}
+    reward_keys = set()
+    for kind, subdir in (("grand", ("grand_doctrines",)),
+                         ("sub", ("subdoctrines",))):
+        for p in glob.glob(path("common", "doctrines", *subdir, "*.txt")):
+            text = strip_comments(open(p, encoding="utf-8-sig").read())
+            for key, body, level in brace_blocks(text):
+                if level != 0:
+                    continue
+                if kind == "grand":
+                    counts["grand"] += 1
+                    folder = re.search(r"\bfolder\s*=\s*([a-z_]+)", body)
+                    if not folder:
+                        err(f"grand doctrine {key} has no folder")
+                    elif folder.group(1) not in folders:
+                        err(f"grand doctrine {key}: folder {folder.group(1)} is not defined")
+                    xp_type = re.search(r"xp_type\s*=\s*([a-z]+)", body)
+                    if xp_type and xp_type.group(1) not in ("army", "navy", "air"):
+                        err(f"grand doctrine {key}: bad xp_type {xp_type.group(1)}")
+                    if "xp_cost" not in body:
+                        warn(f"grand doctrine {key} has no xp_cost")
+                    refs = re.findall(r"^\s*([a-z_0-9]+)\s*$", body, re.M)
+                    track_block = block_body(body, "tracks")
+                    if not track_block:
+                        err(f"grand doctrine {key} has no tracks")
+                        continue
+                    listed = re.findall(r"([a-z_0-9]+)", track_block)
+                    for t in listed:
+                        if t not in tracks:
+                            err(f"grand doctrine {key}: track {t} is not defined")
+                        track_slots.setdefault(t, 0)
+                        track_slots[t] += 1
+                    cols = re.search(r"max_track_columns\s*=\s*(\d+)", body)
+                    if cols and int(cols.group(1)) != len(listed):
+                        warn(f"grand doctrine {key}: max_track_columns {cols.group(1)} "
+                             f"but {len(listed)} tracks")
+                    if not tracks:
+                        continue
+                else:
+                    counts["subdoctrines"] += 1
+                    track_block = block_body(body, "track")
+                    if not track_block:
+                        err(f"subdoctrine {key} names no track")
+                        continue
+                    for t in re.findall(r"([a-z_0-9]+)", track_block):
+                        if t not in tracks:
+                            err(f"subdoctrine {key}: track {t} is not defined")
+                    xp_type = re.search(r"xp_type\s*=\s*([a-z]+)", body)
+                    if xp_type and xp_type.group(1) not in ("army", "navy", "air"):
+                        err(f"subdoctrine {key}: bad xp_type {xp_type.group(1)}")
+                    rbody = block_body(body, "rewards")
+                    if rbody is None:
+                        warn(f"subdoctrine {key} has no rewards")
+                    else:
+                        for rkey, _, rlevel in brace_blocks(rbody):
+                            if rlevel != 0:
+                                continue
+                            counts["rewards"] += 1
+                            if rkey in reward_keys:
+                                err(f"reward {rkey} is defined twice")
+                            reward_keys.add(rkey)
+                            check_loc(rkey, f"subdoctrine {key} reward")
+                name = re.search(r"\bname\s*=\s*([A-Za-z0-9_]+)", body)
+                desc = re.search(r"\bdescription\s*=\s*([A-Za-z0-9_]+)", body)
+                icon = re.search(r"\bicon\s*=\s*(GFX_[A-Za-z0-9_]+)", body)
+                label = "grand doctrine" if kind == "grand" else "subdoctrine"
+                check_loc(name.group(1) if name else None, f"{label} {key}")
+                check_loc(desc.group(1) if desc else None, f"{label} {key}")
+                check_sprite(icon.group(1) if icon else "", f"{label} {key}")
+
+    for t in tracks:
+        if t not in track_slots:
+            warn(f"doctrine track {t} is used by no grand doctrine")
+    return counts
+
+
 def check_decisions(loc_keys):
     """Decisions must be localised; their categories must exist in vanilla names."""
     count = 0
@@ -559,6 +790,8 @@ def main():
     # 7b. technology tree
     techs = check_technologies(loc_keys)
 
+    doctrines = check_doctrines(loc_keys)
+
     units, equipment = check_units_and_equipment(loc_keys)
 
     decisions = check_decisions(loc_keys)
@@ -610,6 +843,8 @@ def main():
     print(f"manpower:  {total:,} across all states")
     print(f"technologies: {len(techs)}")
     print(f"sub-units: {len(units)}   equipment: {len(equipment)}   decisions: {decisions}   news events: {news}")
+    print(f"doctrines: {doctrines['grand']} grand, {doctrines['tracks']} tracks, "
+          f"{doctrines['subdoctrines']} subdoctrines, {doctrines['rewards']} rewards")
     return report(verbose)
 
 
