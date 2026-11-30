@@ -390,7 +390,7 @@ prov_rows = []
 for key in sorted(prov_names):
     r, g, bl = key & 0xFF, (key >> 8) & 0xFF, (key >> 16) & 0xFF
     typ = "land" if prov_is_land[key] else "sea"
-    cont = "europe" if prov_is_land[key] else ""
+    cont = "1" if prov_is_land[key] else "0"
     prov_rows.append((key, r, g, bl, typ, "true" if key in coastal else "false",
                       prov_terrain[key], cont))
 
@@ -671,11 +671,12 @@ for sid, c in enumerate(COUNTIES, start=1):
         lines.append(b if b == "" else b)
     lines.append("\t\t\t}")
     lines.append("\t\t}")
-    if vp_pairs:
-        lines.append("\t\tvictory_points = {")
-        for pk in sorted(vp_pairs):
-            lines.append(f"\t\t\t{pk} {vp_pairs[pk]}")
-        lines.append("\t\t}")
+    # 1.20 treats victory_points as a history command taking exactly two
+    # parameters (province, value): one command per victory point, not a block
+    # of pairs.  A block with two pairs is rejected with 'set victory points
+    # takes 2 parameters: victory_points' at the second pair.
+    for pk in sorted(vp_pairs):
+        lines.append(f"\t\tvictory_points = {{ {pk} {vp_pairs[pk]} }}")
     lines.append("\t}")
     lines.append(f"\tprovinces = {{ {' '.join(str(k) for k in keys)} }}")
     lines.append("\tlocal_supplies = 0.0")
@@ -762,10 +763,10 @@ for i, (rid, rname, provs, naval) in enumerate([r for r in reg_records if not r[
 with open(os.path.join(ROOT, "map", "supplyareas.txt"), "w") as f:
     f.write("\n".join(sup_lines))
 
+# 1.20: continent.txt is the *list* of continents; each province names its
+# continent by 1-based index in the eighth column of definition.csv.
 with open(os.path.join(ROOT, "map", "continent.txt"), "w") as f:
-    f.write("continents = {\n\teurope = {\n\t\tprovinces = {\n")
-    f.write("\t\t\t" + " ".join(str(k) for k in prov_names if prov_is_land[k]) + "\n")
-    f.write("\t\t}\n\t}\n}\n")
+    f.write("continents = {\n\teurope\n}\n")
 
 with open(os.path.join(ROOT, "map", "terrain.txt"), "w") as f:
     f.write("terrain = {\n\tcategories = {\n")
