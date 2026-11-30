@@ -230,6 +230,16 @@ war-weariness rule in `on_monthly`; idea, unit, equipment and decision localisat
 and the three checkers (`validate.py`, `check_focus.py`, `audit.py`) that are meant
 to be run before every release.
 
+Also done: **starting fleets** (18 ships: Parliament 6 frigates at Portsmouth, the
+King 3 at Exeter, the Covenanters 3 in the Forth, the Confederates 2 at Galway,
+Ulster 2 at Carrickfergus, Montrose 2 at Aberdeen), each ship a `ship_hull_light_1`
+"Frigate" variant with a battery and engine module, and the hull, battery and engine
+equipment unlocked by the naval technologies so more can be built; **loading
+screens** (three generated period paintings converted to DXT5 `.dds` and registered
+in `gfx/loadingscreens/loadingscreen_settings.txt`); and `replace_path` entries in
+`descriptor.mod` for twelve vanilla folders, so no 1936 country, state, order of
+battle, focus tree, event or technology loads alongside the 1642 content.
+
 Also done: seven dated war declarations fired from `on_startup`/`on_monthly` (the mod
 previously had no war at all at start — a game-breaking gap caught by the audit);
 eight news events with four generated period paintings registered as sprites; an AI
@@ -237,9 +247,10 @@ strategy file (arms-works and dockyard weighting, no air bases); and starting
 experience, equipment and manpower factors on every division template.
 
 Still to do:
-* loading screens and music — both need binary assets (a `.dds` loading screen and
-  `.ogg` tracks), which cannot be generated in this environment;
-* starting fleets — needs the exact MTG module equipment ids;
+* music — needs `.ogg` tracks, which cannot be generated here (the hook itself is
+  a one-line `music/*.asset` entry once audio exists);
+* a naval base for Royalist Ireland (Dublin holds no port province, so Ormond
+  starts without a squadron);
 * a second OOB pass against per-county troop strengths rather than per-regiment
   establishments.
 * The Air and doctrine technology tabs cannot be removed without shipping a

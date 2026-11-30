@@ -116,6 +116,17 @@ Additional findings and fixes this cycle:
   15 % (horse) experience with 90 % equipment and manpower, instead of arriving at
   full strength with no experience.
 
+* **Packaging** — `descriptor.mod` had no `replace_path` entries at all, so a
+  total conversion would have loaded ~1,000 vanilla states, every 1936 country and
+  every vanilla focus tree and event alongside the 1642 content. Twelve paths are
+  now replaced and `tools/audit.py` fails if any of the essential ones is missing.
+* **No navy** — the mod had no ships anywhere, so the naval war that decided the
+  fleet's loyalty in 1642 did not exist. 18 frigates are now in the starting OOBs
+  with equipment variants and module ids verified against a public mod; the
+  validator checks that every fleet's naval base province is held by its own tag.
+* **No loading screens, no art** — three period paintings were generated, converted
+  to DXT5 `.dds` and registered; four more serve as news-event pictures.
+
 Done: war-weariness on_action (after 1644, at war and either past 1648 or below 45 %
 stability, a country gains `kernow_war_weariness`); air and tank content removed by
 the technology pass; the Air and doctrine tabs open empty and cannot be deleted
