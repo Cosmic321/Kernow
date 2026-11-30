@@ -23,7 +23,7 @@ continent` lines, the `.mod` file is missing.
    * *The Long Parliament* — 1 November 1640, the Bishops' Wars and the Irish
      rebellion still ahead.
 
-The mod replaces twelve vanilla content folders outright (see `descriptor.mod`), so
+The mod replaces sixteen vanilla content folders outright (see `kernow.mod`), so
 it cannot be combined with other total conversions; it can be combined with
 cosmetic or music mods.
 
@@ -65,6 +65,14 @@ this mod actually ships:
   other mod that touches `history/states`, or start a fresh mod folder.
 * `Malformed token` on a number above 403 is a vanilla province id belonging to
   another mod's states; this mod's provinces are numbered 1–403.
+* `Both "Worcestershire" and "South Tyrol"`, `prov N has no continent` and
+  `division_types has unknown token` are the signature of the `.mod` file being
+  missing: vanilla's 1936 states, provinces and division-name files are loading
+  beside ours. See the install steps above.
+* `Unexpected token: navy_morale_factor`, `Invalid subunit category`,
+  `Malformed token: support_equipment` and `set victory points takes 2 parameters`
+  were version-change bugs, fixed in 0.5.5 for 1.20; if you see them you are
+  running an older build against the newer game.
 * Temperature-interval, `bel_fr_idle_001 already added`, `aus_de_*`, `ui_raid_*`
   and DLC checksum messages come from the base game and its DLC. This mod ships no
   weather data, no sound files and no `.asset` files, so it cannot cause them.
@@ -72,7 +80,7 @@ this mod actually ships:
   `localisation/` that exists in this repository. `python3 tools/validate.py`,
   `tools/check_focus.py` and `tools/audit.py` catch most of those statically.
 
-`docs/BUGCHECK.md` Cycle 11 walks through a real log line by line.
+`docs/BUGCHECK.md` Cycles 11 and 13 walk through two real logs line by line.
 
 ## Known limitations
 

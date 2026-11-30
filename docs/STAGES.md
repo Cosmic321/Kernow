@@ -256,7 +256,7 @@ Ulster 2 at Carrickfergus, Montrose 2 at Aberdeen, Ormond 2 in Dublin Bay), each
 equipment unlocked by the naval technologies so more can be built; **loading
 screens** (three generated period paintings converted to DXT5 `.dds` and registered
 in `gfx/loadingscreens/loadingscreen_settings.txt`); and `replace_path` entries in
-`descriptor.mod` for twelve vanilla folders, so no 1936 country, state, order of
+`kernow.mod` for sixteen vanilla folders, so no 1936 country, state, order of
 battle, focus tree, event or technology loads alongside the 1642 content.
 
 Six **political turning-point events** were added in the `kernow_pol` namespace and
@@ -570,6 +570,47 @@ DDS textures (5 grand-doctrine emblems, 5 track icons and 2 parchment bars) from
 emblems in `docs/previews/doctrine/`. `validate.py` re-reads the generated files and
 checks the same references from the outside, plus that every mastery category is
 actually declared by a sub-unit and every displayed string is localised.
+
+## Stage 6u — 1.20 compatibility — DONE
+
+The playtest that produced the 0.5.5 log ran on 1.20.1 *Operation Postern*
+(`0fd124c53`), not the 1.16 the mod was written against, and eight of the error
+classes in it were version changes rather than mistakes. This stage is the port;
+the reasoning is Cycle 13 of `docs/BUGCHECK.md` and the player-facing summary is
+the 0.5.5 entry in `CHANGELOG.md`.
+
+| What 1.16 accepted | What 1.20 wants | Errors |
+|---|---|---|
+| `TAG = { color = … }` in `common/country_tags` | `TAG = "countries/TAG.txt"`; colour in `common/countries/TAG.txt` | 2, and no country existed at all |
+| `can_*`/`modifiers` inside an ideology *type* | a `rules = { }` block on the ideology, types listed under `types = { }` | 40 |
+| `common/units/infantry.txt` as a file name | any name; ours are now `kw_units_*.txt` | 5 + vanilla fallout |
+| `category_infantry`, `category_mobile_infantry`, `category_support` | `category_conventional_infantry`, `category_cavalry`, `category_artillery` | 9 |
+| `archetype = support_equipment` / `motorized_equipment` | both removed; use `infantry_equipment` / `artillery_equipment` | 3 |
+| `navy_morale_factor`, `navy_coordination_factor`, `category_infantry` in doctrines, `defence` inside a category block | `naval_*`, `category_conventional_infantry`, `defense` | 26 |
+| one `victory_points = { … }` block holding several pairs | one two-parameter command per victory point | 21 |
+| `map/continent.txt` as a province→continent table | a bare list of continents; index in `definition.csv` column 8 | 387 |
+
+Two things were not version changes but plain omissions, and both are now
+structural:
+
+* **The `replace_path` list was never in force.** The launcher reads `mod/*.mod`;
+  the repository shipped only `descriptor.mod` *inside* the folder, so the mod
+  loaded as a plain folder mod with no replacement rules. That is why vanilla's
+  states, countries and division-name files appear in every log alongside ours.
+  `kernow.mod` now ships, `common/units/names_divisions` is added to the replaced
+  list (we ship no division names, so this deletes a thousand vanilla reports and
+  nothing else), and both install guides say the folder on its own is not an
+  install.
+* **Two localisation files lost their UTF-8 BOM** when they were appended to with
+  a shell heredoc in the previous two stages. `fix_localisation.py` rewrote them;
+  the point is to run it after every append, which the release checklist already
+  said.
+
+`validate.py` gained seven guards for the table above, each verified by
+re-introducing the fault in a scratch `git worktree`: tag-file format, BOM on
+every `.yml`, `kw_`-prefixed unit files, sub-unit categories, equipment
+archetypes, ideology rules outside `types`, two-parameter `victory_points`,
+`definition.csv` continent indices and `kernow.mod` matching `descriptor.mod`.
 
 Still to do across the whole mod:
 * music — needs `.ogg` tracks, which cannot be generated here (the hook itself is

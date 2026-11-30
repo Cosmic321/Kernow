@@ -333,3 +333,96 @@ placeholders, `make_portraits.py` for real portraits) go through it. `validate.p
 reads the 18-byte TGA header of every flag and portrait and fails the build if
 the origin bit is clear, so a future `img.save("x.tga")` cannot creep back in.
 
+## Cycle 13 — the mod on 1.20  ✔
+
+A second `error.log` arrived, this time from **1.20.1 "Operation Postern"**
+(`0fd124c53`, 25 November 2026) — four minor versions newer than the 1.16 the mod
+was written for. The crash itself (`EXCEPTION_ACCESS_VIOLATION` on the loading
+thread, `system.log` ending on a content-parse line) is what a game does when the
+country layer is missing rather than what it does when a texture is bad, and the
+first item below is why the country layer was missing.
+
+The log named sixteen files of ours, in 117 error lines, and every one of them
+resolved to a real defect this time — no vanilla noise in this batch, though the
+log still carried its usual 7,800 untargeted `Malformed token` lines, 1,000
+`names_divisions` reports, the China/`TODO` countrytag lines and the
+`bel_fr_idle_*` voice warnings. The method was the same as Cycle 11: normalise the
+messages into shapes, count them, then match the `in file:` path of each shape
+against `git ls-files` before believing it is ours.
+
+* **`common/country_tags/00_kernow_tags.txt` — `unexpected token … ( 214 )`,
+  `… ( 32 )`.** Those two numbers are the first values of the first two colour
+  blocks. 1.20's tag file is a map of tag to *country-file path*; colours live in
+  `common/countries/<TAG>.txt`. Because the file was rejected, **no tag existed**:
+  the bookmark named `default_country = ROY`, all seven `history/countries` files
+  and the orders of battle addressed countries that had never been created. This is
+  the first thing to fix in any total conversion, and it explains a crash that
+  looks like a parse failure in `system.log`.
+* **`common/ideologies/00_kernow_ideologies.txt` — 40 errors, 8 shapes.** The
+  `can_*` rules, `war_impact_on_world_tension`, `faction_impact_on_world_tension`
+  and the `modifiers = { }` wrapper are keys of the *ideology*, not of a party
+  type. 1.20 wants `rules = { }` on the ideology, the party types listed under
+  `types = { }`, and the colour/tension/modifier keys beside them. All five
+  ideologies were one block too deep.
+* **`common/units/*.txt` — 9 `Invalid subunit category`, and a much larger
+  consequence.** Two faults in one place. The categories: 1.20 renamed
+  `category_infantry` to `category_conventional_infantry` and deleted
+  `category_mobile_infantry` and `category_support` outright (MD's 1.20 unit files
+  were the reference). The structural fault: the files were called
+  `infantry.txt`, `cavalry.txt` and `artillery.txt`, so they *replaced* vanilla's
+  sub-unit files instead of adding to them — vanilla's own `infantry`, `cavalry`
+  and `artillery` sub-units stopped existing while support companies and
+  `common/raids/land_infiltration_custom.txt` still referred to them. Renamed to
+  `kw_units_*.txt`.
+* **`common/units/equipment/kernow_equipment.txt` — `Malformed token:
+  support_equipment`, `… motorized_equipment`.** Both archetypes were removed in
+  1.20. Pikes and sword-and-pistol troops are now `infantry_equipment` (the same
+  line as matchlocks, which is what a pike-and-shot army actually draws from), the
+  subunits' `need` blocks fold their support share into `infantry_equipment`, and
+  the wagon is gone rather than left buildable and unusable. Note the same keys in
+  a `need = { }` block produce *no* error — the block is free-form, so a dead
+  archetype there is silent, which is why the equipment file was the only place the
+  removal showed up.
+* **Doctrines — 26 errors of four shapes.** `navy_morale_factor` and
+  `navy_coordination_factor` are `naval_morale_factor` and `naval_coordination`;
+  `category_infantry` is `category_conventional_infantry`; and inside a
+  `category_* = { }` reward the sub-unit modifier is spelled `defense`. The British
+  `defence` is correct only inside a *terrain* block (`urban = { defence = 0.1 }`),
+  which is exactly the kind of detail that is invisible until the engine says so.
+  All four lived in `gen_doctrines.py`'s vocabulary, so validation of doctrines now
+  starts at the generator.
+* **`history/states/*` — 21 × `set victory points takes 2 parameters`.** The Cycle
+  11 fix taught the builder to put the block directly under `history` and to
+  de-duplicate provinces, but still wrote one block holding several
+  `province value` pairs. In 1.20 the block is a history *command* with exactly two
+  parameters, so only the first pair of each block survived. `build_map.py` now
+  emits one command per victory point; 139 points, unchanged.
+* **`map/continent.txt` — 387 × `prov N has no continent`.** The file is no longer
+  a province→continent table; 1.20 lists the continents by name and each province
+  names one by 1-based index in the eighth column of `definition.csv`. Good example
+  of a silent regression: the old file parsed without complaint, and only the
+  per-province warnings gave it away.
+* **`kernow_end_l_english.yml`, `kernow_traits_l_english.yml` — "should be
+  utf-8-bom".** Both had been appended to with a shell heredoc in the previous two
+  stages, and a heredoc writes bytes, not a byte-order mark. `fix_localisation.py`
+  repaired them; the release checklist already told us to run it.
+
+**What was *not* ours, and must not be "fixed".** The 7,831 bare `Malformed token`
+lines with no file reference, the 1,149 state-id conflicts (`Both
+"Worcestershire"(ours) and "South Tyrol"(history/states/39-…)`), the 1,000+
+`names_divisions` `division_types has unknown token: infantry`, the 64
+`Unknown countrytag for ROY owner-change in TODO` lines and the temperature,
+`bel_fr_idle_*`, `aus_de_*` and DLC-checksum noise are all *symptoms of the missing
+`replace_path` list*, not independent bugs. The launcher reads `mod/*.mod` and the
+repository only shipped `descriptor.mod` inside the folder, so the folder was
+loaded as an ordinary mod: vanilla's 1936 states, countries and division names all
+loaded on top of ours. `kernow.mod` now ships with the same sixteen
+`replace_path` lines (adding `common/units/names_divisions`, which we deliberately
+do not ship), and both install guides say plainly that copying the folder alone is
+not an install. Re-running with the `.mod` file in place should delete that entire
+class of message — if it does not, the install is still wrong, not the tree.
+
+The lesson this time is narrower than Cycle 11's and worth writing down: *a total
+conversion's worst enemy is a folder copy.* Every symptom that looked like a map
+bug — merged states, vanilla country tags, division names for countries that do not
+exist — was one missing file outside the mod folder.

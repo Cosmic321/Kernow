@@ -1,5 +1,78 @@
 # Changelog
 
+## 0.5.5 — the Operation Postern release
+
+Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all
+three report no errors.
+
+The mod was written against 1.16 and the newest playtest ran on 1.20.1
+("Operation Postern", build `0fd124c53`, 25 November 2026). The game's own
+`error.log` from that run named sixteen files of ours, and eight of the classes it
+reported were format changes between the two versions rather than slips of ours.
+This release is the port.
+
+* **`common/country_tags` was not a tag file.** It held `TAG = { color = … }`
+  blocks; 1.20 wants `TAG = "countries/<TAG>.txt"`. The engine rejected the file
+  at the first colour (`unexpected token … ( 214 )`), so *no tag existed at all*: the
+  bookmark's default country, all seven `history/countries` files and every order of
+  battle pointed at countries the game had never created. Colours moved to
+  `common/countries/<TAG>.txt` beside the graphical culture, which is where 1.20
+  vanilla and Millennium Dawn both keep them, and the culture names are the real
+  `western_european_gfx` / `western_european_2d` pair.
+* **Ideologies were one block too deep.** The `can_*` rules, the two world-tension
+  weights and the country `modifiers` sat inside the party *type*; they belong on
+  the ideology, with the type listed under `types = { }` and the rules wrapped in
+  `rules = { }`. Forty errors, one per key per ideology.
+* **Three unit files shadowed vanilla's.** `common/units/{infantry,cavalry,
+  artillery}.txt` replaced the vanilla files of those names rather than adding to
+  them, so vanilla's `infantry`, `cavalry` and `artillery` sub-units ceased to
+  exist while everything else in the game still referred to them (support
+  companies, `common/raids/land_infiltration_custom.txt`). They are now
+  `kw_units_*.txt`.
+* **Sub-unit categories renamed.** `category_infantry` is
+  `category_conventional_infantry` in 1.20; `category_mobile_infantry` and
+  `category_support` no longer exist. Horse and dragoons keep `category_cavalry`,
+  ordnance keeps `category_artillery`.
+* **`support_equipment` and `motorized_equipment` are gone.** Pikes and
+  sword-and-pistol troops become `infantry_equipment` — the same production line as
+  matchlocks, which is what a pike-and-shot army wants — the unit `need` blocks
+  fold their support share into `infantry_equipment`, and the wagon equipment is
+  deleted rather than left buildable and unusable.
+* **Doctrine vocabulary.** `navy_morale_factor` and `navy_coordination_factor` are
+  `naval_morale_factor` and `naval_coordination`; `category_infantry` becomes
+  `category_conventional_infantry`; and inside a `category_* = { }` reward the
+  sub-unit modifier is `defense`, not the British `defence` (which is only valid in
+  terrain blocks). All four were in `gen_doctrines.py`'s vocabulary, so the file is
+  regenerated, not patched.
+* **Victory points are a history command.** 1.20 accepts exactly two parameters per
+  block, so a state with two victory points needs two commands. The 21 errors were
+  the second pair in each multi-VP state; `build_map.py` now emits one line per
+  point. 139 victory points, unchanged.
+* **`map/continent.txt` is a list, not a table.** 1.20 lists the continents and each
+  province gives its continent as a 1-based index in the eighth column of
+  `definition.csv`. Ours was still the old province table, so all 387 land provinces
+  reported `prov N has no continent`.
+* **`kernow.mod` now ships.** The `replace_path` list never applied, because the
+  launcher reads `mod/*.mod` and we only shipped the `descriptor.mod` inside the
+  folder: vanilla states, countries and division names loaded alongside ours (the
+  `Both "Worcestershire" and "South Tyrol"` conflicts, the thousand
+  `names_divisions` reports). `common/units/names_divisions` joins the replaced
+  list, `supported_version` is `1.20.*`, and both install guides spell out that the
+  folder on its own is not an install. 16 replaced folders.
+* **Two localisation files lost their BOM** to a shell append; `fix_localisation.py`
+  restored them.
+* **`validate.py` grew seven guards** so none of the above can come back quietly:
+  tag-file format, BOM on every `.yml`, `kw_`-prefixed unit files, sub-unit
+  categories, equipment archetypes, ideology rules outside `types`, two-parameter
+  `victory_points`, continent indices, and `kernow.mod` agreeing with
+  `descriptor.mod`. Each was verified by re-introducing the fault in a scratch
+  worktree.
+
+Counts: 403 provinces, 121 states, 139 victory points, 69 characters, 39 advisors,
+24 decisions, 125 events, 292 focuses, 9 sub-units, 8 equipment types, 81
+technologies, 5 grand doctrines with 13 tracks and 26 subdoctrines, 10 AI division
+templates.
+
 ## 0.5.4 — the Cornish army release
 
 Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all

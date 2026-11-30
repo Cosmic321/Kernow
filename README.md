@@ -1,6 +1,6 @@
 # Kernow: The Wars of the Three Kingdoms (1642–1651)
 
-A total conversion for **Hearts of Iron IV 1.16.x** set in the English, Scottish and
+A total conversion for **Hearts of Iron IV 1.20.x** set in the English, Scottish and
 Irish civil wars. The map covers **Great Britain and Ireland only** — 121 states,
 387 land provinces, 16 sea zones.
 
@@ -33,7 +33,7 @@ docs/                     player guide, design notes, stage tracker
 | 2 | 7 factions, 5 ideologies, 69 characters, 39 advisors, 9 commander traits | **done** |
 | 3 | Seven focus trees (292 focuses), 125 events, 15 news events, 24 decisions | **done** |
 | 4 | 81 period technologies; tanks, aircraft and 1944 doctrines removed | **done** |
-| 5 | 9 pike-and-shot units, 9 equipment types, era org/speed/supply, war weariness | **done** |
+| 5 | 9 pike-and-shot units, 8 equipment types, era org/speed/supply, war weariness | **done** |
 | 6 | War declarations, AI, art, 5 doctrines, 6 cosmetic tags, 160 ship names | **done** except music |
 
 Run `python3 tools/validate.py`, `python3 tools/check_focus.py` and
@@ -115,6 +115,6 @@ Edit the data files, never the generated output — the next build overwrites it
 
 ## Roadmap
 
-Stages 3, 4 and 5 are complete and Stage 6 is nearly done: seven focus trees (292 focuses), 81 period technologies, nine period sub-units and nine equipment types, 125 events and 24 decisions, five real period paintings for the loading screens, 21 real portraits, and the AI's own division templates. What is left is music — which needs `.ogg` tracks that cannot be generated here — and a per-county second pass on the orders of battle. The whole list is in docs/STAGES.md.
+Stages 3, 4 and 5 are complete and Stage 6 is nearly done: seven focus trees (292 focuses), 81 period technologies, nine period sub-units and eight equipment types, 125 events and 24 decisions, five real period paintings for the loading screens, 21 real portraits, and the AI's own division templates. What is left is music — which needs `.ogg` tracks that cannot be generated here — and a per-county second pass on the orders of battle. The whole list is in docs/STAGES.md.
 focuses per branch, four mutually exclusive decision points per tree, merge and
 cross-branch links, and a self-check table for every tree. See `docs/STAGES.md`.
