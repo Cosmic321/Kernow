@@ -183,6 +183,8 @@ def main():
                 lines.append(f"\t\t\tdefense_skill = {de}")
                 lines.append(f"\t\t\tplanning_skill = {p}")
                 lines.append(f"\t\t\tlogistics_skill = {l}")
+                if c.get("traits"):
+                    lines.append(f"\t\t\ttraits = {{ {' '.join(c['traits'])} }}")
                 lines.append("\t\t}")
             if ("advisor" in c["roles"] and "leader" not in c["roles"]
                     and c.get("advisor_slot")):
@@ -201,6 +203,8 @@ def main():
                 lines.append(f"\t\t\tdefense_skill = {de}")
                 lines.append(f"\t\t\tplanning_skill = {p}")
                 lines.append(f"\t\t\tcoordination_skill = {l}")
+                if c.get("traits"):
+                    lines.append(f"\t\t\ttraits = {{ {' '.join(c['traits'])} }}")
                 lines.append("\t\t}")
             lines.append("\t}")
         lines.append("}")

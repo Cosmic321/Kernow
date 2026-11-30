@@ -16,6 +16,7 @@ characters = {
 			defense_skill = 5
 			planning_skill = 4
 			logistics_skill = 3
+			traits = { kw_trait_charging_leader }
 		}
 	}
 	SCT_macolla = {
@@ -31,6 +32,7 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
+			traits = { kw_trait_charging_leader }
 		}
 		advisor = {
 			slot = army_chief

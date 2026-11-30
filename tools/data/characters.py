@@ -173,3 +173,10 @@ for _c in CHARACTERS:
         _c["advisor_trait"] = _trait
         if "advisor" not in _c["roles"]:
             _c["roles"].append("advisor")
+
+# Commander traits (common/unit_leader/kernow_traits.txt)
+UNIT_TRAITS = {"ENG_essex": ["kw_trait_old_soldier"], "ENG_fairfax": ["kw_trait_ironside"], "ENG_cromwell": ["kw_trait_ironside", "kw_trait_psalm_singer"], "ENG_skippon": ["kw_trait_old_soldier", "kw_trait_psalm_singer"], "ENG_ireton": ["kw_trait_ironside"], "ENG_fairfax_snr": ["kw_trait_old_soldier"], "ENG_waller": ["kw_trait_ironside"], "ENG_warwick": ["kw_trait_sea_dog"], "ENG_batten": ["kw_trait_convoy_commander"], "ROY_rupert": ["kw_trait_cavalry_leader"], "ROY_maurice": ["kw_trait_cavalry_leader"], "ROY_newcastle": ["kw_trait_old_soldier"], "ROY_hopton": ["kw_trait_ironside"], "ROY_goring": ["kw_trait_cavalry_leader"], "ROY_lindsey": ["kw_trait_old_soldier"], "ROY_pennington": ["kw_trait_sea_dog"], "SCO_leven": ["kw_trait_old_soldier"], "SCO_david_leslie": ["kw_trait_cavalry_leader"], "SCO_baillie": ["kw_trait_old_soldier"], "SCT_montrose": ["kw_trait_charging_leader"], "SCT_macolla": ["kw_trait_charging_leader"], "IRE_oneill": ["kw_trait_charging_leader"], "IRE_preston": ["kw_trait_siege_master"], "IRE_barry": ["kw_trait_old_soldier"], "IRL_inchiquin": ["kw_trait_cavalry_leader"], "IRL_taaffe": ["kw_trait_old_soldier"], "ULS_stewart_r": ["kw_trait_old_soldier"], "ULS_stewart_w": ["kw_trait_siege_master"], "ULS_monro": ["kw_trait_old_soldier"], "ULS_montgomery": ["kw_trait_ironside"], "ENG_manchester": ["kw_trait_psalm_singer"], "IRE_muskerry": ["kw_trait_old_soldier"], "ROY_ormond": ["kw_trait_old_soldier"], "ROY_astley": ["kw_trait_old_soldier"], "ROY_loughborough": ["kw_trait_ironside"], "ROY_charles_i": ["kw_trait_royal_presence"], "ROY_derby": ["kw_trait_charging_leader"]}
+
+for _c in CHARACTERS:
+    if _c["id"] in UNIT_TRAITS:
+        _c["traits"] = UNIT_TRAITS[_c["id"]]

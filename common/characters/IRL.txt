@@ -15,6 +15,7 @@ characters = {
 			defense_skill = 5
 			planning_skill = 4
 			logistics_skill = 4
+			traits = { kw_trait_old_soldier }
 		}
 	}
 	IRL_inchiquin = {
@@ -30,6 +31,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
+			traits = { kw_trait_cavalry_leader }
 		}
 	}
 	IRL_antrim = {
@@ -59,6 +61,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
+			traits = { kw_trait_old_soldier }
 		}
 		advisor = {
 			slot = army_chief

@@ -12,6 +12,7 @@ characters = {
 			defense_skill = 2
 			planning_skill = 3
 			logistics_skill = 2
+			traits = { kw_trait_ironside }
 		}
 		advisor = {
 			slot = high_command
@@ -36,6 +37,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
+			traits = { kw_trait_old_soldier }
 		}
 	}
 	ULS_stewart_w = {
@@ -51,6 +53,7 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
+			traits = { kw_trait_siege_master }
 		}
 	}
 	ULS_monro = {
@@ -66,6 +69,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
+			traits = { kw_trait_old_soldier }
 		}
 		advisor = {
 			slot = army_chief

@@ -273,6 +273,35 @@ eight news events with four generated period paintings registered as sprites; an
 strategy file (arms-works and dockyard weighting, no air bases); and starting
 experience, equipment and manpower factors on every division template.
 
+## Stage 6l — Commander traits — DONE
+
+Stage 2 stripped the empty `traits = { }` blocks from the character files, which
+was right at the time — an empty block is an error — but it left every commander
+featureless. `common/unit_leader/kernow_traits.txt` now defines nine period
+traits, and all 37 commanders and admirals carry one or two of them:
+
+| Trait | Arm | Effect |
+|---|---|---|
+| Cavalry Leader | land | attack skill +1, movement +5 % |
+| Ironside | land | defence skill +1, max dig-in +25 % |
+| Psalm Singer | land | army morale +5 % |
+| Leads the Charge | land | attack skill +1, attack +3 % |
+| Master of the Siege | land | planning speed +10 %, max planning +5 % |
+| Old Soldier | land | defence and planning skill +1, experience gain +10 % |
+| The King's Person | land | army morale +3 % (Charles I) |
+| Sea Dog | navy | naval hit chance +5 %, speed +5 % |
+| Convoy Commander | navy | screening +5 %, retreat chance +5 % |
+
+So Rupert, Maurice and Goring are cavalry leaders, Cromwell and Fairfax are
+Ironsides, Skippon, Cromwell and Manchester are psalm singers, Montrose, Mac Colla
+and Owen Roe O'Neill lead the charge, Preston and William Stewart are masters of
+the siege, Warwick is a sea dog and Batten a convoy commander. Traits here use
+leader-scope modifiers (`attack`, `movement`, `max_dig_in`, `naval_hit_chance`),
+not the country-scope `army_*` ones the advisors use — the two systems are
+different files and different scopes, and `validate.py` checks that a navy trait
+is not sitting on an army commander and that every trait is defined, localised
+and actually held by somebody.
+
 ## Stage 6k — Cabinets — DONE
 
 Stage 2 left the advisor role declared but never written out: fourteen characters

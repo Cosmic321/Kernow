@@ -215,3 +215,12 @@ module equipment ids, which cannot be verified without the game files).
   `common/country_leader/*.txt` inside a `leader_traits = { }` block (not
   `common/ideas`), and each needs a name key and a `_desc` key.
 
+* **Empty trait blocks were removed, and the commanders stayed blank** — Stage 2
+  deleted `traits = { }` from every corps commander and admiral, which stopped the
+  error log but left all 37 of them with no character at all. Nine period traits
+  now live in `common/unit_leader/kernow_traits.txt` and every commander carries
+  one or two. Two traps worth remembering: unit-leader traits use *leader-scope*
+  modifiers (`attack`, `movement`, `max_dig_in`, `naval_hit_chance`), not the
+  country-scope `army_*` modifiers used by advisors; and a `type = navy` trait on
+  an army commander is silently useless, so the validator now checks the arm.
+

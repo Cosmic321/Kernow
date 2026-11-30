@@ -1,0 +1,84 @@
+# Period commander traits.
+#
+# `common/unit_leader` is not a replaced folder, so vanilla's own traits stay in
+# the game; these are additional traits written for the Wars of the Three
+# Kingdoms and assigned in the character files.  A trait of `type = land` can be
+# held by an army commander, `type = navy` by an admiral.
+#
+# Modifiers here are leader-scope (attack, movement, max_dig_in, naval_hit_chance
+# …), not the country-scope army_* / navy_* modifiers used by advisors.
+
+leader_traits = {
+
+	kw_trait_cavalry_leader = {
+		type = land
+		trait_type = personality_trait
+		attack_skill = 1
+		modifier = {
+			movement = 0.05
+		}
+	}
+	kw_trait_ironside = {
+		type = land
+		trait_type = personality_trait
+		defense_skill = 1
+		modifier = {
+			max_dig_in = 0.25
+		}
+	}
+	kw_trait_psalm_singer = {
+		type = land
+		trait_type = personality_trait
+		modifier = {
+			army_morale_factor = 0.05
+		}
+	}
+	kw_trait_charging_leader = {
+		type = land
+		trait_type = personality_trait
+		attack_skill = 1
+		modifier = {
+			attack = 0.03
+		}
+	}
+	kw_trait_siege_master = {
+		type = land
+		trait_type = personality_trait
+		modifier = {
+			planning_speed = 0.10
+			max_planning = 0.05
+		}
+	}
+	kw_trait_old_soldier = {
+		type = land
+		trait_type = personality_trait
+		defense_skill = 1
+		planning_skill = 1
+		modifier = {
+			experience_gain_factor = 0.10
+		}
+	}
+	kw_trait_royal_presence = {
+		type = land
+		trait_type = status_trait
+		modifier = {
+			army_morale_factor = 0.03
+		}
+	}
+	kw_trait_sea_dog = {
+		type = navy
+		trait_type = personality_trait
+		modifier = {
+			naval_hit_chance = 0.05
+			naval_speed_factor = 0.05
+		}
+	}
+	kw_trait_convoy_commander = {
+		type = navy
+		trait_type = personality_trait
+		modifier = {
+			screening_efficiency = 0.05
+			naval_retreat_chance = 0.05
+		}
+	}
+}

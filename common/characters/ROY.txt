@@ -12,6 +12,7 @@ characters = {
 			defense_skill = 3
 			planning_skill = 3
 			logistics_skill = 2
+			traits = { kw_trait_old_soldier }
 		}
 		advisor = {
 			slot = high_command
@@ -33,6 +34,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 2
+			traits = { kw_trait_ironside }
 		}
 	}
 	ROY_charles_i = {
@@ -52,6 +54,7 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
+			traits = { kw_trait_royal_presence }
 		}
 	}
 	ROY_rupert = {
@@ -67,6 +70,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 4
 			logistics_skill = 3
+			traits = { kw_trait_cavalry_leader }
 		}
 		advisor = {
 			slot = army_chief
@@ -88,6 +92,7 @@ characters = {
 			defense_skill = 3
 			planning_skill = 3
 			logistics_skill = 3
+			traits = { kw_trait_cavalry_leader }
 		}
 	}
 	ROY_newcastle = {
@@ -103,6 +108,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
+			traits = { kw_trait_old_soldier }
 		}
 		advisor = {
 			slot = theorist
@@ -124,6 +130,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
+			traits = { kw_trait_ironside }
 		}
 	}
 	ROY_goring = {
@@ -139,6 +146,7 @@ characters = {
 			defense_skill = 2
 			planning_skill = 2
 			logistics_skill = 2
+			traits = { kw_trait_cavalry_leader }
 		}
 	}
 	ROY_lindsey = {
@@ -154,6 +162,7 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
+			traits = { kw_trait_old_soldier }
 		}
 	}
 	ROY_derby = {
@@ -169,6 +178,7 @@ characters = {
 			defense_skill = 2
 			planning_skill = 2
 			logistics_skill = 3
+			traits = { kw_trait_charging_leader }
 		}
 	}
 	ROY_pennington = {
@@ -190,6 +200,7 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			coordination_skill = 3
+			traits = { kw_trait_sea_dog }
 		}
 	}
 	ROY_henrietta_maria = {

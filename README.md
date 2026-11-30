@@ -23,7 +23,7 @@ docs/                     design notes and stage tracker
 | Stage | Content | State |
 |---|---|---|
 | 1 | Map: 121 county states, 403 provinces, VPs, resources, strategic regions | **done** |
-| 2 | 7 factions, 5 ideologies, 63 characters, 38 advisors, OOBs (85 divisions, 20 ships) | **done** |
+| 2 | 7 factions, 5 ideologies, 63 characters, 38 advisors, 9 commander traits | **done** |
 | 3 | Seven focus trees (292 focuses), 108 events, 8 news events, 5 decisions | **done** |
 | 4 | 81 period technologies; tanks, aircraft and 1944 doctrines removed | **done** |
 | 5 | 9 pike-and-shot units, 9 equipment types, era org/speed/supply, war weariness | **done** |

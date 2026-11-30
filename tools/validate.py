@@ -335,6 +335,53 @@ ADVISOR_SLOTS = {
 }
 
 
+def check_leader_traits(loc_keys):
+    """Commander traits: defined, localised, used, and on the right arm."""
+    traits = {}
+    for p in glob.glob(path("common", "unit_leader", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        body = block_body(text, "leader_traits")
+        if body is None:
+            continue
+        for key, tbody, level in brace_blocks(body):
+            if level != 0:
+                continue
+            ttype = re.search(r"\btype\s*=\s*([a-z_]+)", tbody)
+            traits[key] = ttype.group(1) if ttype else "all"
+    for t, ttype in sorted(traits.items()):
+        if t.startswith("kw_"):
+            for suffix in ("", "_desc"):
+                if f"{t}{suffix}" not in loc_keys:
+                    err(f"leader trait {t} missing localisation {t}{suffix}")
+            if ttype not in ("land", "navy", "air", "all"):
+                err(f"leader trait {t}: unknown type {ttype}")
+    used = set()
+    for p in sorted(glob.glob(path("common", "characters", "*.txt"))):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        chars = block_body(text, "characters") or ""
+        for cid, body, level in brace_blocks(chars):
+            if level != 0:
+                continue
+            for block, arm in (("corps_commander", "land"), ("navy_leader", "navy")):
+                bb = block_body(body, block)
+                if bb is None:
+                    continue
+                tm = re.search(r"traits\s*=\s*\{([^}]*)\}", bb)
+                if not tm:
+                    warn(f"{cid}: {block} has no traits")
+                    continue
+                for t in re.findall(r"([A-Za-z0-9_]+)", tm.group(1)):
+                    used.add(t)
+                    if t in traits and traits[t] != arm and traits[t] != "all":
+                        err(f"{cid}: {arm} commander carries {t} (type {traits[t]})")
+                    elif t.startswith("kw_") and t not in traits:
+                        err(f"{cid}: commander trait {t} is not defined")
+    for t in sorted(traits):
+        if t.startswith("kw_") and t not in used:
+            warn(f"leader trait {t} is defined but no commander has it")
+    return len(traits), len(used)
+
+
 def check_advisors(loc_keys):
     """Cabinet: advisor characters, their traits and the trait definitions.
 
@@ -880,6 +927,8 @@ def main():
 
     advisors, traits = check_advisors(loc_keys)
 
+    ltraits, lused = check_leader_traits(loc_keys)
+
     units, equipment = check_units_and_equipment(loc_keys)
 
     decisions = check_decisions(loc_keys)
@@ -932,6 +981,7 @@ def main():
     print(f"technologies: {len(techs)}")
     print(f"sub-units: {len(units)}   equipment: {len(equipment)}   decisions: {decisions}   news events: {news}")
     print(f"advisors: {advisors} in {traits} period traits")
+    print(f"commander traits: {ltraits} defined, {lused} in use")
     print(f"doctrines: {doctrines['grand']} grand, {doctrines['tracks']} tracks, "
           f"{doctrines['subdoctrines']} subdoctrines, {doctrines['rewards']} rewards")
     return report(verbose)

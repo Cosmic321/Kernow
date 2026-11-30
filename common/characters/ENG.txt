@@ -24,6 +24,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
+			traits = { kw_trait_old_soldier }
 		}
 	}
 	ENG_fairfax = {
@@ -39,6 +40,7 @@ characters = {
 			defense_skill = 5
 			planning_skill = 4
 			logistics_skill = 4
+			traits = { kw_trait_ironside }
 		}
 		advisor = {
 			slot = high_command
@@ -60,6 +62,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 5
 			logistics_skill = 4
+			traits = { kw_trait_ironside kw_trait_psalm_singer }
 		}
 		advisor = {
 			slot = army_chief
@@ -81,6 +84,7 @@ characters = {
 			defense_skill = 3
 			planning_skill = 3
 			logistics_skill = 3
+			traits = { kw_trait_psalm_singer }
 		}
 	}
 	ENG_skippon = {
@@ -96,6 +100,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
+			traits = { kw_trait_old_soldier kw_trait_psalm_singer }
 		}
 	}
 	ENG_ireton = {
@@ -111,6 +116,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 4
 			logistics_skill = 3
+			traits = { kw_trait_ironside }
 		}
 	}
 	ENG_fairfax_snr = {
@@ -126,6 +132,7 @@ characters = {
 			defense_skill = 3
 			planning_skill = 3
 			logistics_skill = 2
+			traits = { kw_trait_old_soldier }
 		}
 	}
 	ENG_waller = {
@@ -141,6 +148,7 @@ characters = {
 			defense_skill = 3
 			planning_skill = 3
 			logistics_skill = 3
+			traits = { kw_trait_ironside }
 		}
 	}
 	ENG_warwick = {
@@ -162,6 +170,7 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			coordination_skill = 4
+			traits = { kw_trait_sea_dog }
 		}
 	}
 	ENG_batten = {
@@ -177,6 +186,7 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			coordination_skill = 3
+			traits = { kw_trait_convoy_commander }
 		}
 	}
 	ENG_holles = {
