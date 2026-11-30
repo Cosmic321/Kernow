@@ -61,10 +61,6 @@ kw_war_of_posts = {
 			}
 			org_loss_at_low_org_factor = -0.05
 		}
-		{
-			army_defence_factor = 0.05
-			land_reinforce_rate = 0.01
-		}
 	}
 }
 
@@ -97,8 +93,9 @@ kw_war_of_motion = {
 		}
 	}
 
-	army_speed_factor = 0.05
-	cavalry_attack_factor = 0.1
+	army_speed_factor = 0.08
+	cavalry_attack_factor = 0.15
+	cavalry_defence_factor = 0.05
 	planning_speed = 0.1
 	army_morale_factor = 0.03
 
@@ -111,10 +108,6 @@ kw_war_of_motion = {
 
 	milestones = {
 		{
-			cavalry_attack_factor = 0.05
-			army_speed_factor = 0.03
-		}
-		{
 			planning_speed = 0.05
 			max_planning = 0.05
 		}
@@ -125,7 +118,7 @@ kw_war_of_motion = {
 			army_morale_factor = 0.03
 		}
 		{
-			cavalry_defence_factor = 0.05
+			army_speed_factor = 0.03
 			experience_gain_army_factor = 0.05
 		}
 	}
@@ -164,8 +157,8 @@ kw_new_model = {
 		}
 	}
 
-	army_org_factor = 0.05
-	land_reinforce_rate = 0.02
+	army_org_factor = 0.08
+	land_reinforce_rate = 0.03
 	experience_gain_army_factor = 0.1
 	army_morale_factor = 0.05
 
@@ -178,21 +171,17 @@ kw_new_model = {
 
 	milestones = {
 		{
-			army_org_factor = 0.03
-			land_reinforce_rate = 0.01
-		}
-		{
 			category_conventional_infantry = {
 				max_organisation = 2
 			}
 		}
 		{
-			experience_gain_army_factor = 0.05
-			planning_speed = 0.05
-		}
-		{
 			army_morale_factor = 0.03
 			org_loss_at_low_org_factor = -0.05
+		}
+		{
+			experience_gain_army_factor = 0.05
+			planning_speed = 0.05
 		}
 	}
 }

@@ -30,7 +30,7 @@ kw_narrow_seas = {
 		}
 	}
 
-	navy_org_factor = 0.05
+	navy_org_factor = 0.08
 	naval_morale_factor = 0.05
 	screening_efficiency = 0.05
 	navy_screen_attack_factor = 0.05
@@ -42,9 +42,6 @@ kw_narrow_seas = {
 	max_track_columns = 2
 
 	milestones = {
-		{
-			navy_org_factor = 0.03
-		}
 		{
 			screening_efficiency = 0.05
 			spotting_chance = 0.03
@@ -85,7 +82,7 @@ kw_letters_of_marque = {
 		}
 	}
 
-	naval_retreat_chance = 0.05
+	naval_retreat_chance = 0.08
 	navy_screen_attack_factor = 0.1
 	spotting_chance = 0.05
 	repair_speed_factor = 0.1
@@ -97,9 +94,6 @@ kw_letters_of_marque = {
 	max_track_columns = 2
 
 	milestones = {
-		{
-			naval_retreat_chance = 0.03
-		}
 		{
 			navy_screen_attack_factor = 0.05
 			spotting_chance = 0.03

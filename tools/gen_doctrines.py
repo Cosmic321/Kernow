@@ -150,12 +150,14 @@ GRAND_DOCTRINES = [
              "army it cannot replace.",
         effects={"max_dig_in_factor": 0.15, "dig_in_speed_factor": 0.20,
                  "army_defence_factor": 0.05, "supply_consumption_factor": -0.05},
+        # one milestone per track, in track order (foot, horse, ordnance): the
+        # engine pairs milestone[i] with track[i] and refuses the doctrine outright
+        # if the two lists differ in length.
         milestones=[
             {"land_reinforce_rate": 0.01, "dig_in_speed_factor": 0.05},
             {"army_defence_factor": 0.05, "max_dig_in_factor": 0.05},
             {"category_artillery": {"defense": 0.10},
              "org_loss_at_low_org_factor": -0.05},
-            {"army_defence_factor": 0.05, "land_reinforce_rate": 0.01},
         ],
         tracks=["kw_posts_foot", "kw_posts_horse", "kw_posts_ordnance"],
         ai={"ROY": 40, "IRL": 30, "SCO": 20, "ULS": 20},
@@ -166,15 +168,14 @@ GRAND_DOCTRINES = [
         text="March fast, fall on the quarter that is not ready, and never sit still "
              "long enough to be besieged. Rupert's war: a handful of good horse and "
              "good boots are worth more than a fortress full of corn.",
-        effects={"army_speed_factor": 0.05, "cavalry_attack_factor": 0.10,
-                 "planning_speed": 0.10, "army_morale_factor": 0.03},
+        effects={"army_speed_factor": 0.08, "cavalry_attack_factor": 0.15,
+                 "cavalry_defence_factor": 0.05, "planning_speed": 0.10,
+                 "army_morale_factor": 0.03},
         milestones=[
-            {"cavalry_attack_factor": 0.05, "army_speed_factor": 0.03},
             {"planning_speed": 0.05, "max_planning": 0.05},
             {"category_cavalry": {"breakthrough": 0.10},
              "army_morale_factor": 0.03},
-            {"cavalry_defence_factor": 0.05,
-             "experience_gain_army_factor": 0.05},
+            {"army_speed_factor": 0.03, "experience_gain_army_factor": 0.05},
         ],
         tracks=["kw_motion_foot", "kw_motion_horse", "kw_motion_ordnance"],
         ai={"ROY": 45, "SCT": 35, "IRE": 20},
@@ -186,13 +187,12 @@ GRAND_DOCTRINES = [
              "the answer of the committee men to the ruin of local levies. Expensive, "
              "unpopular with the counties, and the finest instrument in the three "
              "kingdoms.",
-        effects={"army_org_factor": 0.05, "land_reinforce_rate": 0.02,
+        effects={"army_org_factor": 0.08, "land_reinforce_rate": 0.03,
                  "experience_gain_army_factor": 0.10, "army_morale_factor": 0.05},
         milestones=[
-            {"army_org_factor": 0.03, "land_reinforce_rate": 0.01},
             {"category_conventional_infantry": {"max_organisation": 2}},
-            {"experience_gain_army_factor": 0.05, "planning_speed": 0.05},
             {"army_morale_factor": 0.03, "org_loss_at_low_org_factor": -0.05},
+            {"experience_gain_army_factor": 0.05, "planning_speed": 0.05},
         ],
         tracks=["kw_model_foot", "kw_model_horse", "kw_model_ordnance"],
         ai={"ENG": 50, "ULS": 25, "IRE": 20, "SCO": 20},
@@ -203,10 +203,9 @@ GRAND_DOCTRINES = [
         text="Hold the Channel and the Irish Sea with cruisers on station and convoys "
              "under escort. Whoever holds the Narrow Seas collects the customs, and "
              "whoever collects the customs can pay an army.",
-        effects={"navy_org_factor": 0.05, "naval_morale_factor": 0.05,
+        effects={"navy_org_factor": 0.08, "naval_morale_factor": 0.05,
                  "screening_efficiency": 0.05, "navy_screen_attack_factor": 0.05},
         milestones=[
-            {"navy_org_factor": 0.03},
             {"screening_efficiency": 0.05, "spotting_chance": 0.03},
             {"naval_morale_factor": 0.03, "repair_speed_factor": 0.10},
         ],
@@ -219,10 +218,9 @@ GRAND_DOCTRINES = [
         text="Commission the merchants, sell the prizes and let the sea pay for the "
              "war. Cheap, deniable, and ruinous to the enemy's trade: the King's "
              "answer to a Parliament that owns the dockyards.",
-        effects={"naval_retreat_chance": 0.05, "navy_screen_attack_factor": 0.10,
+        effects={"naval_retreat_chance": 0.08, "navy_screen_attack_factor": 0.10,
                  "spotting_chance": 0.05, "repair_speed_factor": 0.10},
         milestones=[
-            {"naval_retreat_chance": 0.03},
             {"navy_screen_attack_factor": 0.05, "spotting_chance": 0.03},
             {"naval_morale_factor": 0.03, "repair_speed_factor": 0.05},
         ],
@@ -563,6 +561,12 @@ def check_content():
                 problems.append(f"{gd['id']}: unknown track {t}")
         if len(set(gd["tracks"])) != len(gd["tracks"]):
             problems.append(f"{gd['id']}: track used twice")
+        # the engine's own words: 'Grand doctrine X has mismatched number of tracks
+        # and milestones'.  milestone[i] is the reward for completing track[i], so
+        # a shorter or longer list makes the doctrine unloadable.
+        if len(gd["milestones"]) != len(gd["tracks"]):
+            problems.append(f"{gd['id']}: {len(gd['tracks'])} tracks but "
+                            f"{len(gd['milestones'])} milestones")
         for block in [gd["effects"]] + gd["milestones"]:
             for k, v in block.items():
                 if isinstance(v, dict):
