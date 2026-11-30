@@ -160,6 +160,7 @@ every technology localised, and every `start_year` a period year.
 | `armor.txt` | Horse | `gwtank` | 7 — cuirassiers, dragoons, scouts, the charge, mounted infantry, galloper guns |
 | `electronic_mechanical_engineering.txt` | Learning | `radio`, `electronic_mechanical_engineering` | 8 — scouts and patrols, ciphers, field intelligence; gunfoundry, ballistics, engineering science |
 | `industry.txt` | Industry | `construction1`, `basic_machine_tools`, `fuel_silos` | 12 — fortification, bastion, Italian trace, roads and bridges; weapon works, powder mills, clothing; storehouses, remount depots |
+| `siege.txt` | Siegecraft | `early_fighter`, `early_bomber` | 9 — approaches, trenches, mines and petards, circumvallation, storming parties, bombardment, great mortars. The root ids are vanilla aircraft ids, which is how the siegecraft tree occupies the otherwise dead Air tab (both the base and BBA air folders, so it shows with or without the DLC) |
 | `MTG_naval.txt` | Navy | `early_ship_hull_light`, `early_ship_hull_cruiser`, `basic_battery`, `mtg_transport` | 11 — frigates, fire ships, convoy and escort; second and first rates; broadside; transport service |
 
 How the 1940s content was removed without touching the game's interface file: the
@@ -209,8 +210,13 @@ terrain modifiers are period values; the vanilla 1940s battalions are replaced, 
 there are no tanks, motorised or airborne units, and no aircraft at all because no
 technology unlocks air equipment.
 
-Every starting division was regenerated onto these units (75 divisions: ENG 24,
-ROY 20, SCO 8, SCT 5, IRE 8, IRL 5, ULS 5), one battalion per 1642 regiment.
+Every starting division was regenerated onto these units (85 divisions at the 1642
+bookmark: ENG 27, ROY 27, SCO 8, SCT 5, IRE 8, IRL 5, ULS 5), one battalion per
+1642 regiment, each mustered in its recruiting county. Against the manpower pool of
+the states each tag holds, that is ENG 6.0 %, ROY 7.5 %, SCO 7.0 %, IRE 3.8 %,
+IRL 20.3 %, SCT 35.9 % and ULS 31.7 % — the last three are the 1641–42 mobilisations
+that really were total: Dublin's garrison, Montrose's clan rising and the Ulster
+settlers at war for their lives.
 
 Mechanics: war weariness is applied by `on_monthly` to any of the seven tags at war
 after 1644 that is either past 1648 or below 45 % stability. Religious and political

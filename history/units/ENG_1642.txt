@@ -238,5 +238,20 @@ ENG_1642 = {
 			location = 69
 			division_template = "Artillery Train"
 		}
+		division = {
+			name = "Sir Thomas Fairfax's Regiment of Horse"
+			location = 136
+			division_template = "Regiment of Horse"
+		}
+		division = {
+			name = "Lord Grey of Warke's Regiment of Horse"
+			location = 21
+			division_template = "Regiment of Horse"
+		}
+		division = {
+			name = "John Hampden's Regiment of Foot"
+			location = 5
+			division_template = "Regiment of Foot"
+		}
 	}
 }

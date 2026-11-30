@@ -135,6 +135,11 @@ Additional findings and fixes this cycle:
   province (Dublin) silently got no naval base. The generator now falls back to a
   coastal province of the same county, which is what allowed Royalist Ireland to be
   given its squadron.
+* **Starting army against the manpower pool** — `audit.py` now multiplies each
+  division template by per-battalion manpower and prints the share of each tag's
+  manpower pool the starting army uses. It caught nothing broken but made the three
+  total mobilisations (Dublin 20 %, Montrose 36 %, Ulster 32 %) visible, which is
+  correct for 1642 and worth knowing when balancing.
 * **Art orientation** — Pillow writes `.tga` with a bottom-left origin, so the
   DXT5 `.dds` files converted from them rendered upside down in game. All seven
   textures were flipped and re-converted, and `docs/previews/` now holds small JPEG

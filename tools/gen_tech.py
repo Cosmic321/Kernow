@@ -219,6 +219,36 @@ TREES["industry"] = ("industry_folder", [
   ["supply_consumption_factor = -0.03", "planning_speed = 0.05"]),
 ])
 
+TREES["siege"] = ("air_techs_folder", [
+ ("early_fighter", 0, 0, [], "Siegecraft",
+  "The art of the siege: approaches, trenches, mines and the storming party.",
+  ["max_dig_in_factor = 0.05"]),
+ ("kw_approaches", 0, 2, ["early_fighter"], "Approaches",
+  "Saps and trenches zig-zagged towards a wall, out of the line of the flanking guns.",
+  ["dig_in_speed_factor = 0.15"]),
+ ("kw_trenches", 2, 2, ["early_fighter"], "Trenches and Gabions",
+  "Gabions, fascines and the trench that lets a battery live under the wall.",
+  ["max_dig_in_factor = 0.10"]),
+ ("kw_mining", 1, 4, ["kw_approaches", "kw_trenches"], "Mines and Petards",
+  "Powder under a bastion, and a petard on a gate.",
+  ["dig_in_speed_factor = 0.20"]),
+ ("kw_circumvallation", 1, 6, ["kw_mining"], "Circumvallation",
+  "A line of works turned outward against the relieving army while the siege goes on.",
+  ["max_dig_in_factor = 0.10", "army_morale_factor = 0.02"]),
+ ("kw_storming", 3, 4, ["kw_trenches"], "Storming Parties",
+  "Volunteers for the breach, with grenades, axes and a promise of the town.",
+  ["military_experience_gain_factor = 0.10"]),
+ ("early_bomber", 5, 0, [], "Siege Ordnance",
+  "The heavy pieces of a siege train and the science of beating a wall down.",
+  ["army_org_factor = 0.02"]),
+ ("kw_bombardment", 5, 2, ["early_bomber"], "Bombardment",
+  "Batteries laid against one face, firing in relays until the wall comes down.",
+  ["military_experience_gain_factor = 0.05"]),
+ ("kw_great_mortars", 5, 4, ["kw_bombardment"], "Great Mortars",
+  "Thirteen-inch mortars throwing fireballs over a wall into the streets.",
+  ["max_dig_in_factor = 0.05"]),
+])
+
 TREES["naval"] = ("mtgnavalfolder", [
  ("early_ship_hull_light", 0, 0, [], "Frigates and Pinnaces",
   "The small, fast, weatherly ships that do the work of this war at sea.",
@@ -392,6 +422,7 @@ CATEGORY_OF_TREE = {
     "artillery": "artillery", "armor": "armor",
     "electronic": "electronics", "industry": "industry",
     "naval": "naval_equipment",
+    "siege": "cat_fortification",
 }
 
 # What each technology unlocks (equipment archetypes and sub-units).
@@ -436,10 +467,14 @@ for tree, (folder, techs) in TREES.items():
             lines.append("\t\t}")
         lines.append("\t\tresearch_cost = 1.0")
         lines.append("\t\tstart_year = 1642")
-        lines.append("\t\tfolder = {")
-        lines.append("\t\t\tname = %s" % folder)
-        lines.append("\t\t\tposition = { x = %d y = %d }" % (x, y))
-        lines.append("\t\t}")
+        folders = [folder]
+        if tree == "siege":
+            folders = ["air_techs_folder", "bba_air_techs_folder"]
+        for fname in folders:
+            lines.append("\t\tfolder = {")
+            lines.append("\t\t\tname = %s" % fname)
+            lines.append("\t\t\tposition = { x = %d y = %d }" % (x, y))
+            lines.append("\t\t}")
         lines.append("\t\tcategories = {")
         lines.append("\t\t\t%s" % CATEGORY_OF_TREE[tree])
         lines.append("\t\t}")
@@ -476,9 +511,9 @@ folder_loc = {
     "mtgnavalsupportfolder": ("Naval Support", "Support for the fleet."),
     "land_doctrine_folder": ("Drill", "Doctrine of the armies of the civil war."),
     "naval_doctrine_folder": ("Naval Doctrine", "Doctrine of the fleet."),
-    "air_doctrine_folder": ("Doctrine", "Not used."),
-    "air_techs_folder": ("Siegecraft", "Not used."),
-    "bba_air_techs_folder": ("Siegecraft", "Not used."),
+    "air_doctrine_folder": ("Doctrine", "Not used in the wars of the three kingdoms."),
+    "air_techs_folder": ("Siegecraft", "Approaches, mines, batteries and the storming party."),
+    "bba_air_techs_folder": ("Siegecraft", "Approaches, mines, batteries and the storming party."),
 }
 for fid, (name, desc) in folder_loc.items():
     loc.append(' %s:0 "%s"' % (fid, name))

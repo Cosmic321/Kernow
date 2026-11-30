@@ -124,6 +124,13 @@ ORDERS_OF_BATTLE = {
         ("The King's Artillery Train", "Artillery Train", "Shropshire"),
         ("Oxford Garrison", "Trained Band", "Oxfordshire"),
         ("Newark Garrison", "Trained Band", "Nottinghamshire"),
+        ("The King's Lifeguard of Foot", "Regiment of Foot", "Oxfordshire"),
+        ("Lord Molyneux's Regiment of Foot", "Regiment of Foot", "Lancashire"),
+        ("Colonel Thomas Tyldesley's Regiment of Foot", "Regiment of Foot", "Lancashire"),
+        ("Sir Thomas Aston's Regiment of Foot", "Regiment of Foot", "Cheshire"),
+        ("Sir Marmaduke Langdale's Regiment of Horse", "Regiment of Horse", "North Riding of Yorkshire"),
+        ("Lord Loughborough's Regiment of Horse", "Regiment of Horse", "Staffordshire"),
+        ("Colonel Henry Washington's Dragoons", "Dragoon Regiment", "Shropshire"),
     ],
     "ENG": [
         # Essex's army, the twelve regiments of foot at Edgehill
@@ -151,6 +158,9 @@ ORDERS_OF_BATTLE = {
         ("Portsmouth Garrison", "Trained Band", "Hampshire"),
         ("Hull Garrison", "Trained Band", "East Riding of Yorkshire"),
         ("Essex Artillery Train", "Artillery Train", "Middlesex"),
+        ("Sir Thomas Fairfax's Regiment of Horse", "Regiment of Horse", "West Riding of Yorkshire"),
+        ("Lord Grey of Warke's Regiment of Horse", "Regiment of Horse", "Derbyshire"),
+        ("John Hampden's Regiment of Foot", "Regiment of Foot", "Buckinghamshire"),
     ],
     "SCO": [
         ("Leven's Regiment of Foot", "Regiment of Foot", "Edinburghshire"),

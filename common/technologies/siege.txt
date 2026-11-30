@@ -1,0 +1,238 @@
+technologies = {
+
+	early_fighter = {
+		max_dig_in_factor = 0.05
+		path = {
+			leads_to_tech = kw_approaches
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_trenches
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = 0 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = 0 }
+		}
+		categories = {
+			cat_fortification
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_approaches = {
+		dig_in_speed_factor = 0.15
+		dependencies = {
+			early_fighter = 1
+		}
+		path = {
+			leads_to_tech = kw_mining
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = 2 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = 2 }
+		}
+		categories = {
+			cat_fortification
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_trenches = {
+		max_dig_in_factor = 0.10
+		dependencies = {
+			early_fighter = 1
+		}
+		path = {
+			leads_to_tech = kw_mining
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_storming
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = air_techs_folder
+			position = { x = 2 y = 2 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 2 y = 2 }
+		}
+		categories = {
+			cat_fortification
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_mining = {
+		dig_in_speed_factor = 0.20
+		dependencies = {
+			kw_approaches = 1
+			kw_trenches = 1
+		}
+		path = {
+			leads_to_tech = kw_circumvallation
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = air_techs_folder
+			position = { x = 1 y = 4 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 1 y = 4 }
+		}
+		categories = {
+			cat_fortification
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_circumvallation = {
+		max_dig_in_factor = 0.10
+		army_morale_factor = 0.02
+		dependencies = {
+			kw_mining = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = air_techs_folder
+			position = { x = 1 y = 6 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 1 y = 6 }
+		}
+		categories = {
+			cat_fortification
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_storming = {
+		military_experience_gain_factor = 0.10
+		dependencies = {
+			kw_trenches = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = air_techs_folder
+			position = { x = 3 y = 4 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 3 y = 4 }
+		}
+		categories = {
+			cat_fortification
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	early_bomber = {
+		army_org_factor = 0.02
+		path = {
+			leads_to_tech = kw_bombardment
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = air_techs_folder
+			position = { x = 5 y = 0 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 5 y = 0 }
+		}
+		categories = {
+			cat_fortification
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_bombardment = {
+		military_experience_gain_factor = 0.05
+		dependencies = {
+			early_bomber = 1
+		}
+		path = {
+			leads_to_tech = kw_great_mortars
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = air_techs_folder
+			position = { x = 5 y = 2 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 5 y = 2 }
+		}
+		categories = {
+			cat_fortification
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_great_mortars = {
+		max_dig_in_factor = 0.05
+		dependencies = {
+			kw_bombardment = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = air_techs_folder
+			position = { x = 5 y = 4 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 5 y = 4 }
+		}
+		categories = {
+			cat_fortification
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

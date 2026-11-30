@@ -51,6 +51,16 @@ ROY_1642 = {
 		start_equipment_factor = 0.9
 		start_manpower_factor = 0.9
 	}
+	division_template = {
+		name = "Dragoon Regiment"
+		regiments = {
+			kw_dragoon_regiment = { 0 0 }
+		}
+		support = { }
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.9
+		start_manpower_factor = 0.9
+	}
 	units = {
 		fleet = {
 			name = "The King's Ships"
@@ -183,6 +193,41 @@ ROY_1642 = {
 			name = "Newark Garrison"
 			location = 88
 			division_template = "Trained Band"
+		}
+		division = {
+			name = "The King's Lifeguard of Foot"
+			location = 91
+			division_template = "Regiment of Foot"
+		}
+		division = {
+			name = "Lord Molyneux's Regiment of Foot"
+			location = 57
+			division_template = "Regiment of Foot"
+		}
+		division = {
+			name = "Colonel Thomas Tyldesley's Regiment of Foot"
+			location = 57
+			division_template = "Regiment of Foot"
+		}
+		division = {
+			name = "Sir Thomas Aston's Regiment of Foot"
+			location = 11
+			division_template = "Regiment of Foot"
+		}
+		division = {
+			name = "Sir Marmaduke Langdale's Regiment of Horse"
+			location = 129
+			division_template = "Regiment of Horse"
+		}
+		division = {
+			name = "Lord Loughborough's Regiment of Horse"
+			location = 103
+			division_template = "Regiment of Horse"
+		}
+		division = {
+			name = "Colonel Henry Washington's Dragoons"
+			location = 96
+			division_template = "Dragoon Regiment"
 		}
 	}
 }

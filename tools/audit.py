@@ -8,6 +8,7 @@ empty or duplicated rewards, event option counts, period dates, focus-tree width
 ideology totals and starting army sizes. Run it as part of every review cycle.
 """
 import glob
+import json
 import os
 import re
 import sys
@@ -198,6 +199,11 @@ def audit_countries():
             warn(f"{tag}: no starting stability")
 
 
+MANPOWER = {"kw_pike_and_shot": 1000, "kw_musketeers": 1000, "kw_highlanders": 750,
+            "kw_trained_band": 1000, "kw_seaborne_raiders": 1000, "kw_horse": 500,
+            "kw_dragoon_regiment": 600, "kw_ordnance": 250, "kw_siege_train": 300}
+
+
 def audit_oob():
     total = 0
     for p in sorted(glob.glob(os.path.join(ROOT, "history", "units", "*.txt"))):
@@ -210,6 +216,29 @@ def audit_oob():
         locs = re.findall(r"division = \{\s*\n\s*name = \"[^\"]+\"\s*\n\s*location = (\d+)", text)
         if len(locs) != divs:
             warn(f"{tag}: {divs} divisions but {len(locs)} locations")
+    # starting army against the manpower pool of the tag's states
+    pools = {}
+    jp = os.path.join(ROOT, "tools", "build", "state_summary.json")
+    if os.path.exists(jp):
+        for st in json.load(open(jp))["states"]:
+            if st.get("owner"):
+                pools[st["owner"]] = pools.get(st["owner"], 0) + st.get("manpower", 0)
+    for p in sorted(glob.glob(os.path.join(ROOT, "history", "units", "*.txt"))):
+        tag = os.path.basename(p)[:3]
+        text = comment_strip(open(p, encoding="utf-8-sig").read())
+        tmpl = {}
+        for name, body in top_blocks(text.replace("\n\tdivision_template", "\n\tdivision_template"), "division_template"):
+            men = sum(MANPOWER.get(b, 1000) for b in re.findall(r"(kw_[a-z_]+) = \{", body))
+            tname = re.search(r'name = "([^"]+)"', body)
+            if tname:
+                tmpl[tname.group(1)] = men
+        army = sum(tmpl.get(t, 1000) for t in re.findall(r'division_template = "([^"]+)"', text))
+        pool = pools.get(tag, 0)
+        if pool and army > pool:
+            err(f"{tag}: starting army ({army:,} men) exceeds the manpower pool ({pool:,})")
+        elif pool:
+            print(f"  {tag}: starting army {army:,} men of {pool:,} manpower "
+                  f"({100.0 * army / pool:.1f}%)")
     return total
 
 
