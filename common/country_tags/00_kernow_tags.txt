@@ -1,7 +1,10 @@
-ENG = { color = { 214 122 32 } }
-ROY = { color = { 150 26 34 } }
-SCO = { color = { 28 62 130 } }
-SCT = { color = { 120 40 52 } }
-IRE = { color = { 26 110 62 } }
-IRL = { color = { 210 74 74 } }
-ULS = { color = { 232 232 224 } }
+# 1642 tags.  n.b. the value is the path of the country file, not the colour:
+# colours live in common/countries/<TAG>.txt (see 1.20 vanilla and Millennium
+# Dawn, both of which use this split).
+ENG = "countries/ENG.txt"
+IRE = "countries/IRE.txt"
+IRL = "countries/IRL.txt"
+ROY = "countries/ROY.txt"
+SCO = "countries/SCO.txt"
+SCT = "countries/SCT.txt"
+ULS = "countries/ULS.txt"
