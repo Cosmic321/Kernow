@@ -233,10 +233,10 @@ def disable_dlcs(userdir, game_exe, mod_name):
     if os.path.exists(path) and not os.path.exists(path + ".kernow-bak"):
         shutil.copy2(path, path + ".kernow-bak")
     data = read_dlc_load(userdir)
-    data.setdefault("enabled_mods", [])
-    entry = f"mod/{mod_name}.mod"
-    if entry not in data["enabled_mods"]:
-        data["enabled_mods"].append(entry)
+    # Exactly one mod.  Keeping both the launcher's entry and ours loaded the same
+    # folder twice - the crash meta listed "Kernow (autotest) Kernow: The Wars of
+    # the Three Kingdoms" - i.e. every country, state and idea defined twice.
+    data["enabled_mods"] = [f"mod/{mod_name}.mod"]
     data["disabled_dlcs"] = dlc_files(game_exe)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, indent=2)
@@ -492,6 +492,92 @@ def bisect(exe, launch_args, userdir, args):
     return 0
 
 
+
+def write_mod_subset(modfile, keep):
+    """Rewrite the generated .mod with only the replace_path lines in `keep`."""
+    src = open(os.path.join(ROOT, "kernow.mod"), encoding="utf-8-sig").read()
+    body = re.sub(r'^path\s*=\s*"[^"]*"', 'path="%s"' % ROOT.replace("\\", "/"),
+                  src, count=1, flags=re.M)
+    body = re.sub(r'^name\s*=\s*"[^"]*"', 'name="Kernow (autotest)"',
+                  body, count=1, flags=re.M)
+    lines = []
+    for line in body.splitlines(True):
+        m = re.match(r'replace_path="([^"]+)"', line)
+        if m and m.group(1) not in keep:
+            continue
+        lines.append(line)
+    with open(modfile, "w", encoding="utf-8", newline="\n") as f:
+        f.write("".join(lines))
+
+
+def launch_once(exe, mod_arg, userdir, args, label):
+    """One launch with a given -mod= value; returns (outcome, seconds, lines, address)."""
+    launch_args = ["-debug", "-crash_data_log", f"-mod={mod_arg}"]
+    launch_args += [a for a in args.extra_args.split() if a]
+    started = time.time()
+    outcome, code, elapsed = launch(exe, launch_args, args.timeout, args.success_after)
+    text = ""
+    err = os.path.join(userdir, "logs", "error.log")
+    if os.path.exists(err):
+        text = open(err, encoding="utf-8-sig", errors="replace").read()
+    cdir = crash_dir(userdir, started)
+    address = ""
+    if cdir and os.path.exists(os.path.join(cdir, "exception.txt")):
+        m = re.search(r"at address (0x[0-9A-Fa-f]+)",
+                      open(os.path.join(cdir, "exception.txt"),
+                           encoding="utf-8-sig", errors="replace").read())
+        address = m.group(1) if m else ""
+    log(f"    {label}: {outcome} after {elapsed:.0f}s, {len(text.splitlines())} lines"
+        + (f", {address}" if address else ""))
+    return outcome, elapsed, len(text.splitlines()), address
+
+
+def bisect_replaces(exe, userdir, args, modfile):
+    """Binary search the replace_path list.
+
+    The content bisect exonerated characters, focus trees, decisions, interface,
+    armies, technology, AI scripting and spirits: taking each out changed nothing.
+    What is left is not *content* but *structure* - the 54 folders the mod tells the
+    engine not to look in.  Testing all of them, none of them, then half at a time
+    finds a single fatal line in about seven launches.
+    """
+    all_paths = stubs.replaced_folders()
+    log(f"{len(all_paths)} replace_path entries")
+    mod_arg = "mod/" + os.path.basename(modfile)
+
+    # baseline: everything, then nothing
+    write_mod_subset(modfile, set(all_paths))
+    base = launch_once(exe, mod_arg, userdir, args, "all replaced")
+    write_mod_subset(modfile, set())
+    none = launch_once(exe, mod_arg, userdir, args, "none replaced")
+    if none[0] == "alive":
+        log("\n*** with NO folder replaced the game survives: a replace_path line is fatal ***")
+    elif base[3] == none[3] and base[2] == none[2]:
+        log("\nNeither extreme differs - the replace_path list is not the cause either.")
+        log("Next suspects: map/, history/states, country_tags+countries, bookmarks.")
+        write_mod_subset(modfile, set(all_paths))
+        return 0
+
+    keep = set(all_paths)
+    while len(keep) > 1:
+        half = sorted(keep)[: len(keep) // 2]
+        write_mod_subset(modfile, set(half))
+        outcome = launch_once(exe, mod_arg, userdir, args,
+                              f"{len(half)} of {len(keep)} replaced")
+        if outcome[0] == "alive":
+            # survived without the second half: the culprit is not in the half we
+            # just tested, so drop it and keep looking in the rest
+            keep = keep - set(half)
+            log(f"    survives without those; {len(keep)} still in play")
+        else:
+            # crashed with only this half present: the culprit is inside it
+            keep = set(half)
+            log(f"    crashes with those; {len(keep)} still in play")
+    log(f"\n*** the fatal replace_path entry is: {sorted(keep)[0]} ***")
+    write_mod_subset(modfile, set(all_paths))
+    return 0
+
+
 # --------------------------------------------------------------------------- #
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Launch Kernow, read the log, fix, relaunch.")
@@ -510,6 +596,12 @@ def main(argv=None):
                     help="write dlc_load.json with every DLC disabled (backed up once); "
                          "DLC content is mounted after the mod and cannot be stubbed out")
     ap.add_argument("--last-address", default="", help=argparse.SUPPRESS)
+    ap.add_argument("--no-mod", action="store_true",
+                    help="control run: launch with no mod at all, to see whether the "
+                         "game itself reaches the menu on this machine")
+    ap.add_argument("--bisect-replaces", action="store_true",
+                    help="binary-search the replace_path list: content is exonerated, "
+                         "the folder replacements are not")
     ap.add_argument("--keep-session", action="store_true",
                     help="do not clear session_persistence before each launch")
     ap.add_argument("--dry-run", action="store_true", help="one run, report, no commits")
@@ -563,6 +655,13 @@ def main(argv=None):
         log("Git for Windows (winget install Git.Git) enables one-commit-per-fix.")
 
     modfile = write_mod_file(userdir, mod_root)
+    if args.no_mod:
+        data = read_dlc_load(userdir)
+        data["enabled_mods"] = []
+        with open(os.path.join(userdir, "dlc_load.json"), "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+        log("control run: no mods enabled at all (vanilla)")
+
     if args.disable_dlcs:
         names = disable_dlcs(userdir, exe, "kernow_autotest")
         log(f"dlcs disabled: {len(names)} (dlc_load.json backed up as "
@@ -578,12 +677,21 @@ def main(argv=None):
             log("  loads - the mod is mounted before them, so a same-name stub loses.")
             log("  That is why twenty runs in a row produced the same 7,504 lines.")
             log("  Add --disable-dlcs for a clean run.")
-    mod_arg = args.mod_arg if args.mod_arg else modfile
-    launch_args = ["-debug", "-crash_data_log", f"-mod={mod_arg}"]
+    # The engine splits -mod= on whitespace: a full path with "Paradox Interactive"
+    # in it arrived as -mod="" (Run 20 meta: LaunchArguments: ... --mod=""), so the
+    # relative form is used, which has no spaces and is relative to the user dir.
+    mod_arg = "mod/" + os.path.basename(modfile)
+    if args.mod_arg:
+        mod_arg = args.mod_arg
+    launch_args = ["-debug", "-crash_data_log"]
+    if not args.no_mod:
+        launch_args.append(f"-mod={mod_arg}")
     launch_args += [a for a in args.extra_args.split() if a]
 
     if args.bisect:
         return bisect(exe, launch_args, userdir, args)
+    if args.bisect_replaces:
+        return bisect_replaces(exe, userdir, args, modfile)
 
     runs = os.path.join(ROOT, "RUN")
     os.makedirs(runs, exist_ok=True)
@@ -611,8 +719,11 @@ def main(argv=None):
 
         err_src = os.path.join(userdir, "logs", "error.log")
         text = ""
+        for lname in ("error.log", "system.log", "game.log"):
+            lsrc = os.path.join(userdir, "logs", lname)
+            if os.path.exists(lsrc):
+                shutil.copy2(lsrc, os.path.join(rd, lname))
         if os.path.exists(err_src):
-            shutil.copy2(err_src, os.path.join(rd, "error.log"))
             text = open(err_src, encoding="utf-8-sig", errors="replace").read()
 
         cdir = crash_dir(userdir, started)
