@@ -273,6 +273,30 @@ eight news events with four generated period paintings registered as sprites; an
 strategy file (arms-works and dockyard weighting, no air bases); and starting
 experience, equipment and manpower factors on every division template.
 
+## Stage 6m — Decisions — DONE
+
+The mod had five generic war measures. `common/decisions/kernow_tag_decisions.txt`
+adds seventeen more, so every tag now has something to do with its political
+power besides waiting for a focus:
+
+* common to the seven tags — call a fast, hold a council of war, appeal for
+  volunteers, impress seamen, read the articles of war;
+* Parliament — borrow from the City, sequestrate a delinquent's estate;
+* the King — grant a commission of array, open the Queen's purse;
+* the Covenanters — enforce the Covenant, call the Committee of Estates, call the
+  Highland levy (shared with Montrose);
+* the Confederation — convene the General Assembly, appeal to Rome;
+* the Pale — garrison the Pale;
+* Ulster — muster the Laggan, call in the Scottish army.
+
+Every decision is gated on its own tag, costs 20–40 political power, has a
+120–300 day cooldown, gives a small AI weight, and pays in the currency the tag
+actually lacks: manpower for the royalists and the Laggan, equipment for the City
+loan, army experience for councils of war, navy experience for the press gang.
+The validator checks that each decision is localised and that no key collides with
+an idea — `kernow_city_loan` had to become `kernow_borrow_from_the_city` because
+the City loan already existed as a national spirit.
+
 ## Stage 6l — Commander traits — DONE
 
 Stage 2 stripped the empty `traits = { }` blocks from the character files, which
