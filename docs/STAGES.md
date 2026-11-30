@@ -145,9 +145,20 @@ Confederates), Presbyterian vs Independent Ulster, London peace vs second war
 historical turning points, and each tree carries a what-if early unlock through
 political power costs on the expensive focuses.
 
-## Stage 4 — Technology
+## Stage 4 — Technology — design locked, build starting
 
-Not started.
+Approach (see `docs/tech_gui_anchors.txt`): the mod reuses vanilla root technology
+ids and folder ids so the existing technology screen draws the new trees, and
+overrides `common/technology_tags/00_technology.txt` so only period categories and
+folders exist. Vanilla tank and aircraft technology files are replaced with empty
+`technologies = { }` blocks, and no tank/aircraft equipment is defined.
+
+Planned trees: Foot (pike & shot, firelocks), Horse (cavaliers, cuirassiers,
+dragoons), Ordnance (culverins, sakers, siege mortars), Fortification and
+siegecraft, Engineers and entrenchment, Logistics and baggage, Signals and
+intelligence, Manufactures and magazines, Natural philosophy, Naval (frigates,
+great ships, naval ordnance), plus drill/discipline doctrines that replace the
+1944 doctrine trees.
 
 ## Stage 5 — Units and warfare
 
