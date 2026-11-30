@@ -207,7 +207,7 @@ def audit_oob():
         total += divs
         if divs == 0:
             err(f"{tag}: OOB has no divisions")
-        locs = re.findall(r"location = (\d+)", text)
+        locs = re.findall(r"division = \{\s*\n\s*name = \"[^\"]+\"\s*\n\s*location = (\d+)", text)
         if len(locs) != divs:
             warn(f"{tag}: {divs} divisions but {len(locs)} locations")
     return total
