@@ -455,6 +455,7 @@ focus_tree = {
 		title = SCT_the_gentry_rises
 		desc = SCT_the_gentry_rises_desc
 		prerequisite = { focus = SCT_no_engagers }
+		prerequisite = { focus = SCT_the_episcopal_gentry }
 		completion_reward = {
 			add_manpower = 5000
 			add_stability = 0.05
@@ -544,6 +545,7 @@ focus_tree = {
 		title = SCT_the_committee_royalist
 		desc = SCT_the_committee_royalist_desc
 		prerequisite = { focus = SCT_the_gentry_rises }
+		prerequisite = { focus = SCT_the_border_ride }
 		mutually_exclusive = { focus = SCT_the_royalist_rising }
 		completion_reward = {
 			add_political_power = 50
