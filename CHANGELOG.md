@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.5.7 — the rivers palette
+
+Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all
+three report no errors.
+
+The second 1.20 log contains exactly one error-level map message, and it is ours:
+
+```
+MAP_ERROR: Palette in rivers.bmp is probably not correct
+```
+
+`rivers.bmp` and `trees.bmp` were written by `Image.fromarray(zeros, "P").save()`.
+Pillow writes **no palette at all** for a `P` image that was never given one, so
+both files were 8-bit indexed bitmaps with a zero-length colour table — five
+hundred kilobytes of indices pointing into nothing. `heightmap.bmp` and
+`terrain.bmp` were fine only because they happen to pass through `putpalette()`
+first. That is a malformed file the engine complains about while building the map,
+which is where this crash lands (sixteen seconds after `Done creating device`), so
+it heads the suspect list for it.
+
+Both files are now written with a real 256-entry table — rivers as a dark-to-light
+blue ramp with index 0 as land, trees as greens on the four palette indices
+`default.map` names (3, 4, 7, 10) — and `validate.py` rejects any indexed map
+bitmap whose colour table is not the full 256 entries or whose file is shorter than
+palette + pixels.
+
+Also in this release, from the same review:
+
+* the `TOO LARGE BOX` warnings on provinces 388–403 are the sixteen **sea zones**,
+  not stray pixels: their fill ratios (pixels ÷ bounding box) are 0.28–0.83, i.e.
+  solid blobs, and the warning is a box-size test. Vanilla has hundreds of sea
+  provinces where this map has sixteen, so each one spans a third of the map. It is
+  a map-granularity job, not a bug fix, and is queued as such.
+* `max_provinces` in `map/default.map` was already removed in 0.5.6 — the engine
+  logs the token but keeps reading the rest of the file (it found and used our
+  provinces and rivers), so that was noise rather than the cause.
+
 ## 0.5.6 — the second 1.20 log
 
 Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all

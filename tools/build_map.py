@@ -447,9 +447,28 @@ for i in range(256):
 terr_img.putpalette(pal)
 terr_img.save(os.path.join(ROOT, "map", "terrain.bmp"))
 
-# trees.bmp and rivers.bmp: all zero (8-bit indexed)
-Image.fromarray(np.zeros((H, W), np.uint8), "P").save(os.path.join(ROOT, "map", "trees.bmp"))
-Image.fromarray(np.zeros((H, W), np.uint8), "P").save(os.path.join(ROOT, "map", "rivers.bmp"))
+# trees.bmp and rivers.bmp: all zero, but they must still be *valid* 8-bit BMPs.
+# Pillow writes no palette at all for a "P" image that has never been given one,
+# and the engine says so on load: 'MAP_ERROR: Palette in rivers.bmp is probably
+# not correct'.  A 256-entry table is mandatory for an indexed file.
+print("[map] writing trees.bmp and rivers.bmp")
+TREE_PALETTE = {3: (24, 48, 20), 4: (32, 60, 26), 7: (40, 72, 32), 10: (48, 84, 38)}
+
+
+def write_indexed(name, palette_of):
+    img = Image.fromarray(np.zeros((H, W), np.uint8), "P")
+    pal = []
+    for i in range(256):
+        pal.extend(palette_of(i))
+    img.putpalette(pal)
+    img.save(os.path.join(ROOT, "map", name))
+
+
+# rivers: index 0 is land; 1..255 are river pixels, shaded from dark to light blue
+write_indexed("rivers.bmp",
+              lambda i: (0, 0, 0) if i == 0 else (40 + i // 3, 90 + i // 4, 160 + i // 3))
+# trees: only the palette indices listed in default.map count as trees
+write_indexed("trees.bmp", lambda i: TREE_PALETTE.get(i, (0, 0, 0)))
 
 # world_normal.bmp: flat normal
 normal = np.zeros((H, W, 3), np.uint8)

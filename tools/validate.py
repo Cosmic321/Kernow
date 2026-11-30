@@ -1017,6 +1017,26 @@ def check_engine_format():
             if need not in keys:
                 err(f"map/default.map has no {need} entry")
 
+    # -- map bitmaps: an indexed BMP must carry a 256-entry palette ------------
+    for p in glob.glob(path("map", "*.bmp")):
+        raw = open(p, "rb").read(54)
+        rel = "map/" + os.path.basename(p)
+        if len(raw) < 54 or raw[:2] != b"BM":
+            err(f"{rel}: not a BMP file")
+            continue
+        w, h = struct.unpack("<ii", raw[18:26])
+        bpp = struct.unpack("<H", raw[28:30])[0]
+        clr = struct.unpack("<I", raw[46:50])[0]
+        if bpp <= 8:
+            want = 1 << bpp
+            if clr != want:
+                err(f"{rel}: {bpp}-bit BMP declares {clr} palette entries, not {want} "
+                    f"('MAP_ERROR: Palette in ... is probably not correct')")
+            elif os.path.getsize(p) < 54 + want * 4 + w * h:
+                err(f"{rel}: {bpp}-bit BMP is shorter than its palette + pixels")
+        elif bpp == 24 and clr:
+            err(f"{rel}: 24-bit BMP should not carry a palette")
+
     # -- textures: the engine reads DXT1/3/5 without a DX10 header ------------
     for p in glob.glob(path("gfx", "**", "*.dds"), recursive=True):
         raw = open(p, "rb").read()

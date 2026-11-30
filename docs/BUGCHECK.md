@@ -504,3 +504,42 @@ not exist in 1642; the generic files in them are also the only naval AI this mod
 has, so replacing the folders would trade 125 harmless lines for dumber AI. If a
 later stage writes its own `ai_navy` goals, replace both then.
 
+## Cycle 15 — the only map error in the log  ✔
+
+`error-2.log` has one `MAP_ERROR` and it is ours:
+
+```
+MAP_ERROR: Palette in rivers.bmp is probably not correct
+```
+
+Both `rivers.bmp` and `trees.bmp` came out of `Image.fromarray(np.zeros(...),
+"P").save(...)`. A Pillow `P` image with no palette attached is written as an
+8-bit BMP **with no colour table**: `biClrUsed` = 0, five hundred thousand index
+bytes, nothing to index into. `heightmap.bmp` and `terrain.bmp` escaped only
+because they pass through `putpalette()` on the way. That is a malformed file
+reported by the engine at exactly the stage this crash dies in — sixteen seconds
+after `Done creating device`, while the map is built — so it is the leading
+suspect, and it was wrong regardless.
+
+Both are now written with a proper 256-entry palette (rivers: index 0 land, 1–255 a
+dark-to-light blue ramp; trees: greens on indices 3, 4, 7 and 10, which is what
+`default.map`'s `tree = { }` line names). `validate.py` now checks every bitmap in
+`map/`: an indexed BMP must declare all 256 entries and be at least palette +
+pixels long, a 24-bit one must carry no palette.
+
+Two related items from the same review, recorded so they are not re-litigated:
+
+* **`Province 388–403 has TOO LARGE BOX`** is a box-*size* warning, not evidence
+  of stray pixels. Measured on `provinces.bmp`: those sixteen provinces are the sea
+  zones, each 40,000–650,000 pixels with a fill ratio of 0.28–0.83, i.e. solid
+  shapes. The warning means the bounding box is big — a 2048² map with sixteen sea
+  zones gives each one a third of the sea. Land provinces top out at 60×60 and
+  never warn. The fix, if wanted, is a finer sea grid (vanilla has hundreds of sea
+  provinces where this map has sixteen), which changes province ids and needs
+  names; it is a map job, not a bug fix.
+* **`max_provinces`** was removed from `map/default.map` in 0.5.6. Worth noting
+  that the engine logged `Unexpected token: max_provinces, near line: 1` and then
+  went on to read the rest of the file — it used our `provinces.bmp`, our
+  `rivers.bmp` (hence the palette message) and our province ids — so the file was
+  not discarded whole, and that message is not the crash.
+
