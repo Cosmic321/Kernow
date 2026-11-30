@@ -16,7 +16,6 @@ characters = {
 			defense_skill = 5
 			planning_skill = 4
 			logistics_skill = 3
-			traits = { }
 		}
 	}
 	SCT_macolla = {
@@ -32,7 +31,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { }
 		}
 	}
 	SCT_aboyne = {

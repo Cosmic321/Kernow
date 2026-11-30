@@ -43,7 +43,7 @@ IRE = {
 	}
 	add_ideas = {
 		extensive_conscription
-		partial_mobilisation
+		partial_economic_mobilisation
 		closed_economy
 	}
 	# characters

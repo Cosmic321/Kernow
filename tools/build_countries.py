@@ -329,11 +329,11 @@ def write_country(tag, info):
         lines.append("\t\t}")
         lines.append("\t}")
     laws = {
-        "ENG": ["limited_conscription", "early_mobilisation", "limited_exports"],
+        "ENG": ["limited_conscription", "low_economic_mobilisation", "limited_exports"],
         "ROY": ["volunteer_only", "civilian_economy", "free_trade"],
         "SCO": ["limited_conscription", "early_mobilisation", "export_focus"],
         "SCT": ["volunteer_only", "undisturbed_isolation", "free_trade"],
-        "IRE": ["extensive_conscription", "partial_mobilisation", "closed_economy"],
+        "IRE": ["extensive_conscription", "partial_economic_mobilisation", "closed_economy"],
         "IRL": ["volunteer_only", "civilian_economy", "limited_exports"],
         "ULS": ["limited_conscription", "civilian_economy", "export_focus"],
     }[tag]

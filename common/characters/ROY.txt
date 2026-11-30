@@ -12,7 +12,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 3
 			logistics_skill = 2
-			traits = { }
 		}
 	}
 	ROY_loughborough = {
@@ -28,7 +27,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 2
-			traits = { }
 		}
 	}
 	ROY_charles_i = {
@@ -48,7 +46,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { }
 		}
 	}
 	ROY_rupert = {
@@ -64,7 +61,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 4
 			logistics_skill = 3
-			traits = { }
 		}
 	}
 	ROY_maurice = {
@@ -80,7 +76,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { }
 		}
 	}
 	ROY_newcastle = {
@@ -96,7 +91,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { }
 		}
 	}
 	ROY_hopton = {
@@ -112,7 +106,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { }
 		}
 	}
 	ROY_goring = {
@@ -128,7 +121,6 @@ characters = {
 			defense_skill = 2
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { }
 		}
 	}
 	ROY_lindsey = {
@@ -144,7 +136,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { }
 		}
 	}
 	ROY_derby = {
@@ -160,7 +151,6 @@ characters = {
 			defense_skill = 2
 			planning_skill = 2
 			logistics_skill = 3
-			traits = { }
 		}
 	}
 	ROY_pennington = {
@@ -176,7 +166,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			coordination_skill = 3
-			traits = { }
 		}
 	}
 	ROY_henrietta_maria = {

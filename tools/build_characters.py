@@ -174,7 +174,6 @@ def main():
                 lines.append(f"\t\t\tdefense_skill = {de}")
                 lines.append(f"\t\t\tplanning_skill = {p}")
                 lines.append(f"\t\t\tlogistics_skill = {l}")
-                lines.append("\t\t\ttraits = { }")
                 lines.append("\t\t}")
             if "admiral" in c["roles"]:
                 s, a, de, p, l = c["skills"]
@@ -184,7 +183,6 @@ def main():
                 lines.append(f"\t\t\tdefense_skill = {de}")
                 lines.append(f"\t\t\tplanning_skill = {p}")
                 lines.append(f"\t\t\tcoordination_skill = {l}")
-                lines.append("\t\t\ttraits = { }")
                 lines.append("\t\t}")
             lines.append("\t}")
         lines.append("}")

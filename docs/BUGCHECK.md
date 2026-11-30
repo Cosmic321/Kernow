@@ -135,6 +135,15 @@ Additional findings and fixes this cycle:
   province (Dublin) silently got no naval base. The generator now falls back to a
   coastal province of the same county, which is what allowed Royalist Ireland to be
   given its squadron.
+* **Three invalid law ids** — the starting laws used `early_mobilisation`,
+  `partial_mobilisation` and `totally_mobilised`, none of which are real HOI4 economy
+  laws; they would have failed silently at load and left those countries on the
+  default law. Checked against a vanilla-derived mod's `common/ideas/00 Laws.txt`
+  and corrected to `low_economic_mobilisation`, `partial_economic_mobilisation` and
+  `tot_economic_mobilisation`; `isolation` and `uncontrolled_exports` were added to
+  the override file while there.
+* **Empty trait blocks** — every general carried a `traits = { }` block; removed, so
+  the character files are clean for when traits are assigned properly.
 * **Starting army against the manpower pool** — `audit.py` now multiplies each
   division template by per-battalion manpower and prints the share of each tag's
   manpower pool the starting army uses. It caught nothing broken but made the three

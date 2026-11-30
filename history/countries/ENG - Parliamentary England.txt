@@ -43,7 +43,7 @@ ENG = {
 	}
 	add_ideas = {
 		limited_conscription
-		early_mobilisation
+		low_economic_mobilisation
 		limited_exports
 	}
 	# characters

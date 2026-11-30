@@ -24,7 +24,6 @@ characters = {
 			defense_skill = 5
 			planning_skill = 4
 			logistics_skill = 4
-			traits = { }
 		}
 	}
 	SCO_david_leslie = {
@@ -40,7 +39,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 4
 			logistics_skill = 3
-			traits = { }
 		}
 	}
 	SCO_baillie = {
@@ -56,7 +54,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { }
 		}
 	}
 	SCO_hamilton = {

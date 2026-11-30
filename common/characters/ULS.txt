@@ -12,7 +12,6 @@ characters = {
 			defense_skill = 2
 			planning_skill = 3
 			logistics_skill = 2
-			traits = { }
 		}
 	}
 	ULS_stewart_r = {
@@ -31,7 +30,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { }
 		}
 	}
 	ULS_stewart_w = {
@@ -47,7 +45,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { }
 		}
 	}
 	ULS_monro = {
@@ -63,7 +60,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { }
 		}
 	}
 }

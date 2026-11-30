@@ -15,7 +15,6 @@ characters = {
 			defense_skill = 5
 			planning_skill = 4
 			logistics_skill = 4
-			traits = { }
 		}
 	}
 	IRL_inchiquin = {
@@ -31,7 +30,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { }
 		}
 	}
 }
