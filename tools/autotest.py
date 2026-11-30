@@ -275,7 +275,30 @@ def autofix(sigs, dry_run=False):
 # --------------------------------------------------------------------------- #
 # process helpers
 # --------------------------------------------------------------------------- #
+def git_available():
+    try:
+        return subprocess.run(["git", "--version"], capture_output=True,
+                              text=True).returncode == 0
+    except (FileNotFoundError, OSError):
+        return False
+
+
+HAVE_GIT = git_available()
+
+
 def git(*args, check=False):
+    """git, or a stand-in that reports failure when git is not installed.
+
+    The loop must work on a PC that only has Python and a copy of the repository
+    (a downloaded ZIP, say).  Versioning is then replaced by writing the list of
+    files each run touched into runs/NNN/stubs.txt.
+    """
+    if not HAVE_GIT:
+        class _Missing:
+            returncode = 127
+            stdout = ""
+            stderr = "git not installed"
+        return _Missing()
     return subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True,
                           text=True, check=check)
 
@@ -368,8 +391,14 @@ def main(argv=None):
             + "\n  ".join(failures))
         return 2
 
-    base = git("rev-parse", "HEAD").stdout.strip()
-    log(f"HEAD before the loop: {base}  (git reset --hard {base} undoes everything)")
+    if HAVE_GIT:
+        base = git("rev-parse", "HEAD").stdout.strip()
+        log(f"HEAD before the loop: {base}  (git reset --hard {base} undoes everything)")
+    else:
+        base = ""
+        log("git is not installed: the loop will still launch and fix, but without")
+        log("commits, so copy the folder first if you want a way back.  Installing")
+        log("Git for Windows (winget install Git.Git) enables one-commit-per-fix.")
 
     modfile = write_mod_file(userdir, mod_root)
     mod_arg = args.mod_arg if args.mod_arg else modfile
@@ -465,9 +494,15 @@ def main(argv=None):
             if failures:
                 log("  the stubs broke a check, not committing:\n  " + "\n  ".join(failures))
                 return 2
-            git("add", "-A")
-            git("commit", "-m", f"autotest {n}: stub {len(fixes)} DLC-mounted file(s)")
-            log(f"  committed: {git('rev-parse', '--short', 'HEAD').stdout.strip()}")
+            with open(os.path.join(rd, "stubs.txt"), "w", encoding="utf-8",
+                      newline="\n") as f:
+                f.write("\n".join(fixes) + "\n")
+            if HAVE_GIT:
+                git("add", "-A")
+                git("commit", "-m", f"autotest {n}: stub {len(fixes)} DLC-mounted file(s)")
+                log(f"  committed: {git('rev-parse', '--short', 'HEAD').stdout.strip()}")
+            else:
+                log(f"  wrote {len(fixes)} stub file(s); list in runs/{n:03d}/stubs.txt")
         if args.dry_run:
             log("\n--dry-run: stopping after one launch.")
             return 0
