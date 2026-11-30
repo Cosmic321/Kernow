@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.4 — the Cornish army release
+
+Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all
+three report no errors.
+
+* Six Cornish characters for the royalists: Sir Bevill Grenville, Sir Nicholas
+  Slanning, John Trevanion, Sir John Arundell of Terrice, Sir Richard Grenville
+  and Sir William Godolphin (political advisor). The three who died in 1643 carry
+  expiry dates.
+* Two ROY decisions — *Call Out the Cornish Muster* (3,500 men and an event) and
+  *Coin the Tin* (600 matchlocks for political power).
+* Two linked events: the Cornish muster (`kernow_roy.24`) and, three months on,
+  the Cornish regiments refusing to cross the Tamar (`kernow_roy.25`).
+* Counts: 69 characters, 39 advisors, 24 decisions, 125 events.
+
 ## 0.5.3 — the AI templates release
 
 Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all

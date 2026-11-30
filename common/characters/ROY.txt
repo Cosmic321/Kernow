@@ -245,4 +245,98 @@ characters = {
 			cost = 150
 		}
 	}
+	ROY_bevill_grenville = {
+		name = ROY_bevill_grenville
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_bevill_grenville }
+			army = { large = GFX_portrait_ROY_bevill_grenville }
+			navy = { large = GFX_portrait_ROY_bevill_grenville }
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { kw_trait_charging_leader }
+		}
+	}
+	ROY_slanning = {
+		name = ROY_slanning
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_slanning }
+			army = { large = GFX_portrait_ROY_slanning }
+			navy = { large = GFX_portrait_ROY_slanning }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { kw_trait_ironside }
+		}
+	}
+	ROY_trevanion = {
+		name = ROY_trevanion
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_trevanion }
+			army = { large = GFX_portrait_ROY_trevanion }
+			navy = { large = GFX_portrait_ROY_trevanion }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { kw_trait_old_soldier }
+		}
+	}
+	ROY_arundell = {
+		name = ROY_arundell
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_arundell }
+			army = { large = GFX_portrait_ROY_arundell }
+			navy = { large = GFX_portrait_ROY_arundell }
+		}
+		corps_commander = {
+			skill = 2
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { kw_trait_siege_master }
+		}
+	}
+	ROY_grenville_r = {
+		name = ROY_grenville_r
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_grenville_r }
+			army = { large = GFX_portrait_ROY_grenville_r }
+			navy = { large = GFX_portrait_ROY_grenville_r }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { kw_trait_siege_master }
+		}
+	}
+	ROY_godolphin = {
+		name = ROY_godolphin
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_godolphin }
+			army = { large = GFX_portrait_ROY_godolphin }
+			navy = { large = GFX_portrait_ROY_godolphin }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROY_godolphin_advisor
+			traits = { kw_lord_treasurer }
+			cost = 150
+		}
+	}
 }

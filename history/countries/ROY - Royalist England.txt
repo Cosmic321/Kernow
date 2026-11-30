@@ -58,5 +58,11 @@ ROY = {
 	recruit_character = ROY_henrietta_maria
 	recruit_character = ROY_digby
 	recruit_character = ROY_hyde
+	recruit_character = ROY_bevill_grenville
+	recruit_character = ROY_slanning
+	recruit_character = ROY_trevanion
+	recruit_character = ROY_arundell
+	recruit_character = ROY_grenville_r
+	recruit_character = ROY_godolphin
 	oob = "ROY_1642"
 }

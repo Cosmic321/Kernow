@@ -35,6 +35,24 @@ CHARACTERS = [
     dict(id="ROY_digby", name="George Digby, Earl of Bristol", tag="ROY", roles=["advisor"]),
     dict(id="ROY_hyde", name="Edward Hyde", tag="ROY", roles=["advisor"]),
 
+    # ------------------------------------------------- the Cornish army, 1643
+    # The western royalist army was raised in Cornwall and led by Cornishment:
+    # Grenville's foot at Stratton, Slanning's and Trevanion's regiments, and old
+    # Sir John Arundell holding Pendennis to the last.
+    dict(id="ROY_bevill_grenville", name="Sir Bevill Grenville", tag="ROY",
+         roles=["general"], skills=(4, 4, 4, 3, 3), expire="1643.7.5"),
+    dict(id="ROY_slanning", name="Sir Nicholas Slanning", tag="ROY",
+         roles=["general"], skills=(3, 3, 3, 2, 2), expire="1643.7.26"),
+    dict(id="ROY_trevanion", name="John Trevanion", tag="ROY",
+         roles=["general"], skills=(3, 3, 3, 2, 2), expire="1643.7.26"),
+    dict(id="ROY_arundell", name="Sir John Arundell of Terrice", tag="ROY",
+         roles=["general"], skills=(2, 3, 4, 2, 2)),
+    dict(id="ROY_grenville_r", name="Sir Richard Grenville", tag="ROY",
+         roles=["general"], skills=(3, 4, 2, 2, 2)),
+    dict(id="ROY_godolphin", name="Sir William Godolphin", tag="ROY",
+         roles=["advisor"], advisor_slot="political_advisor",
+         advisor_trait="kw_lord_treasurer"),
+
     # ------------------------------------------------------------ Parliament
     dict(id="ENG_pym", name="John Pym", tag="ENG", roles=["leader"],
          ideology="moderate_parliamentarian", expire="1643.12.8"),
@@ -175,7 +193,7 @@ for _c in CHARACTERS:
             _c["roles"].append("advisor")
 
 # Commander traits (common/unit_leader/kernow_traits.txt)
-UNIT_TRAITS = {"ENG_essex": ["kw_trait_old_soldier"], "ENG_fairfax": ["kw_trait_ironside"], "ENG_cromwell": ["kw_trait_ironside", "kw_trait_psalm_singer"], "ENG_skippon": ["kw_trait_old_soldier", "kw_trait_psalm_singer"], "ENG_ireton": ["kw_trait_ironside"], "ENG_fairfax_snr": ["kw_trait_old_soldier"], "ENG_waller": ["kw_trait_ironside"], "ENG_warwick": ["kw_trait_sea_dog"], "ENG_batten": ["kw_trait_convoy_commander"], "ROY_rupert": ["kw_trait_cavalry_leader"], "ROY_maurice": ["kw_trait_cavalry_leader"], "ROY_newcastle": ["kw_trait_old_soldier"], "ROY_hopton": ["kw_trait_ironside"], "ROY_goring": ["kw_trait_cavalry_leader"], "ROY_lindsey": ["kw_trait_old_soldier"], "ROY_pennington": ["kw_trait_sea_dog"], "SCO_leven": ["kw_trait_old_soldier"], "SCO_david_leslie": ["kw_trait_cavalry_leader"], "SCO_baillie": ["kw_trait_old_soldier"], "SCT_montrose": ["kw_trait_charging_leader"], "SCT_macolla": ["kw_trait_charging_leader"], "IRE_oneill": ["kw_trait_charging_leader"], "IRE_preston": ["kw_trait_siege_master"], "IRE_barry": ["kw_trait_old_soldier"], "IRL_inchiquin": ["kw_trait_cavalry_leader"], "IRL_taaffe": ["kw_trait_old_soldier"], "ULS_stewart_r": ["kw_trait_old_soldier"], "ULS_stewart_w": ["kw_trait_siege_master"], "ULS_monro": ["kw_trait_old_soldier"], "ULS_montgomery": ["kw_trait_ironside"], "ENG_manchester": ["kw_trait_psalm_singer"], "IRE_muskerry": ["kw_trait_old_soldier"], "ROY_ormond": ["kw_trait_old_soldier"], "ROY_astley": ["kw_trait_old_soldier"], "ROY_loughborough": ["kw_trait_ironside"], "ROY_charles_i": ["kw_trait_royal_presence"], "ROY_derby": ["kw_trait_charging_leader"]}
+UNIT_TRAITS = {"ENG_essex": ["kw_trait_old_soldier"], "ENG_fairfax": ["kw_trait_ironside"], "ENG_cromwell": ["kw_trait_ironside", "kw_trait_psalm_singer"], "ENG_skippon": ["kw_trait_old_soldier", "kw_trait_psalm_singer"], "ENG_ireton": ["kw_trait_ironside"], "ENG_fairfax_snr": ["kw_trait_old_soldier"], "ENG_waller": ["kw_trait_ironside"], "ENG_warwick": ["kw_trait_sea_dog"], "ENG_batten": ["kw_trait_convoy_commander"], "ROY_rupert": ["kw_trait_cavalry_leader"], "ROY_maurice": ["kw_trait_cavalry_leader"], "ROY_newcastle": ["kw_trait_old_soldier"], "ROY_hopton": ["kw_trait_ironside"], "ROY_goring": ["kw_trait_cavalry_leader"], "ROY_lindsey": ["kw_trait_old_soldier"], "ROY_pennington": ["kw_trait_sea_dog"], "SCO_leven": ["kw_trait_old_soldier"], "SCO_david_leslie": ["kw_trait_cavalry_leader"], "SCO_baillie": ["kw_trait_old_soldier"], "SCT_montrose": ["kw_trait_charging_leader"], "SCT_macolla": ["kw_trait_charging_leader"], "IRE_oneill": ["kw_trait_charging_leader"], "IRE_preston": ["kw_trait_siege_master"], "IRE_barry": ["kw_trait_old_soldier"], "IRL_inchiquin": ["kw_trait_cavalry_leader"], "IRL_taaffe": ["kw_trait_old_soldier"], "ULS_stewart_r": ["kw_trait_old_soldier"], "ULS_stewart_w": ["kw_trait_siege_master"], "ULS_monro": ["kw_trait_old_soldier"], "ULS_montgomery": ["kw_trait_ironside"], "ENG_manchester": ["kw_trait_psalm_singer"], "IRE_muskerry": ["kw_trait_old_soldier"], "ROY_ormond": ["kw_trait_old_soldier"], "ROY_astley": ["kw_trait_old_soldier"], "ROY_loughborough": ["kw_trait_ironside"], "ROY_charles_i": ["kw_trait_royal_presence"], "ROY_derby": ["kw_trait_charging_leader"], "ROY_bevill_grenville": ["kw_trait_charging_leader"], "ROY_slanning": ["kw_trait_ironside"], "ROY_trevanion": ["kw_trait_old_soldier"], "ROY_arundell": ["kw_trait_siege_master"], "ROY_grenville_r": ["kw_trait_siege_master"]}
 
 for _c in CHARACTERS:
     if _c["id"] in UNIT_TRAITS:

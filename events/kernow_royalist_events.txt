@@ -422,3 +422,47 @@ country_event = {
 		add_manpower = 3000
 	}
 }
+
+# 24 - the Cornish army musters
+# Fired by the "Call out the Cornish Muster" decision. The western army was
+# raised in Cornwall, officered by Cornishment, and won Stratton in May 1643.
+country_event = {
+	id = kernow_roy.24
+	title = kernow_roy.24.t
+	desc = kernow_roy.24.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.24.a
+		army_experience = 20
+		add_war_support = 0.05
+		set_country_flag = roy_cornish_army
+		country_event = { id = kernow_roy.25 days = 120 }
+	}
+	option = {
+		name = kernow_roy.24.b
+		add_stability = 0.05
+		add_manpower = 2500
+	}
+}
+
+# 25 - the Cornish go home
+# After Stratton the Cornish regiments refused to cross the Tamar: they had
+# enlisted to defend their own county, not to march on Bristol.
+country_event = {
+	id = kernow_roy.25
+	title = kernow_roy.25.t
+	desc = kernow_roy.25.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.25.a
+		add_stability = 0.06
+		add_manpower = 2000
+		clr_country_flag = roy_cornish_army
+	}
+	option = {
+		name = kernow_roy.25.b
+		army_experience = 25
+		add_war_support = 0.03
+		clr_country_flag = roy_cornish_army
+	}
+}

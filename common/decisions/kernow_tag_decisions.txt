@@ -298,4 +298,45 @@ generic_political_actions = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# ------------------------------------------------- the Cornish army (ROY)
+	# Cornwall raised the King's best foot in 1643. The musters that won Stratton
+	# are still there to be called on, and the tin mines still pay for powder.
+	kernow_the_cornish_muster = {
+		icon = generic_political_actions
+		cost = 25
+		days_re_enable = 180
+		available = {
+			tag = ROY
+			is_at_war = yes
+		}
+		visible = {
+			tag = ROY
+		}
+		complete_effect = {
+			add_manpower = 3500
+			army_experience = 10
+			add_stability = -0.02
+			country_event = { id = kernow_roy.24 days = 3 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	kernow_coin_the_tin = {
+		icon = generic_political_actions
+		cost = 30
+		days_re_enable = 200
+		available = {
+			tag = ROY
+			is_at_war = yes
+		}
+		visible = {
+			tag = ROY
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = kw_matchlock_eq amount = 600 }
+			add_political_power = 20
+		}
+		ai_will_do = { factor = 5 }
+	}
 }

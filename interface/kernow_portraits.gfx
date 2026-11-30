@@ -68,6 +68,30 @@ spriteTypes = {
 		texturefile = "gfx/leaders/kernow/ROY_hyde.tga"
 	}
 	spriteType = {
+		name = "GFX_portrait_ROY_bevill_grenville"
+		texturefile = "gfx/leaders/kernow/ROY_bevill_grenville.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_ROY_slanning"
+		texturefile = "gfx/leaders/kernow/ROY_slanning.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_ROY_trevanion"
+		texturefile = "gfx/leaders/kernow/ROY_trevanion.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_ROY_arundell"
+		texturefile = "gfx/leaders/kernow/ROY_arundell.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_ROY_grenville_r"
+		texturefile = "gfx/leaders/kernow/ROY_grenville_r.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_ROY_godolphin"
+		texturefile = "gfx/leaders/kernow/ROY_godolphin.tga"
+	}
+	spriteType = {
 		name = "GFX_portrait_ENG_pym"
 		texturefile = "gfx/leaders/kernow/ENG_pym.tga"
 	}

@@ -273,6 +273,29 @@ eight news events with four generated period paintings registered as sprites; an
 strategy file (arms-works and dockyard weighting, no air bases); and starting
 experience, equipment and manpower factors on every division template.
 
+## Stage 6t — The Cornish army — DONE
+
+The mod is called Kernow and had no Cornishmen in it. The western royalist army of
+1643 was raised in Cornwall, officered by Cornishment and paid out of the stannaries,
+and none of that was on the map.
+
+* **Six new characters**, all recruited by ROY: Sir Bevill Grenville (the foot that
+  broke Waller's horse at Stratton), Sir Nicholas Slanning and John Trevanion (both
+  killed at Bristol), Sir John Arundell of Terrice (who held Pendennis to the last),
+  Sir Richard Grenville (the son, and the most feared and least loved royalist
+  colonel in the west) and Sir William Godolphin as the tin-money minister in the
+  cabinet. Grenville, Slanning and Trevanion carry death dates, so they leave the
+  roster on the days they fell.
+* **Two decisions**, ROY only: *Call Out the Cornish Muster* raises 3,500 men and
+  fires a new event, and *Coin the Tin* advances money against the next stannary
+  coinage and buys 600 matchlocks.
+* **Two linked events.** `kernow_roy.24` is the Cornish muster answering the drum,
+  with the choice of marching on Stratton; `kernow_roy.25`, three months later, is
+  the historical sequel — the Cornish regiments refusing to cross the Tamar, because
+  they enlisted to clear their own county and not to march on Bristol.
+
+Counts after the stage: 69 characters, 39 advisors, 24 decisions, 125 events.
+
 ## Stage 6s — AI division templates — DONE
 
 `common/ai_templates` is now replaced and filled from this mod's own sub-units.
