@@ -20,8 +20,6 @@ focus_tree = {
 		x = 6
 		y = 0
 		cost = 5
-		title = ROY_raise_the_standard
-		desc = ROY_raise_the_standard_desc
 		completion_reward = {
 			add_war_support = 0.10
 			army_experience = 25
@@ -40,8 +38,6 @@ focus_tree = {
 		x = 2
 		y = 2
 		cost = 8
-		title = ROY_the_kings_army
-		desc = ROY_the_kings_army_desc
 		prerequisite = { focus = ROY_raise_the_standard }
 		completion_reward = {
 			army_experience = 20
@@ -56,8 +52,6 @@ focus_tree = {
 		x = 8
 		y = 2
 		cost = 8
-		title = ROY_court_at_oxford
-		desc = ROY_court_at_oxford_desc
 		prerequisite = { focus = ROY_raise_the_standard }
 		completion_reward = {
 			add_political_power = 75
@@ -72,8 +66,6 @@ focus_tree = {
 		x = 14
 		y = 2
 		cost = 8
-		title = ROY_the_western_design
-		desc = ROY_the_western_design_desc
 		prerequisite = { focus = ROY_raise_the_standard }
 		completion_reward = {
 			add_state_core = 13
@@ -90,8 +82,6 @@ focus_tree = {
 		x = 20
 		y = 2
 		cost = 8
-		title = ROY_ireland_and_beyond
-		desc = ROY_ireland_and_beyond_desc
 		prerequisite = { focus = ROY_raise_the_standard }
 		completion_reward = {
 			IRE = { add_opinion_modifier = { target = ROY modifier = kernow_royalist_trust } }
@@ -110,8 +100,6 @@ focus_tree = {
 		x = 0
 		y = 4
 		cost = 10
-		title = ROY_ruperts_horse
-		desc = ROY_ruperts_horse_desc
 		prerequisite = { focus = ROY_the_kings_army }
 		completion_reward = {
 			add_ideas = kernow_cavalier_spirit
@@ -127,8 +115,6 @@ focus_tree = {
 		x = 2
 		y = 4
 		cost = 10
-		title = ROY_the_foot_reformed
-		desc = ROY_the_foot_reformed_desc
 		prerequisite = { focus = ROY_the_kings_army }
 		completion_reward = {
 			army_experience = 20
@@ -143,8 +129,6 @@ focus_tree = {
 		x = 4
 		y = 4
 		cost = 10
-		title = ROY_the_artillery_train
-		desc = ROY_the_artillery_train_desc
 		prerequisite = { focus = ROY_the_kings_army }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = artillery_equipment amount = 120 }
@@ -161,8 +145,6 @@ focus_tree = {
 		x = 6
 		y = 4
 		cost = 10
-		title = ROY_oxford_parliament
-		desc = ROY_oxford_parliament_desc
 		prerequisite = { focus = ROY_court_at_oxford }
 		completion_reward = {
 			add_political_power = 50
@@ -177,8 +159,6 @@ focus_tree = {
 		x = 8
 		y = 4
 		cost = 10
-		title = ROY_the_queens_purse
-		desc = ROY_the_queens_purse_desc
 		prerequisite = { focus = ROY_court_at_oxford }
 		completion_reward = {
 			add_ideas = kernow_queens_purse
@@ -193,8 +173,6 @@ focus_tree = {
 		x = 10
 		y = 4
 		cost = 10
-		title = ROY_the_war_party
-		desc = ROY_the_war_party_desc
 		prerequisite = { focus = ROY_court_at_oxford }
 		mutually_exclusive = { focus = ROY_the_peace_party }
 		completion_reward = {
@@ -211,8 +189,6 @@ focus_tree = {
 		x = 12
 		y = 4
 		cost = 10
-		title = ROY_the_peace_party
-		desc = ROY_the_peace_party_desc
 		prerequisite = { focus = ROY_court_at_oxford }
 		mutually_exclusive = { focus = ROY_the_war_party }
 		completion_reward = {
@@ -231,8 +207,6 @@ focus_tree = {
 		x = 14
 		y = 4
 		cost = 10
-		title = ROY_wales_mustered
-		desc = ROY_wales_mustered_desc
 		prerequisite = { focus = ROY_the_western_design }
 		completion_reward = {
 			add_ideas = kernow_welsh_recruits
@@ -249,8 +223,6 @@ focus_tree = {
 		x = 16
 		y = 4
 		cost = 10
-		title = ROY_the_severn_valley
-		desc = ROY_the_severn_valley_desc
 		prerequisite = { focus = ROY_the_western_design }
 		completion_reward = {
 			add_state_core = 23
@@ -267,8 +239,6 @@ focus_tree = {
 		x = 18
 		y = 4
 		cost = 12
-		title = ROY_the_irish_brigade
-		desc = ROY_the_irish_brigade_desc
 		prerequisite = { focus = ROY_ireland_and_beyond }
 		mutually_exclusive = { focus = ROY_the_scottish_alliance }
 		completion_reward = {
@@ -286,8 +256,6 @@ focus_tree = {
 		x = 21
 		y = 4
 		cost = 12
-		title = ROY_the_scottish_alliance
-		desc = ROY_the_scottish_alliance_desc
 		prerequisite = { focus = ROY_ireland_and_beyond }
 		mutually_exclusive = { focus = ROY_the_irish_brigade }
 		completion_reward = {
@@ -304,8 +272,6 @@ focus_tree = {
 		x = 23
 		y = 4
 		cost = 12
-		title = ROY_foreign_aid
-		desc = ROY_foreign_aid_desc
 		prerequisite = { focus = ROY_ireland_and_beyond }
 		completion_reward = {
 			add_political_power = 50
@@ -324,8 +290,6 @@ focus_tree = {
 		x = 0
 		y = 6
 		cost = 12
-		title = ROY_edgehill
-		desc = ROY_edgehill_desc
 		prerequisite = { focus = ROY_ruperts_horse }
 		prerequisite = { focus = ROY_the_foot_reformed }
 		available = { date > 1642.10.1 }
@@ -342,8 +306,6 @@ focus_tree = {
 		x = 2
 		y = 6
 		cost = 12
-		title = ROY_newbury
-		desc = ROY_newbury_desc
 		prerequisite = { focus = ROY_the_foot_reformed }
 		available = { date > 1643.6.1 }
 		bypass = { has_country_flag = roy_newbury_fought }
@@ -359,8 +321,6 @@ focus_tree = {
 		x = 4
 		y = 6
 		cost = 12
-		title = ROY_hold_the_north
-		desc = ROY_hold_the_north_desc
 		prerequisite = { focus = ROY_the_artillery_train }
 		available = { date > 1643.6.1 }
 		mutually_exclusive = { focus = ROY_strike_south }
@@ -378,8 +338,6 @@ focus_tree = {
 		x = 5
 		y = 6
 		cost = 12
-		title = ROY_strike_south
-		desc = ROY_strike_south_desc
 		prerequisite = { focus = ROY_the_artillery_train }
 		mutually_exclusive = { focus = ROY_hold_the_north }
 		completion_reward = {
@@ -396,8 +354,6 @@ focus_tree = {
 		x = 6
 		y = 6
 		cost = 12
-		title = ROY_arrest_the_ringleaders
-		desc = ROY_arrest_the_ringleaders_desc
 		prerequisite = { focus = ROY_oxford_parliament }
 		completion_reward = {
 			add_political_power = 50
@@ -413,8 +369,6 @@ focus_tree = {
 		x = 8
 		y = 6
 		cost = 12
-		title = ROY_the_king_in_person
-		desc = ROY_the_king_in_person_desc
 		prerequisite = { focus = ROY_the_queens_purse }
 		completion_reward = {
 			add_war_support = 0.05
@@ -430,8 +384,6 @@ focus_tree = {
 		x = 10
 		y = 6
 		cost = 12
-		title = ROY_appeal_to_the_counties
-		desc = ROY_appeal_to_the_counties_desc
 		prerequisite = { focus = ROY_the_war_party }
 		prerequisite = { focus = ROY_the_peace_party }
 		completion_reward = {
@@ -449,8 +401,6 @@ focus_tree = {
 		x = 12
 		y = 6
 		cost = 12
-		title = ROY_the_gloucester_siege
-		desc = ROY_the_gloucester_siege_desc
 		prerequisite = { focus = ROY_the_western_design }
 		available = { date > 1643.6.1 }
 		completion_reward = {
@@ -465,8 +415,6 @@ focus_tree = {
 		x = 14
 		y = 6
 		cost = 15
-		title = ROY_bristol
-		desc = ROY_bristol_desc
 		prerequisite = { focus = ROY_wales_mustered }
 		prerequisite = { focus = ROY_the_severn_valley }
 		available = { date > 1643.2.1 }
@@ -484,8 +432,6 @@ focus_tree = {
 		x = 16
 		y = 6
 		cost = 12
-		title = ROY_cornwall_rising
-		desc = ROY_cornwall_rising_desc
 		prerequisite = { focus = ROY_the_severn_valley }
 		completion_reward = {
 			add_manpower = 7000
@@ -501,8 +447,6 @@ focus_tree = {
 		x = 18
 		y = 6
 		cost = 15
-		title = ROY_the_catholic_army
-		desc = ROY_the_catholic_army_desc
 		prerequisite = { focus = ROY_the_irish_brigade }
 		prerequisite = { focus = ROY_the_queens_purse }
 		completion_reward = {
@@ -520,8 +464,6 @@ focus_tree = {
 		x = 21
 		y = 6
 		cost = 15
-		title = ROY_the_highland_rising
-		desc = ROY_the_highland_rising_desc
 		prerequisite = { focus = ROY_the_scottish_alliance }
 		completion_reward = {
 			SCT = { add_opinion_modifier = { target = ROY modifier = kernow_covenant_bond } }
@@ -537,8 +479,6 @@ focus_tree = {
 		x = 23
 		y = 6
 		cost = 12
-		title = ROY_the_queens_regiments
-		desc = ROY_the_queens_regiments_desc
 		prerequisite = { focus = ROY_foreign_aid }
 		completion_reward = {
 			add_manpower = 6000
@@ -556,8 +496,6 @@ focus_tree = {
 		x = 1
 		y = 8
 		cost = 15
-		title = ROY_the_northern_crisis
-		desc = ROY_the_northern_crisis_desc
 		prerequisite = { focus = ROY_edgehill }
 		available = { date > 1644.6.1 }
 		completion_reward = {
@@ -572,8 +510,6 @@ focus_tree = {
 		x = 3
 		y = 8
 		cost = 15
-		title = ROY_lostwithiel
-		desc = ROY_lostwithiel_desc
 		prerequisite = { focus = ROY_cornwall_rising }
 		available = { date > 1644.8.1 }
 		completion_reward = {
@@ -589,8 +525,6 @@ focus_tree = {
 		x = 7
 		y = 8
 		cost = 15
-		title = ROY_the_oxford_spring
-		desc = ROY_the_oxford_spring_desc
 		prerequisite = { focus = ROY_arrest_the_ringleaders }
 		prerequisite = { focus = ROY_the_king_in_person }
 		completion_reward = {
@@ -607,8 +541,6 @@ focus_tree = {
 		x = 9
 		y = 8
 		cost = 15
-		title = ROY_uxbridge
-		desc = ROY_uxbridge_desc
 		prerequisite = { focus = ROY_appeal_to_the_counties }
 		available = { date > 1645.1.1 }
 		mutually_exclusive = { focus = ROY_fight_to_the_end }
@@ -626,8 +558,6 @@ focus_tree = {
 		x = 11
 		y = 8
 		cost = 15
-		title = ROY_fight_to_the_end
-		desc = ROY_fight_to_the_end_desc
 		prerequisite = { focus = ROY_appeal_to_the_counties }
 		mutually_exclusive = { focus = ROY_uxbridge }
 		completion_reward = {
@@ -644,8 +574,6 @@ focus_tree = {
 		x = 13
 		y = 8
 		cost = 15
-		title = ROY_the_second_civil_war
-		desc = ROY_the_second_civil_war_desc
 		prerequisite = { focus = ROY_bristol }
 		available = { date > 1648.1.1 }
 		completion_reward = {
@@ -661,8 +589,6 @@ focus_tree = {
 		x = 16
 		y = 8
 		cost = 15
-		title = ROY_the_engagement
-		desc = ROY_the_engagement_desc
 		prerequisite = { focus = ROY_the_highland_rising }
 		available = { date > 1648.4.1 }
 		completion_reward = {
@@ -678,8 +604,6 @@ focus_tree = {
 		x = 19
 		y = 8
 		cost = 15
-		title = ROY_the_ormond_landing
-		desc = ROY_the_ormond_landing_desc
 		prerequisite = { focus = ROY_the_catholic_army }
 		prerequisite = { focus = ROY_the_second_civil_war }
 		available = { date > 1649.1.1 }
@@ -696,8 +620,6 @@ focus_tree = {
 		x = 22
 		y = 8
 		cost = 15
-		title = ROY_the_restoration_plot
-		desc = ROY_the_restoration_plot_desc
 		prerequisite = { focus = ROY_the_queens_regiments }
 		available = { date > 1650.1.1 }
 		completion_reward = {
@@ -716,8 +638,6 @@ focus_tree = {
 		x = 8
 		y = 10
 		cost = 20
-		title = ROY_the_martyrdom
-		desc = ROY_the_martyrdom_desc
 		prerequisite = { focus = ROY_fight_to_the_end }
 		available = { date > 1649.1.1 }
 		completion_reward = {
@@ -733,8 +653,6 @@ focus_tree = {
 		x = 6
 		y = 10
 		cost = 20
-		title = ROY_absolute_rule
-		desc = ROY_absolute_rule_desc
 		prerequisite = { focus = ROY_the_oxford_spring }
 		mutually_exclusive = { focus = ROY_balanced_settlement }
 		completion_reward = {
@@ -751,8 +669,6 @@ focus_tree = {
 		x = 10
 		y = 10
 		cost = 20
-		title = ROY_balanced_settlement
-		desc = ROY_balanced_settlement_desc
 		prerequisite = { focus = ROY_uxbridge }
 		mutually_exclusive = { focus = ROY_absolute_rule }
 		completion_reward = {
@@ -768,8 +684,6 @@ focus_tree = {
 		x = 12
 		y = 10
 		cost = 20
-		title = ROY_the_crown_restored
-		desc = ROY_the_crown_restored_desc
 		prerequisite = { focus = ROY_the_second_civil_war }
 		prerequisite = { focus = ROY_uxbridge }
 		available = { date > 1650.1.1 }
@@ -787,8 +701,6 @@ focus_tree = {
 		x = 15
 		y = 10
 		cost = 20
-		title = ROY_the_new_model_broken
-		desc = ROY_the_new_model_broken_desc
 		prerequisite = { focus = ROY_fight_to_the_end }
 		prerequisite = { focus = ROY_the_engagement }
 		completion_reward = {
@@ -804,8 +716,6 @@ focus_tree = {
 		x = 19
 		y = 10
 		cost = 20
-		title = ROY_ireland_lost
-		desc = ROY_ireland_lost_desc
 		prerequisite = { focus = ROY_the_ormond_landing }
 		prerequisite = { focus = ROY_the_engagement }
 		completion_reward = {
@@ -825,8 +735,6 @@ focus_tree = {
 		x = 8
 		y = 12
 		cost = 25
-		title = ROY_the_crown_victorious
-		desc = ROY_the_crown_victorious_desc
 		prerequisite = { focus = ROY_absolute_rule }
 		prerequisite = { focus = ROY_the_new_model_broken }
 		completion_reward = {
@@ -842,8 +750,6 @@ focus_tree = {
 		x = 13
 		y = 12
 		cost = 25
-		title = ROY_the_throne_regained
-		desc = ROY_the_throne_regained_desc
 		prerequisite = { focus = ROY_the_crown_restored }
 		prerequisite = { focus = ROY_balanced_settlement }
 		completion_reward = {

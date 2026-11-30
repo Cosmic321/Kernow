@@ -1,4 +1,4 @@
-# Period war measures, available to the seven civil-war tags through the ordinary
+﻿# Period war measures, available to the seven civil-war tags through the ordinary
 # political-action decision category.
 generic_political_actions = {
 
@@ -17,10 +17,10 @@ generic_political_actions = {
 				tag = IRL
 				tag = ULS
 			}
-			is_at_war = yes
+			has_war = yes
 		}
 		visible = {
-			is_at_war = yes
+			has_war = yes
 		}
 		complete_effect = {
 			add_manpower = 3000
@@ -37,7 +37,7 @@ generic_political_actions = {
 		days_re_enable = 240
 		fire_only_once = no
 		available = {
-			is_at_war = yes
+			has_war = yes
 			OR = {
 				tag = ENG
 				tag = ROY
@@ -64,7 +64,7 @@ generic_political_actions = {
 		days_re_enable = 120
 		fire_only_once = no
 		available = {
-			is_at_war = yes
+			has_war = yes
 		}
 		complete_effect = {
 			add_political_power = 40
@@ -81,7 +81,7 @@ generic_political_actions = {
 		days_re_enable = 150
 		fire_only_once = no
 		available = {
-			is_at_war = yes
+			has_war = yes
 		}
 		complete_effect = {
 			army_experience = 15

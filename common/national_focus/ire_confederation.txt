@@ -17,8 +17,6 @@ focus_tree = {
 		x = 12
 		y = 0
 		cost = 5
-		title = IRE_the_confederation_of_kilkenny
-		desc = IRE_the_confederation_of_kilkenny_desc
 		completion_reward = {
 			set_cosmetic_tag = IRE_confederation
 			add_ideas = kernow_confederation
@@ -35,8 +33,6 @@ focus_tree = {
 		x = 2
 		y = 2
 		cost = 8
-		title = IRE_the_general_assembly
-		desc = IRE_the_general_assembly_desc
 		prerequisite = { focus = IRE_the_confederation_of_kilkenny }
 		completion_reward = {
 			add_political_power = 60
@@ -49,8 +45,6 @@ focus_tree = {
 		x = 0
 		y = 4
 		cost = 10
-		title = IRE_the_catholic_church
-		desc = IRE_the_catholic_church_desc
 		prerequisite = { focus = IRE_the_general_assembly }
 		mutually_exclusive = { focus = IRE_toleration }
 		completion_reward = {
@@ -65,8 +59,6 @@ focus_tree = {
 		x = 4
 		y = 4
 		cost = 10
-		title = IRE_toleration
-		desc = IRE_toleration_desc
 		prerequisite = { focus = IRE_the_general_assembly }
 		mutually_exclusive = { focus = IRE_the_catholic_church }
 		completion_reward = {
@@ -81,8 +73,6 @@ focus_tree = {
 		x = 2
 		y = 6
 		cost = 12
-		title = IRE_the_supreme_council
-		desc = IRE_the_supreme_council_desc
 		prerequisite = { focus = IRE_the_catholic_church }
 		prerequisite = { focus = IRE_the_general_assembly }
 		completion_reward = {
@@ -97,8 +87,6 @@ focus_tree = {
 		x = 4
 		y = 6
 		cost = 12
-		title = IRE_the_old_english
-		desc = IRE_the_old_english_desc
 		prerequisite = { focus = IRE_toleration }
 		prerequisite = { focus = IRE_the_general_assembly }
 		completion_reward = {
@@ -113,8 +101,6 @@ focus_tree = {
 		x = 0
 		y = 8
 		cost = 15
-		title = IRE_the_bishops
-		desc = IRE_the_bishops_desc
 		prerequisite = { focus = IRE_the_catholic_church }
 		completion_reward = {
 			add_stability = 0.05
@@ -128,8 +114,6 @@ focus_tree = {
 		x = 2
 		y = 10
 		cost = 20
-		title = IRE_the_confederate_constitution
-		desc = IRE_the_confederate_constitution_desc
 		prerequisite = { focus = IRE_the_supreme_council }
 		prerequisite = { focus = IRE_the_bishops }
 		completion_reward = {
@@ -144,8 +128,6 @@ focus_tree = {
 		x = 4
 		y = 10
 		cost = 20
-		title = IRE_the_lands_restored
-		desc = IRE_the_lands_restored_desc
 		prerequisite = { focus = IRE_the_old_english }
 		completion_reward = {
 			add_state_core = 102
@@ -160,8 +142,6 @@ focus_tree = {
 		x = 2
 		y = 12
 		cost = 25
-		title = IRE_a_catholic_ireland
-		desc = IRE_a_catholic_ireland_desc
 		prerequisite = { focus = IRE_the_confederate_constitution }
 		prerequisite = { focus = IRE_the_lands_restored }
 		completion_reward = {
@@ -179,8 +159,6 @@ focus_tree = {
 		x = 9
 		y = 2
 		cost = 8
-		title = IRE_the_ulster_army
-		desc = IRE_the_ulster_army_desc
 		prerequisite = { focus = IRE_the_confederation_of_kilkenny }
 		completion_reward = {
 			add_manpower = 8000
@@ -194,8 +172,6 @@ focus_tree = {
 		x = 7
 		y = 4
 		cost = 10
-		title = IRE_owen_roe
-		desc = IRE_owen_roe_desc
 		prerequisite = { focus = IRE_the_ulster_army }
 		completion_reward = {
 			army_experience = 30
@@ -209,8 +185,6 @@ focus_tree = {
 		x = 11
 		y = 4
 		cost = 10
-		title = IRE_the_leinster_army
-		desc = IRE_the_leinster_army_desc
 		prerequisite = { focus = IRE_the_ulster_army }
 		completion_reward = {
 			add_manpower = 7000
@@ -223,8 +197,6 @@ focus_tree = {
 		x = 8
 		y = 6
 		cost = 12
-		title = IRE_the_ulster_regiments
-		desc = IRE_the_ulster_regiments_desc
 		prerequisite = { focus = IRE_owen_roe }
 		completion_reward = {
 			add_manpower = 7000
@@ -237,8 +209,6 @@ focus_tree = {
 		x = 10
 		y = 6
 		cost = 12
-		title = IRE_the_connacht_levies
-		desc = IRE_the_connacht_levies_desc
 		prerequisite = { focus = IRE_the_leinster_army }
 		completion_reward = {
 			add_manpower = 6000
@@ -251,8 +221,6 @@ focus_tree = {
 		x = 8
 		y = 8
 		cost = 15
-		title = IRE_benburb
-		desc = IRE_benburb_desc
 		prerequisite = { focus = IRE_the_ulster_regiments }
 		prerequisite = { focus = IRE_the_scots_in_ulster }
 		available = { date > 1646.6.1 }
@@ -268,8 +236,6 @@ focus_tree = {
 		x = 11
 		y = 8
 		cost = 15
-		title = IRE_the_scots_in_ulster
-		desc = IRE_the_scots_in_ulster_desc
 		prerequisite = { focus = IRE_the_connacht_levies }
 		completion_reward = {
 			ULS = { add_opinion_modifier = { target = IRE modifier = kernow_betrayal } }
@@ -283,8 +249,6 @@ focus_tree = {
 		x = 6
 		y = 8
 		cost = 15
-		title = IRE_the_artillery
-		desc = IRE_the_artillery_desc
 		prerequisite = { focus = IRE_owen_roe }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = artillery_equipment amount = 80 }
@@ -297,8 +261,6 @@ focus_tree = {
 		x = 9
 		y = 10
 		cost = 20
-		title = IRE_the_confederate_wars
-		desc = IRE_the_confederate_wars_desc
 		prerequisite = { focus = IRE_benburb }
 		prerequisite = { focus = IRE_dublin }
 		completion_reward = {
@@ -315,8 +277,6 @@ focus_tree = {
 		x = 16
 		y = 2
 		cost = 8
-		title = IRE_the_pale
-		desc = IRE_the_pale_desc
 		prerequisite = { focus = IRE_the_confederation_of_kilkenny }
 		completion_reward = {
 			add_state_core = 109
@@ -330,8 +290,6 @@ focus_tree = {
 		x = 14
 		y = 4
 		cost = 10
-		title = IRE_ormond_talks
-		desc = IRE_ormond_talks_desc
 		prerequisite = { focus = IRE_the_pale }
 		mutually_exclusive = { focus = IRE_no_treaty_with_ormond }
 		completion_reward = {
@@ -346,8 +304,6 @@ focus_tree = {
 		x = 18
 		y = 4
 		cost = 10
-		title = IRE_no_treaty_with_ormond
-		desc = IRE_no_treaty_with_ormond_desc
 		prerequisite = { focus = IRE_the_pale }
 		mutually_exclusive = { focus = IRE_ormond_talks }
 		completion_reward = {
@@ -363,8 +319,6 @@ focus_tree = {
 		x = 15
 		y = 6
 		cost = 12
-		title = IRE_the_cessation
-		desc = IRE_the_cessation_desc
 		prerequisite = { focus = IRE_ormond_talks }
 		available = { date > 1643.9.1 }
 		completion_reward = {
@@ -380,8 +334,6 @@ focus_tree = {
 		x = 17
 		y = 6
 		cost = 12
-		title = IRE_dublin
-		desc = IRE_dublin_desc
 		prerequisite = { focus = IRE_no_treaty_with_ormond }
 		completion_reward = {
 			add_state_core = 97
@@ -395,8 +347,6 @@ focus_tree = {
 		x = 15
 		y = 8
 		cost = 15
-		title = IRE_the_second_ormond_peace
-		desc = IRE_the_second_ormond_peace_desc
 		prerequisite = { focus = IRE_the_cessation }
 		prerequisite = { focus = IRE_the_pale }
 		available = { date > 1648.9.1 }
@@ -413,8 +363,6 @@ focus_tree = {
 		x = 17
 		y = 10
 		cost = 20
-		title = IRE_the_english_alliance
-		desc = IRE_the_english_alliance_desc
 		prerequisite = { focus = IRE_the_second_ormond_peace }
 		mutually_exclusive = { focus = IRE_independence }
 		completion_reward = {
@@ -431,8 +379,6 @@ focus_tree = {
 		x = 21
 		y = 2
 		cost = 8
-		title = IRE_the_king_and_the_pope
-		desc = IRE_the_king_and_the_pope_desc
 		prerequisite = { focus = IRE_the_confederation_of_kilkenny }
 		completion_reward = {
 			add_political_power = 50
@@ -445,8 +391,6 @@ focus_tree = {
 		x = 20
 		y = 4
 		cost = 10
-		title = IRE_rinuccinis_mission
-		desc = IRE_rinuccinis_mission_desc
 		prerequisite = { focus = IRE_the_king_and_the_pope }
 		completion_reward = {
 			add_stability = 0.05
@@ -460,8 +404,6 @@ focus_tree = {
 		x = 23
 		y = 4
 		cost = 10
-		title = IRE_appeal_to_france
-		desc = IRE_appeal_to_france_desc
 		prerequisite = { focus = IRE_the_king_and_the_pope }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
@@ -475,8 +417,6 @@ focus_tree = {
 		x = 21
 		y = 6
 		cost = 12
-		title = IRE_the_nuncio
-		desc = IRE_the_nuncio_desc
 		prerequisite = { focus = IRE_rinuccinis_mission }
 		completion_reward = {
 			add_stability = 0.05
@@ -490,8 +430,6 @@ focus_tree = {
 		x = 23
 		y = 6
 		cost = 12
-		title = IRE_the_papal_brigade
-		desc = IRE_the_papal_brigade_desc
 		prerequisite = { focus = IRE_appeal_to_france }
 		completion_reward = {
 			add_manpower = 6000
@@ -505,8 +443,6 @@ focus_tree = {
 		x = 19
 		y = 8
 		cost = 15
-		title = IRE_the_king_over_the_pope
-		desc = IRE_the_king_over_the_pope_desc
 		prerequisite = { focus = IRE_the_nuncio }
 		mutually_exclusive = { focus = IRE_the_pope_over_the_king }
 		completion_reward = {
@@ -521,8 +457,6 @@ focus_tree = {
 		x = 23
 		y = 8
 		cost = 15
-		title = IRE_the_pope_over_the_king
-		desc = IRE_the_pope_over_the_king_desc
 		prerequisite = { focus = IRE_the_papal_brigade }
 		mutually_exclusive = { focus = IRE_the_king_over_the_pope }
 		completion_reward = {
@@ -537,8 +471,6 @@ focus_tree = {
 		x = 21
 		y = 10
 		cost = 20
-		title = IRE_independence
-		desc = IRE_independence_desc
 		prerequisite = { focus = IRE_the_pope_over_the_king }
 		prerequisite = { focus = IRE_the_king_over_the_pope }
 		mutually_exclusive = { focus = IRE_the_english_alliance }
@@ -554,8 +486,6 @@ focus_tree = {
 		x = 12
 		y = 12
 		cost = 25
-		title = IRE_the_irish_nation
-		desc = IRE_the_irish_nation_desc
 		prerequisite = { focus = IRE_independence }
 		prerequisite = { focus = IRE_the_confederate_wars }
 		completion_reward = {
@@ -570,8 +500,6 @@ focus_tree = {
 		x = 18
 		y = 6
 		cost = 12
-		title = IRE_the_pale_regiments
-		desc = IRE_the_pale_regiments_desc
 		prerequisite = { focus = IRE_the_pale }
 		completion_reward = {
 			add_manpower = 5000

@@ -1,56 +1,54 @@
-IRE = {
-	set_politics = {
-		ruling_party = catholic_confederate
-		elections_allowed = no
-	}
-	set_popularities = {
-		catholic_confederate = 75
-		absolutist_royalist = 20
-		moderate_parliamentarian = 5
-		radical_parliamentarian = 0
-		covenanter = 0
-	}
-	capital = 308
-	set_stability = 0.5
-	set_war_support = 0.6
-	research_slots = 3
-	set_technology = {
-		infantry_weapons = 1
-		support_weapons = 1
-		tech_support = 1
-		motorised_infantry = 1
-		basic_train = 1
-		gw_artillery = 1
-		gwtank = 1
-		radio = 1
-		electronic_mechanical_engineering = 1
-		construction1 = 1
-		basic_machine_tools = 1
-		fuel_silos = 1
-		early_ship_hull_light = 1
-		early_ship_hull_cruiser = 1
-		basic_battery = 1
-		mtg_transport = 1
-		tech_mountaineers = 1
-	}
-	create_equipment_variant = {
-		name = "Frigate"
-		type = ship_hull_light_1
-		modules = {
-			fixed_ship_battery_slot = ship_light_battery_1
-			fixed_ship_engine_slot = light_ship_engine_1
-		}
-	}
-	add_ideas = {
-		extensive_conscription
-		partial_economic_mobilisation
-		closed_economy
-	}
-	# characters
-	recruit_character = IRE_bellings
-	recruit_character = IRE_oneill
-	recruit_character = IRE_preston
-	recruit_character = IRE_barry
-	recruit_character = IRE_rinuccini
-	oob = "IRE_1642"
+set_politics = {
+	ruling_party = catholic_confederate
+	elections_allowed = no
 }
+set_popularities = {
+	catholic_confederate = 75
+	absolutist_royalist = 20
+	moderate_parliamentarian = 5
+	radical_parliamentarian = 0
+	covenanter = 0
+}
+capital = 308
+set_stability = 0.5
+set_war_support = 0.6
+set_research_slots = 3
+set_technology = {
+	infantry_weapons = 1
+	support_weapons = 1
+	tech_support = 1
+	motorised_infantry = 1
+	basic_train = 1
+	gw_artillery = 1
+	gwtank = 1
+	radio = 1
+	electronic_mechanical_engineering = 1
+	construction1 = 1
+	basic_machine_tools = 1
+	fuel_silos = 1
+	early_ship_hull_light = 1
+	early_ship_hull_cruiser = 1
+	basic_battery = 1
+	mtg_transport = 1
+	tech_mountaineers = 1
+}
+create_equipment_variant = {
+	name = "Frigate"
+	type = ship_hull_light_1
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_1
+		fixed_ship_engine_slot = light_ship_engine_1
+	}
+}
+add_ideas = {
+	extensive_conscription
+	partial_economic_mobilisation
+	closed_economy
+}
+# characters
+recruit_character = IRE_bellings
+recruit_character = IRE_oneill
+recruit_character = IRE_preston
+recruit_character = IRE_barry
+recruit_character = IRE_rinuccini
+oob = "IRE_1642"

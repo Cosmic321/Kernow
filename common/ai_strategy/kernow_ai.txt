@@ -1,4 +1,4 @@
-# Period AI weighting: the seven civil-war tags build arms works and keep a
+﻿# Period AI weighting: the seven civil-war tags build arms works and keep a
 # minimum of infantry-equipment production; the maritime powers keep dockyards.
 kernow_ai_arms_works = {
 	enable = {
@@ -65,7 +65,7 @@ kernow_ai_dockyards = {
 
 kernow_ai_land_defence = {
 	enable = {
-		is_at_war = yes
+		has_war = yes
 		OR = {
 			tag = ENG
 			tag = ROY

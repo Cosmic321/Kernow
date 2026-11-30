@@ -583,3 +583,70 @@ bisect ladder in `docs/INSTALL.md` ("Bisecting a load crash"), starting with
 `map` → `map_off`. That single launch answers the only question that matters: map or
 content.
 
+## Cycle 17 — fourth log, `map` off: the map is cleared, the content is not  ✔
+
+The fourth run renames `map` away, which is the only launch that can answer "map or
+content": every folder is in `replace_path`, so an absent folder means the engine
+loads nothing of that kind at all. The game still crashed — 04:10:45, `C0000005` in
+the loader thread, a different code address than the earlier rounds
+(`0x…BECD03BD` now, `0x…BF48FA20` before) but the same `PHYSFS_swapULE64` stack, the
+same 25 seconds after `Done creating device`. The log closes on vanilla's map
+complaining that our 121 states claim provinces 1–403, which is exactly the signature
+`docs/INSTALL.md` predicts for a run with the map folder removed, so the folder
+really was off, and the crash is not the map.
+
+**Stop looking at the map.** `Province N has TOO LARGE BOX`, the `rivers.bmp`
+palette message, the 9,819 `land province N has no state` lines in this log — all of
+them are consequences of the map being absent or imperfect, not causes. The 0.5.7
+palette work was still worth doing (a palette-less BMP is fatal on its own), but it
+is not where the crash lives.
+
+What the run did give us is the clearest picture yet of our own error mass, because
+with no map the world built far enough to reach files the parsers had never opened:
+
+| File | Errors | Cause | Fix |
+|---|---|---|---|
+| 7 × `common/national_focus/*.txt` | 584 | `title =` / `desc =` on every focus; localisation reads `<id>` and `<id>_desc` | lines removed |
+| `common/on_actions/00_kernow_on_actions.txt` | 30 blocks | `has_global_flag = kw_x = no` — two `=` in one trigger | `NOT = { has_global_flag = kw_x }` |
+| same file | 14 | `declare_war_on = { type = annex }` | `annex_everything` (Millennium Dawn's 19 uses, zero plain `annex`) |
+| `common/decisions/*.txt`, `common/ai_strategy`, `on_actions` | 19 | `is_at_war` is not a 1.20 trigger | `has_war` |
+| `common/ideas/00_kernow_spirits.txt` | 2 | `planning_effect` | `max_planning` |
+| 7 × `history/countries/*.txt` | 5 each | files wrapped in `TAG = { … }`; the tag comes from the file name, so `capital`, `oob` and `research_slots` all parsed as invalid effects | wrapper removed, `set_research_slots` |
+| `common/unit_leader/kernow_traits.txt` | 2 | `movement` / `attack` are not modifiers | `army_speed_factor` / `army_attack_factor` |
+
+The `history/countries` rewrite then broke `validate.py` in a way worth recording: it
+read the country tag by splitting the file text on `=`, which only ever worked
+because of the invalid wrapper, and went on to report forty errors against a country
+called `set_politics` (the first effect block in the file). It takes the tag from the
+file name now, like the focus, state and unit checks always have. A checker that
+depends on a bug in the thing it checks is worse than no checker. All seven classes
+are build errors now — `check_retired_names()` in `tools/validate.py` prints the file,
+the line and the replacement — so a later edit cannot reintroduce one.
+
+Two other classes in this log are **not** ours and can be ignored: the
+`has_completed_focus` trigger-validation spam from vanilla's `common/decisions`
+(`SPR.txt`, `GER.txt`, `SOV.txt` …, 747/297/225/211/205/186 lines — vanilla files,
+keyed to vanilla focuses this total conversion does not have) and the 7,022 parse
+errors in `common/raids/*`, `common/ai_navy/goals/*` and `technology_sharing/*`, the
+same folders the earlier cycles already listed.
+
+### The frontend art
+
+Separately from the crash: the player still saw 1936 loading screens. Nothing
+replaces them, because the frontend rotates every `.dds` found in
+`gfx/loadingscreens` and our `loadingscreen_settings.txt` was a file the engine never
+read — a plausible-looking invention from an earlier stage, now deleted. The folder
+is in `replace_path`, all five screens are rebuilt from their paintings at vanilla's
+1920 × 1440 (the old 1280 × 720 art was being stretched), and the main menu and the
+background picker are declared through generated files. `tools/make_backgrounds.py
+--check` and `tools/validate.py` now fail the build if a DDS, its 192 × 144 tile, its
+picker entry or its `GFX_<name>_small` sprite is missing — verified by deleting a
+thumbnail and the `replace_path` line in a scratch copy.
+
+### Next
+
+`map` is off the list. Take `gfx` → `gfx_off` next (it carries the loading screens,
+the portraits and the flags — if the game loads cleanly there, the fault is a
+texture, and the DDS headers are then the place to look), then `interface` →
+`interface_off` for the sprite definitions. Both are single-folder renames per
+`docs/INSTALL.md`.

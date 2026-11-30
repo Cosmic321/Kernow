@@ -1,4 +1,4 @@
-# Period decisions, one set per tag.
+﻿# Period decisions, one set per tag.
 #
 # Everything here uses the ordinary political-action category, costs political
 # power, has a cooldown and is weighted for the AI.  The generic war measures
@@ -13,7 +13,7 @@ generic_political_actions = {
 		cost = 20
 		days_re_enable = 150
 		available = {
-			is_at_war = yes
+			has_war = yes
 			OR = {
 				tag = ENG
 				tag = ROY
@@ -24,7 +24,7 @@ generic_political_actions = {
 				tag = ULS
 			}
 		}
-		visible = { is_at_war = yes }
+		visible = { has_war = yes }
 		complete_effect = {
 			add_stability = 0.03
 			add_war_support = 0.02
@@ -37,7 +37,7 @@ generic_political_actions = {
 		cost = 30
 		days_re_enable = 120
 		available = {
-			is_at_war = yes
+			has_war = yes
 			OR = {
 				tag = ENG
 				tag = ROY
@@ -48,7 +48,7 @@ generic_political_actions = {
 				tag = ULS
 			}
 		}
-		visible = { is_at_war = yes }
+		visible = { has_war = yes }
 		complete_effect = {
 			army_experience = 25
 		}
@@ -60,7 +60,7 @@ generic_political_actions = {
 		cost = 40
 		days_re_enable = 180
 		available = {
-			is_at_war = yes
+			has_war = yes
 			OR = {
 				tag = ENG
 				tag = ROY
@@ -71,7 +71,7 @@ generic_political_actions = {
 				tag = ULS
 			}
 		}
-		visible = { is_at_war = yes }
+		visible = { has_war = yes }
 		complete_effect = {
 			add_manpower = 5000
 			add_stability = -0.01
@@ -84,7 +84,7 @@ generic_political_actions = {
 		cost = 30
 		days_re_enable = 180
 		available = {
-			is_at_war = yes
+			has_war = yes
 			OR = {
 				tag = ENG
 				tag = ROY
@@ -95,7 +95,7 @@ generic_political_actions = {
 				tag = ULS
 			}
 		}
-		visible = { is_at_war = yes }
+		visible = { has_war = yes }
 		complete_effect = {
 			navy_experience = 15
 			add_stability = -0.02
@@ -108,7 +108,7 @@ generic_political_actions = {
 		cost = 25
 		days_re_enable = 120
 		available = {
-			is_at_war = yes
+			has_war = yes
 			OR = {
 				tag = ENG
 				tag = ROY
@@ -119,7 +119,7 @@ generic_political_actions = {
 				tag = ULS
 			}
 		}
-		visible = { is_at_war = yes }
+		visible = { has_war = yes }
 		complete_effect = {
 			army_experience = 15
 			add_war_support = 0.01
@@ -308,7 +308,7 @@ generic_political_actions = {
 		days_re_enable = 180
 		available = {
 			tag = ROY
-			is_at_war = yes
+			has_war = yes
 		}
 		visible = {
 			tag = ROY
@@ -328,7 +328,7 @@ generic_political_actions = {
 		days_re_enable = 200
 		available = {
 			tag = ROY
-			is_at_war = yes
+			has_war = yes
 		}
 		visible = {
 			tag = ROY

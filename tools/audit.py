@@ -160,7 +160,8 @@ def audit_descriptor():
     needed = ["history/states", "history/countries", "history/units",
               "history/provinces", "common/technologies", "common/doctrines",
               "common/national_focus", "common/characters", "common/countries",
-              "common/country_tags", "common/units/names_ships", "events"]
+              "common/country_tags", "common/units/names_ships", "events",
+              "gfx/loadingscreens"]
     missing = [n for n in needed if f'replace_path="{n}"' not in text]
     if missing:
         err("descriptor.mod does not replace: " + ", ".join(missing))

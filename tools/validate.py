@@ -1077,6 +1077,117 @@ def check_engine_format():
 
 
 
+def read_dds_header(path):
+    """(width, height, fourcc) from a DDS file; DXT1 only."""
+    with open(path, "rb") as fh:
+        head = fh.read(128)
+    if len(head) < 128 or head[:4] != b"DDS ":
+        raise ValueError("not a DDS file")
+    height, width = struct.unpack("<II", head[12:20])
+    return width, height, head[84:88].decode("ascii", "replace")
+
+
+def check_retired_names():
+    """Names the 0.5.9 log showed the 1.20 engine rejects, so they cannot return.
+
+    Each of these was a genuine parse error in a playtest log, not a style
+    preference: the engine drops the whole trigger block or effect.
+    """
+    bad = [
+        (r"\bis_at_war\b", "is_at_war is not a trigger; use has_war"),
+        (r"\bplanning_effect\b", "planning_effect is not a modifier; use max_planning"),
+        (r"\btype\s*=\s*annex\b", "the wargoal type is annex_everything, not annex"),
+        (r"\bhas_global_flag\s*=\s*[A-Za-z0-9_]+\s*=\s*(?:yes|no)\b",
+         "two '=' in one trigger; use NOT = { has_global_flag = x }"),
+        (r"^\s*research_slots\s*=",
+         "research_slots is not an effect; use set_research_slots"),
+    ]
+    hits = 0
+    for pat in ("common/**/*.txt", "events/*.txt", "history/**/*.txt"):
+        for p in glob.glob(path(*pat.split("/")), recursive=True):
+            text = strip_comments(open(p, encoding="utf-8", errors="replace").read())
+            for rx, why in bad:
+                for m in re.finditer(rx, text, re.M):
+                    err(f"{os.path.relpath(p, ROOT)}:{text[:m.start()].count(chr(10)) + 1}: {why}")
+                    hits += 1
+    for p in glob.glob(path("common", "national_focus", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8", errors="replace").read())
+        for m in re.finditer(r"^\s*(title|desc)\s*=", text, re.M):
+            err(f"{os.path.relpath(p, ROOT)}:{text[:m.start()].count(chr(10)) + 1}: "
+                f"focuses have no '{m.group(1)}' key; localisation is <id> and <id>_desc")
+            hits += 1
+    for p in glob.glob(path("history", "countries", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8", errors="replace").read())
+        m = re.match(r"\s*([A-Z]{3})\s*=\s*\{", text)
+        if m:
+            err(f"{os.path.relpath(p, ROOT)}: country history is a bare body "
+                f"- remove the '{m.group(1)} = {{ }}' wrapper")
+            hits += 1
+    return hits
+
+
+def check_backgrounds():
+    """Loading screens, main-menu art and the picker database must agree.
+
+    The frontend rotates every .dds in gfx/loadingscreens, so the folder is in
+    replace_path and holds only Kernow art; the picker lists a background per
+    file and reads its tile from GFX_<name>_small.  Missing any of the three
+    (art, entry, sprite) makes the game fall back to vanilla art.
+    """
+    screen_dir = path("gfx", "loadingscreens")
+    if not os.path.isdir(screen_dir):
+        err("gfx/loadingscreens is missing")
+        return 0
+    db = path("common", "frontend", "backgrounds", "base_backgrounds.txt")
+    gfx = path("interface", "small_background.gfx")
+    db_text = open(db, encoding="utf-8").read() if os.path.exists(db) else ""
+    gfx_text = open(gfx, encoding="utf-8").read() if os.path.exists(gfx) else ""
+    if not db_text:
+        err("common/frontend/backgrounds/base_backgrounds.txt missing")
+    if not gfx_text:
+        err("interface/small_background.gfx missing")
+
+    names = sorted(n[:-4] for n in os.listdir(screen_dir) if n.endswith(".dds")
+                   and not n.endswith("_small.dds"))
+    for f in os.listdir(screen_dir):
+        if not f.endswith(".dds"):
+            err(f"gfx/loadingscreens/{f} is not a DDS (only images belong here)")
+
+    for name in names:
+        for suffix, size in (("", (1920, 1440)), ("_small", (192, 144))):
+            fp = os.path.join(screen_dir, name + suffix + ".dds")
+            if not os.path.exists(fp):
+                err(f"gfx/loadingscreens/{name}{suffix}.dds missing")
+                continue
+            w, h, fourcc = read_dds_header(fp)
+            if (w, h) != size:
+                err(f"{name}{suffix}.dds is {w}x{h}, expected {size[0]}x{size[1]}")
+            if fourcc != "DXT1":
+                err(f"{name}{suffix}.dds is {fourcc}, expected DXT1")
+        if f"{name} = " not in db_text:
+            err(f"{name} is not declared in base_backgrounds.txt")
+        if f"GFX_{name}_small" not in gfx_text:
+            err(f"{name} has no GFX_{name}_small picker tile")
+
+    for f in ("main_menu.dds", "main_menu_small.dds"):
+        fp = path("gfx", "main_menu", f)
+        if not os.path.exists(fp):
+            err(f"gfx/main_menu/{f} missing")
+            continue
+        w, h, fourcc = read_dds_header(fp)
+        want = (1920, 1440) if "_small" not in f else (192, 144)
+        if (w, h) != want or fourcc != "DXT1":
+            err(f"gfx/main_menu/{f} is {w}x{h} {fourcc}, "
+                f"expected {want[0]}x{want[1]} DXT1")
+
+    mod = open(path("descriptor.mod"), encoding="utf-8-sig",
+               errors="replace").read()
+    if 'replace_path="gfx/loadingscreens"' not in mod:
+        err('descriptor.mod does not replace gfx/loadingscreens - the vanilla '
+            'screens would keep rotating')
+    return len(names)
+
+
 def main():
     verbose = "--verbose" in sys.argv
 
@@ -1087,6 +1198,12 @@ def main():
 
     # 1b. formats the engine rejects rather than skips
     check_engine_format()
+
+    # 1c. frontend art: loading screens, main menu, picker database
+    screens = check_backgrounds()
+
+    # 1d. names the engine rejects (regressions of the 0.5.9 fixes)
+    check_retired_names()
 
     definition = load_definition()
     land = {pid for pid, v in definition.items() if v["type"] == "land"}
@@ -1277,7 +1394,10 @@ def main():
 
     for p in glob.glob(path("history", "countries", "*.txt")):
         text = strip_comments(open(p).read())
-        tag = text.split("=")[0].strip()
+        # Country history files are a bare body; the tag is the file name,
+        # not a TAG = { } wrapper (that wrapper makes every top-level effect
+        # parse as invalid in game).
+        tag = os.path.basename(p)[:3]
         for m in re.finditer(r"recruit_character = ([A-Za-z0-9_]+)", text):
             cid = m.group(1)
             if cid not in chars:
@@ -1424,6 +1544,7 @@ def main():
     print(f"commander traits: {ltraits} defined, {lused} in use")
     print(f"cosmetic tags: {cosmetics} defined, {cos_used} set by focus")
     print(f"ai templates: {ai_groups} groups, {ai_templates} division templates")
+    print(f"loading screens: {screens} at 1920x1440 + main menu + picker tiles")
     print(f"doctrines: {doctrines['grand']} grand, {doctrines['tracks']} tracks, "
           f"{doctrines['subdoctrines']} subdoctrines, {doctrines['rewards']} rewards")
     return report(verbose)

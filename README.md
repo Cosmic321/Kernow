@@ -20,6 +20,7 @@ common/doctrines/         five period grand doctrines, 26 subdoctrines
 common/national_focus/    292 focuses across seven trees
 common/decisions/         24 political actions
 gfx/loadingscreens/       five real period paintings as loading screens
+gfx/main_menu/            the frontend background (a sixth painting)
 events/                   the war, the rebellion, the Covenant
 tools/                    generators + three checkers
 docs/                     player guide, design notes, stage tracker
@@ -115,6 +116,6 @@ Edit the data files, never the generated output — the next build overwrites it
 
 ## Roadmap
 
-Stages 3, 4 and 5 are complete and Stage 6 is nearly done: seven focus trees (292 focuses), 81 period technologies, nine period sub-units and eight equipment types, 125 events and 24 decisions, five real period paintings for the loading screens, 21 real portraits, and the AI's own division templates. What is left is music — which needs `.ogg` tracks that cannot be generated here — and a per-county second pass on the orders of battle. The whole list is in docs/STAGES.md.
+Stages 3, 4 and 5 are complete and Stage 6 is nearly done: seven focus trees (292 focuses), 81 period technologies, nine period sub-units and eight equipment types, 125 events and 24 decisions, five real period paintings for the loading screens plus a main-menu background, 21 real portraits, and the AI's own division templates. What is left is music — which needs `.ogg` tracks that cannot be generated here — and a per-county second pass on the orders of battle. The whole list is in docs/STAGES.md.
 focuses per branch, four mutually exclusive decision points per tree, merge and
 cross-branch links, and a self-check table for every tree. See `docs/STAGES.md`.

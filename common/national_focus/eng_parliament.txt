@@ -20,8 +20,6 @@ focus_tree = {
 		x = 10
 		y = 0
 		cost = 5
-		title = ENG_the_militia_ordinance
-		desc = ENG_the_militia_ordinance_desc
 		completion_reward = {
 			add_war_support = 0.10
 			add_political_power = 25
@@ -39,8 +37,6 @@ focus_tree = {
 		x = 2
 		y = 2
 		cost = 8
-		title = ENG_the_city_and_the_purse
-		desc = ENG_the_city_and_the_purse_desc
 		prerequisite = { focus = ENG_the_militia_ordinance }
 		completion_reward = {
 			add_political_power = 60
@@ -54,8 +50,6 @@ focus_tree = {
 		x = 8
 		y = 2
 		cost = 8
-		title = ENG_raise_the_army
-		desc = ENG_raise_the_army_desc
 		prerequisite = { focus = ENG_the_militia_ordinance }
 		completion_reward = {
 			add_manpower = 8000
@@ -70,8 +64,6 @@ focus_tree = {
 		x = 15
 		y = 2
 		cost = 8
-		title = ENG_the_fleet
-		desc = ENG_the_fleet_desc
 		prerequisite = { focus = ENG_the_militia_ordinance }
 		completion_reward = {
 			add_ideas = kernow_navy_for_parliament
@@ -86,8 +78,6 @@ focus_tree = {
 		x = 20
 		y = 2
 		cost = 8
-		title = ENG_the_scottish_embassy
-		desc = ENG_the_scottish_embassy_desc
 		prerequisite = { focus = ENG_the_militia_ordinance }
 		completion_reward = {
 			SCO = { add_opinion_modifier = { target = ENG modifier = kernow_covenant_bond } }
@@ -105,8 +95,6 @@ focus_tree = {
 		x = 0
 		y = 4
 		cost = 10
-		title = ENG_the_excise
-		desc = ENG_the_excise_desc
 		prerequisite = { focus = ENG_the_city_and_the_purse }
 		completion_reward = {
 			add_political_power = 40
@@ -122,8 +110,6 @@ focus_tree = {
 		x = 2
 		y = 4
 		cost = 10
-		title = ENG_the_assessment
-		desc = ENG_the_assessment_desc
 		prerequisite = { focus = ENG_the_city_and_the_purse }
 		completion_reward = {
 			add_political_power = 30
@@ -138,8 +124,6 @@ focus_tree = {
 		x = 4
 		y = 4
 		cost = 10
-		title = ENG_the_golden_cross
-		desc = ENG_the_golden_cross_desc
 		prerequisite = { focus = ENG_the_city_and_the_purse }
 		completion_reward = {
 			add_political_power = 50
@@ -154,8 +138,6 @@ focus_tree = {
 		x = 7
 		y = 4
 		cost = 10
-		title = ENG_essex_army
-		desc = ENG_essex_army_desc
 		prerequisite = { focus = ENG_raise_the_army }
 		completion_reward = {
 			army_experience = 25
@@ -170,8 +152,6 @@ focus_tree = {
 		x = 9
 		y = 4
 		cost = 10
-		title = ENG_eastern_association
-		desc = ENG_eastern_association_desc
 		prerequisite = { focus = ENG_raise_the_army }
 		completion_reward = {
 			add_ideas = kernow_eastern_association
@@ -186,8 +166,6 @@ focus_tree = {
 		x = 11
 		y = 4
 		cost = 10
-		title = ENG_the_trained_bands
-		desc = ENG_the_trained_bands_desc
 		prerequisite = { focus = ENG_raise_the_army }
 		completion_reward = {
 			add_manpower = 9000
@@ -202,8 +180,6 @@ focus_tree = {
 		x = 14
 		y = 4
 		cost = 10
-		title = ENG_warwick_fleet
-		desc = ENG_warwick_fleet_desc
 		prerequisite = { focus = ENG_the_fleet }
 		completion_reward = {
 			navy_experience = 30
@@ -218,8 +194,6 @@ focus_tree = {
 		x = 17
 		y = 4
 		cost = 10
-		title = ENG_blockade_the_king
-		desc = ENG_blockade_the_king_desc
 		prerequisite = { focus = ENG_the_fleet }
 		completion_reward = {
 			ROY = { add_opinion_modifier = { target = ENG modifier = kernow_betrayal } }
@@ -235,8 +209,6 @@ focus_tree = {
 		x = 19
 		y = 4
 		cost = 12
-		title = ENG_the_solemn_league
-		desc = ENG_the_solemn_league_desc
 		prerequisite = { focus = ENG_the_scottish_embassy }
 		mutually_exclusive = { focus = ENG_no_scots }
 		completion_reward = {
@@ -254,8 +226,6 @@ focus_tree = {
 		x = 21
 		y = 4
 		cost = 12
-		title = ENG_no_scots
-		desc = ENG_no_scots_desc
 		prerequisite = { focus = ENG_the_scottish_embassy }
 		mutually_exclusive = { focus = ENG_the_solemn_league }
 		completion_reward = {
@@ -272,8 +242,6 @@ focus_tree = {
 		x = 22
 		y = 4
 		cost = 12
-		title = ENG_ulster_supply
-		desc = ENG_ulster_supply_desc
 		prerequisite = { focus = ENG_the_scottish_embassy }
 		completion_reward = {
 			ULS = { add_opinion_modifier = { target = ENG modifier = kernow_royalist_trust } }
@@ -291,8 +259,6 @@ focus_tree = {
 		x = 3
 		y = 6
 		cost = 12
-		title = ENG_the_self_denying_ordinance
-		desc = ENG_the_self_denying_ordinance_desc
 		prerequisite = { focus = ENG_the_assessment }
 		prerequisite = { focus = ENG_essex_army }
 		completion_reward = {
@@ -310,8 +276,6 @@ focus_tree = {
 		x = 7
 		y = 6
 		cost = 15
-		title = ENG_the_new_model
-		desc = ENG_the_new_model_desc
 		prerequisite = { focus = ENG_essex_army }
 		prerequisite = { focus = ENG_eastern_association }
 		available = { date > 1644.12.1 }
@@ -330,8 +294,6 @@ focus_tree = {
 		x = 10
 		y = 6
 		cost = 12
-		title = ENG_cromwells_ironsides
-		desc = ENG_cromwells_ironsides_desc
 		prerequisite = { focus = ENG_the_trained_bands }
 		available = { date > 1643.6.1 }
 		completion_reward = {
@@ -348,8 +310,6 @@ focus_tree = {
 		x = 14
 		y = 6
 		cost = 12
-		title = ENG_the_navy_treasury
-		desc = ENG_the_navy_treasury_desc
 		prerequisite = { focus = ENG_warwick_fleet }
 		completion_reward = {
 			add_political_power = 40
@@ -364,8 +324,6 @@ focus_tree = {
 		x = 17
 		y = 6
 		cost = 12
-		title = ENG_take_the_ports
-		desc = ENG_take_the_ports_desc
 		prerequisite = { focus = ENG_blockade_the_king }
 		completion_reward = {
 			add_state_core = 14
@@ -381,8 +339,6 @@ focus_tree = {
 		x = 19
 		y = 6
 		cost = 15
-		title = ENG_the_covenant_signed
-		desc = ENG_the_covenant_signed_desc
 		prerequisite = { focus = ENG_the_solemn_league }
 		prerequisite = { focus = ENG_ulster_supply }
 		available = { date > 1643.8.1 }
@@ -401,8 +357,6 @@ focus_tree = {
 		x = 21
 		y = 6
 		cost = 15
-		title = ENG_the_scots_join
-		desc = ENG_the_scots_join_desc
 		prerequisite = { focus = ENG_the_covenant_signed }
 		available = { date > 1644.1.1 }
 		completion_reward = {
@@ -421,8 +375,6 @@ focus_tree = {
 		x = 2
 		y = 8
 		cost = 15
-		title = ENG_the_presbyterian_settlement
-		desc = ENG_the_presbyterian_settlement_desc
 		prerequisite = { focus = ENG_the_self_denying_ordinance }
 		prerequisite = { focus = ENG_the_covenant_signed }
 		mutually_exclusive = { focus = ENG_the_independent_settlement }
@@ -439,8 +391,6 @@ focus_tree = {
 		x = 5
 		y = 8
 		cost = 15
-		title = ENG_the_independent_settlement
-		desc = ENG_the_independent_settlement_desc
 		prerequisite = { focus = ENG_the_self_denying_ordinance }
 		prerequisite = { focus = ENG_cromwells_ironsides }
 		mutually_exclusive = { focus = ENG_the_presbyterian_settlement }
@@ -458,8 +408,6 @@ focus_tree = {
 		x = 6
 		y = 8
 		cost = 15
-		title = ENG_the_putney_debates
-		desc = ENG_the_putney_debates_desc
 		prerequisite = { focus = ENG_the_self_denying_ordinance }
 		prerequisite = { focus = ENG_essex_army }
 		available = { date > 1647.8.1 }
@@ -476,8 +424,6 @@ focus_tree = {
 		x = 8
 		y = 8
 		cost = 15
-		title = ENG_naseby
-		desc = ENG_naseby_desc
 		prerequisite = { focus = ENG_the_new_model }
 		available = { date > 1645.6.1 }
 		completion_reward = {
@@ -493,8 +439,6 @@ focus_tree = {
 		x = 11
 		y = 8
 		cost = 15
-		title = ENG_langport
-		desc = ENG_langport_desc
 		prerequisite = { focus = ENG_the_new_model }
 		available = { date > 1645.7.1 }
 		completion_reward = {
@@ -510,8 +454,6 @@ focus_tree = {
 		x = 13
 		y = 8
 		cost = 15
-		title = ENG_the_siege_train
-		desc = ENG_the_siege_train_desc
 		prerequisite = { focus = ENG_the_new_model }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = artillery_equipment amount = 150 }
@@ -526,8 +468,6 @@ focus_tree = {
 		x = 4
 		y = 10
 		cost = 15
-		title = ENG_the_army_remonstrance
-		desc = ENG_the_army_remonstrance_desc
 		prerequisite = { focus = ENG_the_independent_settlement }
 		available = { date > 1648.10.1 }
 		completion_reward = {
@@ -544,8 +484,6 @@ focus_tree = {
 		x = 7
 		y = 10
 		cost = 20
-		title = ENG_the_trial
-		desc = ENG_the_trial_desc
 		prerequisite = { focus = ENG_the_army_remonstrance }
 		prerequisite = { focus = ENG_the_siege_train }
 		available = { date > 1648.12.1 }
@@ -563,8 +501,6 @@ focus_tree = {
 		x = 10
 		y = 10
 		cost = 20
-		title = ENG_the_commonwealth
-		desc = ENG_the_commonwealth_desc
 		prerequisite = { focus = ENG_the_trial }
 		prerequisite = { focus = ENG_the_goldsmiths }
 		available = { date > 1649.1.30 }
@@ -583,8 +519,6 @@ focus_tree = {
 		x = 13
 		y = 10
 		cost = 20
-		title = ENG_the_irish_campaign
-		desc = ENG_the_irish_campaign_desc
 		prerequisite = { focus = ENG_the_commonwealth }
 		prerequisite = { focus = ENG_the_navy_treasury }
 		available = { date > 1649.6.1 }
@@ -602,8 +536,6 @@ focus_tree = {
 		x = 15
 		y = 10
 		cost = 20
-		title = ENG_drogheda
-		desc = ENG_drogheda_desc
 		prerequisite = { focus = ENG_the_irish_campaign }
 		prerequisite = { focus = ENG_ulster_supply }
 		available = { date > 1649.9.1 }
@@ -621,8 +553,6 @@ focus_tree = {
 		x = 18
 		y = 10
 		cost = 20
-		title = ENG_the_western_design_of_1650
-		desc = ENG_the_western_design_of_1650_desc
 		prerequisite = { focus = ENG_the_commonwealth }
 		prerequisite = { focus = ENG_the_navy_treasury }
 		available = { date > 1650.1.1 }
@@ -642,8 +572,6 @@ focus_tree = {
 		x = 9
 		y = 12
 		cost = 20
-		title = ENG_dunbar
-		desc = ENG_dunbar_desc
 		prerequisite = { focus = ENG_the_commonwealth }
 		prerequisite = { focus = ENG_the_scots_join }
 		available = { date > 1650.9.1 }
@@ -660,8 +588,6 @@ focus_tree = {
 		x = 12
 		y = 14
 		cost = 25
-		title = ENG_worcester
-		desc = ENG_worcester_desc
 		prerequisite = { focus = ENG_dunbar }
 		available = { date > 1651.9.1 }
 		completion_reward = {
@@ -677,8 +603,6 @@ focus_tree = {
 		x = 4
 		y = 12
 		cost = 25
-		title = ENG_the_good_old_cause
-		desc = ENG_the_good_old_cause_desc
 		prerequisite = { focus = ENG_the_independent_settlement }
 		prerequisite = { focus = ENG_the_commonwealth }
 		completion_reward = {
@@ -695,8 +619,6 @@ focus_tree = {
 		x = 7
 		y = 14
 		cost = 25
-		title = ENG_the_protectorate
-		desc = ENG_the_protectorate_desc
 		prerequisite = { focus = ENG_the_good_old_cause }
 		prerequisite = { focus = ENG_worcester }
 		available = { date > 1653.4.20 }
@@ -716,8 +638,6 @@ focus_tree = {
 		x = 0
 		y = 6
 		cost = 12
-		title = ENG_the_ship_money_fleet
-		desc = ENG_the_ship_money_fleet_desc
 		prerequisite = { focus = ENG_the_city_and_the_purse }
 		prerequisite = { focus = ENG_warwick_fleet }
 		completion_reward = {
@@ -731,8 +651,6 @@ focus_tree = {
 		x = 1
 		y = 8
 		cost = 12
-		title = ENG_sequestration
-		desc = ENG_sequestration_desc
 		prerequisite = { focus = ENG_the_assessment }
 		prerequisite = { focus = ENG_the_excise }
 		completion_reward = {
@@ -748,8 +666,6 @@ focus_tree = {
 		x = 4
 		y = 6
 		cost = 12
-		title = ENG_the_committee_of_both_kingdoms
-		desc = ENG_the_committee_of_both_kingdoms_desc
 		prerequisite = { focus = ENG_the_golden_cross }
 		completion_reward = {
 			add_political_power = 40
@@ -763,8 +679,6 @@ focus_tree = {
 		x = 0
 		y = 8
 		cost = 12
-		title = ENG_sell_the_bishops_lands
-		desc = ENG_sell_the_bishops_lands_desc
 		prerequisite = { focus = ENG_sequestration }
 		completion_reward = {
 			add_political_power = 75
@@ -778,8 +692,6 @@ focus_tree = {
 		x = 4
 		y = 8
 		cost = 12
-		title = ENG_the_county_committees
-		desc = ENG_the_county_committees_desc
 		prerequisite = { focus = ENG_the_committee_of_both_kingdoms }
 		prerequisite = { focus = ENG_the_self_denying_ordinance }
 		completion_reward = {
@@ -794,8 +706,6 @@ focus_tree = {
 		x = 2
 		y = 8
 		cost = 12
-		title = ENG_the_goldsmiths
-		desc = ENG_the_goldsmiths_desc
 		prerequisite = { focus = ENG_the_excise }
 		prerequisite = { focus = ENG_the_assessment }
 		completion_reward = {
@@ -809,8 +719,6 @@ focus_tree = {
 		x = 14
 		y = 8
 		cost = 12
-		title = ENG_the_admiralty
-		desc = ENG_the_admiralty_desc
 		prerequisite = { focus = ENG_warwick_fleet }
 		prerequisite = { focus = ENG_the_city_and_the_purse }
 		completion_reward = {
@@ -824,8 +732,6 @@ focus_tree = {
 		x = 16
 		y = 8
 		cost = 12
-		title = ENG_convoys
-		desc = ENG_convoys_desc
 		prerequisite = { focus = ENG_blockade_the_king }
 		completion_reward = {
 			navy_experience = 20
@@ -838,8 +744,6 @@ focus_tree = {
 		x = 18
 		y = 8
 		cost = 12
-		title = ENG_impressment
-		desc = ENG_impressment_desc
 		prerequisite = { focus = ENG_the_admiralty }
 		completion_reward = {
 			add_manpower = 4000
@@ -853,8 +757,6 @@ focus_tree = {
 		x = 17
 		y = 10
 		cost = 15
-		title = ENG_the_navy_board
-		desc = ENG_the_navy_board_desc
 		prerequisite = { focus = ENG_convoys }
 		prerequisite = { focus = ENG_the_navy_treasury }
 		completion_reward = {
@@ -868,8 +770,6 @@ focus_tree = {
 		x = 19
 		y = 8
 		cost = 15
-		title = ENG_the_covenant_church
-		desc = ENG_the_covenant_church_desc
 		prerequisite = { focus = ENG_the_covenant_signed }
 		prerequisite = { focus = ENG_the_presbyterian_settlement }
 		completion_reward = {
@@ -884,8 +784,6 @@ focus_tree = {
 		x = 23
 		y = 6
 		cost = 12
-		title = ENG_irish_protestants
-		desc = ENG_irish_protestants_desc
 		prerequisite = { focus = ENG_ulster_supply }
 		completion_reward = {
 			ULS = { add_opinion_modifier = { target = ENG modifier = kernow_royalist_trust } }
@@ -899,8 +797,6 @@ focus_tree = {
 		x = 21
 		y = 8
 		cost = 15
-		title = ENG_religious_indulgence
-		desc = ENG_religious_indulgence_desc
 		prerequisite = { focus = ENG_no_scots }
 		prerequisite = { focus = ENG_the_independent_settlement }
 		completion_reward = {
@@ -914,8 +810,6 @@ focus_tree = {
 		x = 3
 		y = 10
 		cost = 15
-		title = ENG_negotiate_with_the_king
-		desc = ENG_negotiate_with_the_king_desc
 		prerequisite = { focus = ENG_the_presbyterian_settlement }
 		mutually_exclusive = { focus = ENG_no_negotiation }
 		completion_reward = {
@@ -931,8 +825,6 @@ focus_tree = {
 		x = 5
 		y = 10
 		cost = 15
-		title = ENG_no_negotiation
-		desc = ENG_no_negotiation_desc
 		prerequisite = { focus = ENG_the_independent_settlement }
 		mutually_exclusive = { focus = ENG_negotiate_with_the_king }
 		completion_reward = {
@@ -947,8 +839,6 @@ focus_tree = {
 		x = 14
 		y = 12
 		cost = 20
-		title = ENG_irish_conquest
-		desc = ENG_irish_conquest_desc
 		prerequisite = { focus = ENG_drogheda }
 		mutually_exclusive = { focus = ENG_irish_settlement }
 		completion_reward = {
@@ -964,8 +854,6 @@ focus_tree = {
 		x = 17
 		y = 12
 		cost = 20
-		title = ENG_irish_settlement
-		desc = ENG_irish_settlement_desc
 		prerequisite = { focus = ENG_drogheda }
 		mutually_exclusive = { focus = ENG_irish_conquest }
 		completion_reward = {
@@ -982,8 +870,6 @@ focus_tree = {
 		x = 19
 		y = 10
 		cost = 15
-		title = ENG_press_gangs
-		desc = ENG_press_gangs_desc
 		prerequisite = { focus = ENG_impressment }
 		completion_reward = {
 			add_manpower = 5000
@@ -997,8 +883,6 @@ focus_tree = {
 		x = 22
 		y = 10
 		cost = 15
-		title = ENG_the_kirk_party
-		desc = ENG_the_kirk_party_desc
 		prerequisite = { focus = ENG_the_covenant_signed }
 		completion_reward = {
 			add_stability = 0.05
@@ -1012,8 +896,6 @@ focus_tree = {
 		x = 15
 		y = 12
 		cost = 20
-		title = ENG_the_downes
-		desc = ENG_the_downes_desc
 		prerequisite = { focus = ENG_convoys }
 		prerequisite = { focus = ENG_take_the_ports }
 		completion_reward = {
@@ -1028,8 +910,6 @@ focus_tree = {
 		x = 23
 		y = 8
 		cost = 15
-		title = ENG_the_scots_march
-		desc = ENG_the_scots_march_desc
 		prerequisite = { focus = ENG_the_scots_join }
 		prerequisite = { focus = ENG_the_goldsmiths }
 		completion_reward = {
@@ -1044,8 +924,6 @@ focus_tree = {
 		x = 21
 		y = 8
 		cost = 15
-		title = ENG_pay_the_scots
-		desc = ENG_pay_the_scots_desc
 		prerequisite = { focus = ENG_the_covenant_signed }
 		completion_reward = {
 			add_political_power = 40

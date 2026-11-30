@@ -1,68 +1,66 @@
-ROY = {
-	set_politics = {
-		ruling_party = absolutist_royalist
-		elections_allowed = no
-	}
-	set_popularities = {
-		absolutist_royalist = 70
-		moderate_parliamentarian = 20
-		radical_parliamentarian = 5
-		covenanter = 5
-		catholic_confederate = 0
-	}
-	capital = 91
-	set_stability = 0.55
-	set_war_support = 0.6
-	research_slots = 3
-	set_technology = {
-		infantry_weapons = 1
-		support_weapons = 1
-		tech_support = 1
-		motorised_infantry = 1
-		basic_train = 1
-		gw_artillery = 1
-		gwtank = 1
-		radio = 1
-		electronic_mechanical_engineering = 1
-		construction1 = 1
-		basic_machine_tools = 1
-		fuel_silos = 1
-		early_ship_hull_light = 1
-		early_ship_hull_cruiser = 1
-		basic_battery = 1
-		mtg_transport = 1
-	}
-	create_equipment_variant = {
-		name = "Frigate"
-		type = ship_hull_light_1
-		modules = {
-			fixed_ship_battery_slot = ship_light_battery_1
-			fixed_ship_engine_slot = light_ship_engine_1
-		}
-	}
-	add_ideas = {
-		volunteer_only
-		civilian_economy
-		free_trade
-	}
-	# characters
-	recruit_character = ROY_charles_i
-	recruit_character = ROY_rupert
-	recruit_character = ROY_maurice
-	recruit_character = ROY_newcastle
-	recruit_character = ROY_hopton
-	recruit_character = ROY_goring
-	recruit_character = ROY_lindsey
-	recruit_character = ROY_derby
-	recruit_character = ROY_pennington
-	recruit_character = ROY_henrietta_maria
-	recruit_character = ROY_digby
-	recruit_character = ROY_hyde
-	recruit_character = ROY_bevill_grenville
-	recruit_character = ROY_slanning
-	recruit_character = ROY_trevanion
-	recruit_character = ROY_arundell
-	recruit_character = ROY_grenville_r
-	recruit_character = ROY_godolphin
-	oob = "ROY_1642"
+set_politics = {
+	ruling_party = absolutist_royalist
+	elections_allowed = no
 }
+set_popularities = {
+	absolutist_royalist = 70
+	moderate_parliamentarian = 20
+	radical_parliamentarian = 5
+	covenanter = 5
+	catholic_confederate = 0
+}
+capital = 91
+set_stability = 0.55
+set_war_support = 0.6
+set_research_slots = 3
+set_technology = {
+	infantry_weapons = 1
+	support_weapons = 1
+	tech_support = 1
+	motorised_infantry = 1
+	basic_train = 1
+	gw_artillery = 1
+	gwtank = 1
+	radio = 1
+	electronic_mechanical_engineering = 1
+	construction1 = 1
+	basic_machine_tools = 1
+	fuel_silos = 1
+	early_ship_hull_light = 1
+	early_ship_hull_cruiser = 1
+	basic_battery = 1
+	mtg_transport = 1
+}
+create_equipment_variant = {
+	name = "Frigate"
+	type = ship_hull_light_1
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_1
+		fixed_ship_engine_slot = light_ship_engine_1
+	}
+}
+add_ideas = {
+	volunteer_only
+	civilian_economy
+	free_trade
+}
+# characters
+recruit_character = ROY_charles_i
+recruit_character = ROY_rupert
+recruit_character = ROY_maurice
+recruit_character = ROY_newcastle
+recruit_character = ROY_hopton
+recruit_character = ROY_goring
+recruit_character = ROY_lindsey
+recruit_character = ROY_derby
+recruit_character = ROY_pennington
+recruit_character = ROY_henrietta_maria
+recruit_character = ROY_digby
+recruit_character = ROY_hyde
+recruit_character = ROY_bevill_grenville
+recruit_character = ROY_slanning
+recruit_character = ROY_trevanion
+recruit_character = ROY_arundell
+recruit_character = ROY_grenville_r
+recruit_character = ROY_godolphin
+oob = "ROY_1642"

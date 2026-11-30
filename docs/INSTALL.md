@@ -65,21 +65,24 @@ renaming back to `kernow` before each launch:
 
 | Rename before launching | What a clean load proves |
 |---|---|
-| `map` → `map_off` | the map is at fault: vanilla's map loads instead, states complain (they claim provinces 1–403, which now belong to vanilla) but the game reaches the menu |
-| `gfx` → `gfx_off` | the fault is in a texture (loading screens, portraits, flags) rather than in data |
+| ~~`map` → `map_off`~~ **done** | **it still crashed, so the map is not the fault** — the run ends on vanilla's map complaining that our states claim provinces 1–403, which is the expected signature of the folder being gone. Do not test the map again |
+| `gfx` → `gfx_off` | the fault is in a texture (loading screens, main menu, portraits, flags) rather than in data |
 | `interface` → `interface_off` | the fault is in a `.gfx` sprite definition |
 | `common/doctrines` → `doctrines_off` | the doctrine tree is the fault |
 | `events` → `events_off` | an event is the fault |
 | `common/national_focus` → `focus_off` | a focus tree is the fault |
 | `common/characters` → `characters_off` | a character is the fault |
 
-Start with `map` and `gfx`: in every log so far the crash lands after content has
-finished loading, which is where the map mesh and the UI textures are built. If
-`map_off` loads cleanly, put the map back and bisect *inside* `map/` in this order —
-`definition.csv` + `provinces.bmp` first, then `heightmap.bmp`, `terrain.bmp`,
-`rivers.bmp`/`trees.bmp`, `default.map`, `strategicregions.txt` +
-`supplyareas.txt`, `positions.txt`, `adjacencies.csv` — because that is the order the
-engine reads them.
+The `map` rung is spent: it crashed with the folder gone (Cycle 17 of
+`docs/BUGCHECK.md`), so start at `gfx` and then `interface`. In every log so far the
+crash lands after content has finished loading, which is where the UI textures and
+the sprite atlas are built. If a rung does load cleanly, restore it and bisect
+*inside* it — for `map/` the order would have been `definition.csv` +
+`provinces.bmp`, `heightmap.bmp`, `terrain.bmp`, `rivers.bmp`/`trees.bmp`,
+`default.map`, `strategicregions.txt` + `supplyareas.txt`, `positions.txt`,
+`adjacencies.csv`, because that is the order the engine reads them. Note that
+`gfx_off` also removes the loading screens and the main menu, so a clean load will
+show vanilla's 1936 art: that is expected and is not a fault.
 
 ## Reading your `error.log`
 
@@ -100,6 +103,18 @@ this mod actually ships:
   beside ours. See the install steps above.
 * `Unexpected token: max_provinces` means `map/default.map` is from 0.5.5 or
   earlier; the engine discards the whole file and the game crashes at the map.
+* `Invalid trigger '='` on a `has_global_flag` line, `Unknown wargoal type: annex`,
+  `Invalid trigger-type: is_at_war`, `Unknown modifier: planning_effect`, 584
+  `Unexpected token: title` lines in `common/national_focus`, `Invalid effect` on
+  every line of a `history/countries` file, `Unknown modifier: movement` (or
+  `attack`) on a leader trait were all bugs of ours against 1.20, fixed in 0.5.9;
+  if you see them you are running an older build. The `history/countries` files are
+  bare bodies — the country tag comes from the file name, never from a
+  `TAG = { }` wrapper.
+* Still-plausible 1936 art (loading screens with a mark IV tank, the 1936 main
+  menu) means the mod folder is installed without `kernow.mod`, or is from 0.5.8 or
+  earlier: `gfx/loadingscreens` is in `replace_path` from 0.5.9, which is what
+  removes the base game's 126 screens.
 * `Unexpected token: navy_morale_factor`, `Invalid subunit category`,
   `Malformed token: support_equipment`, `set victory points takes 2 parameters` and
   `has mismatched number of tracks and milestones` were bugs of ours against 1.20,

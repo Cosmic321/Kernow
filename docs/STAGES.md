@@ -255,7 +255,8 @@ Ulster 2 at Carrickfergus, Montrose 2 at Aberdeen, Ormond 2 in Dublin Bay), each
 "Frigate" variant with a battery and engine module, and the hull, battery and engine
 equipment unlocked by the naval technologies so more can be built; **loading
 screens** (three generated period paintings converted to DXT5 `.dds` and registered
-in `gfx/loadingscreens/loadingscreen_settings.txt`); and `replace_path` entries in
+in `gfx/loadingscreens/loadingscreen_settings.txt`, long since replaced — see
+Stage 6w); and `replace_path` entries in
 `kernow.mod` for seventeen vanilla folders, so no 1936 country, state, order of
 battle, focus tree, event or technology loads alongside the 1642 content.
 
@@ -351,7 +352,9 @@ what a player's `error.log` turned out to be pointing at.
 ### Loading screens
 The three generated images are gone. Five public-domain paintings of the wars of the
 three kingdoms are shipped at 1280 × 720 DXT1 and listed in
-`gfx/loadingscreens/loadingscreen_settings.txt`:
+`gfx/loadingscreens/loadingscreen_settings.txt` (both superseded in Stage 6w: the
+screens are 1920 × 1440 now and the settings file does not exist — the engine never
+read it):
 
 0. *The Battle of Edge Hill, 23 October 1642* — Victorian coloured engraving;
 1. Andrew Carrick Gow, *Cromwell at Dunbar* (1886);
@@ -641,6 +644,51 @@ BOX` (16 — our sea zones span the map), `common/ai_navy/goals/goals_<TAG>.txt`
 60) are vanilla folders keyed to the 1936 tags this mod deliberately removes.
 
 Still to do across the whole mod:
+* music — needs `.ogg` tracks, which cannot be generated here (the hook itself is
+  a one-line `music/*.asset` entry once audio exists);
+* a per-county second pass on the starting orders of battle;
+* a second OOB pass against per-county troop strengths rather than per-regiment
+  establishments;
+* an air doctrine folder — deliberately absent, because nothing flies and the tab
+  would be empty content of the kind this stage exists to remove.
+
+## Stage 6w — the round-four log and the frontend art — DONE
+
+The fourth playtest log is the `map` folder renamed away, and the game crashed
+anyway (04:10:45, `C0000005`, loader thread). **The map is not the fault**; the
+palette and bounding-box messages are warnings the engine survives, and no further
+map theory is worth a launch. What the run did produce is the largest class of our
+own errors yet, because with no map the world got far enough to reach content the
+parsers had never read: 584 focus `title`/`desc` keys, 30 flag blocks and 14
+wargoals in `on_actions`, 18 `is_at_war`, 2 `planning_effect`, seven
+`history/countries` files wrapped in `TAG = { }`, and two leader traits using
+`movement`/`attack`. All fixed at the source; the table of names is the 0.5.9 entry
+in `CHANGELOG.md` and the line-by-line reading is Cycle 17 of `docs/BUGCHECK.md`.
+
+`validate.py` also had to be corrected: it derived the country tag of a
+`history/countries` file by splitting the text on `=`, which only worked while the
+files carried the invalid wrapper. It takes the tag from the file name now.
+
+The second half of the stage is the frontend. Vanilla's 126 loading screens were
+still in the rotation because nothing removes them — the frontend shows every
+`.dds` in `gfx/loadingscreens`, and the `loadingscreen_settings.txt` this mod used
+to ship is not a file the engine reads. The folder is now replaced, the five
+screens are rebuilt from their paintings at vanilla's 1920 × 1440, the main menu
+gets its own painting (`gfx/main_menu/main_menu.dds`), and the background picker is
+declared in `common/frontend/backgrounds/base_backgrounds.txt` with a generated
+192 × 144 tile per picture in `interface/small_background.gfx`.
+
+`tools/make_backgrounds.py` owns all of it, driven by `tools/data/backgrounds.py`;
+`--check` verifies every DDS is 1920 × 1440 DXT1 with a matching thumbnail, picker
+entry and sprite, and `validate.py` runs the same checks plus the `replace_path`
+line on every build (verified by deleting a thumbnail and the `replace_path` in a
+scratch copy — both failed the build, both restored).
+
+Still to do across the whole mod:
+
+* the crash itself: with `map` cleared, the next rungs of the ladder in
+  `docs/INSTALL.md` are `gfx` → `gfx_off` (now also the loading screens and the
+  main menu) and then `interface` → `interface_off`;
 * music — needs `.ogg` tracks, which cannot be generated here (the hook itself is
   a one-line `music/*.asset` entry once audio exists);
 * a per-county second pass on the starting orders of battle;

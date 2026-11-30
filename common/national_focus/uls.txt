@@ -17,8 +17,6 @@ focus_tree = {
 		x = 12
 		y = 0
 		cost = 5
-		title = ULS_the_province_of_ulster
-		desc = ULS_the_province_of_ulster_desc
 		completion_reward = {
 			add_political_power = 25
 			country_event = { id = kernow_uls.1 days = 5 }
@@ -31,8 +29,6 @@ focus_tree = {
 		x = 2
 		y = 2
 		cost = 10
-		title = ULS_the_laggan
-		desc = ULS_the_laggan_desc
 		prerequisite = { focus = ULS_the_province_of_ulster }
 		completion_reward = {
 			add_manpower = 5000
@@ -46,8 +42,6 @@ focus_tree = {
 		x = 0
 		y = 4
 		cost = 10
-		title = ULS_the_londonderry_garrison
-		desc = ULS_the_londonderry_garrison_desc
 		prerequisite = { focus = ULS_the_laggan }
 		completion_reward = {
 			add_manpower = 3000
@@ -61,8 +55,6 @@ focus_tree = {
 		x = 4
 		y = 4
 		cost = 10
-		title = ULS_the_monro_army
-		desc = ULS_the_monro_army_desc
 		prerequisite = { focus = ULS_the_laggan }
 		mutually_exclusive = { focus = ULS_the_laggan_army }
 		available = { date > 1642.4.1 }
@@ -79,8 +71,6 @@ focus_tree = {
 		x = 2
 		y = 6
 		cost = 10
-		title = ULS_the_laggan_army
-		desc = ULS_the_laggan_army_desc
 		prerequisite = { focus = ULS_the_londonderry_garrison }
 		mutually_exclusive = { focus = ULS_the_monro_army }
 		completion_reward = {
@@ -96,8 +86,6 @@ focus_tree = {
 		x = 0
 		y = 8
 		cost = 10
-		title = ULS_the_settler_parliament
-		desc = ULS_the_settler_parliament_desc
 		prerequisite = { focus = ULS_the_laggan_army }
 		completion_reward = {
 			add_political_power = 50
@@ -112,8 +100,6 @@ focus_tree = {
 		x = 4
 		y = 8
 		cost = 10
-		title = ULS_the_presbyterian_ulster
-		desc = ULS_the_presbyterian_ulster_desc
 		prerequisite = { focus = ULS_the_laggan_army }
 		mutually_exclusive = { focus = ULS_the_independent_question }
 		completion_reward = {
@@ -129,8 +115,6 @@ focus_tree = {
 		x = 2
 		y = 10
 		cost = 12
-		title = ULS_a_protestant_ulster
-		desc = ULS_a_protestant_ulster_desc
 		prerequisite = { focus = ULS_the_settler_parliament }
 		prerequisite = { focus = ULS_the_presbyterian_ulster }
 		completion_reward = {
@@ -146,8 +130,6 @@ focus_tree = {
 		x = 2
 		y = 12
 		cost = 10
-		title = ULS_the_protestant_kingdom
-		desc = ULS_the_protestant_kingdom_desc
 		prerequisite = { focus = ULS_a_protestant_ulster }
 		available = { date > 1652.1.1 }
 		completion_reward = {
@@ -164,8 +146,6 @@ focus_tree = {
 		x = 9
 		y = 2
 		cost = 10
-		title = ULS_the_irish_war
-		desc = ULS_the_irish_war_desc
 		prerequisite = { focus = ULS_the_province_of_ulster }
 		completion_reward = {
 			add_war_support = 0.08
@@ -179,8 +159,6 @@ focus_tree = {
 		x = 7
 		y = 4
 		cost = 10
-		title = ULS_the_garrison_line
-		desc = ULS_the_garrison_line_desc
 		prerequisite = { focus = ULS_the_irish_war }
 		completion_reward = {
 			add_stability = 0.04
@@ -194,8 +172,6 @@ focus_tree = {
 		x = 11
 		y = 4
 		cost = 10
-		title = ULS_the_independent_question
-		desc = ULS_the_independent_question_desc
 		prerequisite = { focus = ULS_the_irish_war }
 		mutually_exclusive = { focus = ULS_the_presbyterian_ulster }
 		completion_reward = {
@@ -211,8 +187,6 @@ focus_tree = {
 		x = 9
 		y = 6
 		cost = 12
-		title = ULS_the_raids
-		desc = ULS_the_raids_desc
 		prerequisite = { focus = ULS_the_garrison_line }
 		prerequisite = { focus = ULS_the_independent_question }
 		completion_reward = {
@@ -227,8 +201,6 @@ focus_tree = {
 		x = 7
 		y = 8
 		cost = 10
-		title = ULS_benburb
-		desc = ULS_benburb_desc
 		prerequisite = { focus = ULS_the_raids }
 		available = { date > 1646.6.1 }
 		completion_reward = {
@@ -244,8 +216,6 @@ focus_tree = {
 		x = 11
 		y = 8
 		cost = 10
-		title = ULS_the_reconquest
-		desc = ULS_the_reconquest_desc
 		prerequisite = { focus = ULS_the_raids }
 		available = { date > 1647.1.1 }
 		completion_reward = {
@@ -261,8 +231,6 @@ focus_tree = {
 		x = 9
 		y = 10
 		cost = 12
-		title = ULS_the_ulster_army
-		desc = ULS_the_ulster_army_desc
 		prerequisite = { focus = ULS_benburb }
 		prerequisite = { focus = ULS_the_reconquest }
 		completion_reward = {
@@ -278,8 +246,6 @@ focus_tree = {
 		x = 9
 		y = 12
 		cost = 10
-		title = ULS_the_scots_break
-		desc = ULS_the_scots_break_desc
 		prerequisite = { focus = ULS_the_ulster_army }
 		completion_reward = {
 			add_political_power = 60
@@ -294,8 +260,6 @@ focus_tree = {
 		x = 16
 		y = 2
 		cost = 10
-		title = ULS_the_covenant_bond
-		desc = ULS_the_covenant_bond_desc
 		prerequisite = { focus = ULS_the_province_of_ulster }
 		completion_reward = {
 			add_political_power = 40
@@ -310,8 +274,6 @@ focus_tree = {
 		x = 14
 		y = 4
 		cost = 10
-		title = ULS_the_kirk
-		desc = ULS_the_kirk_desc
 		prerequisite = { focus = ULS_the_covenant_bond }
 		completion_reward = {
 			add_political_power = 40
@@ -326,8 +288,6 @@ focus_tree = {
 		x = 18
 		y = 4
 		cost = 10
-		title = ULS_the_scots_levies
-		desc = ULS_the_scots_levies_desc
 		prerequisite = { focus = ULS_the_covenant_bond }
 		completion_reward = {
 			add_manpower = 6000
@@ -341,8 +301,6 @@ focus_tree = {
 		x = 16
 		y = 6
 		cost = 12
-		title = ULS_the_general_assembly
-		desc = ULS_the_general_assembly_desc
 		prerequisite = { focus = ULS_the_kirk }
 		prerequisite = { focus = ULS_the_scots_levies }
 		completion_reward = {
@@ -357,8 +315,6 @@ focus_tree = {
 		x = 14
 		y = 8
 		cost = 10
-		title = ULS_the_kirk_party
-		desc = ULS_the_kirk_party_desc
 		prerequisite = { focus = ULS_the_general_assembly }
 		mutually_exclusive = { focus = ULS_the_english_alliance }
 		completion_reward = {
@@ -374,8 +330,6 @@ focus_tree = {
 		x = 18
 		y = 8
 		cost = 10
-		title = ULS_the_english_alliance
-		desc = ULS_the_english_alliance_desc
 		prerequisite = { focus = ULS_the_general_assembly }
 		mutually_exclusive = { focus = ULS_the_kirk_party }
 		completion_reward = {
@@ -391,8 +345,6 @@ focus_tree = {
 		x = 16
 		y = 10
 		cost = 12
-		title = ULS_the_scots_break_off
-		desc = ULS_the_scots_break_off_desc
 		prerequisite = { focus = ULS_the_kirk_party }
 		prerequisite = { focus = ULS_the_english_alliance }
 		available = { date > 1647.6.1 }
@@ -409,8 +361,6 @@ focus_tree = {
 		x = 16
 		y = 12
 		cost = 10
-		title = ULS_a_covenanted_ulster
-		desc = ULS_a_covenanted_ulster_desc
 		prerequisite = { focus = ULS_the_scots_break_off }
 		available = { date > 1648.1.1 }
 		completion_reward = {
@@ -426,8 +376,6 @@ focus_tree = {
 		x = 22
 		y = 2
 		cost = 10
-		title = ULS_the_parliament_alliance
-		desc = ULS_the_parliament_alliance_desc
 		prerequisite = { focus = ULS_the_province_of_ulster }
 		completion_reward = {
 			add_political_power = 40
@@ -442,8 +390,6 @@ focus_tree = {
 		x = 20
 		y = 4
 		cost = 10
-		title = ULS_the_supply_from_england
-		desc = ULS_the_supply_from_england_desc
 		prerequisite = { focus = ULS_the_parliament_alliance }
 		completion_reward = {
 			add_manpower = 3000
@@ -457,8 +403,6 @@ focus_tree = {
 		x = 24
 		y = 4
 		cost = 10
-		title = ULS_the_adventurers
-		desc = ULS_the_adventurers_desc
 		prerequisite = { focus = ULS_the_parliament_alliance }
 		completion_reward = {
 			add_political_power = 50
@@ -472,8 +416,6 @@ focus_tree = {
 		x = 22
 		y = 6
 		cost = 12
-		title = ULS_the_new_model
-		desc = ULS_the_new_model_desc
 		prerequisite = { focus = ULS_the_supply_from_england }
 		prerequisite = { focus = ULS_the_adventurers }
 		available = { date > 1649.6.1 }
@@ -490,8 +432,6 @@ focus_tree = {
 		x = 20
 		y = 8
 		cost = 10
-		title = ULS_the_settlement_1652
-		desc = ULS_the_settlement_1652_desc
 		prerequisite = { focus = ULS_the_new_model }
 		mutually_exclusive = { focus = ULS_the_plantation }
 		completion_reward = {
@@ -506,8 +446,6 @@ focus_tree = {
 		x = 24
 		y = 8
 		cost = 10
-		title = ULS_the_plantation
-		desc = ULS_the_plantation_desc
 		prerequisite = { focus = ULS_the_new_model }
 		mutually_exclusive = { focus = ULS_the_settlement_1652 }
 		completion_reward = {
@@ -523,8 +461,6 @@ focus_tree = {
 		x = 22
 		y = 10
 		cost = 12
-		title = ULS_the_protestant_interest
-		desc = ULS_the_protestant_interest_desc
 		prerequisite = { focus = ULS_the_settlement_1652 }
 		prerequisite = { focus = ULS_the_plantation }
 		completion_reward = {
@@ -539,8 +475,6 @@ focus_tree = {
 		x = 25
 		y = 4
 		cost = 10
-		title = ULS_the_committee
-		desc = ULS_the_committee_desc
 		prerequisite = { focus = ULS_the_parliament_alliance }
 		completion_reward = {
 			add_political_power = 50
@@ -554,8 +488,6 @@ focus_tree = {
 		x = 22
 		y = 12
 		cost = 12
-		title = ULS_the_kingdom_settled
-		desc = ULS_the_kingdom_settled_desc
 		prerequisite = { focus = ULS_the_protestant_interest }
 		prerequisite = { focus = ULS_the_protestant_kingdom }
 		available = { date > 1653.1.1 }

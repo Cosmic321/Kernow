@@ -17,8 +17,6 @@ focus_tree = {
 		x = 12
 		y = 0
 		cost = 5
-		title = IRL_the_viceroys_commission
-		desc = IRL_the_viceroys_commission_desc
 		completion_reward = {
 			add_political_power = 25
 			country_event = { id = kernow_irl.1 days = 5 }
@@ -31,8 +29,6 @@ focus_tree = {
 		x = 2
 		y = 2
 		cost = 10
-		title = IRL_the_dublin_government
-		desc = IRL_the_dublin_government_desc
 		prerequisite = { focus = IRL_the_viceroys_commission }
 		completion_reward = {
 			add_political_power = 40
@@ -46,8 +42,6 @@ focus_tree = {
 		x = 0
 		y = 4
 		cost = 10
-		title = IRL_the_protestant_interest
-		desc = IRL_the_protestant_interest_desc
 		prerequisite = { focus = IRL_the_dublin_government }
 		completion_reward = {
 			add_political_power = 40
@@ -62,8 +56,6 @@ focus_tree = {
 		x = 4
 		y = 4
 		cost = 10
-		title = IRL_the_ormond_peace
-		desc = IRL_the_ormond_peace_desc
 		prerequisite = { focus = IRL_the_dublin_government }
 		available = { date > 1643.9.15 }
 		completion_reward = {
@@ -79,8 +71,6 @@ focus_tree = {
 		x = 2
 		y = 6
 		cost = 12
-		title = IRL_the_kings_commission
-		desc = IRL_the_kings_commission_desc
 		prerequisite = { focus = IRL_the_protestant_interest }
 		prerequisite = { focus = IRL_the_ormond_peace }
 		completion_reward = {
@@ -96,8 +86,6 @@ focus_tree = {
 		x = 0
 		y = 8
 		cost = 10
-		title = IRL_the_land_settlement
-		desc = IRL_the_land_settlement_desc
 		prerequisite = { focus = IRL_the_kings_commission }
 		mutually_exclusive = { focus = IRL_the_plantation_restored }
 		completion_reward = {
@@ -112,8 +100,6 @@ focus_tree = {
 		x = 4
 		y = 8
 		cost = 10
-		title = IRL_the_court_at_dublin
-		desc = IRL_the_court_at_dublin_desc
 		prerequisite = { focus = IRL_the_kings_commission }
 		completion_reward = {
 			add_political_power = 60
@@ -127,8 +113,6 @@ focus_tree = {
 		x = 2
 		y = 10
 		cost = 12
-		title = IRL_a_royalist_ireland
-		desc = IRL_a_royalist_ireland_desc
 		prerequisite = { focus = IRL_the_land_settlement }
 		prerequisite = { focus = IRL_the_court_at_dublin }
 		available = { date > 1649.1.1 }
@@ -146,8 +130,6 @@ focus_tree = {
 		x = 2
 		y = 12
 		cost = 10
-		title = IRL_the_lords_of_the_pale
-		desc = IRL_the_lords_of_the_pale_desc
 		prerequisite = { focus = IRL_a_royalist_ireland }
 		completion_reward = {
 			add_manpower = 5000
@@ -161,8 +143,6 @@ focus_tree = {
 		x = 9
 		y = 2
 		cost = 10
-		title = IRL_the_leinster_army
-		desc = IRL_the_leinster_army_desc
 		prerequisite = { focus = IRL_the_viceroys_commission }
 		completion_reward = {
 			add_manpower = 5000
@@ -177,8 +157,6 @@ focus_tree = {
 		x = 7
 		y = 4
 		cost = 10
-		title = IRL_the_dublin_regiments
-		desc = IRL_the_dublin_regiments_desc
 		prerequisite = { focus = IRL_the_leinster_army }
 		completion_reward = {
 			add_manpower = 4000
@@ -192,8 +170,6 @@ focus_tree = {
 		x = 11
 		y = 4
 		cost = 10
-		title = IRL_the_garrisons
-		desc = IRL_the_garrisons_desc
 		prerequisite = { focus = IRL_the_leinster_army }
 		completion_reward = {
 			add_manpower = 3000
@@ -207,8 +183,6 @@ focus_tree = {
 		x = 9
 		y = 6
 		cost = 12
-		title = IRL_the_field_army
-		desc = IRL_the_field_army_desc
 		prerequisite = { focus = IRL_the_dublin_regiments }
 		prerequisite = { focus = IRL_the_garrisons }
 		completion_reward = {
@@ -223,8 +197,6 @@ focus_tree = {
 		x = 7
 		y = 8
 		cost = 10
-		title = IRL_the_marches
-		desc = IRL_the_marches_desc
 		prerequisite = { focus = IRL_the_field_army }
 		mutually_exclusive = { focus = IRL_the_artillery_train }
 		completion_reward = {
@@ -239,8 +211,6 @@ focus_tree = {
 		x = 11
 		y = 8
 		cost = 10
-		title = IRL_the_artillery_train
-		desc = IRL_the_artillery_train_desc
 		prerequisite = { focus = IRL_the_field_army }
 		mutually_exclusive = { focus = IRL_the_marches }
 		completion_reward = {
@@ -255,8 +225,6 @@ focus_tree = {
 		x = 9
 		y = 10
 		cost = 12
-		title = IRL_the_last_army
-		desc = IRL_the_last_army_desc
 		prerequisite = { focus = IRL_the_marches }
 		prerequisite = { focus = IRL_the_artillery_train }
 		completion_reward = {
@@ -271,8 +239,6 @@ focus_tree = {
 		x = 9
 		y = 12
 		cost = 10
-		title = IRL_the_kings_regiments
-		desc = IRL_the_kings_regiments_desc
 		prerequisite = { focus = IRL_the_last_army }
 		available = { date > 1644.1.1 }
 		completion_reward = {
@@ -288,8 +254,6 @@ focus_tree = {
 		x = 16
 		y = 2
 		cost = 10
-		title = IRL_the_confederate_war
-		desc = IRL_the_confederate_war_desc
 		prerequisite = { focus = IRL_the_viceroys_commission }
 		completion_reward = {
 			add_war_support = 0.05
@@ -303,8 +267,6 @@ focus_tree = {
 		x = 14
 		y = 4
 		cost = 10
-		title = IRL_the_cessation
-		desc = IRL_the_cessation_desc
 		prerequisite = { focus = IRL_the_confederate_war }
 		mutually_exclusive = { focus = IRL_the_cessation_broken }
 		available = { date > 1643.9.15 }
@@ -321,8 +283,6 @@ focus_tree = {
 		x = 18
 		y = 4
 		cost = 10
-		title = IRL_the_cessation_broken
-		desc = IRL_the_cessation_broken_desc
 		prerequisite = { focus = IRL_the_confederate_war }
 		mutually_exclusive = { focus = IRL_the_cessation }
 		completion_reward = {
@@ -337,8 +297,6 @@ focus_tree = {
 		x = 14
 		y = 6
 		cost = 10
-		title = IRL_the_garrison_war
-		desc = IRL_the_garrison_war_desc
 		prerequisite = { focus = IRL_the_cessation }
 		completion_reward = {
 			add_stability = 0.03
@@ -352,8 +310,6 @@ focus_tree = {
 		x = 18
 		y = 6
 		cost = 10
-		title = IRL_the_ulster_war
-		desc = IRL_the_ulster_war_desc
 		prerequisite = { focus = IRL_the_cessation_broken }
 		completion_reward = {
 			add_manpower = 4000
@@ -367,8 +323,6 @@ focus_tree = {
 		x = 16
 		y = 8
 		cost = 12
-		title = IRL_the_sea_ports
-		desc = IRL_the_sea_ports_desc
 		prerequisite = { focus = IRL_the_garrison_war }
 		prerequisite = { focus = IRL_the_ulster_war }
 		completion_reward = {
@@ -383,8 +337,6 @@ focus_tree = {
 		x = 16
 		y = 10
 		cost = 10
-		title = IRL_the_confederate_peace
-		desc = IRL_the_confederate_peace_desc
 		prerequisite = { focus = IRL_the_sea_ports }
 		available = { date > 1648.1.1 }
 		completion_reward = {
@@ -400,8 +352,6 @@ focus_tree = {
 		x = 16
 		y = 12
 		cost = 10
-		title = IRL_the_second_ormond_peace
-		desc = IRL_the_second_ormond_peace_desc
 		prerequisite = { focus = IRL_the_confederate_peace }
 		available = { date > 1649.1.1 }
 		completion_reward = {
@@ -417,8 +367,6 @@ focus_tree = {
 		x = 22
 		y = 2
 		cost = 10
-		title = IRL_the_kings_war
-		desc = IRL_the_kings_war_desc
 		prerequisite = { focus = IRL_the_viceroys_commission }
 		completion_reward = {
 			add_political_power = 40
@@ -432,8 +380,6 @@ focus_tree = {
 		x = 20
 		y = 4
 		cost = 10
-		title = IRL_the_irish_regiments_to_england
-		desc = IRL_the_irish_regiments_to_england_desc
 		prerequisite = { focus = IRL_the_kings_war }
 		available = { date > 1643.11.1 }
 		completion_reward = {
@@ -448,8 +394,6 @@ focus_tree = {
 		x = 24
 		y = 4
 		cost = 10
-		title = IRL_the_plantation_restored
-		desc = IRL_the_plantation_restored_desc
 		prerequisite = { focus = IRL_the_kings_war }
 		mutually_exclusive = { focus = IRL_the_land_settlement }
 		completion_reward = {
@@ -465,8 +409,6 @@ focus_tree = {
 		x = 20
 		y = 6
 		cost = 10
-		title = IRL_the_london_peace
-		desc = IRL_the_london_peace_desc
 		prerequisite = { focus = IRL_the_irish_regiments_to_england }
 		mutually_exclusive = { focus = IRL_the_second_war }
 		completion_reward = {
@@ -482,8 +424,6 @@ focus_tree = {
 		x = 24
 		y = 6
 		cost = 10
-		title = IRL_the_second_war
-		desc = IRL_the_second_war_desc
 		prerequisite = { focus = IRL_the_plantation_restored }
 		mutually_exclusive = { focus = IRL_the_london_peace }
 		completion_reward = {
@@ -499,8 +439,6 @@ focus_tree = {
 		x = 22
 		y = 8
 		cost = 12
-		title = IRL_the_cromwell_danger
-		desc = IRL_the_cromwell_danger_desc
 		prerequisite = { focus = IRL_the_london_peace }
 		prerequisite = { focus = IRL_the_second_war }
 		available = { date > 1649.8.1 }
@@ -517,8 +455,6 @@ focus_tree = {
 		x = 22
 		y = 10
 		cost = 10
-		title = IRL_the_restoration
-		desc = IRL_the_restoration_desc
 		prerequisite = { focus = IRL_the_cromwell_danger }
 		available = { date > 1650.1.1 }
 		completion_reward = {
@@ -533,8 +469,6 @@ focus_tree = {
 		x = 24
 		y = 12
 		cost = 10
-		title = IRL_the_reward_of_loyalty
-		desc = IRL_the_reward_of_loyalty_desc
 		prerequisite = { focus = IRL_the_restoration }
 		completion_reward = {
 			add_political_power = 60
@@ -549,8 +483,6 @@ focus_tree = {
 		x = 22
 		y = 12
 		cost = 12
-		title = IRL_the_royalist_settlement
-		desc = IRL_the_royalist_settlement_desc
 		prerequisite = { focus = IRL_the_restoration }
 		prerequisite = { focus = IRL_a_royalist_ireland }
 		completion_reward = {

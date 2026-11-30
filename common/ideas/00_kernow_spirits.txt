@@ -1,4 +1,4 @@
-ideas = {
+﻿ideas = {
 
 	country = {
 
@@ -36,7 +36,7 @@ ideas = {
 		kernow_scottish_royalists = {
 			modifier = {
 				army_defence_factor = 0.10
-				planning_effect = 0.05
+				max_planning = 0.05
 			}
 		}
 		kernow_queens_purse = {
@@ -93,7 +93,7 @@ ideas = {
 			modifier = {
 				army_org_factor = 0.10
 				army_attack_factor = 0.05
-				planning_effect = 0.05
+				max_planning = 0.05
 			}
 		}
 		kernow_puritan_zeal = {

@@ -1,5 +1,76 @@
 # Changelog
 
+## 0.5.9 — the round-four log, and the frontend art
+
+Checked by `tools/validate.py`, `tools/check_focus.py`, `tools/audit.py` and
+`tools/make_backgrounds.py --check`; all four report no errors.
+
+### The map is cleared
+
+The fourth log is the run with the `map` folder renamed away — the decisive step
+of the bisect ladder. **The game crashed anyway**, at 04:10:45, same
+`C0000005` in the loader thread. The map is therefore not the fault, and every
+palette and bounding-box theory about it can be dropped; those messages are
+warnings the engine logs and survives. The log does end with the vanilla map
+complaining that our 121 states claim provinces 1–403, exactly as
+`docs/INSTALL.md` predicted, which confirms the folder really was off.
+
+### What the run did find: our own files, 800-odd error lines
+
+Turning the map off let the world build far enough that the parsers reached
+content they had never got to before, and the fourth log is dominated by errors
+in *our* files. All of them are fixed here:
+
+* **584 `title =` / `desc =` lines in the seven focus trees.** Focuses have no
+  such keys — localisation reads `<focus_id>` and `<focus_id>_desc` — so every
+  one of them was a parse error, 122 in `eng_parliament` alone.
+* **`has_global_flag = kw_x = no`** in `common/on_actions` — 30 blocks that the
+  engine rejected with `Invalid trigger '='`. They are now
+  `NOT = { has_global_flag = kw_x }`.
+* **`type = annex`** in 14 `declare_war_on` blocks. The 1.20 name is
+  `annex_everything` (Millennium Dawn uses it 19 times and plain `annex` never).
+* **`is_at_war`** in 19 triggers (18 in the decisions and the AI strategy, one
+  more in `on_actions`) — the trigger is `has_war`.
+* **`planning_effect`** in two spirits — the modifier is `max_planning`.
+* **`history/countries/*.txt` were wrapped in `TAG = { … }`.** The tag comes from
+  the file name; the wrapper made `capital`, `oob` and `research_slots` parse as
+  "Invalid effect" in all seven files. They are now bare bodies with
+  `set_research_slots` instead of `research_slots`.
+* **`movement` / `attack`** as leader-trait modifiers — the names are
+  `army_speed_factor` and `army_attack_factor`.
+
+`tools/validate.py` was also reading the country tag out of those files by
+splitting on `=`, so after the rewrite it reported forty errors against a tag
+called `set_politics`. It takes the tag from the file name now, like every other
+checker.
+
+Every one of those names is now a build error rather than a log line:
+`check_retired_names()` in `tools/validate.py` rejects `is_at_war`,
+`planning_effect`, `type = annex`, `research_slots =`, a doubled
+`has_global_flag = x = no`, a `title`/`desc` key inside a focus tree and a
+`TAG = { }` wrapper in a country history file, with the line number. Each was
+fault-injected in a scratch copy and failed the build as intended.
+
+### Every loading screen replaced
+
+The vanilla 1936 loading screens were still rotating between Kernow's five
+because nothing removes them: the frontend shows **every** `.dds` in
+`gfx/loadingscreens`, and the old `loadingscreen_settings.txt` this mod shipped
+is not a file the engine reads. The folder is now in `replace_path`, so the
+base game's 126 screens never load.
+
+* All five screens are rebuilt from the paintings at **1920 × 1440** (vanilla's
+  size; the old 1280 × 720 files were being stretched), DXT1, no mipmaps.
+* `gfx/main_menu/main_menu.dds` is new — the main menu is no longer 1936 art.
+* `common/frontend/backgrounds/base_backgrounds.txt` and
+  `interface/small_background.gfx` are generated, so the frontend background
+  picker lists Kernow's six pictures with their 192 × 144 tiles instead of the
+  vanilla set.
+* `tools/make_backgrounds.py` regenerates the images and both definition files
+  from `tools/data/backgrounds.py`, and `--check` fails if a DDS, its thumbnail,
+  its picker entry or its sprite goes missing. `tools/validate.py` runs the same
+  checks on every build.
+
 ## 0.5.8 — technology file corrections
 
 Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all

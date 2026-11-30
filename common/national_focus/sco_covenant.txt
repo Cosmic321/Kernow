@@ -17,8 +17,6 @@ focus_tree = {
 		x = 12
 		y = 0
 		cost = 5
-		title = SCO_the_national_covenant
-		desc = SCO_the_national_covenant_desc
 		completion_reward = {
 			add_ideas = kernow_covenant_bond
 			add_stability = 0.05
@@ -34,8 +32,6 @@ focus_tree = {
 		x = 2
 		y = 2
 		cost = 8
-		title = SCO_the_general_assembly
-		desc = SCO_the_general_assembly_desc
 		prerequisite = { focus = SCO_the_national_covenant }
 		completion_reward = {
 			add_political_power = 60
@@ -48,8 +44,6 @@ focus_tree = {
 		x = 0
 		y = 4
 		cost = 10
-		title = SCO_the_kirk
-		desc = SCO_the_kirk_desc
 		prerequisite = { focus = SCO_the_general_assembly }
 		mutually_exclusive = { focus = SCO_the_nobility }
 		completion_reward = {
@@ -64,8 +58,6 @@ focus_tree = {
 		x = 4
 		y = 4
 		cost = 10
-		title = SCO_the_nobility
-		desc = SCO_the_nobility_desc
 		prerequisite = { focus = SCO_the_general_assembly }
 		mutually_exclusive = { focus = SCO_the_kirk }
 		completion_reward = {
@@ -81,8 +73,6 @@ focus_tree = {
 		x = 1
 		y = 6
 		cost = 12
-		title = SCO_presbytery
-		desc = SCO_presbytery_desc
 		prerequisite = { focus = SCO_the_kirk }
 		completion_reward = {
 			add_stability = 0.05
@@ -96,8 +86,6 @@ focus_tree = {
 		x = 4
 		y = 6
 		cost = 12
-		title = SCO_the_committee_of_estates
-		desc = SCO_the_committee_of_estates_desc
 		prerequisite = { focus = SCO_the_nobility }
 		prerequisite = { focus = SCO_the_general_assembly }
 		completion_reward = {
@@ -112,8 +100,6 @@ focus_tree = {
 		x = 2
 		y = 8
 		cost = 15
-		title = SCO_the_kirk_party
-		desc = SCO_the_kirk_party_desc
 		prerequisite = { focus = SCO_presbytery }
 		available = { date > 1648.1.1 }
 		mutually_exclusive = { focus = SCO_the_engagement }
@@ -131,8 +117,6 @@ focus_tree = {
 		x = 0
 		y = 8
 		cost = 15
-		title = SCO_the_assembly_of_1650
-		desc = SCO_the_assembly_of_1650_desc
 		prerequisite = { focus = SCO_presbytery }
 		completion_reward = {
 			add_stability = 0.05
@@ -146,8 +130,6 @@ focus_tree = {
 		x = 2
 		y = 10
 		cost = 20
-		title = SCO_the_covenanted_state
-		desc = SCO_the_covenanted_state_desc
 		prerequisite = { focus = SCO_the_kirk_party }
 		prerequisite = { focus = SCO_the_committee_of_estates }
 		completion_reward = {
@@ -164,8 +146,6 @@ focus_tree = {
 		x = 9
 		y = 2
 		cost = 8
-		title = SCO_leven_army
-		desc = SCO_leven_army_desc
 		prerequisite = { focus = SCO_the_national_covenant }
 		completion_reward = {
 			add_manpower = 8000
@@ -179,8 +159,6 @@ focus_tree = {
 		x = 7
 		y = 4
 		cost = 10
-		title = SCO_the_army_of_the_covenant
-		desc = SCO_the_army_of_the_covenant_desc
 		prerequisite = { focus = SCO_leven_army }
 		completion_reward = {
 			add_ideas = kernow_army_of_the_covenant
@@ -194,8 +172,6 @@ focus_tree = {
 		x = 11
 		y = 4
 		cost = 10
-		title = SCO_the_scottish_horse
-		desc = SCO_the_scottish_horse_desc
 		prerequisite = { focus = SCO_leven_army }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = cavalry_equipment amount = 2000 }
@@ -208,8 +184,6 @@ focus_tree = {
 		x = 8
 		y = 6
 		cost = 12
-		title = SCO_the_scots_march
-		desc = SCO_the_scots_march_desc
 		prerequisite = { focus = SCO_the_army_of_the_covenant }
 		prerequisite = { focus = SCO_treaty_with_parliament }
 		available = { date > 1643.9.1 }
@@ -227,8 +201,6 @@ focus_tree = {
 		x = 10
 		y = 6
 		cost = 12
-		title = SCO_horse_reform
-		desc = SCO_horse_reform_desc
 		prerequisite = { focus = SCO_the_scottish_horse }
 		completion_reward = {
 			army_experience = 20
@@ -241,8 +213,6 @@ focus_tree = {
 		x = 8
 		y = 8
 		cost = 15
-		title = SCO_newcastle_1644
-		desc = SCO_newcastle_1644_desc
 		prerequisite = { focus = SCO_the_scots_march }
 		prerequisite = { focus = SCO_solemn_league }
 		available = { date > 1644.1.1 }
@@ -258,8 +228,6 @@ focus_tree = {
 		x = 10
 		y = 8
 		cost = 15
-		title = SCO_philiphaugh
-		desc = SCO_philiphaugh_desc
 		prerequisite = { focus = SCO_the_scots_march }
 		prerequisite = { focus = SCO_montrose_threat }
 		available = { date > 1645.9.1 }
@@ -275,8 +243,6 @@ focus_tree = {
 		x = 9
 		y = 10
 		cost = 20
-		title = SCO_dunbar_1650
-		desc = SCO_dunbar_1650_desc
 		prerequisite = { focus = SCO_newcastle_1644 }
 		prerequisite = { focus = SCO_the_kirk_party }
 		available = { date > 1650.9.1 }
@@ -294,8 +260,6 @@ focus_tree = {
 		x = 16
 		y = 2
 		cost = 8
-		title = SCO_the_highlands
-		desc = SCO_the_highlands_desc
 		prerequisite = { focus = SCO_the_national_covenant }
 		completion_reward = {
 			add_ideas = kernow_highland_levies
@@ -308,8 +272,6 @@ focus_tree = {
 		x = 14
 		y = 4
 		cost = 10
-		title = SCO_argyll_and_the_clans
-		desc = SCO_argyll_and_the_clans_desc
 		prerequisite = { focus = SCO_the_highlands }
 		completion_reward = {
 			add_manpower = 6000
@@ -323,8 +285,6 @@ focus_tree = {
 		x = 18
 		y = 4
 		cost = 10
-		title = SCO_the_gordons
-		desc = SCO_the_gordons_desc
 		prerequisite = { focus = SCO_the_highlands }
 		completion_reward = {
 			add_state_core = 55
@@ -339,8 +299,6 @@ focus_tree = {
 		x = 15
 		y = 6
 		cost = 12
-		title = SCO_highland_levies
-		desc = SCO_highland_levies_desc
 		prerequisite = { focus = SCO_argyll_and_the_clans }
 		completion_reward = {
 			add_manpower = 7000
@@ -353,8 +311,6 @@ focus_tree = {
 		x = 17
 		y = 6
 		cost = 12
-		title = SCO_montrose_threat
-		desc = SCO_montrose_threat_desc
 		prerequisite = { focus = SCO_the_gordons }
 		available = { date > 1644.6.1 }
 		completion_reward = {
@@ -369,8 +325,6 @@ focus_tree = {
 		x = 16
 		y = 8
 		cost = 15
-		title = SCO_the_irish_landing
-		desc = SCO_the_irish_landing_desc
 		prerequisite = { focus = SCO_highland_levies }
 		prerequisite = { focus = SCO_montrose_threat }
 		completion_reward = {
@@ -386,8 +340,6 @@ focus_tree = {
 		x = 18
 		y = 8
 		cost = 15
-		title = SCO_the_highland_host
-		desc = SCO_the_highland_host_desc
 		prerequisite = { focus = SCO_montrose_threat }
 		prerequisite = { focus = SCO_argyll_and_the_clans }
 		completion_reward = {
@@ -402,8 +354,6 @@ focus_tree = {
 		x = 14
 		y = 10
 		cost = 20
-		title = SCO_the_kirk_in_the_north
-		desc = SCO_the_kirk_in_the_north_desc
 		prerequisite = { focus = SCO_the_highland_host }
 		completion_reward = {
 			add_stability = 0.05
@@ -420,8 +370,6 @@ focus_tree = {
 		x = 21
 		y = 2
 		cost = 8
-		title = SCO_england_and_the_covenant
-		desc = SCO_england_and_the_covenant_desc
 		prerequisite = { focus = SCO_the_national_covenant }
 		completion_reward = {
 			ENG = { add_opinion_modifier = { target = SCO modifier = kernow_covenant_bond } }
@@ -434,8 +382,6 @@ focus_tree = {
 		x = 20
 		y = 4
 		cost = 10
-		title = SCO_treaty_with_parliament
-		desc = SCO_treaty_with_parliament_desc
 		prerequisite = { focus = SCO_england_and_the_covenant }
 		mutually_exclusive = { focus = SCO_the_kings_covenant }
 		completion_reward = {
@@ -451,8 +397,6 @@ focus_tree = {
 		x = 23
 		y = 4
 		cost = 10
-		title = SCO_the_kings_covenant
-		desc = SCO_the_kings_covenant_desc
 		prerequisite = { focus = SCO_england_and_the_covenant }
 		mutually_exclusive = { focus = SCO_treaty_with_parliament }
 		completion_reward = {
@@ -468,8 +412,6 @@ focus_tree = {
 		x = 21
 		y = 6
 		cost = 12
-		title = SCO_solemn_league
-		desc = SCO_solemn_league_desc
 		prerequisite = { focus = SCO_treaty_with_parliament }
 		available = { date > 1643.8.1 }
 		completion_reward = {
@@ -486,8 +428,6 @@ focus_tree = {
 		x = 23
 		y = 6
 		cost = 12
-		title = SCO_the_engagers
-		desc = SCO_the_engagers_desc
 		prerequisite = { focus = SCO_the_kings_covenant }
 		available = { date > 1647.12.1 }
 		completion_reward = {
@@ -502,8 +442,6 @@ focus_tree = {
 		x = 22
 		y = 8
 		cost = 15
-		title = SCO_hamiltons_army
-		desc = SCO_hamiltons_army_desc
 		prerequisite = { focus = SCO_the_engagers }
 		prerequisite = { focus = SCO_solemn_league }
 		completion_reward = {
@@ -518,8 +456,6 @@ focus_tree = {
 		x = 22
 		y = 10
 		cost = 20
-		title = SCO_the_engagement
-		desc = SCO_the_engagement_desc
 		prerequisite = { focus = SCO_hamiltons_army }
 		mutually_exclusive = { focus = SCO_a_covenanted_kingdom }
 		mutually_exclusive = { focus = SCO_the_kirk_party }
@@ -536,8 +472,6 @@ focus_tree = {
 		x = 12
 		y = 12
 		cost = 25
-		title = SCO_a_covenanted_kingdom
-		desc = SCO_a_covenanted_kingdom_desc
 		prerequisite = { focus = SCO_dunbar_1650 }
 		prerequisite = { focus = SCO_the_covenanted_state }
 		mutually_exclusive = { focus = SCO_the_engagement }
@@ -556,8 +490,6 @@ focus_tree = {
 		x = 12
 		y = 6
 		cost = 12
-		title = SCO_the_artillery_train
-		desc = SCO_the_artillery_train_desc
 		prerequisite = { focus = SCO_the_scottish_horse }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = artillery_equipment amount = 90 }
@@ -570,8 +502,6 @@ focus_tree = {
 		x = 6
 		y = 6
 		cost = 12
-		title = SCO_the_levies
-		desc = SCO_the_levies_desc
 		prerequisite = { focus = SCO_the_army_of_the_covenant }
 		completion_reward = {
 			add_manpower = 7000
@@ -584,8 +514,6 @@ focus_tree = {
 		x = 6
 		y = 8
 		cost = 15
-		title = SCO_the_garrisons
-		desc = SCO_the_garrisons_desc
 		prerequisite = { focus = SCO_the_levies }
 		completion_reward = {
 			add_state_core = 66
@@ -600,8 +528,6 @@ focus_tree = {
 		x = 12
 		y = 8
 		cost = 15
-		title = SCO_the_scots_brigade
-		desc = SCO_the_scots_brigade_desc
 		prerequisite = { focus = SCO_horse_reform }
 		completion_reward = {
 			add_manpower = 5000
@@ -614,8 +540,6 @@ focus_tree = {
 		x = 24
 		y = 6
 		cost = 12
-		title = SCO_the_kirk_in_england
-		desc = SCO_the_kirk_in_england_desc
 		prerequisite = { focus = SCO_solemn_league }
 		completion_reward = {
 			add_political_power = 40

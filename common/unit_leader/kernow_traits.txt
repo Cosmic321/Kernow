@@ -15,7 +15,7 @@ leader_traits = {
 		trait_type = personality_trait
 		attack_skill = 1
 		modifier = {
-			movement = 0.05
+			army_speed_factor = 0.05
 		}
 	}
 	kw_trait_ironside = {
@@ -38,7 +38,7 @@ leader_traits = {
 		trait_type = personality_trait
 		attack_skill = 1
 		modifier = {
-			attack = 0.03
+			army_attack_factor = 0.03
 		}
 	}
 	kw_trait_siege_master = {
