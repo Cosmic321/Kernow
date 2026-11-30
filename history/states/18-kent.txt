@@ -1,0 +1,41 @@
+state = {
+	id = 18
+	name = "STATE_18"
+
+	provinces = {
+		70 71 72 73 74 
+	}
+
+	manpower = 49400
+
+	state_category = city
+
+	local_supplies = 0.72
+
+	resources = {
+		steel = 1
+	}
+
+	history = {
+		owner = PAR
+		victory_points = {
+			72 4
+			70 3
+			73 3
+			71 2
+			74 1
+		}
+		buildings = {
+			infrastructure = 3
+			71 = {
+				naval_base = 1
+			}
+			72 = {
+				naval_base = 2
+			}
+			73 = {
+				naval_base = 1
+			}
+		}
+	}
+}

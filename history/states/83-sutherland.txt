@@ -1,0 +1,24 @@
+state = {
+	id = 83
+	name = "STATE_83"
+
+	provinces = {
+		259 260 
+	}
+
+	manpower = 3900
+
+	state_category = pastoral
+
+	local_supplies = 0.29
+
+	history = {
+		owner = SCO
+		victory_points = {
+			260 1
+		}
+		buildings = {
+			infrastructure = 1
+		}
+	}
+}

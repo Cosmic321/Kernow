@@ -1,0 +1,9 @@
+From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
+58;59;sea;449;-1;-1;-1;-1;;Solent ferry
+163;167;sea;437;-1;-1;-1;-1;;Menai Strait
+207;247;sea;477;-1;-1;-1;-1;;Firth of Clyde ferry
+250;252;sea;393;-1;-1;-1;-1;;Cromarty Firth
+84;161;sea;427;-1;-1;-1;-1;;Humber ferry
+73;74;sea;450;-1;-1;-1;-1;;Deal roads
+20;79;sea;426;-1;-1;-1;-1;;Mersey ford
+-1;-1;;-1;-1;-1;-1;-1;-1

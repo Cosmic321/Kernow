@@ -1,0 +1,26 @@
+colors = {
+	ROY = {
+		color = rgb { 150 30 40 }
+		country_color = rgb { 150 30 40 }
+	}
+	PAR = {
+		color = rgb { 222 150 30 }
+		country_color = rgb { 222 150 30 }
+	}
+	SCO = {
+		color = rgb { 40 90 160 }
+		country_color = rgb { 40 90 160 }
+	}
+	CFE = {
+		color = rgb { 30 120 70 }
+		country_color = rgb { 30 120 70 }
+	}
+	ULS = {
+		color = rgb { 200 90 40 }
+		country_color = rgb { 200 90 40 }
+	}
+	ORM = {
+		color = rgb { 120 60 140 }
+		country_color = rgb { 120 60 140 }
+	}
+}

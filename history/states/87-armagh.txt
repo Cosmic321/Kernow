@@ -1,0 +1,25 @@
+state = {
+	id = 87
+	name = "STATE_87"
+
+	provinces = {
+		269 270 
+	}
+
+	manpower = 10400
+
+	state_category = small
+
+	local_supplies = 0.35
+
+	history = {
+		owner = ULS
+		victory_points = {
+			270 3
+			269 1
+		}
+		buildings = {
+			infrastructure = 1
+		}
+	}
+}

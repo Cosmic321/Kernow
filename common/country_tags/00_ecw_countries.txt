@@ -1,0 +1,7 @@
+# Stage 1 stubs -- stage 2 replaces these with full country definitions
+ROY = "countries/ROY - Royalist England.txt"
+PAR = "countries/PAR - Parliamentarian England.txt"
+SCO = "countries/SCO - The Covenanting Kingdom.txt"
+CFE = "countries/CFE - Confederate Ireland.txt"
+ULS = "countries/ULS - The Ulster Protestants.txt"
+ORM = "countries/ORM - The King's Lord Lieutenant.txt"

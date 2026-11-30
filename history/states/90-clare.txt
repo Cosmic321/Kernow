@@ -1,0 +1,28 @@
+state = {
+	id = 90
+	name = "STATE_90"
+
+	provinces = {
+		275 276 
+	}
+
+	manpower = 10400
+
+	state_category = small
+
+	local_supplies = 0.35
+
+	history = {
+		owner = CFE
+		victory_points = {
+			275 2
+			276 1
+		}
+		buildings = {
+			infrastructure = 1
+			275 = {
+				naval_base = 1
+			}
+		}
+	}
+}

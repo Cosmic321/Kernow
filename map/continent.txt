@@ -1,0 +1,6 @@
+continents = {
+	england
+	wales
+	scotland
+	ireland
+}

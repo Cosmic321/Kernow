@@ -1,0 +1,8 @@
+# stage 1 stub -- replaced in stage 2
+capital = 266
+set_politics = {
+	ruling_party = neutrality
+	elections_allowed = no
+}
+research_slots = 0
+set_technology = { }

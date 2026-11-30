@@ -1,0 +1,26 @@
+state = {
+	id = 38
+	name = "STATE_38"
+
+	provinces = {
+		148 149 150 151 
+	}
+
+	manpower = 37700
+
+	state_category = town
+
+	local_supplies = 0.61
+
+	history = {
+		owner = ROY
+		victory_points = {
+			148 3
+			151 2
+			150 1
+		}
+		buildings = {
+			infrastructure = 2
+		}
+	}
+}

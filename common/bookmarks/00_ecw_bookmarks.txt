@@ -1,0 +1,26 @@
+bookmarks = {
+	bookmark = {
+		name = "ECW_BOOKMARK_NAME"
+		desc = "ECW_BOOKMARK_DESC"
+		date = 1642.8.22.12
+		picture = "GFX_select_date_1936"
+		default_country = "ROY"
+		default = yes
+
+		"ROY" = { history = "ROY_BOOKMARK_DESC" }
+		"PAR" = { history = "PAR_BOOKMARK_DESC" }
+		"SCO" = { history = "SCO_BOOKMARK_DESC" }
+		"CFE" = { history = "CFE_BOOKMARK_DESC" }
+	}
+
+	bookmark = {
+		name = "ECW_BOOKMARK_1640_NAME"
+		desc = "ECW_BOOKMARK_1640_DESC"
+		date = 1640.11.3.12
+		picture = "GFX_select_date_1939"
+		default_country = "PAR"
+
+		"PAR" = { history = "PAR_BOOKMARK_DESC" }
+		"ROY" = { history = "ROY_BOOKMARK_DESC" }
+	}
+}

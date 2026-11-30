@@ -1,0 +1,25 @@
+state = {
+	id = 58
+	name = "STATE_58"
+
+	provinces = {
+		205 206 
+	}
+
+	manpower = 6500
+
+	state_category = small
+
+	local_supplies = 0.31
+
+	history = {
+		owner = SCO
+		victory_points = {
+			205 1
+			206 1
+		}
+		buildings = {
+			infrastructure = 1
+		}
+	}
+}

@@ -1,0 +1,25 @@
+state = {
+	id = 22
+	name = "STATE_22"
+
+	provinces = {
+		89 90 91 
+	}
+
+	manpower = 78000
+
+	state_category = large_city
+
+	local_supplies = 1.00
+
+	history = {
+		owner = PAR
+		victory_points = {
+			90 20
+			91 1
+		}
+		buildings = {
+			infrastructure = 3
+		}
+	}
+}

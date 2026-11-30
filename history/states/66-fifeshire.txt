@@ -1,0 +1,36 @@
+state = {
+	id = 66
+	name = "STATE_66"
+
+	provinces = {
+		220 221 222 223 
+	}
+
+	manpower = 15600
+
+	state_category = town
+
+	local_supplies = 0.40
+
+	history = {
+		owner = SCO
+		victory_points = {
+			222 3
+			220 2
+			223 2
+			221 1
+		}
+		buildings = {
+			infrastructure = 1
+			220 = {
+				naval_base = 1
+			}
+			222 = {
+				naval_base = 1
+			}
+			223 = {
+				naval_base = 1
+			}
+		}
+	}
+}

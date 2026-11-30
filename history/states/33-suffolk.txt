@@ -1,0 +1,30 @@
+state = {
+	id = 33
+	name = "STATE_33"
+
+	provinces = {
+		129 130 131 132 
+	}
+
+	manpower = 37700
+
+	state_category = town
+
+	local_supplies = 0.61
+
+	history = {
+		owner = PAR
+		victory_points = {
+			129 3
+			130 2
+			131 1
+			132 1
+		}
+		buildings = {
+			infrastructure = 2
+			129 = {
+				naval_base = 1
+			}
+		}
+	}
+}
