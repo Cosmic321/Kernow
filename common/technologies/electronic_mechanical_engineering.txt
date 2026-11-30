@@ -135,7 +135,7 @@ technologies = {
 
 	kw_ballistics = {
 		research_speed_factor = 0.03
-		military_experience_gain_factor = 0.05
+		experience_gain_army_factor = 0.05
 		dependencies = {
 			kw_gunfoundry = 1
 		}
@@ -159,7 +159,7 @@ technologies = {
 
 	kw_engineering_science = {
 		research_speed_factor = 0.03
-		construction_speed_factor = 0.05
+		production_speed_buildings_factor = 0.05
 		dependencies = {
 			kw_ballistics = 1
 		}

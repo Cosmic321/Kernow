@@ -67,15 +67,9 @@ technology_folders = {
 	}
 	armour_folder = {
 		ledger = army
-		available = {
-			has_dlc_nsb = no
-		}
 	}
 	nsb_armour_folder = {
 		ledger = army
-		available = {
-			has_dlc_nsb = yes
-		}
 	}
 	electronics_folder = {
 		ledger = civilian
@@ -107,10 +101,8 @@ technology_folders = {
 	}
 	air_techs_folder = {
 		ledger = air
-		available = { has_dlc_bba = no }
 	}
 	bba_air_techs_folder = {
 		ledger = air
-		available = { has_dlc_bba = yes }
 	}
 }

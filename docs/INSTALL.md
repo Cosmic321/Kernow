@@ -52,6 +52,35 @@ the known limitations.
   folder, read by the launcher's mod detail pane) and `kernow.mod` (outside it,
   read by the launcher's mod list, and the file that carries `replace_path`).
 
+## Bisecting a load crash
+
+If the game dies while loading and `error.log` has no error of ours left in it, the
+next step is to halve the mod rather than read the log harder. Because every content
+folder is listed in `replace_path`, **renaming a folder is the same as deleting it
+from the game** — the folder arrives empty and the engine simply has no content of
+that kind.
+
+Copy the mod to a scratch folder first (`kernow_test`), then run these in order,
+renaming back to `kernow` before each launch:
+
+| Rename before launching | What a clean load proves |
+|---|---|
+| `map` → `map_off` | the map is at fault: vanilla's map loads instead, states complain (they claim provinces 1–403, which now belong to vanilla) but the game reaches the menu |
+| `gfx` → `gfx_off` | the fault is in a texture (loading screens, portraits, flags) rather than in data |
+| `interface` → `interface_off` | the fault is in a `.gfx` sprite definition |
+| `common/doctrines` → `doctrines_off` | the doctrine tree is the fault |
+| `events` → `events_off` | an event is the fault |
+| `common/national_focus` → `focus_off` | a focus tree is the fault |
+| `common/characters` → `characters_off` | a character is the fault |
+
+Start with `map` and `gfx`: in every log so far the crash lands after content has
+finished loading, which is where the map mesh and the UI textures are built. If
+`map_off` loads cleanly, put the map back and bisect *inside* `map/` in this order —
+`definition.csv` + `provinces.bmp` first, then `heightmap.bmp`, `terrain.bmp`,
+`rivers.bmp`/`trees.bmp`, `default.map`, `strategicregions.txt` +
+`supplyareas.txt`, `positions.txt`, `adjacencies.csv` — because that is the order the
+engine reads them.
+
 ## Reading your `error.log`
 
 The game writes `Documents/Paradox Interactive/Hearts of Iron IV/logs/error.log`.

@@ -1,7 +1,7 @@
 technologies = {
 
 	construction1 = {
-		construction_speed_factor = 0.05
+		production_speed_buildings_factor = 0.05
 		path = {
 			leads_to_tech = kw_fortification
 			research_cost_coeff = 1
@@ -96,7 +96,7 @@ technologies = {
 	}
 
 	kw_roads_and_bridges = {
-		construction_speed_factor = 0.05
+		production_speed_buildings_factor = 0.05
 		supply_consumption_factor = -0.03
 		dependencies = {
 			construction1 = 1

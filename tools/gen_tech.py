@@ -12,6 +12,7 @@ Design notes (see docs/tech_gui_anchors.txt):
     in Stage 5 when the period equipment archetypes exist.
 """
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -36,16 +37,16 @@ TREES["infantry"] = ("infantry_folder", [
   ["army_morale_factor = 0.05", "planning_speed = 0.10"]),
  ("kw_veteran_regiments", 1, 8, ["kw_drill_and_discipline"], "Veteran Regiments",
   "Regiments that have stood in the line and lived keep their officers and their reputation.",
-  ["military_experience_gain_factor = 0.15", "army_org_factor = 0.03"]),
+  ["experience_gain_army_factor = 0.15", "army_org_factor = 0.03"]),
  ("support_weapons", 4, 0, [], "Small Arms",
   "Matchlocks, firelocks and the swords and pistols of the horse.",
-  ["military_experience_gain_factor = 0.05"]),
+  ["experience_gain_army_factor = 0.05"]),
  ("kw_matchlock", 4, 2, ["support_weapons"], "The Matchlock",
   "The standard musket of 1642: heavy, slow to load, and deadly at thirty paces.",
   ["army_org_factor = 0.02"]),
  ("kw_flintlock", 4, 4, ["kw_matchlock"], "The Firelock",
   "Wheellock and snaphance locks, cheaper to keep and quicker to fire than a smouldering match.",
-  ["army_morale_factor = 0.03", "military_experience_gain_factor = 0.05"]),
+  ["army_morale_factor = 0.03", "experience_gain_army_factor = 0.05"]),
  ("kw_bayonet", 4, 6, ["kw_flintlock"], "The Plug Bayonet",
   "A blade rammed into the muzzle turns a musketeer into a pikeman, and retires the pike.",
   ["army_org_factor = 0.05"]),
@@ -57,7 +58,7 @@ TREES["infantry"] = ("infantry_folder", [
   ["army_morale_factor = 0.03"]),
  ("kw_highland_charge", 7, 4, ["kw_clan_levy"], "The Highland Charge",
   "One volley at close range, then the broadsword and the targe at the run.",
-  ["army_org_factor = 0.03", "military_experience_gain_factor = 0.10"]),
+  ["army_org_factor = 0.03", "experience_gain_army_factor = 0.10"]),
  ("marines", 9, 0, [], "Seaborne Raids",
   "Soldiers put ashore from ships, to burn a magazine or take a port.",
   ["naval_speed_factor = 0.05"]),
@@ -66,7 +67,7 @@ TREES["infantry"] = ("infantry_folder", [
   ["naval_speed_factor = 0.05"]),
  ("kw_combined_operations", 9, 4, ["kw_amphibious_raid"], "Combined Operations",
   "Fleet and army acting on one plan, as at Plymouth and in the Western Design.",
-  ["naval_speed_factor", "planning_speed = 0.05"]),
+  ["naval_speed_factor = 0.05", "planning_speed = 0.05"]),
 ])
 
 TREES["support"] = ("support_folder", [
@@ -123,7 +124,7 @@ TREES["artillery"] = ("artillery_folder", [
   ["max_dig_in_factor = 0.05"]),
  ("kw_bombard", 2, 6, ["kw_saker"], "The Bombard",
   "A great iron piece that throws a stone or iron ball at a wall for a week.",
-  ["military_experience_gain_factor = 0.05"]),
+  ["experience_gain_army_factor = 0.05"]),
  ("kw_ordnance_train", 1, 8, ["kw_field_battery", "kw_siege_mortar"], "The Ordnance Train",
   "A professional train of guns, carriages, crews and spare powder under one master of ordnance.",
   ["army_org_factor = 0.04"]),
@@ -144,7 +145,7 @@ TREES["armor"] = ("armour_folder", [
   ["planning_speed = 0.10"]),
  ("kw_cavalry_charge", 1, 4, ["kw_cuirassiers"], "The Charge",
   "One squadron of disciplined horse can break a wing, and then a battle.",
-  ["army_morale_factor = 0.03", "military_experience_gain_factor = 0.05"]),
+  ["army_morale_factor = 0.03", "experience_gain_army_factor = 0.05"]),
  ("kw_mounted_infantry", 3, 4, ["kw_dragoons"], "Mounted Infantry",
   "Whole regiments moved by horse and fighting on foot, the cheapest mobility of the war.",
   ["planning_speed = 0.05", "supply_consumption_factor = -0.03"]),
@@ -174,16 +175,16 @@ TREES["electronic"] = ("electronics_folder", [
   ["research_speed_factor = 0.02"]),
  ("kw_ballistics", 5, 4, ["kw_gunfoundry"], "Ballistics",
   "Range tables, windage and the mathematics of the gun.",
-  ["research_speed_factor = 0.03", "military_experience_gain_factor = 0.05"]),
+  ["research_speed_factor = 0.03", "experience_gain_army_factor = 0.05"]),
  ("kw_engineering_science", 5, 6, ["kw_ballistics"], "Engineering Science",
   "The fortification literature of Vauban's teachers, read in English.",
-  ["research_speed_factor = 0.03", "construction_speed_factor = 0.05"]),
+  ["research_speed_factor = 0.03", "production_speed_buildings_factor = 0.05"]),
 ])
 
 TREES["industry"] = ("industry_folder", [
  ("construction1", 0, 0, [], "Works",
   "Masons, carpenters and the works of fortification and bridging.",
-  ["construction_speed_factor = 0.05"]),
+  ["production_speed_buildings_factor = 0.05"]),
  ("kw_fortification", 0, 2, ["construction1"], "Fortification",
   "Earthworks, palisades and the old walled town brought up to the new standard.",
   ["max_dig_in_factor = 0.05"]),
@@ -195,7 +196,7 @@ TREES["industry"] = ("industry_folder", [
   ["max_dig_in_factor = 0.10", "dig_in_speed_factor = 0.20"]),
  ("kw_roads_and_bridges", 4, 2, ["construction1"], "Roads and Bridges",
   "Bridge trains, causeways and the repair of the great roads.",
-  ["construction_speed_factor = 0.05", "supply_consumption_factor = -0.03"]),
+  ["production_speed_buildings_factor = 0.05", "supply_consumption_factor = -0.03"]),
  ("basic_machine_tools", 7, 0, [], "Manufactures",
   "Water-powered works: the forge, the mill and the workshop.",
   ["industrial_capacity_factory = 0.05"]),
@@ -237,13 +238,13 @@ TREES["siege"] = ("air_techs_folder", [
   ["max_dig_in_factor = 0.10", "army_morale_factor = 0.02"]),
  ("kw_storming", 3, 4, ["kw_trenches"], "Storming Parties",
   "Volunteers for the breach, with grenades, axes and a promise of the town.",
-  ["military_experience_gain_factor = 0.10"]),
+  ["experience_gain_army_factor = 0.10"]),
  ("early_bomber", 5, 0, [], "Siege Ordnance",
   "The heavy pieces of a siege train and the science of beating a wall down.",
   ["army_org_factor = 0.02"]),
  ("kw_bombardment", 5, 2, ["early_bomber"], "Bombardment",
   "Batteries laid against one face, firing in relays until the wall comes down.",
-  ["military_experience_gain_factor = 0.05"]),
+  ["experience_gain_army_factor = 0.05"]),
  ("kw_great_mortars", 5, 4, ["kw_bombardment"], "Great Mortars",
   "Thirteen-inch mortars throwing fireballs over a wall into the streets.",
   ["max_dig_in_factor = 0.05"]),
@@ -362,15 +363,9 @@ FOLDERS = """	infantry_folder = {
 	}
 	armour_folder = {
 		ledger = army
-		available = {
-			has_dlc_nsb = no
-		}
 	}
 	nsb_armour_folder = {
 		ledger = army
-		available = {
-			has_dlc_nsb = yes
-		}
 	}
 	electronics_folder = {
 		ledger = civilian
@@ -402,11 +397,9 @@ FOLDERS = """	infantry_folder = {
 	}
 	air_techs_folder = {
 		ledger = air
-		available = { has_dlc_bba = no }
 	}
 	bba_air_techs_folder = {
 		ledger = air
-		available = { has_dlc_bba = yes }
 	}
 """
 
@@ -441,6 +434,33 @@ UNLOCKS = {
     "kw_siege_mortar": ["enable_equipments = { kw_siege_mortar_eq }"],
     "early_ship_hull_light": ["enable_equipments = { ship_hull_light_1 ship_light_battery_1 light_ship_engine_1 }"],
 }
+
+# Every 1.20 technology effect must be '<modifier> = <number>' and the modifier
+# has to be one the engine knows.  The two that were not are why 0.5.8 exists:
+# military_experience_gain_factor (now experience_gain_army_factor) and
+# construction_speed_factor (now production_speed_buildings_factor) were logged as
+# 'Unknown modifier' and the effect was silently dropped.
+KNOWN_TECH_MODIFIERS = {
+    "army_morale_factor", "army_org_factor", "dig_in_speed_factor",
+    "experience_gain_army_factor", "industrial_capacity_factory",
+    "max_dig_in_factor", "naval_speed_factor", "planning_speed",
+    "production_speed_buildings_factor", "research_speed_factor",
+    "supply_consumption_factor",
+}
+for _tree, (_folder, _techs) in TREES.items():
+    for _t in _techs:
+        for _mod in _t[6]:
+            if "{" in _mod or _mod.startswith("enable_"):
+                continue
+            if " = " not in _mod:
+                sys.exit(f"gen_tech: {_t[0]}: {_mod!r} has no value")
+            _key, _, _val = _mod.partition(" = ")
+            if _key not in KNOWN_TECH_MODIFIERS:
+                sys.exit(f"gen_tech: {_t[0]}: {_key} is not a technology modifier")
+            try:
+                float(_val)
+            except ValueError:
+                sys.exit(f"gen_tech: {_t[0]}: {_key} has a bad value {_val!r}")
 
 TECH_INFO = {}
 

@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.5.8 — technology file corrections
+
+Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all
+three report no errors.
+
+The third log is from the 0.5.6 build — `max_provinces`, the doctrine categories
+and the bare `attack` are all gone from it, which confirms those fixes, but the
+`rivers.bmp` palette message is still there, so 0.5.7 has not been through the game
+yet. The crash is unchanged (same address, same loader-thread write), and the run
+ends *immediately* after content loading — the last error lines are vanilla
+`common/technology_sharing` files — so it dies on the transition into the world, not
+in the parsers.
+
+What the run did surface is nine errors in our own technology files, all of them
+ours and all now fixed at the generator:
+
+* **`Unknown modifier: military_experience_gain_factor`** (9 lines) — the 1.20 name is
+  `experience_gain_army_factor`.
+* **`Unknown modifier: construction_speed_factor`** (3 lines) — the 1.20 name is
+  `production_speed_buildings_factor`.
+* **`Malformed token: planning_speed` plus `Unknown modifier: =`** in
+  `common/technologies/infantry.txt` — one entry in the marine tree read
+  `"naval_speed_factor"` with no value, so the parser took the next line as the
+  value. It now reads `naval_speed_factor = 0.05`.
+* **`Unknown trigger-type: has_dlc_nsb` / `has_dlc_bba`** (4 lines) — the technology
+  folders were copied from vanilla with its DLC gating still on them. Neither is a
+  trigger in 1.20 (the form is `has_dlc = "<DLC name>"`), and gating a 1642 tech
+  folder on No Step Back was nonsense anyway: the gating is gone.
+
+`gen_tech.py` now refuses to write a technology whose effect is not
+`<modifier> = <number>` with a modifier from a known list, which is the check that
+would have caught all four.
+
 ## 0.5.7 — the rivers palette
 
 Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all

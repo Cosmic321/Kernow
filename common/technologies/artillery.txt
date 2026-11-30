@@ -131,7 +131,7 @@ technologies = {
 	}
 
 	kw_bombard = {
-		military_experience_gain_factor = 0.05
+		experience_gain_army_factor = 0.05
 		dependencies = {
 			kw_saker = 1
 		}

@@ -1017,6 +1017,13 @@ def check_engine_format():
             if need not in keys:
                 err(f"map/default.map has no {need} entry")
 
+    # -- no invented DLC triggers ----------------------------------------------
+    for p in glob.glob(path("common", "**", "*.txt"), recursive=True):
+        text = open(p, encoding="utf-8-sig", errors="replace").read()
+        for m in re.finditer(r"\bhas_dlc_[a-z0-9]+\b", text):
+            rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
+            err(f"{rel}: {m.group(0)} is not a trigger (write has_dlc = \"<DLC name>\")")
+
     # -- map bitmaps: an indexed BMP must carry a 256-entry palette ------------
     for p in glob.glob(path("map", "*.bmp")):
         raw = open(p, "rb").read(54)

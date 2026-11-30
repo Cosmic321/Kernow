@@ -543,3 +543,43 @@ Two related items from the same review, recorded so they are not re-litigated:
   `rivers.bmp` (hence the palette message) and our province ids — so the file was
   not discarded whole, and that message is not the crash.
 
+## Cycle 16 — third log: the crash has not moved, so read the timing  ✔
+
+The 0.5.6 build produced a log of the same length (1,626 lines) as the 0.5.5 one,
+with `max_provinces`, the thirteen `category_conventional_infantry` errors and the
+four bare `attack` errors gone — those fixes held — and the same
+`MAP_ERROR: Palette in rivers.bmp` still present, because 0.5.7 (which fixes it) had
+not been installed yet. The crash is byte-for-byte the same: same address, same
+loader thread, same write.
+
+The useful new fact is the *timing*. The error log runs from 04:03:36 to 04:03:53,
+and its last lines are vanilla `common/technology_sharing/*` tag complaints — the
+engine streams those at the end of content loading. The crash is stamped 04:03:53,
+i.e. the instant loading finished and before the world came up. So this is not a
+parser dying mid-file; it is the transition from parsed content to constructed
+world, which is the map mesh, the province textures and the first UI frame.
+
+Nine errors *in our own technology files* also surfaced in this run, all generator
+bugs of the same shape — a modifier name the engine does not know, or a modifier
+with no value at all:
+
+* `military_experience_gain_factor` ×9 → `experience_gain_army_factor`;
+* `construction_speed_factor` ×3 → `production_speed_buildings_factor`;
+* one `"naval_speed_factor"` with no value in the marine tree, which made the parser
+  take the following line as its value (`Malformed token: planning_speed`,
+  `Unknown modifier: =`);
+* `has_dlc_nsb` / `has_dlc_bba` used as triggers — vanilla's technology-folder gating
+  copied verbatim; neither is a trigger name in 1.20, and a 1642 tech folder should
+  not be gated on No Step Back in any case.
+
+`gen_tech.py` now refuses to emit a technology effect that is not
+`<modifier> = <number>` with a modifier from a known list, so this class cannot come
+back. Note that none of these four would *crash* the game — an unknown modifier is
+dropped with an error line — so they are log hygiene, not the fault; they are fixed
+because a total conversion should have no error lines of its own.
+
+With every message in the log now either vanilla's or fixed, the next move is the
+bisect ladder in `docs/INSTALL.md` ("Bisecting a load crash"), starting with
+`map` → `map_off`. That single launch answers the only question that matters: map or
+content.
+
