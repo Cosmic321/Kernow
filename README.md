@@ -11,11 +11,15 @@ history/states/           121 county states, 1640 / 1641 / 1642 history
 history/countries/        the seven factions
 history/units/            historical orders of battle
 common/ideologies/        five period ideologies (no fascism/democracy/communism)
-common/characters/        leaders, generals, admirals
-common/national_focus/    focus trees (in progress)
+common/characters/        leaders, generals, admirals, 38 advisors
+common/country_leader/    advisor traits
+common/unit_leader/       commander traits
+common/doctrines/         five period grand doctrines, 26 subdoctrines
+common/national_focus/    292 focuses across seven trees
+common/decisions/         22 political actions
 events/                   the war, the rebellion, the Covenant
-tools/                    generators + static validator
-docs/                     design notes and stage tracker
+tools/                    generators + three checkers
+docs/                     player guide, design notes, stage tracker
 ```
 
 ## Status
@@ -34,6 +38,10 @@ Run `python3 tools/validate.py`, `python3 tools/check_focus.py` and
 (121 states, 403 provinces, 63 characters, 38 advisors, 7 countries, 292 focuses, 108 events,
 85 divisions, 20 ships, 81 technologies, 5 grand doctrines with 13 tracks and
 26 subdoctrines).
+
+New to the mod? Start with **`docs/GAMEPLAY.md`** — a player's guide to the seven
+factions, the doctrine system, the cabinet and the historical timeline. Recent
+changes are in `CHANGELOG.md`.
 
 Known limitations (and the workaround for each) are listed in `docs/STAGES.md`:
 music needs `.ogg` assets that cannot be generated here, and the Air technology tab
