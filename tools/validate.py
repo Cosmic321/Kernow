@@ -329,6 +329,92 @@ def block_body(text, key):
     return None
 
 
+ADVISOR_SLOTS = {
+    "political_advisor", "army_chief", "navy_chief", "air_chief", "theorist",
+    "high_command", "second_in_command",
+}
+
+
+def check_advisors(loc_keys):
+    """Cabinet: advisor characters, their traits and the trait definitions.
+
+    An advisor is a character with an `advisor` block naming a slot, an
+    `idea_token` and a trait.  The trait is the only thing that does anything,
+    so a typo in the trait name would silently give a minister who does nothing.
+    """
+    traits = set()
+    for p in glob.glob(path("common", "country_leader", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        body = block_body(text, "leader_traits")
+        if body is None:
+            continue
+        for key, _, level in brace_blocks(body):
+            if level == 0:
+                traits.add(key)
+    for t in sorted(traits):
+        if t.startswith("kw_"):
+            for suffix in ("", "_desc"):
+                if f"{t}{suffix}" not in loc_keys:
+                    err(f"advisor trait {t} missing localisation {t}{suffix}")
+
+    tokens = {}
+    used = set()
+    by_tag = {}
+    advisor_count = 0
+    for p in sorted(glob.glob(path("common", "characters", "*.txt"))):
+        tag = os.path.basename(p)[:3]
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        chars = block_body(text, "characters")
+        if chars is None:
+            err(f"{os.path.basename(p)}: no characters block")
+            continue
+        for cid, body, level in brace_blocks(chars):
+            if level != 0:
+                continue
+            adv = block_body(body, "advisor")
+            if adv is None:
+                continue
+            advisor_count += 1
+            slot = re.search(r"\bslot\s*=\s*([a-z_]+)", adv)
+            if not slot:
+                err(f"{cid}: advisor block has no slot")
+            elif slot.group(1) not in ADVISOR_SLOTS:
+                err(f"{cid}: unknown advisor slot {slot.group(1)}")
+            else:
+                by_tag.setdefault(tag, set()).add(slot.group(1))
+            token = re.search(r"idea_token\s*=\s*([A-Za-z0-9_]+)", adv)
+            if not token:
+                err(f"{cid}: advisor block has no idea_token")
+            else:
+                if token.group(1) in tokens:
+                    err(f"idea_token {token.group(1)} used by {cid} and "
+                        f"{tokens[token.group(1)]}")
+                tokens[token.group(1)] = cid
+            tm = re.search(r"traits\s*=\s*\{([^}]*)\}", adv)
+            if not tm or not tm.group(1).strip():
+                err(f"{cid}: advisor block has no traits")
+            else:
+                for t in re.findall(r"([A-Za-z0-9_]+)", tm.group(1)):
+                    used.add(t)
+                    if t.startswith("kw_") and t not in traits:
+                        err(f"{cid}: advisor trait {t} is not defined")
+            cost = re.search(r"cost\s*=\s*(\d+)", adv)
+            if cost and not (25 <= int(cost.group(1)) <= 400):
+                warn(f"{cid}: advisor cost {cost.group(1)} is outside the usual range")
+            if "country_leader" in body:
+                warn(f"{cid}: is both country leader and advisor")
+    for t in sorted(traits):
+        if t.startswith("kw_") and t not in used:
+            warn(f"advisor trait {t} is defined but no advisor uses it")
+    for tag in ("ENG", "ROY", "SCO", "SCT", "IRE", "IRL", "ULS"):
+        slots = by_tag.get(tag, set())
+        if "political_advisor" not in slots:
+            warn(f"{tag}: no political advisor in the cabinet")
+        if "army_chief" not in slots:
+            warn(f"{tag}: no army chief in the cabinet")
+    return advisor_count, len(traits)
+
+
 def check_doctrines(loc_keys):
     """Doctrine system: folders, grand doctrines, tracks, subdoctrines, art.
 
@@ -792,6 +878,8 @@ def main():
 
     doctrines = check_doctrines(loc_keys)
 
+    advisors, traits = check_advisors(loc_keys)
+
     units, equipment = check_units_and_equipment(loc_keys)
 
     decisions = check_decisions(loc_keys)
@@ -843,6 +931,7 @@ def main():
     print(f"manpower:  {total:,} across all states")
     print(f"technologies: {len(techs)}")
     print(f"sub-units: {len(units)}   equipment: {len(equipment)}   decisions: {decisions}   news events: {news}")
+    print(f"advisors: {advisors} in {traits} period traits")
     print(f"doctrines: {doctrines['grand']} grand, {doctrines['tracks']} tracks, "
           f"{doctrines['subdoctrines']} subdoctrines, {doctrines['rewards']} rewards")
     return report(verbose)

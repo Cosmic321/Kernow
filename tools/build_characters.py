@@ -27,6 +27,15 @@ TAGS = ["ENG", "ROY", "SCO", "SCT", "IRE", "IRL", "ULS"]
 FLAG_SIZE = (82, 52)
 PORTRAIT_SIZE = (156, 210)
 
+# political power price of each cabinet slot
+ADVISOR_COST = {
+    "political_advisor": 150,
+    "army_chief": 100,
+    "navy_chief": 100,
+    "theorist": 100,
+    "high_command": 100,
+}
+
 FLAG_SPECS = {
     "ENG": ("parliament", (214, 122, 32), (245, 238, 220)),
     "ROY": ("royalist", (150, 26, 34), (232, 196, 90)),
@@ -175,9 +184,18 @@ def main():
                 lines.append(f"\t\t\tplanning_skill = {p}")
                 lines.append(f"\t\t\tlogistics_skill = {l}")
                 lines.append("\t\t}")
+            if ("advisor" in c["roles"] and "leader" not in c["roles"]
+                    and c.get("advisor_slot")):
+                cost = ADVISOR_COST.get(c["advisor_slot"], 100)
+                lines.append("\t\tadvisor = {")
+                lines.append(f"\t\t\tslot = {c['advisor_slot']}")
+                lines.append(f"\t\t\tidea_token = {c['id']}_advisor")
+                lines.append(f"\t\t\ttraits = {{ {c['advisor_trait']} }}")
+                lines.append(f"\t\t\tcost = {cost}")
+                lines.append("\t\t}")
             if "admiral" in c["roles"]:
                 s, a, de, p, l = c["skills"]
-                lines.append("\t\t navy_leader = {")
+                lines.append("\t\tnavy_leader = {")
                 lines.append(f"\t\t\tskill = {s}")
                 lines.append(f"\t\t\tattack_skill = {a}")
                 lines.append(f"\t\t\tdefense_skill = {de}")

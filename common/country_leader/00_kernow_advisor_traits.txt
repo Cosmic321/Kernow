@@ -1,0 +1,196 @@
+# Period advisor traits.
+#
+# Advisors are characters (see common/characters/*.txt) whose `advisor` block
+# names one of these traits.  A trait is what the advisor actually *does*: the
+# modifier applies while the man is employed in that slot.  Vanilla trait
+# definitions are left alone, so a mod character may also use a vanilla trait.
+#
+# sprite = the icon frame on the vanilla advisor sheet.
+
+leader_traits = {
+
+	# ------------------------------------------------------- political advisors
+	kw_settlement_man = {
+		sprite = 1
+		random = no
+		political_power_gain = 0.10
+		stability_factor = 0.05
+		ai_will_do = { factor = 2 }
+	}
+	kw_committee_fixer = {
+		sprite = 2
+		random = no
+		political_power_gain = 0.05
+		political_advisor_cost_factor = -0.20
+		ai_will_do = { factor = 2 }
+	}
+	kw_court_intriguer = {
+		sprite = 3
+		random = no
+		political_power_gain = 0.05
+		war_stability_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	kw_peace_party = {
+		sprite = 4
+		random = no
+		stability_factor = 0.05
+		war_support_factor = -0.05
+		ai_will_do = { factor = 1 }
+	}
+	kw_leveller_agitator = {
+		sprite = 5
+		random = no
+		war_support_factor = 0.10
+		stability_factor = -0.03
+		ai_will_do = { factor = 1 }
+	}
+	kw_engager = {
+		sprite = 6
+		random = no
+		political_power_gain = 0.05
+		army_morale_factor = 0.03
+		ai_will_do = { factor = 1 }
+	}
+	kw_papal_envoy = {
+		sprite = 7
+		random = no
+		political_power_gain = 0.05
+		war_support_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	kw_supreme_council = {
+		sprite = 8
+		random = no
+		political_power_gain = 0.08
+		stability_factor = 0.03
+		ai_will_do = { factor = 2 }
+	}
+	kw_covenant_lawyer = {
+		sprite = 1
+		random = no
+		political_power_gain = 0.05
+		stability_factor = 0.03
+		ai_will_do = { factor = 1 }
+	}
+	kw_lord_chancellor = {
+		sprite = 2
+		random = no
+		political_power_gain = 0.05
+		consumer_goods_factor = -0.02
+		ai_will_do = { factor = 1 }
+	}
+	kw_lord_treasurer = {
+		sprite = 3
+		random = no
+		consumer_goods_factor = -0.03
+		production_factory_efficiency_gain_factor = 0.05
+		ai_will_do = { factor = 1 }
+	}
+	kw_war_party = {
+		sprite = 5
+		random = no
+		war_support_factor = 0.10
+		stability_factor = -0.03
+		ai_will_do = { factor = 1 }
+	}
+	kw_highland_chief = {
+		sprite = 4
+		random = no
+		recruitable_population_factor = 0.02
+		army_morale_factor = 0.03
+		ai_will_do = { factor = 1 }
+	}
+
+	# ------------------------------------------------------------ army chiefs
+	kw_army_chief_drill = {
+		sprite = 9
+		random = no
+		army_org_factor = 0.05
+		experience_gain_army_factor = 0.10
+		ai_will_do = { factor = 3 }
+	}
+	kw_army_chief_field = {
+		sprite = 10
+		random = no
+		army_attack_factor = 0.05
+		army_defence_factor = 0.05
+		ai_will_do = { factor = 3 }
+	}
+	kw_army_chief_siege = {
+		sprite = 11
+		random = no
+		max_dig_in_factor = 0.10
+		army_defence_factor = 0.05
+		ai_will_do = { factor = 2 }
+	}
+	kw_army_chief_irregular = {
+		sprite = 12
+		random = no
+		army_morale_factor = 0.05
+		army_org_factor = -0.03
+		ai_will_do = { factor = 1 }
+	}
+	kw_army_chief_highland = {
+		sprite = 13
+		random = no
+		army_attack_factor = 0.05
+		army_morale_factor = 0.03
+		ai_will_do = { factor = 1 }
+	}
+
+	# ------------------------------------------------------------ navy chiefs
+	kw_navy_chief_squadron = {
+		sprite = 14
+		random = no
+		navy_org_factor = 0.05
+		navy_screen_attack_factor = 0.05
+		ai_will_do = { factor = 2 }
+	}
+	kw_navy_chief_convoy = {
+		sprite = 15
+		random = no
+		screening_efficiency = 0.05
+		repair_speed_factor = 0.10
+		ai_will_do = { factor = 2 }
+	}
+
+	# -------------------------------------------------------------- theorists
+	kw_theorist_scripture = {
+		sprite = 16
+		random = no
+		experience_gain_army_factor = 0.05
+		army_morale_factor = 0.02
+		ai_will_do = { factor = 2 }
+	}
+	kw_theorist_manege = {
+		sprite = 17
+		random = no
+		cavalry_attack_factor = 0.05
+		experience_gain_army_factor = 0.05
+		ai_will_do = { factor = 2 }
+	}
+	kw_theorist_highland = {
+		sprite = 18
+		random = no
+		army_speed_factor = 0.03
+		experience_gain_army_factor = 0.05
+		ai_will_do = { factor = 2 }
+	}
+
+	# ----------------------------------------------------------- high command
+	kw_hc_field_general = {
+		sprite = 19
+		random = no
+		army_attack_factor = 0.03
+		planning_speed = 0.05
+		ai_will_do = { factor = 2 }
+	}
+	kw_hc_new_model = {
+		sprite = 20
+		random = no
+		army_org_factor = 0.03
+		land_reinforce_rate = 0.01
+		ai_will_do = { factor = 2 }
+	}
+}

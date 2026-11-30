@@ -25,6 +25,12 @@ characters = {
 			planning_skill = 4
 			logistics_skill = 4
 		}
+		advisor = {
+			slot = high_command
+			idea_token = SCO_leven_advisor
+			traits = { kw_hc_new_model }
+			cost = 100
+		}
 	}
 	SCO_david_leslie = {
 		name = SCO_david_leslie
@@ -39,6 +45,12 @@ characters = {
 			defense_skill = 4
 			planning_skill = 4
 			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SCO_david_leslie_advisor
+			traits = { kw_army_chief_field }
+			cost = 100
 		}
 	}
 	SCO_baillie = {
@@ -62,6 +74,54 @@ characters = {
 			civilian = { large = GFX_portrait_SCO_hamilton }
 			army = { large = GFX_portrait_SCO_hamilton }
 			navy = { large = GFX_portrait_SCO_hamilton }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SCO_hamilton_advisor
+			traits = { kw_engager }
+			cost = 150
+		}
+	}
+	SCO_warriston = {
+		name = SCO_warriston
+		portraits = {
+			civilian = { large = GFX_portrait_SCO_warriston }
+			army = { large = GFX_portrait_SCO_warriston }
+			navy = { large = GFX_portrait_SCO_warriston }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SCO_warriston_advisor
+			traits = { kw_covenant_lawyer }
+			cost = 150
+		}
+	}
+	SCO_loudoun = {
+		name = SCO_loudoun
+		portraits = {
+			civilian = { large = GFX_portrait_SCO_loudoun }
+			army = { large = GFX_portrait_SCO_loudoun }
+			navy = { large = GFX_portrait_SCO_loudoun }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SCO_loudoun_advisor
+			traits = { kw_lord_chancellor }
+			cost = 150
+		}
+	}
+	SCO_rutherford = {
+		name = SCO_rutherford
+		portraits = {
+			civilian = { large = GFX_portrait_SCO_rutherford }
+			army = { large = GFX_portrait_SCO_rutherford }
+			navy = { large = GFX_portrait_SCO_rutherford }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SCO_rutherford_advisor
+			traits = { kw_theorist_scripture }
+			cost = 100
 		}
 	}
 }

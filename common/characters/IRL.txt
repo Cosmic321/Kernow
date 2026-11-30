@@ -32,4 +32,53 @@ characters = {
 			logistics_skill = 3
 		}
 	}
+	IRL_antrim = {
+		name = IRL_antrim
+		portraits = {
+			civilian = { large = GFX_portrait_IRL_antrim }
+			army = { large = GFX_portrait_IRL_antrim }
+			navy = { large = GFX_portrait_IRL_antrim }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRL_antrim_advisor
+			traits = { kw_court_intriguer }
+			cost = 150
+		}
+	}
+	IRL_taaffe = {
+		name = IRL_taaffe
+		portraits = {
+			civilian = { large = GFX_portrait_IRL_taaffe }
+			army = { large = GFX_portrait_IRL_taaffe }
+			navy = { large = GFX_portrait_IRL_taaffe }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = IRL_taaffe_advisor
+			traits = { kw_army_chief_field }
+			cost = 100
+		}
+	}
+	IRL_tichborne = {
+		name = IRL_tichborne
+		portraits = {
+			civilian = { large = GFX_portrait_IRL_tichborne }
+			army = { large = GFX_portrait_IRL_tichborne }
+			navy = { large = GFX_portrait_IRL_tichborne }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = IRL_tichborne_advisor
+			traits = { kw_army_chief_siege }
+			cost = 100
+		}
+	}
 }

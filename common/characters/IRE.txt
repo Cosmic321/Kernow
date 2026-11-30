@@ -13,6 +13,12 @@ characters = {
 			planning_skill = 2
 			logistics_skill = 2
 		}
+		advisor = {
+			slot = high_command
+			idea_token = IRE_muskerry_advisor
+			traits = { kw_hc_field_general }
+			cost = 100
+		}
 	}
 	IRE_oneill = {
 		name = IRE_oneill
@@ -27,6 +33,12 @@ characters = {
 			defense_skill = 4
 			planning_skill = 4
 			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = IRE_oneill_advisor
+			traits = { kw_army_chief_irregular }
+			cost = 100
 		}
 	}
 	IRE_preston = {
@@ -76,6 +88,40 @@ characters = {
 			civilian = { large = GFX_portrait_IRE_rinuccini }
 			army = { large = GFX_portrait_IRE_rinuccini }
 			navy = { large = GFX_portrait_IRE_rinuccini }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRE_rinuccini_advisor
+			traits = { kw_papal_envoy }
+			cost = 150
+		}
+	}
+	IRE_mountgarret = {
+		name = IRE_mountgarret
+		portraits = {
+			civilian = { large = GFX_portrait_IRE_mountgarret }
+			army = { large = GFX_portrait_IRE_mountgarret }
+			navy = { large = GFX_portrait_IRE_mountgarret }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRE_mountgarret_advisor
+			traits = { kw_supreme_council }
+			cost = 150
+		}
+	}
+	IRE_walsh = {
+		name = IRE_walsh
+		portraits = {
+			civilian = { large = GFX_portrait_IRE_walsh }
+			army = { large = GFX_portrait_IRE_walsh }
+			navy = { large = GFX_portrait_IRE_walsh }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = IRE_walsh_advisor
+			traits = { kw_theorist_scripture }
+			cost = 100
 		}
 	}
 }

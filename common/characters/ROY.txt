@@ -13,6 +13,12 @@ characters = {
 			planning_skill = 3
 			logistics_skill = 2
 		}
+		advisor = {
+			slot = high_command
+			idea_token = ROY_astley_advisor
+			traits = { kw_hc_field_general }
+			cost = 100
+		}
 	}
 	ROY_loughborough = {
 		name = ROY_loughborough
@@ -62,6 +68,12 @@ characters = {
 			planning_skill = 4
 			logistics_skill = 3
 		}
+		advisor = {
+			slot = army_chief
+			idea_token = ROY_rupert_advisor
+			traits = { kw_army_chief_field }
+			cost = 100
+		}
 	}
 	ROY_maurice = {
 		name = ROY_maurice
@@ -91,6 +103,12 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
+		}
+		advisor = {
+			slot = theorist
+			idea_token = ROY_newcastle_advisor
+			traits = { kw_theorist_manege }
+			cost = 100
 		}
 	}
 	ROY_hopton = {
@@ -160,7 +178,13 @@ characters = {
 			army = { large = GFX_portrait_ROY_pennington }
 			navy = { large = GFX_portrait_ROY_pennington }
 		}
-		 navy_leader = {
+		advisor = {
+			slot = navy_chief
+			idea_token = ROY_pennington_advisor
+			traits = { kw_navy_chief_convoy }
+			cost = 100
+		}
+		navy_leader = {
 			skill = 2
 			attack_skill = 3
 			defense_skill = 3
@@ -175,6 +199,12 @@ characters = {
 			army = { large = GFX_portrait_ROY_henrietta_maria }
 			navy = { large = GFX_portrait_ROY_henrietta_maria }
 		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROY_henrietta_maria_advisor
+			traits = { kw_court_intriguer }
+			cost = 150
+		}
 	}
 	ROY_digby = {
 		name = ROY_digby
@@ -183,6 +213,12 @@ characters = {
 			army = { large = GFX_portrait_ROY_digby }
 			navy = { large = GFX_portrait_ROY_digby }
 		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROY_digby_advisor
+			traits = { kw_war_party }
+			cost = 150
+		}
 	}
 	ROY_hyde = {
 		name = ROY_hyde
@@ -190,6 +226,12 @@ characters = {
 			civilian = { large = GFX_portrait_ROY_hyde }
 			army = { large = GFX_portrait_ROY_hyde }
 			navy = { large = GFX_portrait_ROY_hyde }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROY_hyde_advisor
+			traits = { kw_settlement_man }
+			cost = 150
 		}
 	}
 }

@@ -200,3 +200,18 @@ module equipment ids, which cannot be verified without the game files).
   and not this one, so the doctrine screen mixed vanilla 1944 doctrines with the new
   period ones. Thirteen `replace_path` entries now, and `audit_descriptor()` fails if
   any of the essential ones goes missing.
+
+* **The advisor role was declared and then dropped on the floor** — fourteen
+  characters carried `roles=["advisor"]` in the data file, but
+  `tools/build_characters.py` only ever emitted `country_leader`, `corps_commander`
+  and `navy_leader` blocks. No country had a cabinet and nothing failed, because
+  nothing checked. The builder now emits `advisor = { slot … idea_token … traits …
+  cost }` for every advisor who is not also a country leader, `validate.py` checks
+  the slots, tokens, traits and per-tag coverage, and 38 advisors with 25 period
+  traits are in the game.
+* **Advisor traits are the effect, the character is only the face** — an advisor
+  whose `traits = { … }` names a trait that does not exist is a minister who costs
+  150 political power and does nothing. Traits must be defined in
+  `common/country_leader/*.txt` inside a `leader_traits = { }` block (not
+  `common/ideas`), and each needs a name key and a `_desc` key.
+

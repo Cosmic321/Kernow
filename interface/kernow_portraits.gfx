@@ -191,4 +191,64 @@ spriteTypes = {
 		name = "GFX_portrait_ULS_monro"
 		texturefile = "gfx/leaders/kernow/ULS_monro.tga"
 	}
+	spriteType = {
+		name = "GFX_portrait_ENG_st_john"
+		texturefile = "gfx/leaders/kernow/ENG_st_john.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_ENG_hesilrige"
+		texturefile = "gfx/leaders/kernow/ENG_hesilrige.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_ENG_peters"
+		texturefile = "gfx/leaders/kernow/ENG_peters.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_SCO_warriston"
+		texturefile = "gfx/leaders/kernow/SCO_warriston.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_SCO_loudoun"
+		texturefile = "gfx/leaders/kernow/SCO_loudoun.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_SCO_rutherford"
+		texturefile = "gfx/leaders/kernow/SCO_rutherford.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_SCT_airlie"
+		texturefile = "gfx/leaders/kernow/SCT_airlie.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_SCT_wishart"
+		texturefile = "gfx/leaders/kernow/SCT_wishart.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_IRE_mountgarret"
+		texturefile = "gfx/leaders/kernow/IRE_mountgarret.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_IRE_walsh"
+		texturefile = "gfx/leaders/kernow/IRE_walsh.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_IRL_antrim"
+		texturefile = "gfx/leaders/kernow/IRL_antrim.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_IRL_taaffe"
+		texturefile = "gfx/leaders/kernow/IRL_taaffe.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_IRL_tichborne"
+		texturefile = "gfx/leaders/kernow/IRL_tichborne.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_ULS_mervyn"
+		texturefile = "gfx/leaders/kernow/ULS_mervyn.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_ULS_leslie"
+		texturefile = "gfx/leaders/kernow/ULS_leslie.tga"
+	}
 }

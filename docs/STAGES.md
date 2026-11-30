@@ -51,7 +51,7 @@ Done.
 
 ## Stage 2 — Countries and ideologies
 
-Done except advisors.
+Done (the cabinet was added in Stage 6k).
 
 * Seven tags: `ENG` Parliamentary England, `ROY` Royalist England, `SCO`
   Covenanter Scotland, `SCT` Royalist Scotland (Aberdeenshire), `IRE` Confederate
@@ -272,6 +272,38 @@ previously had no war at all at start — a game-breaking gap caught by the audi
 eight news events with four generated period paintings registered as sprites; an AI
 strategy file (arms-works and dockyard weighting, no air bases); and starting
 experience, equipment and manpower factors on every division template.
+
+## Stage 6k — Cabinets — DONE
+
+Stage 2 left the advisor role declared but never written out: fourteen characters
+carried `roles=["advisor"]` in `tools/data/characters.py` and produced no advisor
+slot at all, so no country had a cabinet. That is fixed, and every tag now has one.
+
+An advisor is a character with an `advisor` block naming a slot, an `idea_token`,
+a cost and a **trait**. The trait is the only thing the advisor does, and it is
+defined in `common/country_leader/00_kernow_advisor_traits.txt` (a vanilla
+`leader_traits` block; vanilla's own traits are untouched):
+
+| Slot | Cost | Period traits |
+|---|---|---|
+| Political advisor (3 slots) | 150 | settlement man, committee fixer, court intriguer, peace party, war party, Leveller agitator, Engager, papal envoy, of the Supreme Council, covenant lawyer, lord chancellor, lord treasurer, Highland chief |
+| Army chief | 100 | drill, the field, the siege, the rising, the Highlands |
+| Navy chief | 100 | the squadron, the convoy |
+| Theorist | 100 | scripture and the sword, the manege, the Highland way |
+| High command | 100 | field general, the new model |
+
+38 advisors across the seven tags, 25 traits, every trait used and localised.
+Generals and admirals double as chiefs where the period did: Rupert is the King's
+army chief as well as his cavalry commander, Warwick is Parliament's navy chief,
+Leven and Fairfax sit on high command, Monro is Ulster's army chief, Ormond's Pale
+gets Taaffe and Tichborne. Fifteen new characters fill the gaps (St John,
+Hesilrige, Hugh Peter, Wariston, Loudoun, Rutherford, Airlie, Wishart,
+Mountgarret, Peter Walsh, Antrim, Taaffe, Tichborne, Mervyn, Henry Leslie).
+
+`validate.py` now reads the characters and checks that every `idea_token` is
+unique, every slot is a real slot, every `kw_` trait exists and is localised with
+a description, every trait is actually used, and that each tag has at least a
+political advisor and an army chief.
 
 ## Stage 6j — Doctrines — DONE
 
