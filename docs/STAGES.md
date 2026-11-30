@@ -256,7 +256,7 @@ Ulster 2 at Carrickfergus, Montrose 2 at Aberdeen, Ormond 2 in Dublin Bay), each
 equipment unlocked by the naval technologies so more can be built; **loading
 screens** (three generated period paintings converted to DXT5 `.dds` and registered
 in `gfx/loadingscreens/loadingscreen_settings.txt`); and `replace_path` entries in
-`kernow.mod` for sixteen vanilla folders, so no 1936 country, state, order of
+`kernow.mod` for seventeen vanilla folders, so no 1936 country, state, order of
 battle, focus tree, event or technology loads alongside the 1642 content.
 
 Six **political turning-point events** were added in the `kernow_pol` namespace and
@@ -612,6 +612,33 @@ re-introducing the fault in a scratch `git worktree`: tag-file format, BOM on
 every `.yml`, `kw_`-prefixed unit files, sub-unit categories, equipment
 archetypes, ideology rules outside `types`, two-parameter `victory_points`,
 `definition.csv` continent indices and `kernow.mod` matching `descriptor.mod`.
+
+## Stage 6v — second 1.20 log — DONE
+
+The 0.5.5 build was installed with `kernow.mod` for the first time and the log
+collapsed from 12,664 lines to 1,622. The state, country, state-id, continent,
+victory-point and division-name message classes are gone entirely, which is the
+proof that `replace_path` is now in force. Five classes of our own remained:
+
+| Message | Cause | Fix |
+|---|---|---|
+| `Invalid subunit category: category_conventional_infantry` ×5 | name borrowed from Millennium Dawn, which declares its own categories in `common/unit_tags` | foot units use the proven `category_all_infantry` |
+| `Unexpected token: category_conventional_infantry` ×8 | same name in the land doctrines | same change, in the generator |
+| `Unexpected token: attack` ×4 | `attack` is not a sub-unit modifier inside `category_* = { }` | `soft_attack` |
+| `Unexpected token: max_provinces` ×1 | 1.20 dropped the key; the engine abandons the file at the first unknown one | `build_map.py` writes the 1.20 key set, no `max_provinces` |
+| `Invalid country tag: blocked_for` ×36, `expecting country tag` ×54 | vanilla `common/units/names` keyed by tags we do not have | `replace_path="common/units/names"` (17th replaced folder) |
+
+The crash itself moved: 0.5.4 died during content load with a parse error on the
+last `system.log` line, 0.5.5 dies sixteen seconds **after** `Done creating
+device`. That is the map-mesh/texture stage, and a discarded `default.map` (no
+province table, heightmap, rivers or terrain) is the prime suspect — hence the fix
+above. It is a hypothesis, not a proof: the next log decides.
+
+Known-benign noise in the new file, for future triage: `Province N has TOO LARGE
+BOX` (16 — our sea zones span the map), `common/ai_navy/goals/goals_<TAG>.txt`
+("Expected 'default', a continent name or a country tag", 65) and
+`common/military_industrial_organization/organizations/*` ("Invalid trigger 'PRC'",
+60) are vanilla folders keyed to the 1936 tags this mod deliberately removes.
 
 Still to do across the whole mod:
 * music — needs `.ogg` tracks, which cannot be generated here (the hook itself is

@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.5.6 — the second 1.20 log
+
+Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all
+three report no errors.
+
+The second playtest log is **1,622 lines instead of 12,664**, and the eight classes
+from 0.5.5 are gone from it: no `unexpected token … ( 214 )`, no ideology errors,
+no `Invalid subunit category: category_infantry`, no dead equipment archetypes, no
+`prov N has no continent`, no `set victory points`, no `Both "Worcestershire" and
+"South Tyrol"`, no `names_divisions`. The `.mod` file is doing its job — vanilla's
+1936 states and countries are no longer loading beside ours. What was left was 21
+lines in five classes, and four of them were mine from 0.5.5:
+
+* **`category_conventional_infantry` does not exist.** Nine errors across
+  `kw_units_infantry.txt` and the land doctrines. I borrowed the name from
+  Millennium Dawn, which ships `common/unit_tags/00_categories.txt` and declares 73
+  sub-unit categories of its own — a name that works in a mod that declares it
+  proves nothing about vanilla. The mod now uses only names a run has actually
+  accepted: `category_front_line`, `category_army`, `category_all_infantry`
+  (foot), `category_cavalry` (horse), `category_artillery` (ordnance), plus
+  `category_mountaineers` and `category_marines` where they belong. Horse and guns
+  drop `category_all_infantry` so the foot mastery track is fed by foot units only.
+* **A bare `attack` is not a sub-unit modifier.** Four errors in the artillery
+  subdoctrines: inside a `category_* = { }` block the engine takes `soft_attack`,
+  `hard_attack`, `breakthrough`, `defense`, `max_organisation` — but not `attack`.
+* **`map/default.map` was being discarded whole.** The file opened with
+  `max_provinces = 453`, which 1.20 removed: `Unexpected token: max_provinces, near
+  line: 1`. The engine abandons the file at the first unknown key rather than
+  skipping it, which leaves the game with no province table, heightmap, rivers or
+  terrain. The crash in this dump lands sixteen seconds after `Done creating
+  device` — exactly where the map mesh and its textures are built — so this is the
+  prime suspect for it, though the file was broken regardless. `build_map.py` now
+  writes the 1.20 key set in vanilla's order and no `max_provinces`, and the map is
+  regenerated.
+* **`replace_path="common/units/names"`.** Vanilla's name lists are keyed by
+  country tag; with seven tags in the game, all of them reported
+  `Invalid country tag: blocked_for` / `expecting country tag or (generic) keyword`
+  — 90 lines. We ship no division names, so the folder is replaced. 17 replaced
+  folders.
+
+`validate.py` now refuses a category outside the proven set, refuses a non-sub-unit
+modifier inside a `category_* = { }` block, and refuses a `default.map` that has
+`max_provinces` or is missing any of the nine keys the engine needs.
+
 ## 0.5.5 — the Operation Postern release
 
 Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all

@@ -457,3 +457,50 @@ The lesson this time is narrower than Cycle 11's and worth writing down: *a tota
 conversion's worst enemy is a folder copy.* Every symptom that looked like a map
 bug — merged states, vanilla country tags, division names for countries that do not
 exist — was one missing file outside the mod folder.
+
+## Cycle 14 — second 1.20 log: the mod starts loading  ✔
+
+The first log of the 1.20 era was 12,664 lines and the mod never got past content
+parsing. The second one is **1,622 lines**, and the eleven message classes of Cycle
+13 are all absent from it: no country-tag parse failure, no ideology rules, no
+`category_infantry`, no dead equipment archetypes, no continent warnings, no
+victory-point commands, no vanilla state-id conflicts, no `names_divisions`. That
+is the whole point of the exercise — with `kernow.mod` present, vanilla's 1936
+content stops loading beside ours and the log becomes about us again.
+
+What survived was five classes, 21 lines, and four of the five were mistakes
+introduced *by* the previous fix:
+
+* **`category_conventional_infantry`** (13 lines across units and doctrines). I took
+  the name from Millennium Dawn's 1.20 files. MD ships
+  `common/unit_tags/00_categories.txt`, declaring 73 categories itself, so its
+  vocabulary is not the engine's vocabulary. The lesson is exact: *a category name
+  is only proven by a run that did not reject it.* The proven list is now
+  `category_front_line`, `category_army`, `category_all_infantry`,
+  `category_cavalry`, `category_artillery`, `category_mountaineers`,
+  `category_marines`, and `validate.py` refuses anything else.
+* **`attack` inside a `category_* = { }` block** (4 lines). The block takes
+  `soft_attack` / `hard_attack`; a bare `attack` is rejected. The generator's
+  vocabulary said otherwise.
+* **`map/default.map`, `Unexpected token: max_provinces, near line: 1`** — one
+  line, and the most interesting one. 1.20 removed the key, and the engine does not
+  skip an unknown key in this file: it abandons the file. No province table, no
+  heightmap, no rivers, no terrain. The crash is now sixteen seconds after `Done
+  creating device`, which is where the map mesh and its textures are built, so a
+  discarded `default.map` is the leading explanation for this dump. Not proven —
+  the next log decides — but the file was wrong in any case, and it is now written
+  in vanilla's key order with no `max_provinces`.
+* **90 lines of vanilla name lists** (`Invalid country tag: blocked_for`,
+  `expecting country tag or (generic) keyword`): vanilla's
+  `common/units/names/*_names.txt` are keyed by the 1936 tags we remove, so every
+  entry is invalid. Replaced folder, 17th.
+
+Two more vanilla folders still complain for the same reason and are left alone
+deliberately: `common/ai_navy/goals/goals_<TAG>.txt` (65 lines of "Expected
+'default', a continent name or a country tag") and
+`common/military_industrial_organization` (60 lines of "Invalid trigger 'PRC'",
+"… is not in the tag list"). Both are AI/MIO configuration for countries that do
+not exist in 1642; the generic files in them are also the only naval AI this mod
+has, so replacing the folders would trade 125 harmless lines for dumber AI. If a
+later stage writes its own `ai_navy` goals, replace both then.
+

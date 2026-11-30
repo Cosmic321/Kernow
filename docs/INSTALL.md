@@ -23,7 +23,7 @@ continent` lines, the `.mod` file is missing.
    * *The Long Parliament* — 1 November 1640, the Bishops' Wars and the Irish
      rebellion still ahead.
 
-The mod replaces sixteen vanilla content folders outright (see `kernow.mod`), so
+The mod replaces seventeen vanilla content folders outright (see `kernow.mod`), so
 it cannot be combined with other total conversions; it can be combined with
 cosmetic or music mods.
 
@@ -69,6 +69,8 @@ this mod actually ships:
   `division_types has unknown token` are the signature of the `.mod` file being
   missing: vanilla's 1936 states, provinces and division-name files are loading
   beside ours. See the install steps above.
+* `Unexpected token: max_provinces` means `map/default.map` is from 0.5.5 or
+  earlier; the engine discards the whole file and the game crashes at the map.
 * `Unexpected token: navy_morale_factor`, `Invalid subunit category`,
   `Malformed token: support_equipment`, `set victory points takes 2 parameters` and
   `has mismatched number of tracks and milestones` were bugs of ours against 1.20,
