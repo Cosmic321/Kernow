@@ -316,7 +316,7 @@ state = {
 				arms_factory = 1
 				dockyard = 1
 
-				200 = { bunker = 4 naval_base = 3 naval_base = 2 }
+				200 = { bunker = 4 naval_base = 3 }
 			}
 		}
 	}

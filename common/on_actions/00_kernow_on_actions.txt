@@ -233,6 +233,60 @@ on_actions = {
 				set_global_flag = kw_war_scotland
 				SCO = { declare_war_on = { target = SCT type = annex } }
 			}
+			if = {
+				limit = {
+					date > 1643.8.17
+					has_global_flag = kw_pol_league = no
+					SCO = { exists = yes }
+				}
+				set_global_flag = kw_pol_league
+				SCO = { country_event = { id = kernow_pol.1 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1643.9.15
+					has_global_flag = kw_pol_cessation = no
+					ROY = { exists = yes }
+				}
+				set_global_flag = kw_pol_cessation
+				ROY = { country_event = { id = kernow_pol.2 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1643.12.1
+					has_global_flag = kw_pol_oxford = no
+					ROY = { exists = yes }
+				}
+				set_global_flag = kw_pol_oxford
+				ROY = { country_event = { id = kernow_pol.3 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1647.12.26
+					has_global_flag = kw_pol_engagement = no
+					SCO = { exists = yes }
+				}
+				set_global_flag = kw_pol_engagement
+				SCO = { country_event = { id = kernow_pol.4 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1648.12.6
+					has_global_flag = kw_pol_prides_purge = no
+					ENG = { exists = yes }
+				}
+				set_global_flag = kw_pol_prides_purge
+				ENG = { country_event = { id = kernow_pol.5 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1649.2.1
+					has_global_flag = kw_pol_regicide = no
+					ROY = { exists = yes }
+				}
+				set_global_flag = kw_pol_regicide
+				ROY = { country_event = { id = kernow_pol.6 days = 0 } }
+			}
 		}
 	}
 }

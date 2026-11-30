@@ -649,15 +649,23 @@ for sid, c in enumerate(COUNTIES, start=1):
         if pname in vp_lookup:
             tl, tn = vp_lookup[pname]
             pk = prov_at(tl, tn)
-            if pk and pk in keys and pk in coastal:
+            if pk and pk in keys:
+                if pk not in coastal:
+                    # a port town whose centre falls in an inland province still
+                    # needs its naval base: use a coastal province of the same county
+                    alt = [p for p in keys if p in coastal]
+                    if not alt:
+                        continue
+                    pk = alt[0]
                 per_prov.append((pk, lvl, "naval_base"))
     if per_prov:
         bld.append("")
         grouped = {}
         for pk, lvl, kind in per_prov:
-            grouped.setdefault(pk, []).append((kind, lvl))
+            slot = grouped.setdefault(pk, {})
+            slot[kind] = max(slot.get(kind, 0), lvl)
         for pk, entries in grouped.items():
-            inner = " ".join(f"{kind} = {lvl}" for kind, lvl in entries)
+            inner = " ".join(f"{kind} = {lvl}" for kind, lvl in sorted(entries.items()))
             bld.append(f"\t\t\t\t{pk} = {{ {inner} }}")
     lines.append("\t\t\tbuildings = {")
     for b in bld:

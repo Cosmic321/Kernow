@@ -212,6 +212,7 @@ FLEET_NAMES = {
     "IRE": "The Confederate Squadron",
     "ULS": "The Ulster Squadron",
     "SCT": "The Aberdeen Squadron",
+    "IRL": "The Dublin Squadron",
 }
 FLEET_SQUADRON = {
     "ENG": "The Narrow Seas Squadron",
@@ -220,6 +221,7 @@ FLEET_SQUADRON = {
     "IRE": "The Galway Squadron",
     "ULS": "The Antrim Squadron",
     "SCT": "The Aberdeen Frigates",
+    "IRL": "The Dublin Frigates",
 }
 FLEETS = {
     "ENG": (44, ["Constant Warwick", "Assurance", "Parliament Frigate", "Warwick", "Providence", "Expedition"]),
@@ -228,6 +230,7 @@ FLEETS = {
     "IRE": (298, ["St Patrick", "Galway Frigate"]),
     "ULS": (260, ["Carrickfergus", "Belfast Frigate"]),
     "SCT": (175, ["Aberdeen", "Gordon"]),
+    "IRL": (291, ["Dublin Frigate", "St Lawrence"]),
 }
 
 

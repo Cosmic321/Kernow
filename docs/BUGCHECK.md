@@ -127,6 +127,14 @@ Additional findings and fixes this cycle:
 * **No loading screens, no art** — three period paintings were generated, converted
   to DXT5 `.dds` and registered; four more serve as news-event pictures.
 
+* **Duplicate naval bases** — rebuilding the map exposed `naval_base = 3 naval_base = 2`
+  written twice for Edinburgh (a pre-existing generator bug), and the same pattern
+  for Chester. The building writer now deduplicates by province and keeps the
+  highest level.
+* **A port for an inland port town** — port towns whose centre falls in an inland
+  province (Dublin) silently got no naval base. The generator now falls back to a
+  coastal province of the same county, which is what allowed Royalist Ireland to be
+  given its squadron.
 * **Art orientation** — Pillow writes `.tga` with a bottom-left origin, so the
   DXT5 `.dds` files converted from them rendered upside down in game. All seven
   textures were flipped and re-converted, and `docs/previews/` now holds small JPEG
