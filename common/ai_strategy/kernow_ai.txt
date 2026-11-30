@@ -1,0 +1,91 @@
+# Period AI weighting: the seven civil-war tags build arms works and keep a
+# minimum of infantry-equipment production; the maritime powers keep dockyards.
+kernow_ai_arms_works = {
+	enable = {
+		OR = {
+			tag = ENG
+			tag = ROY
+			tag = SCO
+			tag = SCT
+			tag = IRE
+			tag = IRL
+			tag = ULS
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = infantry_equipment
+		value = 3
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = artillery_equipment
+		value = 1
+	}
+	ai_strategy = {
+		type = build_building
+		id = arms_factory
+		value = 250
+	}
+	ai_strategy = {
+		type = build_building
+		id = industrial_complex
+		value = 150
+	}
+	ai_strategy = {
+		type = build_building
+		id = infrastructure
+		value = 60
+	}
+}
+
+kernow_ai_dockyards = {
+	enable = {
+		OR = {
+			tag = ENG
+			tag = ROY
+			tag = SCO
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_building
+		id = dockyard
+		value = 200
+	}
+	ai_strategy = {
+		type = build_building
+		id = naval_base
+		value = 80
+	}
+}
+
+kernow_ai_land_defence = {
+	enable = {
+		is_at_war = yes
+		OR = {
+			tag = ENG
+			tag = ROY
+			tag = SCO
+			tag = SCT
+			tag = IRE
+			tag = IRL
+			tag = ULS
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_building
+		id = anti_air_building
+		value = -50
+	}
+	ai_strategy = {
+		type = build_building
+		id = air_base
+		value = -100
+	}
+}

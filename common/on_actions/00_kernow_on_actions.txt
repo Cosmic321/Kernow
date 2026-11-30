@@ -57,6 +57,70 @@ on_actions = {
 					add_ideas = kernow_war_weariness
 				}
 			}
+			if = {
+				limit = {
+					date > 1644.7.3
+					has_global_flag = kw_news_marston = no
+				}
+				set_global_flag = kw_news_marston
+				ENG = { news_event = { id = kernow_news.1 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1645.6.15
+					has_global_flag = kw_news_naseby = no
+				}
+				set_global_flag = kw_news_naseby
+				ENG = { news_event = { id = kernow_news.2 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1646.5.6
+					has_global_flag = kw_news_surrenders = no
+				}
+				set_global_flag = kw_news_surrenders
+				ENG = { news_event = { id = kernow_news.3 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1647.6.5
+					has_global_flag = kw_news_army_king = no
+				}
+				set_global_flag = kw_news_army_king
+				ENG = { news_event = { id = kernow_news.4 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1648.8.18
+					has_global_flag = kw_news_preston = no
+				}
+				set_global_flag = kw_news_preston
+				ENG = { news_event = { id = kernow_news.5 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1649.1.31
+					has_global_flag = kw_news_execution = no
+				}
+				set_global_flag = kw_news_execution
+				ENG = { news_event = { id = kernow_news.6 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1649.8.16
+					has_global_flag = kw_news_ireland = no
+				}
+				set_global_flag = kw_news_ireland
+				ENG = { news_event = { id = kernow_news.7 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1651.9.4
+					has_global_flag = kw_news_worcester = no
+				}
+				set_global_flag = kw_news_worcester
+				ENG = { news_event = { id = kernow_news.8 days = 0 } }
+			}
 		}
 	}
 }

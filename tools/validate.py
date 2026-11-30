@@ -285,6 +285,48 @@ def check_decisions(loc_keys):
     return count
 
 
+def check_news_events(loc_keys):
+    """News events: id, title/desc/option localisation and picture sprite."""
+    sprites = set()
+    for p in glob.glob(path("gfx", "**", "*.gfx"), recursive=True) + glob.glob(path("interface", "*.gfx")):
+        for m in re.finditer(r'name\s*=\s*"([A-Za-z0-9_]+)"',
+                             open(p, encoding="utf-8-sig", errors="replace").read()):
+            sprites.add(m.group(1))
+    count = 0
+    for p in glob.glob(path("events", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"news_event\s*=\s*\{", text):
+            start = m.end() - 1
+            depth = 0
+            for i in range(start, len(text)):
+                if text[i] == "{":
+                    depth += 1
+                elif text[i] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        body = text[start + 1:i]
+                        break
+            else:
+                continue
+            count += 1
+            eid = re.search(r"^\s*id = ([A-Za-z0-9_.]+)", body, re.M)
+            if not eid:
+                err(f"{os.path.basename(p)}: news event without id")
+                continue
+            eid = eid.group(1)
+            for key in ("title", "desc"):
+                m2 = re.search(key + r" = ([A-Za-z0-9_.]+)", body)
+                if m2 and m2.group(1) not in loc_keys:
+                    err(f"news event {eid}: missing localisation {m2.group(1)}")
+            for name in re.findall(r"name = ([A-Za-z0-9_.]+)", body):
+                if name not in loc_keys:
+                    err(f"news event {eid}: missing option localisation {name}")
+            pic = re.search(r"picture = ([A-Za-z0-9_]+)", body)
+            if pic and pic.group(1) not in sprites:
+                err(f"news event {eid}: picture sprite {pic.group(1)} is not defined")
+    return count
+
+
 def main():
     verbose = "--verbose" in sys.argv
 
@@ -519,6 +561,8 @@ def main():
 
     decisions = check_decisions(loc_keys)
 
+    news = check_news_events(loc_keys)
+
     # 8. summary json consistency
     jp = path("tools", "build", "state_summary.json")
     if os.path.exists(jp):
@@ -530,7 +574,7 @@ def main():
     print(f"states:    {len(states)}")
     print(f"manpower:  {total:,} across all states")
     print(f"technologies: {len(techs)}")
-    print(f"sub-units: {len(units)}   equipment: {len(equipment)}   decisions: {decisions}")
+    print(f"sub-units: {len(units)}   equipment: {len(equipment)}   decisions: {decisions}   news events: {news}")
     return report(verbose)
 
 
