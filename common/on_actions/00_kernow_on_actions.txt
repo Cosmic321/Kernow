@@ -307,4 +307,38 @@ on_actions = {
 			}
 		}
 	}
+
+	# When a tag gives up, the rest of the three kingdoms hears of it.
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = { tag = ENG }
+				news_event = { id = kernow_end.1 }
+			}
+			if = {
+				limit = { tag = ROY }
+				news_event = { id = kernow_end.2 }
+			}
+			if = {
+				limit = { tag = SCO }
+				news_event = { id = kernow_end.3 }
+			}
+			if = {
+				limit = { tag = SCT }
+				news_event = { id = kernow_end.4 }
+			}
+			if = {
+				limit = { tag = IRE }
+				news_event = { id = kernow_end.5 }
+			}
+			if = {
+				limit = { tag = IRL }
+				news_event = { id = kernow_end.6 }
+			}
+			if = {
+				limit = { tag = ULS }
+				news_event = { id = kernow_end.7 }
+			}
+		}
+	}
 }

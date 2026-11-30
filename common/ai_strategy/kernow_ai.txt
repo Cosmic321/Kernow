@@ -89,3 +89,50 @@ kernow_ai_land_defence = {
 		value = -100
 	}
 }
+
+# ---------------------------------------------------------------- per tag
+# The royalists fight with horse and the small tags fight behind walls; the two
+# maritime powers are the only ones that should be building dockyards.
+
+kernow_ai_cavalry_power = {
+	enable = {
+		OR = {
+			tag = ROY
+			tag = SCT
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = infantry_equipment
+		value = 2
+	}
+	ai_strategy = {
+		type = build_building
+		id = arms_factory
+		value = 300
+	}
+}
+
+kernow_ai_fortress_defence = {
+	enable = {
+		OR = {
+			tag = IRL
+			tag = ULS
+			tag = SCT
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_building
+		id = bunker
+		value = 200
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = artillery_equipment
+		value = 2
+	}
+}

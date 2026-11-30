@@ -273,6 +273,26 @@ eight news events with four generated period paintings registered as sprites; an
 strategy file (arms-works and dockyard weighting, no air bases); and starting
 experience, equipment and manpower factors on every division template.
 
+## Stage 6p — War endings and AI — DONE
+
+**Capitulation news.** `events/kernow_end_events.txt` adds seven news events, one
+per tag, fired from `on_capitulation` in the on-actions file: *Parliament's Cause
+Broken*, *The King's Standard Falls*, *The Covenant Laid Aside*, *Montrose's
+Banners Taken*, *The Confederation Dissolved*, *The Pale Lost* and *The Laggan
+Overrun*. Before this the war simply ended when the last enemy province fell,
+with no word said about it; now the rest of the three kingdoms hears.
+
+**Per-tag AI.** `common/ai_strategy/kernow_ai.txt` gained two blocks: the
+royalists and Montrose weight arms works for horse, while the Pale, Ulster and
+Montrose build land forts and more artillery. The maritime block already existed
+for Parliament, the King and the Covenanters.
+
+That second block is a good example of a bug that hides well: `kernow_ai_dockyards`
+already existed further up the same file, and the new block reused the id, so the
+game would have thrown a duplicate-definition error and used whichever came last.
+`audit.py` now reads every AI strategy block and fails on a duplicate id, a block
+without an `enable` trigger, or a tag that is not one of the seven.
+
 ## Stage 6o — Ship names — DONE
 
 `common/units/names_ships` is now replaced outright (14th `replace_path`), which

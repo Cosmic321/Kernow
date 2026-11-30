@@ -449,6 +449,49 @@ def audit_ship_names():
     return lists, names_total
 
 
+TAGS = ["ENG", "ROY", "SCO", "SCT", "IRE", "IRL", "ULS"]
+
+
+def audit_ai():
+    """AI strategy blocks: unique ids, an enable trigger and real tags.
+
+    Two blocks with the same id is a duplicate-definition error, and the one that
+    happened here was invisible: both blocks built dockyards, so the file looked
+    right and did half of what it said.
+    """
+    seen = {}
+    blocks = 0
+    for p in sorted(glob.glob(os.path.join(ROOT, "common", "ai_strategy", "*.txt"))):
+        text = comment_strip(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"^([a-z_0-9]+)\s*=\s*\{", text, re.M):
+            ident = m.group(1)
+            start = text.index("{", m.start())
+            depth = 0
+            for i in range(start, len(text)):
+                if text[i] == "{":
+                    depth += 1
+                elif text[i] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        body = text[start + 1:i]
+                        break
+            else:
+                continue
+            blocks += 1
+            if ident in seen:
+                err(f"ai_strategy block {ident} defined twice "
+                    f"({seen[ident][0]} and {os.path.basename(p)})")
+            seen[ident] = (os.path.basename(p), body)
+            if "enable" not in body:
+                err(f"ai_strategy block {ident} has no enable trigger")
+            if "ai_strategy = {" not in body:
+                warn(f"ai_strategy block {ident} has no ai_strategy entry")
+            for tag in re.findall(r"\btag = ([A-Z]{3})", body):
+                if tag not in TAGS:
+                    err(f"ai_strategy block {ident} names unknown tag {tag}")
+    return blocks
+
+
 def main():
     verbose = "--verbose" in sys.argv
     ids = audit_focus()
@@ -460,10 +503,12 @@ def main():
     fleets, ships = audit_fleets()
     scanned, n_ideas, n_events = audit_references()
     name_lists, name_count = audit_ship_names()
+    ai_blocks = audit_ai()
     print(f"focuses: {len(ids)}   events: {len(events)}   starting divisions: {divisions}   war declarations: {wars}   replaced folders: {replaces}")
     print(f"fleets: {fleets}   ships: {ships}")
     print(f"cross-references: {scanned} files scanned, {n_ideas} ideas, {n_events} events")
     print(f"ship names: {name_lists} lists, {name_count} names")
+    print(f"ai strategies: {ai_blocks} blocks")
     print()
     if PROBLEMS["warn"]:
         print(f"{len(PROBLEMS['warn'])} warning(s)")

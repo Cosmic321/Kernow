@@ -232,3 +232,12 @@ module equipment ids, which cannot be verified without the game files).
   `audit.py` checks the clash again from the outside so a hand edit cannot
   reintroduce it.
 
+* **A duplicate AI strategy id hides in plain sight** — `kernow_ai_dockyards` was
+  appended a second time when per-tag AI weighting was added. Both blocks built
+  dockyards, so the file read correctly and the game would have used whichever
+  came last, with a duplicate-definition error in the log. `audit.py` now checks
+  AI block ids, `enable` triggers and tag names.
+* **The war ended in silence** — capitulation had no event, so a nine-year war
+  simply stopped. Seven news events now fire from `on_capitulation`, one per tag,
+  using the four existing news paintings.
+
