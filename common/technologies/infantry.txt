@@ -2,6 +2,8 @@ technologies = {
 
 	infantry_weapons = {
 		army_org_factor = 0.02
+		enable_equipments = { kw_matchlock_eq kw_pikes }
+		enable_subunits = { kw_pike_and_shot kw_trained_band }
 		path = {
 			leads_to_tech = kw_pike_drill
 			research_cost_coeff = 1
@@ -50,6 +52,7 @@ technologies = {
 
 	kw_shot_drill = {
 		army_org_factor = 0.03
+		enable_subunits = { kw_musketeers }
 		dependencies = {
 			infantry_weapons = 1
 		}
@@ -186,6 +189,7 @@ technologies = {
 	kw_flintlock = {
 		army_morale_factor = 0.03
 		military_experience_gain_factor = 0.05
+		enable_equipments = { kw_firelock_eq }
 		dependencies = {
 			kw_matchlock = 1
 		}
@@ -209,6 +213,7 @@ technologies = {
 
 	kw_bayonet = {
 		army_org_factor = 0.05
+		enable_equipments = { kw_flintlock_eq }
 		dependencies = {
 			kw_flintlock = 1
 		}
@@ -248,6 +253,7 @@ technologies = {
 
 	kw_clan_levy = {
 		army_morale_factor = 0.03
+		enable_subunits = { kw_highlanders }
 		dependencies = {
 			tech_mountaineers = 1
 		}
@@ -311,6 +317,7 @@ technologies = {
 
 	kw_amphibious_raid = {
 		naval_speed_factor = 0.05
+		enable_subunits = { kw_seaborne_raiders }
 		dependencies = {
 			marines = 1
 		}

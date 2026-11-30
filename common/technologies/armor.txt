@@ -2,6 +2,8 @@ technologies = {
 
 	gwtank = {
 		army_org_factor = 0.02
+		enable_subunits = { kw_horse }
+		enable_equipments = { kw_swords_and_pistols }
 		path = {
 			leads_to_tech = kw_cuirassiers
 			research_cost_coeff = 1
@@ -53,6 +55,7 @@ technologies = {
 
 	kw_dragoons = {
 		planning_speed = 0.05
+		enable_subunits = { kw_dragoon_regiment }
 		dependencies = {
 			gwtank = 1
 		}

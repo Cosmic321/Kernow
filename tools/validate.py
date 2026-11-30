@@ -218,6 +218,40 @@ def check_technologies(loc_keys):
     return ids
 
 
+def check_units_and_equipment(loc_keys):
+    """Sub-units and equipment: ids, equipment archetypes, categories, localisation."""
+    equip_arch = set()
+    our_equipment, our_units = set(), set()
+    for p in glob.glob(path("common", "units", "equipment", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", text, re.M):
+            our_equipment.add(m.group(1))
+        for m in re.finditer(r"archetype\s*=\s*([a-zA-Z0-9_]+)", text):
+            equip_arch.add(m.group(1))
+    known_arch = equip_arch | {"infantry_equipment", "support_equipment",
+                               "artillery_equipment", "motorized_equipment"}
+    cats = set()
+    for p in glob.glob(path("common", "units", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", text, re.M):
+            our_units.add(m.group(1))
+        for m in re.finditer(r"need\s*=\s*\{([^}]*)\}", text):
+            for key in re.findall(r"([a-zA-Z0-9_]+)\s*=", m.group(1)):
+                if key not in known_arch and key not in equip_arch:
+                    warn(f"{os.path.basename(p)}: sub-unit need unknown equipment archetype {key}")
+        for m in re.finditer(r"manpower\s*=\s*(\d+)", text):
+            mp = int(m.group(1))
+            if mp < 100 or mp > 2000:
+                err(f"{os.path.basename(p)}: sub-unit manpower {mp} outside the period range")
+    for uid in our_units:
+        if f"{uid}" not in loc_keys:
+            err(f"unit {uid} has no localisation")
+    for eid in our_equipment:
+        if eid not in loc_keys:
+            err(f"equipment {eid} has no localisation")
+    return our_units, our_equipment
+
+
 def main():
     verbose = "--verbose" in sys.argv
 
@@ -448,6 +482,8 @@ def main():
     # 7b. technology tree
     techs = check_technologies(loc_keys)
 
+    units, equipment = check_units_and_equipment(loc_keys)
+
     # 8. summary json consistency
     jp = path("tools", "build", "state_summary.json")
     if os.path.exists(jp):
@@ -459,6 +495,7 @@ def main():
     print(f"states:    {len(states)}")
     print(f"manpower:  {total:,} across all states")
     print(f"technologies: {len(techs)}")
+    print(f"sub-units: {len(units)}   equipment: {len(equipment)}")
     return report(verbose)
 
 

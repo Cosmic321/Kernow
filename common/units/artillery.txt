@@ -1,0 +1,69 @@
+# 1642 ordnance: field guns and the siege train.
+sub_units = {
+
+	kw_ordnance = {
+		abbreviation = "ORD"
+		sprite = artillery
+		map_icon_category = other
+		priority = 400
+		ai_priority = 400
+		active = yes
+		type = { artillery }
+		group = support
+		categories = {
+			category_front_line
+			category_artillery
+			category_army
+			category_all_infantry
+			category_support
+		}
+		combat_width = 3
+		max_organisation = 30
+		max_strength = 15
+		default_morale = 0.20
+		manpower = 250
+		maximum_speed = 3
+		training_time = 120
+		weight = 1.5
+		breakthrough = 0.2
+		supply_consumption = 0.12
+		need = {
+			artillery_equipment = 12
+		}
+		forest = { attack = -0.2 }
+		hills = { attack = -0.2 }
+		mountain = { attack = -0.4 movement = -0.4 }
+		urban = { attack = 0.1 }
+		river = { attack = -0.3 movement = -0.3 }
+	}
+
+	kw_siege_train = {
+		abbreviation = "SGE"
+		sprite = artillery
+		map_icon_category = other
+		priority = 300
+		ai_priority = 300
+		active = yes
+		type = { artillery }
+		group = support
+		categories = {
+			category_front_line
+			category_artillery
+			category_army
+			category_support
+		}
+		combat_width = 3
+		max_organisation = 20
+		max_strength = 12
+		default_morale = 0.15
+		manpower = 300
+		maximum_speed = 2
+		training_time = 150
+		weight = 2
+		breakthrough = 0.1
+		supply_consumption = 0.2
+		need = {
+			artillery_equipment = 20
+		}
+	}
+}

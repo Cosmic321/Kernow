@@ -394,6 +394,23 @@ CATEGORY_OF_TREE = {
     "naval": "naval_equipment",
 }
 
+# What each technology unlocks (equipment archetypes and sub-units).
+UNLOCKS = {
+    "infantry_weapons": ["enable_equipments = { kw_matchlock_eq kw_pikes }",
+                         "enable_subunits = { kw_pike_and_shot kw_trained_band }"],
+    "kw_shot_drill": ["enable_subunits = { kw_musketeers }"],
+    "kw_flintlock": ["enable_equipments = { kw_firelock_eq }"],
+    "kw_bayonet": ["enable_equipments = { kw_flintlock_eq }"],
+    "kw_clan_levy": ["enable_subunits = { kw_highlanders }"],
+    "kw_amphibious_raid": ["enable_subunits = { kw_seaborne_raiders }"],
+    "gwtank": ["enable_subunits = { kw_horse }", "enable_equipments = { kw_swords_and_pistols }"],
+    "kw_dragoons": ["enable_subunits = { kw_dragoon_regiment }"],
+    "gw_artillery": ["enable_equipments = { kw_culverin_eq }", "enable_subunits = { kw_ordnance }"],
+    "kw_saker": ["enable_equipments = { kw_saker_eq }"],
+    "kw_siege_mortar": ["enable_equipments = { kw_siege_mortar_eq }"],
+    "motorised_infantry": ["enable_equipments = { kw_wagon }"],
+}
+
 TECH_INFO = {}
 
 for tree, (folder, techs) in TREES.items():
@@ -403,6 +420,8 @@ for tree, (folder, techs) in TREES.items():
         lines.append("\t%s = {" % tid)
         for m in mods:
             lines.append("\t\t%s" % m)
+        for extra in UNLOCKS.get(tid, []):
+            lines.append("\t\t%s" % extra)
         if parents:
             lines.append("\t\tdependencies = {")
             for p in parents:

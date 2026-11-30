@@ -2,22 +2,22 @@ IRE_1642 = {
 	division_template = {
 		name = "Regiment of Foot"
 		regiments = {
-			infantry = { 0 0 }
+			kw_pike_and_shot = { 0 0 }
 		}
 		support = { }
 	}
 	division_template = {
 		name = "Regiment of Horse"
 		regiments = {
-			cavalry = { 0 0 }
+			kw_horse = { 0 0 }
 		}
 		support = { }
 	}
 	division_template = {
 		name = "Trained Band"
 		regiments = {
-			infantry = { 0 0 }
-			infantry = { 1 0 }
+			kw_pike_and_shot = { 0 0 }
+			kw_pike_and_shot = { 1 0 }
 		}
 		support = { }
 	}

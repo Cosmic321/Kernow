@@ -2,6 +2,8 @@ technologies = {
 
 	gw_artillery = {
 		max_dig_in_factor = 0.05
+		enable_equipments = { kw_culverin_eq }
+		enable_subunits = { kw_ordnance }
 		path = {
 			leads_to_tech = kw_culverin
 			research_cost_coeff = 1
@@ -53,6 +55,7 @@ technologies = {
 
 	kw_saker = {
 		army_org_factor = 0.02
+		enable_equipments = { kw_saker_eq }
 		dependencies = {
 			gw_artillery = 1
 		}
@@ -105,6 +108,7 @@ technologies = {
 
 	kw_siege_mortar = {
 		max_dig_in_factor = 0.05
+		enable_equipments = { kw_siege_mortar_eq }
 		dependencies = {
 			kw_culverin = 1
 		}

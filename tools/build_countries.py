@@ -91,12 +91,12 @@ TEMPLATES = {
     # a 1642 regiment of foot mustered about 1,000 men; a troop of horse 60-100,
     # a regiment of horse 300-500. One battalion per regiment keeps the starting
     # armies at the size the sources give (Edgehill: ~10,000 foot, ~3,000 horse).
-    "Regiment of Foot": regiments("infantry"),
-    "Trained Band": regiments("infantry", "infantry"),
-    "Regiment of Horse": regiments("cavalry"),
-    "Dragoon Regiment": regiments("cavalry"),
-    "Artillery Train": regiments("artillery"),
-    "Army of the Covenant": regiments("infantry", "infantry"),
+    "Regiment of Foot": regiments("kw_pike_and_shot"),
+    "Trained Band": regiments("kw_pike_and_shot", "kw_pike_and_shot"),
+    "Regiment of Horse": regiments("kw_horse"),
+    "Dragoon Regiment": regiments("kw_dragoon_regiment"),
+    "Artillery Train": regiments("kw_ordnance"),
+    "Army of the Covenant": regiments("kw_pike_and_shot", "kw_pike_and_shot"),
 }
 
 # tag -> list of (unit name, template, state); names and muster grounds from the
@@ -240,7 +240,21 @@ def write_country(tag, info):
     lines.append(f"\tcapital = {prov(info['capital'])}")
     lines.append(f"\tset_stability = {info['stability']}")
     lines.append(f"\tset_war_support = {info['war_support']}")
-    lines.append(f"\tresearch_slots = {info['research']}")
+    lines.append(f"\tresearch_slots = 3")
+    techs = ["infantry_weapons", "support_weapons", "tech_support", "motorised_infantry",
+             "basic_train", "gw_artillery", "gwtank", "radio",
+             "electronic_mechanical_engineering", "construction1", "basic_machine_tools",
+             "fuel_silos", "early_ship_hull_light", "early_ship_hull_cruiser",
+             "basic_battery", "mtg_transport"]
+    techs += {"SCO": ["tech_mountaineers", "kw_clan_levy"],
+              "SCT": ["tech_mountaineers", "kw_clan_levy"],
+              "ENG": ["marines"],
+              "IRE": ["tech_mountaineers"],
+              "ULS": ["tech_mountaineers"]}.get(tag, [])
+    lines.append("\tset_technology = {")
+    for t in techs:
+        lines.append(f"\t\t{t} = 1")
+    lines.append("\t}")
     lines.append("\t# characters")
     for c in info["characters"]:
         lines.append(f"\trecruit_character = {c}")

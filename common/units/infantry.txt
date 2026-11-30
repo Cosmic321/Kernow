@@ -1,0 +1,179 @@
+# 1642 foot: pike and shot, musketeers, clan levies and trained bands.
+sub_units = {
+
+	kw_pike_and_shot = {
+		abbreviation = "P&S"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 1000
+		ai_priority = 1000
+		active = yes
+		type = { infantry }
+		group = infantry
+		categories = {
+			category_front_line
+			category_infantry
+			category_army
+			category_all_infantry
+		}
+		combat_width = 2
+		max_organisation = 60
+		max_strength = 25
+		default_morale = 0.25
+		manpower = 1000
+		maximum_speed = 4
+		training_time = 90
+		weight = 1
+		breakthrough = 0.1
+		supply_consumption = 0.05
+		suppression = 1
+		need = {
+			infantry_equipment = 100
+			support_equipment = 60
+		}
+		forest = { attack = -0.2 }
+		hills = { attack = -0.2 }
+		mountain = { attack = -0.3 movement = -0.2 }
+		urban = { attack = -0.2 defence = 0.2 }
+		river = { attack = -0.3 movement = -0.2 }
+		amphibious = { attack = -0.5 }
+	}
+
+	kw_musketeers = {
+		abbreviation = "MUS"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 900
+		ai_priority = 900
+		active = yes
+		type = { infantry }
+		group = infantry
+		categories = {
+			category_front_line
+			category_infantry
+			category_army
+			category_all_infantry
+		}
+		combat_width = 2
+		max_organisation = 55
+		max_strength = 25
+		default_morale = 0.25
+		manpower = 1000
+		maximum_speed = 4
+		training_time = 100
+		weight = 1
+		breakthrough = 0.15
+		supply_consumption = 0.06
+		suppression = 1
+		need = {
+			infantry_equipment = 150
+		}
+		forest = { attack = -0.2 }
+		hills = { attack = -0.2 }
+		mountain = { attack = -0.3 movement = -0.2 }
+		urban = { attack = -0.2 defence = 0.2 }
+	}
+
+	kw_highlanders = {
+		abbreviation = "HIG"
+		sprite = mountaineers
+		map_icon_category = infantry
+		priority = 800
+		ai_priority = 700
+		active = yes
+		mountaineers = yes
+		type = { infantry }
+		group = infantry
+		categories = {
+			category_front_line
+			category_infantry
+			category_army
+			category_all_infantry
+			category_mountaineers
+		}
+		combat_width = 2
+		max_organisation = 50
+		max_strength = 25
+		default_morale = 0.30
+		manpower = 750
+		maximum_speed = 5
+		training_time = 80
+		weight = 0.8
+		breakthrough = 0.25
+		supply_consumption = 0.04
+		suppression = 1
+		need = {
+			infantry_equipment = 60
+			support_equipment = 40
+		}
+		hills = { attack = 0.1 movement = 0.1 }
+		mountain = { attack = 0.2 movement = 0.2 }
+		forest = { attack = 0.05 }
+	}
+
+	kw_trained_band = {
+		abbreviation = "TB"
+		sprite = militia
+		map_icon_category = infantry
+		priority = 500
+		ai_priority = 400
+		active = yes
+		type = { infantry }
+		group = infantry
+		categories = {
+			category_front_line
+			category_infantry
+			category_army
+			category_all_infantry
+		}
+		combat_width = 2
+		max_organisation = 40
+		max_strength = 25
+		default_morale = 0.20
+		manpower = 1000
+		maximum_speed = 4
+		training_time = 60
+		weight = 1
+		breakthrough = 0.05
+		supply_consumption = 0.04
+		suppression = 2
+		need = {
+			infantry_equipment = 80
+			support_equipment = 40
+		}
+	}
+
+	kw_seaborne_raiders = {
+		abbreviation = "SEA"
+		sprite = marines
+		map_icon_category = infantry
+		priority = 400
+		ai_priority = 300
+		active = yes
+		marines = yes
+		type = { infantry }
+		group = infantry
+		categories = {
+			category_front_line
+			category_infantry
+			category_army
+			category_all_infantry
+			category_marines
+		}
+		combat_width = 2
+		max_organisation = 55
+		max_strength = 25
+		default_morale = 0.25
+		manpower = 1000
+		maximum_speed = 4
+		training_time = 120
+		weight = 1
+		breakthrough = 0.1
+		supply_consumption = 0.06
+		need = {
+			infantry_equipment = 120
+			support_equipment = 40
+		}
+		amphibious = { attack = 0.3 }
+	}
+}
