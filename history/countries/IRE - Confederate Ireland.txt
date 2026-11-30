@@ -41,6 +41,11 @@ IRE = {
 			fixed_ship_engine_slot = light_ship_engine_1
 		}
 	}
+	add_ideas = {
+		extensive_conscription
+		partial_mobilisation
+		closed_economy
+	}
 	# characters
 	recruit_character = IRE_bellings
 	recruit_character = IRE_oneill

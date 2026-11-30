@@ -42,6 +42,11 @@ SCT = {
 			fixed_ship_engine_slot = light_ship_engine_1
 		}
 	}
+	add_ideas = {
+		volunteer_only
+		undisturbed_isolation
+		free_trade
+	}
 	# characters
 	recruit_character = SCT_montrose
 	recruit_character = SCT_macolla

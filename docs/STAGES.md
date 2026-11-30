@@ -217,6 +217,12 @@ after 1644 that is either past 1648 or below 45 % stability. Religious and polit
 identity is carried by the 28 country ideas (Puritan zeal, kirk authority, the
 Confederation, the Covenant bond, the King's army, the Laggan army).
 
+Each tag also starts on period-appropriate laws: Parliament and the Covenanters on
+county levies, early mobilisation and limited exports; the King and Ormond on
+trained bands, household economy and free trade; the Confederation on general muster,
+magazines and closed ports; Ulster on county levies and export of cloth; Montrose on
+volunteers and an undisturbed country.
+
 Recruitment and economy laws are relocalised to period terms in
 `localisation/english/kernow_overrides_laws_l_english.yml` — conscription runs from
 *No Standing Army* through *Trained Bands and Volunteers*, *County Levies*, *General

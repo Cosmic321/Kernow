@@ -40,6 +40,11 @@ ROY = {
 			fixed_ship_engine_slot = light_ship_engine_1
 		}
 	}
+	add_ideas = {
+		volunteer_only
+		civilian_economy
+		free_trade
+	}
 	# characters
 	recruit_character = ROY_charles_i
 	recruit_character = ROY_rupert

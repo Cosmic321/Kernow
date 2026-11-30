@@ -40,6 +40,11 @@ IRL = {
 			fixed_ship_engine_slot = light_ship_engine_1
 		}
 	}
+	add_ideas = {
+		volunteer_only
+		civilian_economy
+		limited_exports
+	}
 	# characters
 	recruit_character = ROY_ormond
 	recruit_character = IRL_inchiquin

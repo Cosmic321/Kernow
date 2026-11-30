@@ -41,6 +41,11 @@ ENG = {
 			fixed_ship_engine_slot = light_ship_engine_1
 		}
 	}
+	add_ideas = {
+		limited_conscription
+		early_mobilisation
+		limited_exports
+	}
 	# characters
 	recruit_character = ENG_pym
 	recruit_character = ENG_essex

@@ -41,6 +41,11 @@ ULS = {
 			fixed_ship_engine_slot = light_ship_engine_1
 		}
 	}
+	add_ideas = {
+		limited_conscription
+		civilian_economy
+		export_focus
+	}
 	# characters
 	recruit_character = ULS_stewart_r
 	recruit_character = ULS_stewart_w

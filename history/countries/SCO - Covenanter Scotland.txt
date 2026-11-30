@@ -42,6 +42,11 @@ SCO = {
 			fixed_ship_engine_slot = light_ship_engine_1
 		}
 	}
+	add_ideas = {
+		limited_conscription
+		early_mobilisation
+		export_focus
+	}
 	# characters
 	recruit_character = SCO_argyll
 	recruit_character = SCO_leven
