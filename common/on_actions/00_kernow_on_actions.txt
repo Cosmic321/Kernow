@@ -3,6 +3,62 @@ on_actions = {
 		effect = {
 			set_global_flag = kernow_started
 			if = {
+				limit = {
+					date > 1640.10.31
+					has_global_flag = kw_war_bishops = no
+				}
+				set_global_flag = kw_war_bishops
+				SCO = { declare_war_on = { target = ROY type = annex } }
+			}
+			if = {
+				limit = {
+					date > 1641.10.22
+					has_global_flag = kw_war_irish = no
+				}
+				set_global_flag = kw_war_irish
+				IRE = { declare_war_on = { target = ENG type = annex } }
+			}
+			if = {
+				limit = {
+					date > 1641.10.22
+					has_global_flag = kw_war_irish_ormond = no
+				}
+				set_global_flag = kw_war_irish_ormond
+				IRE = { declare_war_on = { target = IRL type = annex } }
+			}
+			if = {
+				limit = {
+					date > 1642.8.21
+					has_global_flag = kw_war_england = no
+				}
+				set_global_flag = kw_war_england
+				ENG = { declare_war_on = { target = ROY type = annex } }
+			}
+			if = {
+				limit = {
+					date > 1642.8.21
+					has_global_flag = kw_war_ulster = no
+				}
+				set_global_flag = kw_war_ulster
+				ULS = { declare_war_on = { target = IRE type = annex } }
+			}
+			if = {
+				limit = {
+					date > 1642.8.21
+					has_global_flag = kw_war_pale = no
+				}
+				set_global_flag = kw_war_pale
+				IRL = { declare_war_on = { target = IRE type = annex } }
+			}
+			if = {
+				limit = {
+					date > 1644.8.1
+					has_global_flag = kw_war_scotland = no
+				}
+				set_global_flag = kw_war_scotland
+				SCO = { declare_war_on = { target = SCT type = annex } }
+			}
+			if = {
 				limit = { date > 1642.8.20 }
 				set_global_flag = kernow_war_begun
 				ROY = { country_event = { id = kernow_events.1 days = 0 } }
@@ -120,6 +176,62 @@ on_actions = {
 				}
 				set_global_flag = kw_news_worcester
 				ENG = { news_event = { id = kernow_news.8 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1640.10.31
+					has_global_flag = kw_war_bishops = no
+				}
+				set_global_flag = kw_war_bishops
+				SCO = { declare_war_on = { target = ROY type = annex } }
+			}
+			if = {
+				limit = {
+					date > 1641.10.22
+					has_global_flag = kw_war_irish = no
+				}
+				set_global_flag = kw_war_irish
+				IRE = { declare_war_on = { target = ENG type = annex } }
+			}
+			if = {
+				limit = {
+					date > 1641.10.22
+					has_global_flag = kw_war_irish_ormond = no
+				}
+				set_global_flag = kw_war_irish_ormond
+				IRE = { declare_war_on = { target = IRL type = annex } }
+			}
+			if = {
+				limit = {
+					date > 1642.8.21
+					has_global_flag = kw_war_england = no
+				}
+				set_global_flag = kw_war_england
+				ENG = { declare_war_on = { target = ROY type = annex } }
+			}
+			if = {
+				limit = {
+					date > 1642.8.21
+					has_global_flag = kw_war_ulster = no
+				}
+				set_global_flag = kw_war_ulster
+				ULS = { declare_war_on = { target = IRE type = annex } }
+			}
+			if = {
+				limit = {
+					date > 1642.8.21
+					has_global_flag = kw_war_pale = no
+				}
+				set_global_flag = kw_war_pale
+				IRL = { declare_war_on = { target = IRE type = annex } }
+			}
+			if = {
+				limit = {
+					date > 1644.8.1
+					has_global_flag = kw_war_scotland = no
+				}
+				set_global_flag = kw_war_scotland
+				SCO = { declare_war_on = { target = SCT type = annex } }
 			}
 		}
 	}

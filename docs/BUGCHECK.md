@@ -91,7 +91,30 @@ defined; every folder and category declared in `common/technology_tags/00_techno
 every technology localised; every `start_year` a period year; every tag starts with
 the 1642 baseline and three research slots.
 
-## Cycle 10 — remaining polish  ◐
+## Cycle 10 — polish  ✔ (extended)
+
+Additional findings and fixes this cycle:
+
+* **No war existed at start.** The mod declared no wars anywhere, so all seven tags
+  began in universal peace and the civil war never began by itself. Seven dated war
+  declarations were added to `on_startup` and `on_monthly` (guarded by global flags,
+  so they fire once): Covenanters on the King 1640, the Irish rebellion on England
+  and on Ormond 1641, Parliament on the King, Ulster on the Confederation and Ormond
+  on the Confederation 1642, the Covenanters on Montrose 1644. `tools/audit.py` now
+  fails if no declaration exists and warns if any tag is never at war (14
+  declarations, all seven tags covered).
+* **News events** — eight news events (Marston Moor, Naseby, the King's surrender,
+  the Army's seizure of the King, Preston, the execution, Cromwell in Ireland,
+  Worcester) with four generated period paintings converted to `.tga` and registered
+  in `gfx/interface/kernow_news.gfx`; the validator checks ids, title/desc/option
+  localisation and that every `picture` sprite is defined.
+* **AI weighting** — `common/ai_strategy/kernow_ai.txt` gives the seven tags a floor
+  of infantry and artillery equipment factories and a preference for arms works,
+  industry and infrastructure, with dockyards for the three maritime powers and
+  negative weighting for air bases and anti-air (there is no air war).
+* **Starting experience** — every division template now starts at 10 % (foot) or
+  15 % (horse) experience with 90 % equipment and manpower, instead of arriving at
+  full strength with no experience.
 
 Done: war-weariness on_action (after 1644, at war and either past 1648 or below 45 %
 stability, a country gains `kernow_war_weariness`); air and tank content removed by

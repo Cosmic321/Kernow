@@ -230,11 +230,13 @@ war-weariness rule in `on_monthly`; idea, unit, equipment and decision localisat
 and the three checkers (`validate.py`, `check_focus.py`, `audit.py`) that are meant
 to be run before every release.
 
+Also done: seven dated war declarations fired from `on_startup`/`on_monthly` (the mod
+previously had no war at all at start — a game-breaking gap caught by the audit);
+eight news events with four generated period paintings registered as sprites; an AI
+strategy file (arms-works and dockyard weighting, no air bases); and starting
+experience, equipment and manpower factors on every division template.
+
 Still to do:
-* AI strategy weighting per tag (the file format is country-scoped and easy to get
-  wrong without the game files, so it is left out rather than half-done);
-* news events — they need a `picture = GFX_news_...` sprite that only the base game
-  provides, so they need a chosen vanilla sprite before they can be written;
 * loading screens and music — both need binary assets (a `.dds` loading screen and
   `.ogg` tracks), which cannot be generated in this environment;
 * starting fleets — needs the exact MTG module equipment ids;

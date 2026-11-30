@@ -5,6 +5,9 @@ ENG_1642 = {
 			kw_pike_and_shot = { 0 0 }
 		}
 		support = { }
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.9
+		start_manpower_factor = 0.9
 	}
 	division_template = {
 		name = "Regiment of Horse"
@@ -12,6 +15,9 @@ ENG_1642 = {
 			kw_horse = { 0 0 }
 		}
 		support = { }
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.9
+		start_manpower_factor = 0.9
 	}
 	division_template = {
 		name = "Dragoon Regiment"
@@ -19,6 +25,9 @@ ENG_1642 = {
 			kw_dragoon_regiment = { 0 0 }
 		}
 		support = { }
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.9
+		start_manpower_factor = 0.9
 	}
 	division_template = {
 		name = "Trained Band"
@@ -27,6 +36,9 @@ ENG_1642 = {
 			kw_pike_and_shot = { 1 0 }
 		}
 		support = { }
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.9
+		start_manpower_factor = 0.9
 	}
 	division_template = {
 		name = "Army of the Covenant"
@@ -35,6 +47,9 @@ ENG_1642 = {
 			kw_pike_and_shot = { 1 0 }
 		}
 		support = { }
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.9
+		start_manpower_factor = 0.9
 	}
 	division_template = {
 		name = "Artillery Train"
@@ -42,6 +57,9 @@ ENG_1642 = {
 			kw_ordnance = { 0 0 }
 		}
 		support = { }
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.9
+		start_manpower_factor = 0.9
 	}
 	units = {
 		division = {

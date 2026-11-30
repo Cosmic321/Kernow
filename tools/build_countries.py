@@ -213,6 +213,10 @@ def write_oob(tag):
             lines.append(f"\t\t\t{b} = {{ {x} {y} }}")
         lines.append("\t\t}")
         lines.append("\t\tsupport = { }")
+        exp = 0.15 if "Horse" in tmpl or "Dragoon" in tmpl else 0.10
+        lines.append(f"\t\tstart_experience_factor = {exp}")
+        lines.append("\t\tstart_equipment_factor = 0.9")
+        lines.append("\t\tstart_manpower_factor = 0.9")
         lines.append("\t}")
     lines.append("\tunits = {")
     for name, tmpl, state in ORDERS_OF_BATTLE[tag]:

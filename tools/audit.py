@@ -148,6 +148,23 @@ def audit_events():
     return seen
 
 
+def audit_wars():
+    """Every civil-war tag must be at war with somebody at some point."""
+    text = ""
+    for p in glob.glob(os.path.join(ROOT, "common", "on_actions", "*.txt")):
+        text += open(p, encoding="utf-8-sig", errors="replace").read()
+    if "declare_war_on" not in text:
+        err("no declare_war_on anywhere: the civil war would start with universal peace")
+        return 0
+    tags = ["ENG", "ROY", "SCO", "SCT", "IRE", "IRL", "ULS"]
+    wars = re.findall(r"(\w{3}) = \{ declare_war_on = \{ target = (\w{3})", text)
+    involved = {a for a, b in wars} | {b for a, b in wars}
+    for t in tags:
+        if t not in involved:
+            warn(f"{t} is never at war with anyone")
+    return len(wars)
+
+
 def audit_countries():
     for p in sorted(glob.glob(os.path.join(ROOT, "history", "countries", "*.txt"))):
         text = comment_strip(open(p, encoding="utf-8-sig").read())
@@ -183,8 +200,9 @@ def main():
     ids = audit_focus()
     events = audit_events()
     audit_countries()
+    wars = audit_wars()
     divisions = audit_oob()
-    print(f"focuses: {len(ids)}   events: {len(events)}   starting divisions: {divisions}")
+    print(f"focuses: {len(ids)}   events: {len(events)}   starting divisions: {divisions}   war declarations: {wars}")
     print()
     if PROBLEMS["warn"]:
         print(f"{len(PROBLEMS['warn'])} warning(s)")
