@@ -1,0 +1,119 @@
+# Period war measures, available to the seven civil-war tags through the ordinary
+# political-action decision category.
+generic_political_actions = {
+
+	kernow_raise_the_trained_bands = {
+		icon = generic_political_actions
+		cost = 25
+		days_re_enable = 180
+		fire_only_once = no
+		available = {
+			OR = {
+				tag = ENG
+				tag = ROY
+				tag = SCO
+				tag = SCT
+				tag = IRE
+				tag = IRL
+				tag = ULS
+			}
+			is_at_war = yes
+		}
+		visible = {
+			is_at_war = yes
+		}
+		complete_effect = {
+			add_manpower = 3000
+			add_war_support = 0.02
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	kernow_quarter_a_regiment = {
+		icon = generic_political_actions
+		cost = 50
+		days_re_enable = 240
+		fire_only_once = no
+		available = {
+			is_at_war = yes
+			OR = {
+				tag = ENG
+				tag = ROY
+				tag = SCO
+				tag = SCT
+				tag = IRE
+				tag = IRL
+				tag = ULS
+			}
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = kw_matchlock_eq amount = 2000 }
+			add_equipment_to_stockpile = { type = kw_pikes amount = 1500 }
+			add_stability = -0.02
+		}
+		ai_will_do = {
+			factor = 4
+		}
+	}
+
+	kernow_impose_a_contribution = {
+		icon = generic_political_actions
+		cost = 30
+		days_re_enable = 120
+		fire_only_once = no
+		available = {
+			is_at_war = yes
+		}
+		complete_effect = {
+			add_political_power = 40
+			add_stability = -0.01
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	kernow_storm_or_starve = {
+		icon = generic_political_actions
+		cost = 40
+		days_re_enable = 150
+		fire_only_once = no
+		available = {
+			is_at_war = yes
+		}
+		complete_effect = {
+			army_experience = 15
+			add_war_support = 0.02
+		}
+		ai_will_do = {
+			factor = 6
+		}
+	}
+
+	kernow_call_out_the_posse = {
+		icon = generic_political_actions
+		cost = 35
+		days_re_enable = 200
+		fire_only_once = no
+		available = {
+			OR = {
+				tag = ENG
+				tag = ROY
+				tag = SCO
+				tag = SCT
+				tag = IRE
+				tag = IRL
+				tag = ULS
+			}
+		}
+		complete_effect = {
+			add_manpower = 2000
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+}

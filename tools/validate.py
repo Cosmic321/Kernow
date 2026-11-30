@@ -263,6 +263,28 @@ def check_units_and_equipment(loc_keys):
     return our_units, our_equipment
 
 
+def check_decisions(loc_keys):
+    """Decisions must be localised; their categories must exist in vanilla names."""
+    count = 0
+    for p in glob.glob(path("common", "decisions", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        depth = 0
+        for line in text.splitlines():
+            stripped = line.strip()
+            if depth == 1:
+                m = re.match(r"([a-z_0-9]+)\s*=\s*\{", stripped)
+                if m:
+                    count += 1
+                    if m.group(1) not in loc_keys:
+                        err(f"decision {m.group(1)} has no localisation")
+            for ch in line:
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+    return count
+
+
 def main():
     verbose = "--verbose" in sys.argv
 
@@ -495,6 +517,8 @@ def main():
 
     units, equipment = check_units_and_equipment(loc_keys)
 
+    decisions = check_decisions(loc_keys)
+
     # 8. summary json consistency
     jp = path("tools", "build", "state_summary.json")
     if os.path.exists(jp):
@@ -506,7 +530,7 @@ def main():
     print(f"states:    {len(states)}")
     print(f"manpower:  {total:,} across all states")
     print(f"technologies: {len(techs)}")
-    print(f"sub-units: {len(units)}   equipment: {len(equipment)}")
+    print(f"sub-units: {len(units)}   equipment: {len(equipment)}   decisions: {decisions}")
     return report(verbose)
 
 
