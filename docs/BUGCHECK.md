@@ -799,3 +799,38 @@ DLC-mounted content from the base game's.
 
 Checkers: `validate.py` OK (518 provinces, 40 replaced folders, all present),
 `check_focus.py` OK, `audit.py` OK, three new retired-name rules fault-injected.
+
+## Cycle 21 — round seven: the strategic-region crash  ✔ cause found
+
+9,963 lines (from 39,171) and **zero** naming a Kernow file. But 168 `MAP_ERROR`
+lines, 121 of them
+
+```
+MAP_ERROR: State "County Kildare"(#101) has provinces (#305, #306, #307)
+  belonging to different strategic areas: "Transvolga" (#40), "Belarus" (#131),
+  "Trans-Urals" (#14)
+```
+
+- vanilla 1936 regions. `map/strategicregions/` was never in `replace_path`, so
+the base game's ~80 regions loaded alongside the map's 16 and claimed the same
+provinces; every state straddled two regions. The engine aborts map
+initialisation on that: the crash at `0x…BECD03BD`, the same address round four
+died at with the same 121 lines.
+
+Fixed with `replace_path="map/strategicregions"` and
+`replace_path="map/supplyareas"` (the pair EaW uses), plus one supply area over
+the 121 states so vanilla's - which names vanilla states - cannot load.
+
+Reducing the rest of the log: 29 more DLC stubs, and eight more replaced folders
+(unit_medals 104, factions/templates 68, focus_inlay_windows 32, ai_equipment 26,
+collections 10, peace_conference/ai_peace 29) plus an empty `common/achievements.txt`
+override (115). Left deliberately: `common/ideas` (567 - the laws live there),
+`music` (47 - the soundtrack), `graphic_db` (47 - the ship designer's icons) and
+`peace_conference/cost_modifiers` (41 - the peace system's own maths).
+
+New permanent guard: **every state's provinces must sit in exactly one strategic
+region**, i.e. the engine's own MAP_ERROR, checked before the game ever runs. It
+was fault-injected (one province moved to another region -> one error).
+
+Next log expected at roughly 700 lines, 567 of them the deliberate `common/ideas`
+ones. If the crash survives that, `-crash_data_log` will name the file.

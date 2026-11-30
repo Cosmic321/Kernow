@@ -1631,6 +1631,7 @@ def main():
         err("map/strategicregions/ is empty or missing")
     regions = []
     reg_provs = set()
+    region_of = {}
     for fp in region_files:
         reg_text = strip_comments(open(fp, encoding="utf-8-sig",
                                        errors="replace").read())
@@ -1640,11 +1641,14 @@ def main():
             if not m:
                 err(f"{os.path.basename(fp)}: strategic region without provinces")
                 continue
+            rid = re.search(r"\bid\s*=\s*(\d+)", block)
+            rid = int(rid.group(1)) if rid else -1
             for tok in m.group(1).split():
                 pr = int(tok)
                 if pr in reg_provs:
                     err(f"province {pr} in more than one strategic region")
                 reg_provs.add(pr)
+                region_of[pr] = rid
     if len(regions) != len(set(regions)):
         err("map/strategicregions/: duplicate region ids")
     covered = (land | sea) - {0}
@@ -1654,6 +1658,22 @@ def main():
     extra = reg_provs - covered
     if extra:
         err(f"strategic regions reference unknown provinces {sorted(extra)[:10]}")
+
+    # Every state has to sit inside ONE strategic region.  The engine reports
+    # "MAP_ERROR: State <name> has provinces belonging to different strategic
+    # areas" for each one that does not, and a build with 121 of those aborts map
+    # initialisation - which is the 0.6.2 crash: the vanilla regions were still
+    # loading alongside ours, because map/strategicregions was not replaced.
+    split = []
+    for st in states:
+        rids = {region_of.get(pr) for pr in st["provinces"] if pr in region_of}
+        rids.discard(None)
+        if len(rids) > 1:
+            split.append((st["id"], st["name"], sorted(rids)))
+    if split:
+        err(f"{len(split)} states straddle more than one strategic region, e.g. "
+            + ", ".join(f"{s[1]} ({s[0]}: regions {s[2]})" for s in split[:3])
+            + " - the engine logs a MAP_ERROR for each")
 
     # 5. localisation
     loc_keys = {}

@@ -7,7 +7,7 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.6.2"
+version="0.6.3"
 supported_version="1.20.*"
 
 # Total conversion: these folders are replaced outright so that no vanilla 1936
@@ -55,6 +55,14 @@ replace_path="common/ai_strategy"
 replace_path="common/ai_strategy_plans"
 replace_path="common/dynamic_modifiers"
 replace_path="common/unit_leader"
+replace_path="map/strategicregions"
+replace_path="map/supplyareas"
+replace_path="common/unit_medals"
+replace_path="common/factions/templates"
+replace_path="common/focus_inlay_windows"
+replace_path="common/ai_equipment"
+replace_path="common/collections"
+replace_path="common/peace_conference/ai_peace"
 
 # Throughout: these folders hold base-game systems a 1642 conversion has no use
 # for - 1936 ideas, decisions and their categories, leader traits, naval AI

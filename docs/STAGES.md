@@ -834,3 +834,20 @@ The crash is unchanged (`0x…BECD03BD`, 19 s after device creation, "initialisi
 game"). The next test is instrumented: `-crash_data_log` writes `LastRead:` into
 the crash `meta.yml`, and a DLC-off run tells us whether a DLC-mounted file is
 involved.
+
+## Stage 7a — the strategic-region crash  — CAUSE FOUND, awaiting a playtest
+
+The seventh log halved twice over (39,171 -> 9,963 lines) and contains no line
+from a Kernow file, but it does contain the crash: 121 states whose provinces sit
+in different strategic areas, because the base game's strategic regions were
+loading alongside the map's own - `map/strategicregions` had never been in
+`replace_path`. Vanilla's "Belarus" and "Transvolga" were claiming Irish counties.
+
+`replace_path="map/strategicregions"` and `replace_path="map/supplyareas"` hide
+them (the same pair EaW uses for the same reason), a single supply area now covers
+the 121 states, and `validate.py` reproduces the engine's check so a state can
+never straddle two regions again.
+
+Round four died at the same address with the same 121 lines, which is the
+strongest evidence this is the crash rather than a symptom. It is still a
+hypothesis until a playtest runs with the fix.

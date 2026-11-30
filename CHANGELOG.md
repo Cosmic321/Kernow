@@ -1,5 +1,60 @@
 # Changelog
 
+## 0.6.3 — the crash: vanilla strategic regions were loading alongside ours
+
+The seventh log is 9,963 lines - down from 39,171 - and **not one of them names a
+Kernow file**. What it did have was 168 `MAP_ERROR` lines, and 121 of them are the
+same message:
+
+```
+MAP_ERROR: State "County Kildare"(#101) has provinces (#305, #306, #307)
+  belonging to different strategic areas: "Transvolga" (#40), "Belarus" (#131),
+  "Trans-Urals" (#14)
+```
+
+Those are 1936 strategic regions. `map/strategicregions/` had never been in
+`replace_path`, so the base game's ~80 regions were loaded *as well as* the 16 the
+map ships: every Irish county ended up split between a Kernow region and
+"Belarus". The engine aborts map initialisation on that, which is the crash at
+`0x…BECD03BD` - the same address round four died at, when the same 121 lines
+appeared. It is now `replace_path="map/strategicregions"` (the way EaW hides the
+same folder), with `map/supplyareas` beside it, and the mod ships one supply area
+over the 121 states instead of letting vanilla's name states that do not exist.
+
+`tools/validate.py` now reproduces the engine's check: every state's provinces
+must sit in exactly one strategic region. Fault-injected (one province moved into
+another region → one error) and restored.
+
+### The other nine tenths of the log
+
+29 more stub overrides for DLC-mounted files (`tools/stub_from_log.py` on the
+seventh log), and eight more folders replaced outright:
+
+| Folder | Lines |
+|---|---|
+| `common/ideas` (still kept: the vanilla laws live there) | 567 |
+| `common/achievements.txt` (overridden: an empty `achievements = { }`) | 115 |
+| `common/unit_medals` | 104 |
+| `common/factions/templates` | 68 |
+| `common/military_industrial_organization` (stubs) | 51 |
+| `common/peace_conference/cost_modifiers`, `ai_peace` | 70 |
+| `gfx/interface/equipmentdesigner/graphic_db` (left alone: the designer's icons) | 47 |
+| `music` (left alone: it is the game's soundtrack) | 47 |
+| `common/focus_inlay_windows` | 32 |
+| `common/ai_equipment` | 26 |
+| `common/collections` | 10 |
+
+That leaves about 700 lines expected in the next log, of which the 567 from
+`common/ideas` are deliberate - the folder holds the vanilla laws, and the mod's
+history files set `volunteer_only`, `civilian_economy` and `free_trade` by name.
+
+### What to do next
+
+If the next run still dies at "initialising game", run it with
+`-debug -crash_data_log`: the crash `meta.yml` then ends with `LastRead: <file>`,
+which names the file the engine was reading. With the log down to a few hundred
+lines, that line should be decisive.
+
 ## 0.6.2 — the round-six log: DLC content that replace_path cannot reach
 
 The file exception is gone; the game now loads content and dies at "initialising
