@@ -1,5 +1,54 @@
 # Changelog
 
+## 0.6.5 — twenty identical runs: the stubs lose to the DLCs, and the resistance crash
+
+`RUN/` says it plainly: twenty launches, **7,504 lines every time, 541 distinct
+errors, 0 new after the first run**. Run 1 wrote its 11 stubs and run 2 hit exactly
+the same errors, which means the stubs did nothing. `common/factions/goals/faction_manifests.txt`
+was stubbed in run 1 and was still being parsed in run 20.
+
+The mechanism, finally pinned down: **a DLC's copy of a folder is mounted after the
+mod**, so a same-name file in the mod does not win against DLC content — the rule
+that holds for the base game does not hold for a DLC. Nothing a mod ships can remove
+DLC content; only disabling the DLC can. `tools/autotest.py --disable-dlcs` now
+writes `dlc_load.json` with every `.dlc` next to the game in `disabled_dlcs`
+(backed up as `dlc_load.json.kernow-bak`), which is also the cleanest way to test
+whether DLC content is what kills a 1642 conversion.
+
+### The last line of the crash log
+
+```
+common/resistance_activity/resistance_activity.txt:710: add_dynamic_modifier
+    Invalid dynamic modifier sabotaged_resources
+```
+
+Seven of those, on the last lines before the access violation. `common/dynamic_modifiers`
+was replaced in 0.6.2 to silence 96 error lines, and the resistance activities apply
+named modifiers that live in exactly that folder — names that then did not exist.
+The folder is **restored** (the 96 lines were benign parse errors about 1936 tags),
+because a missing dynamic modifier is a much worse thing to hand the engine than a
+log line.
+
+### Also
+
+* seven more vanilla folders replaced: `common/scripted_guis`, `common/autonomous_states`,
+  `common/intelligence_agencies`, `common/intelligence_agency_upgrades`, `common/bop`,
+  `common/peace_conference/cost_modifiers`, `common/special_projects` (54 `replace_path`
+  entries now);
+* `map/adjacency_rules.txt` overridden — the vanilla canal rules test
+  `TUR_is_friend_for_bosphorus`, and 1642 has no Bosporus canal;
+* `tools/autotest.py` stall detection now hashes the log: two identical logs stop the
+  loop, instead of the twenty runs the session-clear logic allowed;
+* `RUN/` reduced to the first and last run (the other eighteen are identical and
+  remain in commit `74b7706`).
+
+### Where that leaves the crash
+
+Two things changed that could matter and one that definitely is a test: the dynamic
+modifiers are back, and the DLC content can be switched off. If the next run still
+dies at the same address with DLCs disabled, the crash is inside Kernow's own
+content, and that is bisect territory rather than guesswork.
+
 ## 0.6.4 — tooling: a loop that runs the game itself
 
 No content change. `tools/autotest.py` closes the loop the last seven rounds were

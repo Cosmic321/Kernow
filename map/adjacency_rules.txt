@@ -1,0 +1,4 @@
+# Kernow: the base game's adjacency rules are conditions on the Suez,
+# Panama, Kiel, Corinth and Bosporus canals.  1642 has none of them, and
+# the vanilla rules test `TUR_is_friend_for_bosphorus`, a scripted trigger
+# this conversion removes.  An empty file replaces all of it.
