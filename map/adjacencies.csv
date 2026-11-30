@@ -1,4 +1,5 @@
 From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
-373;45;sea;-1;-1;-1;-1;-1;;Solent crossing
-11;375;sea;-1;-1;-1;-1;-1;;Liverpool to Man
-253;382;sea;-1;-1;-1;-1;-1;;Cape Wrath to Lewis
+373;45;sea;502;-1;-1;-1;-1;;Solent crossing
+11;375;sea;470;-1;-1;-1;-1;;Liverpool to Man
+253;382;sea;426;-1;-1;-1;-1;;Cape Wrath to Lewis
+-1;-1;-1;-1;-1;-1;-1;-1;-1
