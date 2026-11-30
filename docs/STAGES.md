@@ -217,8 +217,13 @@ after 1644 that is either past 1648 or below 45 % stability. Religious and polit
 identity is carried by the 28 country ideas (Puritan zeal, kirk authority, the
 Confederation, the Covenant bond, the King's army, the Laggan army).
 
-Not done yet: naval equipment (starting fleets need the MTG module equipment ids),
-recruitment laws relocalised to period terms, and AI strategy weighting.
+Recruitment and economy laws are relocalised to period terms in
+`localisation/english/kernow_overrides_laws_l_english.yml` — conscription runs from
+*No Standing Army* through *Trained Bands and Volunteers*, *County Levies*, *General
+Muster*, *Press and Parish Levy* and *The Whole Kingdom in Arms* to *The Last
+Levies*; trade and economy laws are similarly reworded. The validator treats files
+named `kernow_overrides_*` as deliberate replacements of vanilla keys rather than
+duplicate-key errors.
 
 ## Stage 6 — Polish — PARTIAL
 

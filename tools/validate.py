@@ -425,8 +425,10 @@ def main():
             m = re.match(r"^\s*([A-Za-z0-9_.\-]+):\d*\s*\"", line)
             if m:
                 k = m.group(1)
-                if k in loc_keys:
+                if k in loc_keys and not os.path.basename(p).startswith("kernow_overrides_"):
                     err(f"duplicate localisation key {k} in {loc_keys[k]} and {os.path.basename(p)}")
+                elif k in loc_keys:
+                    pass
                 loc_keys[k] = os.path.basename(p)
     for st in states:
         if st["name"] and st["name"] not in loc_keys:
