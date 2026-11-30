@@ -22,15 +22,23 @@ docs/                     design notes and stage tracker
 
 | Stage | Content | State |
 |---|---|---|
-| 1 | Map: 121 county states, provinces, VPs, resources, strategic regions | **done** |
-| 2 | 7 factions, 5 ideologies, 44 characters, OOBs, flags | **done** (advisors pending) |
-| 3 | Focus trees, decisions, battle events | **not started** |
-| 4 | 17th-century technology and equipment | not started |
-| 5 | Pike-and-shot units, siege warfare, religion/funding mechanics | not started |
-| 6 | Polish, AI, loading screens, balance | not started |
+| 1 | Map: 121 county states, 403 provinces, VPs, resources, strategic regions | **done** |
+| 2 | 7 factions, 5 ideologies, 48 characters, OOBs (75 divisions, 18 ships), flags | **done** |
+| 3 | Seven focus trees (292 focuses), 102 events, 8 news events, 5 decisions | **done** |
+| 4 | 72 period technologies; tanks, aircraft and 1944 doctrines removed | **done** |
+| 5 | 9 pike-and-shot units, 9 equipment types, era org/speed/supply, war weariness | **done** |
+| 6 | War declarations, AI weighting, news art, loading screens, audit tooling | **done** except music |
 
-`tools/validate.py` currently reports **0 errors** across 121 states, 403 provinces,
-44 characters and 7 countries.
+Run `python3 tools/validate.py`, `python3 tools/check_focus.py` and
+`python3 tools/audit.py` before shipping; all three currently report no errors
+(121 states, 403 provinces, 48 characters, 7 countries, 292 focuses, 102 events,
+75 divisions, 18 ships, 72 technologies).
+
+Known limitations (and the workaround for each) are listed in `docs/STAGES.md`:
+music needs `.ogg` assets that cannot be generated here, Royalist Ireland has no
+port province so starts without a squadron, and the Air and doctrine technology tabs
+open empty because a mod cannot delete GUI tabs without shipping a replacement
+`countrytechtreeview.gui`.
 
 ## Installing
 
