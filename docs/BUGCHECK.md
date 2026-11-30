@@ -127,6 +127,12 @@ Additional findings and fixes this cycle:
 * **No loading screens, no art** — three period paintings were generated, converted
   to DXT5 `.dds` and registered; four more serve as news-event pictures.
 
+* **Art orientation** — Pillow writes `.tga` with a bottom-left origin, so the
+  DXT5 `.dds` files converted from them rendered upside down in game. All seven
+  textures were flipped and re-converted, and `docs/previews/` now holds small JPEG
+  previews of the loading screens and one news picture so the orientation can be
+  checked without opening the game.
+
 Done: war-weariness on_action (after 1644, at war and either past 1648 or below 45 %
 stability, a country gains `kernow_war_weariness`); air and tank content removed by
 the technology pass; the Air and doctrine tabs open empty and cannot be deleted
