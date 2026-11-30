@@ -427,6 +427,7 @@ def main(argv=None):
     ap.add_argument("--disable-dlcs", action="store_true",
                     help="write dlc_load.json with every DLC disabled (backed up once); "
                          "DLC content is mounted after the mod and cannot be stubbed out")
+    ap.add_argument("--last-address", default="", help=argparse.SUPPRESS)
     ap.add_argument("--keep-session", action="store_true",
                     help="do not clear session_persistence before each launch")
     ap.add_argument("--dry-run", action="store_true", help="one run, report, no commits")
@@ -507,6 +508,8 @@ def main(argv=None):
     for n in range(1, args.max_runs + 1):
         started = time.time()
         log(f"\n=== run {n} ===")
+        if args.disable_dlcs:
+            disable_dlcs(userdir, exe, "kernow_autotest")
         session_fix = False
         if not args.keep_session:
             moved = clear_session(userdir, keep_backup=not backed_up)
@@ -526,6 +529,7 @@ def main(argv=None):
 
         cdir = crash_dir(userdir, started)
         meta = ""
+        address = ""
         if cdir:
             for name in ("meta.yml", "exception.txt", "dump.bin"):
                 src = os.path.join(cdir, name)
@@ -534,6 +538,11 @@ def main(argv=None):
             if os.path.exists(os.path.join(cdir, "meta.yml")):
                 meta = open(os.path.join(cdir, "meta.yml"), encoding="utf-8-sig",
                             errors="replace").read()
+            exc = os.path.join(cdir, "exception.txt")
+            if os.path.exists(exc):
+                m = re.search(r"at address (0x[0-9A-Fa-f]+)",
+                              open(exc, encoding="utf-8-sig", errors="replace").read())
+                address = m.group(1) if m else ""
 
         if outcome == "alive":
             log(f"  still running after {elapsed:.0f}s - it reached the menu.  Done.")
@@ -595,6 +604,12 @@ def main(argv=None):
             stall += 1
         else:
             stall = 0
+        if address:
+            log(f"  crash address: {address}"
+                + ("" if not args.last_address else
+                   ("  (unchanged)" if address == args.last_address else
+                    f"  (was {args.last_address} - the crash MOVED)")))
+            args.last_address = address
         if stuck and not args.disable_dlcs and not read_dlc_load(userdir).get("disabled_dlcs"):
             log("  the stub was written and the error is still there: DLC content is")
             log("  mounted after the mod.  Re-run with --disable-dlcs to take it out.")
