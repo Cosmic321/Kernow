@@ -1,0 +1,105 @@
+# Review and bug-check log
+
+The brief asks for the code first, then a ten-cycle review-and-improvement loop over
+historical accuracy, game mechanics, starting orders of battle against published
+sources, period manpower and events. Each cycle below has its own tool, its
+findings and the fixes that were made.
+
+Run order for every cycle:
+
+```
+python3 tools/validate.py        # syntax, ids, localisation, cross-file references
+python3 tools/check_focus.py     # focus-tree design rules
+python3 tools/audit.py           # content audit (rewards, events, politics, OOBs)
+```
+
+## Cycle 1 — content audit  ✔
+
+Built `tools/audit.py` (292 focuses, 102 events, 75 starting divisions, seven
+countries). It found:
+
+* 19 focus rewards that were byte-identical to another focus's reward, which
+  defeats the rule that every focus must do something distinct — all rewritten
+  with a second, different effect (equipment deliveries, flags, war support,
+  army experience, different ideas).
+* ideology popularity blocks: verified each sums to 100.
+* date gates outside the war's span: two gates (1653.4.20 and 1653.1.1) are post-war
+  settlement gates and are kept; the audit range was widened to 1642–1654 with the
+  reason recorded.
+
+## Cycle 2 — structure and syntax  ✔
+
+`tools/validate.py` on every `.txt` and `.yml`: brace balance, province/state ids,
+owners, capitals, characters, technologies, flags, bookmarks, duplicate
+localisation keys. No errors at the end of the cycle; the duplicate-key check caught
+two real faults during development (`IRE_rinuccini` clashing with a character key,
+`kw_flintlock` clashing between the technology and the equipment).
+
+## Cycle 3 — technology, unit and equipment cross-references  ✔
+
+Extended the validator so that every `enable_equipments`, `enable_subunits`,
+`need = { ... }` and `add_ideas` reference must resolve, and so that sub-unit
+manpower must lie inside the period band (100–2,000 men). Fixed: four equipment ids
+that collided with technology ids (`kw_flintlock`, `kw_culverin`, `kw_saker`,
+`kw_siege_mortar` gained an `_eq` suffix) and two unit ids that collided with
+technology names (`kw_cuirassiers` → `kw_horse`, `kw_dragoons` →
+`kw_dragoon_regiment`).
+
+## Cycle 4 — localisation completeness  ✔
+
+Every idea (28) had no localisation at all; a missing idea name shows the raw key in
+the political screen. Added `kernow_ideas_l_english.yml` with period names and
+descriptions for all 28, plus `kernow_units_l_english.yml` for the nine sub-units and
+nine equipment types and `kernow_tech_l_english.yml` for the 72 technologies and
+their folders.
+
+## Cycle 5 — historical accuracy of the starting orders of battle  ✔ (first pass)
+
+Cross-checked against Edgehill orders of battle (britishbattles.com, charlescordell,
+worldhistory.org, british-civil-wars.co.uk): the King left Shrewsbury with 10 horse,
+13 foot and 3 dragoon regiments with about 20 guns; Parliament had 12–20 foot
+regiments and 60–80 troops of horse. The mod's OOBs give ENG 24, ROY 20, SCO 8,
+SCT 5, IRE 8, IRL 5, ULS 5 divisions — one battalion per 1642 regiment, each mustered
+in its recruiting county or city, with named colonels from the historical record.
+Remaining work in this cycle is listed under Cycle 10.
+
+## Cycle 6 — period manpower  ✔
+
+Foot battalion 1,000 men, horse 500, gun 250–300 crew, clan levy 750 — all within the
+period's regimental establishments, and the validator enforces the band. State
+manpower is 18 % of population (6.93 m people → 1,247,580 manpower), so 5 % recruit-
+ment gives ~62,000 men and 8 % gives ~100,000, matching the 60,000–100,000 men the
+three kingdoms actually fielded between 1642 and 1651.
+
+## Cycle 7 — focus-tree design rules  ✔
+
+`tools/check_focus.py` on all seven trees: 292 focuses, 4 branches each, 8–15 focuses
+per branch, ≥4 mutually exclusive pairs per tree, cross-branch links and merges,
+no single-parent chain longer than two, every focus localised, every referenced
+event defined. Report in `docs/focus_report.txt`.
+
+## Cycle 8 — events  ✔
+
+102 events across six namespaces; every event is `is_triggered_only`, has 2–3
+options, and every title, description and option is localised (validator enforces).
+Every focus that fires an event was checked against the event files.
+
+## Cycle 9 — technology tree integrity  ✔
+
+72 technologies in 7 files; unique ids; every `leads_to_tech`/`dependencies` target
+defined; every folder and category declared in `common/technology_tags/00_technology.txt`;
+every technology localised; every `start_year` a period year; every tag starts with
+the 1642 baseline and three research slots.
+
+## Cycle 10 — remaining polish  ◐
+
+Done: war-weariness on_action (after 1644, at war and either past 1648 or below 45 %
+stability, a country gains `kernow_war_weariness`); air and tank content removed by
+the technology pass; the Air and doctrine tabs open empty and cannot be deleted
+without shipping a replacement `interface/countrytechtreeview.gui`.
+
+Queued (not yet written): AI strategy weighting per tag; news events; loading-screen
+art and music hooks (both need binary assets — a `.dds` loading screen and `.ogg`
+tracks — which cannot be generated here); a second OOB pass against troop strengths
+per county rather than per regiment; naval starting fleets (needs the exact MTG
+module equipment ids, which cannot be verified without the game files).

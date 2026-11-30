@@ -185,9 +185,40 @@ open empty. Workaround if that matters later: put the siegecraft technologies in
 the unused `early_fighter` gridbox, which the anchor notes in
 `docs/tech_gui_anchors.txt` describe.
 
-## Stage 5 — Units and warfare
+## Stage 5 — Units and warfare — DONE (first pass)
 
-Not started.
+Nine period sub-units in `common/units/` (overriding the vanilla infantry and cavalry
+files so the 1940s battalions are gone):
+
+| Unit | Men | Org | Speed | Equipment needed |
+|---|---|---|---|---|
+| Pike and Shot | 1,000 | 60 | 4 | 100 musket + 60 pike |
+| Musketeers | 1,000 | 55 | 4 | 150 musket |
+| Highland Clansmen | 750 | 50 | 5 | 60 musket + 40 pike |
+| Trained Band | 1,000 | 40 | 4 | 80 musket + 40 pike |
+| Seaborne Raiders | 1,000 | 55 | 4 | 120 musket + 40 pike |
+| Cavaliers (horse) | 500 | 65 | 10 | 60 musket + 40 sword |
+| Dragoons | 600 | 55 | 8 | 100 musket |
+| Field Ordnance | 250 | 30 | 3 | 12 guns |
+| Siege Train | 300 | 20 | 2 | 20 guns |
+
+Nine period equipment types in `common/units/equipment/kernow_equipment.txt`
+(matchlock, firelock, flintlock, pikes, swords and pistols, culverin, saker, siege
+mortar, wagons), unlocked by the technology tree. Manpower, organisation, speed and
+terrain modifiers are period values; the vanilla 1940s battalions are replaced, so
+there are no tanks, motorised or airborne units, and no aircraft at all because no
+technology unlocks air equipment.
+
+Every starting division was regenerated onto these units (75 divisions: ENG 24,
+ROY 20, SCO 8, SCT 5, IRE 8, IRL 5, ULS 5), one battalion per 1642 regiment.
+
+Mechanics: war weariness is applied by `on_monthly` to any of the seven tags at war
+after 1644 that is either past 1648 or below 45 % stability. Religious and political
+identity is carried by the 28 country ideas (Puritan zeal, kirk authority, the
+Confederation, the Covenant bond, the King's army, the Laggan army).
+
+Not done yet: naval equipment (starting fleets need the MTG module equipment ids),
+recruitment laws relocalised to period terms, and AI strategy weighting.
 
 ## Stage 6 — Polish
 

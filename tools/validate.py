@@ -243,6 +243,17 @@ def check_units_and_equipment(loc_keys):
             mp = int(m.group(1))
             if mp < 100 or mp > 2000:
                 err(f"{os.path.basename(p)}: sub-unit manpower {mp} outside the period range")
+    for p in glob.glob(path("common", "technologies", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"enable_equipments\s*=\s*\{([^}]*)\}", text):
+            for eid in re.findall(r"([a-z_0-9]+)", m.group(1)):
+                if eid not in our_equipment and eid.startswith("kw_"):
+                    err(f"{os.path.basename(p)}: enables undefined equipment {eid}")
+        for m in re.finditer(r"enable_subunits\s*=\s*\{([^}]*)\}", text):
+            for uid in re.findall(r"([a-z_0-9]+)", m.group(1)):
+                if uid not in our_units and uid.startswith("kw_"):
+                    err(f"{os.path.basename(p)}: enables undefined sub-unit {uid}")
+
     for uid in our_units:
         if f"{uid}" not in loc_keys:
             err(f"unit {uid} has no localisation")
