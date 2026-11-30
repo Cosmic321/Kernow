@@ -33,6 +33,14 @@ ENG = {
 		mtg_transport = 1
 		marines = 1
 	}
+	create_equipment_variant = {
+		name = "Frigate"
+		type = ship_hull_light_1
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_engine_slot = light_ship_engine_1
+		}
+	}
 	# characters
 	recruit_character = ENG_pym
 	recruit_character = ENG_essex

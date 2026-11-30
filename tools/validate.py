@@ -563,6 +563,20 @@ def main():
 
     news = check_news_events(loc_keys)
 
+    # 7d. fleets must be based in a port the tag actually holds
+    for p in glob.glob(path("history", "units", "*.txt")):
+        tag = os.path.basename(p)[:3]
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"naval_base = (\d+)", text):
+            st = state_of_prov.get(int(m.group(1)))
+            if st is None:
+                err(f"{tag} fleet: naval base {m.group(1)} is in no state")
+            elif st["owners"] and st["owners"][-1] != tag:
+                err(f"{tag} fleet: naval base {m.group(1)} is in {st['name']} which belongs to {st['owners'][-1]}")
+        for m in re.finditer(r"definition = ([a-z_0-9]+)", text):
+            if not m.group(1).startswith("ship_hull"):
+                err(f"{tag} fleet: unexpected ship definition {m.group(1)}")
+
     # 8. summary json consistency
     jp = path("tools", "build", "state_summary.json")
     if os.path.exists(jp):

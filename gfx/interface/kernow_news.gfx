@@ -1,18 +1,18 @@
 spriteTypes = {
 	spriteType = {
 		name = "GFX_kw_news_army"
-		texturefile = "gfx/news/kw_news_army.tga"
+		texturefile = "gfx/news/kw_news_army.dds"
 	}
 	spriteType = {
 		name = "GFX_kw_news_parliament"
-		texturefile = "gfx/news/kw_news_parliament.tga"
+		texturefile = "gfx/news/kw_news_parliament.dds"
 	}
 	spriteType = {
 		name = "GFX_kw_news_siege"
-		texturefile = "gfx/news/kw_news_siege.tga"
+		texturefile = "gfx/news/kw_news_siege.dds"
 	}
 	spriteType = {
 		name = "GFX_kw_news_execution"
-		texturefile = "gfx/news/kw_news_execution.tga"
+		texturefile = "gfx/news/kw_news_execution.dds"
 	}
 }

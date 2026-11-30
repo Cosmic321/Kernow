@@ -7,5 +7,21 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.1.0"
+version="0.4.0"
 supported_version="1.16.*"
+
+# Total conversion: these folders are replaced outright so that no vanilla 1936
+# country, state, order of battle, focus tree, event or technology is loaded
+# alongside the 1642 content.
+replace_path="history/states"
+replace_path="history/countries"
+replace_path="history/units"
+replace_path="history/provinces"
+replace_path="history/technologies"
+replace_path="common/technologies"
+replace_path="common/national_focus"
+replace_path="common/characters"
+replace_path="common/countries"
+replace_path="common/country_tags"
+replace_path="common/bookmarks"
+replace_path="events"

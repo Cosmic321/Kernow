@@ -203,6 +203,34 @@ def build_templates(tag):
     return used
 
 
+# Starting fleets: (naval base province, ship names). Only light hulls are used,
+# because their module ids are the ones that can be verified against a public mod.
+FLEET_NAMES = {
+    "ENG": "The Fleet for the Parliament",
+    "ROY": "The King's Ships",
+    "SCO": "The Scottish Squadron",
+    "IRE": "The Confederate Squadron",
+    "ULS": "The Ulster Squadron",
+    "SCT": "The Aberdeen Squadron",
+}
+FLEET_SQUADRON = {
+    "ENG": "The Narrow Seas Squadron",
+    "ROY": "The Western Squadron",
+    "SCO": "The Forth Squadron",
+    "IRE": "The Galway Squadron",
+    "ULS": "The Antrim Squadron",
+    "SCT": "The Aberdeen Frigates",
+}
+FLEETS = {
+    "ENG": (44, ["Constant Warwick", "Assurance", "Parliament Frigate", "Warwick", "Providence", "Expedition"]),
+    "ROY": (26, ["Assurance Royal", "Charles", "Antelope"]),
+    "SCO": (206, ["Unicorn", "Covenant", "Leith Frigate"]),
+    "IRE": (298, ["St Patrick", "Galway Frigate"]),
+    "ULS": (260, ["Carrickfergus", "Belfast Frigate"]),
+    "SCT": (175, ["Aberdeen", "Gordon"]),
+}
+
+
 def write_oob(tag):
     lines = [f"{tag}_1642 = {{"]
     for tmpl in build_templates(tag):
@@ -219,6 +247,25 @@ def write_oob(tag):
         lines.append("\t\tstart_manpower_factor = 0.9")
         lines.append("\t}")
     lines.append("\tunits = {")
+    if tag in FLEETS:
+        port, ships = FLEETS[tag]
+        lines.append("\t\tfleet = {")
+        lines.append(f'\t\t\tname = "{FLEET_NAMES[tag]}"')
+        lines.append(f"\t\t\tnaval_base = {port}")
+        lines.append("\t\t\ttask_force = {")
+        lines.append(f'\t\t\t\tname = "{FLEET_SQUADRON[tag]}"')
+        lines.append(f"\t\t\t\tlocation = {port}")
+        for ship in ships:
+            lines.append("\t\t\t\tship = {")
+            lines.append(f'\t\t\t\t\tname = "{ship}"')
+            lines.append("\t\t\t\t\tdefinition = ship_hull_light_1")
+            lines.append("\t\t\t\t\tstart_experience_factor = 0.2")
+            lines.append("\t\t\t\t\tequipment = {")
+            lines.append(f"\t\t\t\t\t\tship_hull_light_1 = {{ amount = 1 owner = {tag} version_name = \"Frigate\" }}")
+            lines.append("\t\t\t\t\t}")
+            lines.append("\t\t\t\t}")
+        lines.append("\t\t\t}")
+        lines.append("\t\t}")
     for name, tmpl, state in ORDERS_OF_BATTLE[tag]:
         lines.append("\t\tdivision = {")
         lines.append(f'\t\t\tname = "{name}"')
@@ -259,6 +306,15 @@ def write_country(tag, info):
     for t in techs:
         lines.append(f"\t\t{t} = 1")
     lines.append("\t}")
+    if tag in FLEETS:
+        lines.append("\tcreate_equipment_variant = {")
+        lines.append('\t\tname = "Frigate"')
+        lines.append("\t\ttype = ship_hull_light_1")
+        lines.append("\t\tmodules = {")
+        lines.append("\t\t\tfixed_ship_battery_slot = ship_light_battery_1")
+        lines.append("\t\t\tfixed_ship_engine_slot = light_ship_engine_1")
+        lines.append("\t\t}")
+        lines.append("\t}")
     lines.append("\t# characters")
     for c in info["characters"]:
         lines.append(f"\trecruit_character = {c}")

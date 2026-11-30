@@ -62,6 +62,62 @@ ENG_1642 = {
 		start_manpower_factor = 0.9
 	}
 	units = {
+		fleet = {
+			name = "The Fleet for the Parliament"
+			naval_base = 44
+			task_force = {
+				name = "The Narrow Seas Squadron"
+				location = 44
+				ship = {
+					name = "Constant Warwick"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = ENG version_name = "Frigate" }
+					}
+				}
+				ship = {
+					name = "Assurance"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = ENG version_name = "Frigate" }
+					}
+				}
+				ship = {
+					name = "Parliament Frigate"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = ENG version_name = "Frigate" }
+					}
+				}
+				ship = {
+					name = "Warwick"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = ENG version_name = "Frigate" }
+					}
+				}
+				ship = {
+					name = "Providence"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = ENG version_name = "Frigate" }
+					}
+				}
+				ship = {
+					name = "Expedition"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = ENG version_name = "Frigate" }
+					}
+				}
+			}
+		}
 		division = {
 			name = "Earl of Essex's Regiment of Foot"
 			location = 69

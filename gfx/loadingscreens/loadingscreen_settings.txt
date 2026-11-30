@@ -1,0 +1,16 @@
+release_order_exponent = 0.5
+
+entry = {
+	texture = "gfx/loadingscreens/kernow_load_0.dds"
+	weight = 1000000
+}
+
+entry = {
+	texture = "gfx/loadingscreens/kernow_load_1.dds"
+	weight = 1000000
+}
+
+entry = {
+	texture = "gfx/loadingscreens/kernow_load_2.dds"
+	weight = 1000000
+}

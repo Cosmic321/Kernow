@@ -2,6 +2,7 @@ technologies = {
 
 	early_ship_hull_light = {
 		naval_speed_factor = 0.05
+		enable_equipments = { ship_hull_light_1 ship_light_battery_1 light_ship_engine_1 }
 		path = {
 			leads_to_tech = kw_frigate_squadron
 			research_cost_coeff = 1

@@ -148,6 +148,24 @@ def audit_events():
     return seen
 
 
+def audit_descriptor():
+    """A total conversion must replace the vanilla content folders."""
+    path = os.path.join(ROOT, "descriptor.mod")
+    if not os.path.exists(path):
+        err("descriptor.mod missing")
+        return 0
+    text = open(path, encoding="utf-8-sig", errors="replace").read()
+    needed = ["history/states", "history/countries", "history/units",
+              "history/provinces", "common/technologies", "common/national_focus",
+              "common/characters", "common/countries", "common/country_tags", "events"]
+    missing = [n for n in needed if f'replace_path="{n}"' not in text]
+    if missing:
+        err("descriptor.mod does not replace: " + ", ".join(missing))
+    if 'picture=' not in text:
+        warn("descriptor.mod has no picture")
+    return len(re.findall(r"replace_path", text))
+
+
 def audit_wars():
     """Every civil-war tag must be at war with somebody at some point."""
     text = ""
@@ -201,8 +219,9 @@ def main():
     events = audit_events()
     audit_countries()
     wars = audit_wars()
+    replaces = audit_descriptor()
     divisions = audit_oob()
-    print(f"focuses: {len(ids)}   events: {len(events)}   starting divisions: {divisions}   war declarations: {wars}")
+    print(f"focuses: {len(ids)}   events: {len(events)}   starting divisions: {divisions}   war declarations: {wars}   replaced folders: {replaces}")
     print()
     if PROBLEMS["warn"]:
         print(f"{len(PROBLEMS['warn'])} warning(s)")

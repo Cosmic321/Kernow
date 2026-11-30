@@ -42,6 +42,38 @@ SCO_1642 = {
 		start_manpower_factor = 0.9
 	}
 	units = {
+		fleet = {
+			name = "The Scottish Squadron"
+			naval_base = 206
+			task_force = {
+				name = "The Forth Squadron"
+				location = 206
+				ship = {
+					name = "Unicorn"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = SCO version_name = "Frigate" }
+					}
+				}
+				ship = {
+					name = "Covenant"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = SCO version_name = "Frigate" }
+					}
+				}
+				ship = {
+					name = "Leith Frigate"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = SCO version_name = "Frigate" }
+					}
+				}
+			}
+		}
 		division = {
 			name = "Leven's Regiment of Foot"
 			location = 200

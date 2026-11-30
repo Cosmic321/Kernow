@@ -52,6 +52,38 @@ ROY_1642 = {
 		start_manpower_factor = 0.9
 	}
 	units = {
+		fleet = {
+			name = "The King's Ships"
+			naval_base = 26
+			task_force = {
+				name = "The Western Squadron"
+				location = 26
+				ship = {
+					name = "Assurance Royal"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = ROY version_name = "Frigate" }
+					}
+				}
+				ship = {
+					name = "Charles"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = ROY version_name = "Frigate" }
+					}
+				}
+				ship = {
+					name = "Antelope"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = ROY version_name = "Frigate" }
+					}
+				}
+			}
+		}
 		division = {
 			name = "Fielding's Regiment of Foot"
 			location = 96

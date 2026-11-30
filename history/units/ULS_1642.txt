@@ -21,6 +21,30 @@ ULS_1642 = {
 		start_manpower_factor = 0.9
 	}
 	units = {
+		fleet = {
+			name = "The Ulster Squadron"
+			naval_base = 260
+			task_force = {
+				name = "The Antrim Squadron"
+				location = 260
+				ship = {
+					name = "Carrickfergus"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = ULS version_name = "Frigate" }
+					}
+				}
+				ship = {
+					name = "Belfast Frigate"
+					definition = ship_hull_light_1
+					start_experience_factor = 0.2
+					equipment = {
+						ship_hull_light_1 = { amount = 1 owner = ULS version_name = "Frigate" }
+					}
+				}
+			}
+		}
 		division = {
 			name = "Laggan Regiment"
 			location = 370
