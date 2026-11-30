@@ -18,6 +18,7 @@ import glob
 import json
 import os
 import re
+import struct
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -440,6 +441,19 @@ def brace_blocks(text):
         i += 1
 
 
+def count_entries(body):
+    """Number of top-level `{ ... }` entries in a block body."""
+    depth, n = 0, 0
+    for ch in body:
+        if ch == "{":
+            if depth == 0:
+                n += 1
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+    return n
+
+
 def block_body(text, key):
     """Body of the first `key = { ... }` block, braces balanced."""
     m = re.search(r"\b" + key + r"\s*=\s*\{", text)
@@ -738,6 +752,14 @@ def check_doctrines(loc_keys):
                             err(f"grand doctrine {key}: track {t} is not defined")
                         track_slots.setdefault(t, 0)
                         track_slots[t] += 1
+                    # the engine pairs milestone[i] with track[i] and refuses the
+                    # whole doctrine on a length mismatch: 'Grand doctrine X has
+                    # mismatched number of tracks and milestones'
+                    mbody = block_body(body, "milestones")
+                    n_milestones = count_entries(mbody) if mbody else 0
+                    if n_milestones != len(listed):
+                        err(f"grand doctrine {key}: {len(listed)} tracks but "
+                            f"{n_milestones} milestones")
                     cols = re.search(r"max_track_columns\s*=\s*(\d+)", body)
                     if cols and int(cols.group(1)) != len(listed):
                         warn(f"grand doctrine {key}: max_track_columns {cols.group(1)} "
@@ -965,6 +987,25 @@ def check_engine_format():
                 err(f"definition.csv:{n}: continent column is '{cont}', not an index into continent.txt")
             elif not (0 <= int(cont) <= len(names)):
                 err(f"definition.csv:{n}: continent index {cont} outside 1..{len(names)}")
+    # -- textures: the engine reads DXT1/3/5 without a DX10 header ------------
+    for p in glob.glob(path("gfx", "**", "*.dds"), recursive=True):
+        raw = open(p, "rb").read()
+        rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
+        if len(raw) < 128 or raw[:4] != b"DDS ":
+            err(f"{rel}: not a DDS file")
+            continue
+        h, w = struct.unpack("<2I", raw[12:20])
+        mips = struct.unpack("<I", raw[28:32])[0]
+        fourcc = raw[84:88].decode("latin-1", "replace")
+        if fourcc == "DX10":
+            err(f"{rel}: DX10 header (BC7 and later) - the engine wants DXT1/DXT3/DXT5")
+        elif fourcc in ("DXT1", "DXT3", "DXT5") and mips == 1:
+            per = w * h // 2 if fourcc == "DXT1" else w * h
+            if len(raw) != 128 + per:
+                err(f"{rel}: {len(raw)} bytes for {w}x{h} {fourcc}, expected {128 + per}")
+        elif fourcc not in ("DXT1", "DXT3", "DXT5"):
+            warn(f"{rel}: unusual DDS format {fourcc!r}")
+
     # -- the launcher manifest must exist and match the folder manifest -------
     km, dm = path("kernow.mod"), path("descriptor.mod")
     if not os.path.exists(km):
