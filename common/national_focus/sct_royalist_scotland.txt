@@ -69,8 +69,8 @@ focus_tree = {
 		prerequisite = { focus = SCT_the_gordons }
 		mutually_exclusive = { focus = SCT_huntly }
 		completion_reward = {
-			add_political_power = 50
-			add_stability = 0.05
+			add_manpower = 3000
+			army_experience = 10
 		}
 	}
 	focus = {
@@ -395,7 +395,7 @@ focus_tree = {
 		prerequisite = { focus = SCT_the_kings_standard }
 		completion_reward = {
 			add_political_power = 40
-			add_stability = 0.05
+			add_war_support = 0.02
 		}
 	}
 	focus = {
@@ -457,8 +457,9 @@ focus_tree = {
 		prerequisite = { focus = SCT_no_engagers }
 		prerequisite = { focus = SCT_the_episcopal_gentry }
 		completion_reward = {
-			add_manpower = 5000
-			add_stability = 0.05
+			add_manpower = 4000
+			army_experience = 10
+			add_war_support = 0.02
 		}
 	}
 	focus = {
@@ -549,7 +550,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SCT_the_royalist_rising }
 		completion_reward = {
 			add_political_power = 50
-			add_stability = 0.05
+			set_country_flag = sct_committee
 		}
 	}
 	focus = {
@@ -606,8 +607,9 @@ focus_tree = {
 		desc = SCT_the_burghs_desc
 		prerequisite = { focus = SCT_the_lowlands }
 		completion_reward = {
-			add_political_power = 50
-			add_stability = 0.05
+			add_political_power = 45
+			add_stability = 0.03
+			add_ideas = kernow_scottish_royalists
 		}
 	}
 	focus = {

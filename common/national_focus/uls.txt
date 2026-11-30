@@ -51,7 +51,7 @@ focus_tree = {
 		prerequisite = { focus = ULS_the_laggan }
 		completion_reward = {
 			add_manpower = 3000
-			add_stability = 0.05
+			add_equipment_to_stockpile = { type = kw_matchlock_eq amount = 1500 }
 		}
 	}
 
@@ -100,8 +100,9 @@ focus_tree = {
 		desc = ULS_the_settler_parliament_desc
 		prerequisite = { focus = ULS_the_laggan_army }
 		completion_reward = {
-			add_political_power = 60
-			add_stability = 0.05
+			add_political_power = 50
+			add_stability = 0.03
+			add_ideas = kernow_presbyterian_settlement
 		}
 	}
 
@@ -181,8 +182,8 @@ focus_tree = {
 		desc = ULS_the_garrison_line_desc
 		prerequisite = { focus = ULS_the_irish_war }
 		completion_reward = {
-			add_manpower = 3000
-			add_stability = 0.05
+			add_stability = 0.04
+			add_manpower = 2000
 		}
 	}
 
@@ -214,8 +215,8 @@ focus_tree = {
 		prerequisite = { focus = ULS_the_garrison_line }
 		prerequisite = { focus = ULS_the_independent_question }
 		completion_reward = {
-			add_manpower = 4000
-			army_experience = 10
+			add_manpower = 3000
+			add_equipment_to_stockpile = { type = kw_matchlock_eq amount = 1200 }
 		}
 	}
 
@@ -344,8 +345,8 @@ focus_tree = {
 		prerequisite = { focus = ULS_the_kirk }
 		prerequisite = { focus = ULS_the_scots_levies }
 		completion_reward = {
-			add_political_power = 60
-			add_stability = 0.05
+			add_political_power = 40
+			add_ideas = kernow_kirk_authority
 		}
 	}
 
@@ -429,7 +430,8 @@ focus_tree = {
 		prerequisite = { focus = ULS_the_province_of_ulster }
 		completion_reward = {
 			add_political_power = 40
-			add_war_support = 0.03
+			add_war_support = 0.02
+			set_country_flag = uls_parliament_allied
 		}
 	}
 
@@ -525,8 +527,8 @@ focus_tree = {
 		prerequisite = { focus = ULS_the_settlement_1652 }
 		prerequisite = { focus = ULS_the_plantation }
 		completion_reward = {
-			add_political_power = 80
-			add_stability = 0.05
+			add_political_power = 70
+			add_stability = 0.08
 		}
 	}
 

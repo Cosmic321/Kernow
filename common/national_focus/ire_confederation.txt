@@ -493,8 +493,9 @@ focus_tree = {
 		desc = IRE_the_papal_brigade_desc
 		prerequisite = { focus = IRE_appeal_to_france }
 		completion_reward = {
-			add_manpower = 7000
-			army_experience = 20
+			add_manpower = 6000
+			army_experience = 15
+			add_equipment_to_stockpile = { type = kw_matchlock_eq amount = 3000 }
 		}
 	}
 	focus = {

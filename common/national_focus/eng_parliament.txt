@@ -797,8 +797,8 @@ focus_tree = {
 		prerequisite = { focus = ENG_the_excise }
 		prerequisite = { focus = ENG_the_assessment }
 		completion_reward = {
-			add_political_power = 60
-			add_ideas = kernow_city_loan
+			add_political_power = 40
+			add_equipment_to_stockpile = { type = kw_matchlock_eq amount = 2000 }
 		}
 	}
 	focus = {

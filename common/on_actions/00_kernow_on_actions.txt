@@ -32,6 +32,31 @@ on_actions = {
 				set_global_flag = kernow_rebellion_begun
 				IRE = { country_event = { id = kernow_events.3 days = 0 } }
 			}
+			every_country = {
+				limit = {
+					OR = {
+						tag = ENG
+						tag = ROY
+						tag = SCO
+						tag = SCT
+						tag = IRE
+						tag = IRL
+						tag = ULS
+					}
+					is_at_war = yes
+					date > 1644.1.1
+				}
+				if = {
+					limit = {
+						NOT = { has_idea = kernow_war_weariness }
+						OR = {
+							date > 1648.1.1
+							stability < 0.45
+						}
+					}
+					add_ideas = kernow_war_weariness
+				}
+			}
 		}
 	}
 }
