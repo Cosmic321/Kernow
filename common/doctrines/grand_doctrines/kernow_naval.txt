@@ -31,7 +31,7 @@ kw_narrow_seas = {
 	}
 
 	navy_org_factor = 0.05
-	navy_morale_factor = 0.05
+	naval_morale_factor = 0.05
 	screening_efficiency = 0.05
 	navy_screen_attack_factor = 0.05
 
@@ -50,7 +50,7 @@ kw_narrow_seas = {
 			spotting_chance = 0.03
 		}
 		{
-			navy_morale_factor = 0.03
+			naval_morale_factor = 0.03
 			repair_speed_factor = 0.1
 		}
 	}
@@ -105,7 +105,7 @@ kw_letters_of_marque = {
 			spotting_chance = 0.03
 		}
 		{
-			navy_morale_factor = 0.03
+			naval_morale_factor = 0.03
 			repair_speed_factor = 0.05
 		}
 	}

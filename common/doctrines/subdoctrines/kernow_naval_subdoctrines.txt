@@ -30,7 +30,7 @@ kw_cruising_orders = {
 			navy_max_range_factor = 0.05
 		}
 		kw_reward_signal_books = {
-			navy_coordination_factor = 0.03
+			naval_coordination = 0.03
 		}
 	}
 }
@@ -90,14 +90,14 @@ kw_convoy_duty = {
 	}
 
 	screening_efficiency = 0.05
-	navy_morale_factor = 0.03
+	naval_morale_factor = 0.03
 
 	rewards = {
 		kw_reward_convoy_escort = {
 			screening_efficiency = 0.05
 		}
 		kw_reward_merchant_protection = {
-			navy_morale_factor = 0.02
+			naval_morale_factor = 0.02
 		}
 		kw_reward_pressed_crews = {
 			repair_speed_factor = 0.05
@@ -202,7 +202,7 @@ kw_fire_ships = {
 			navy_screen_attack_factor = 0.05
 		}
 		kw_reward_boarding_parties = {
-			navy_morale_factor = 0.03
+			naval_morale_factor = 0.03
 		}
 		kw_reward_chain_shot = {
 			screening_efficiency = 0.03
@@ -230,7 +230,7 @@ kw_raid_the_coasts = {
 	}
 
 	spotting_chance = 0.05
-	navy_morale_factor = 0.03
+	naval_morale_factor = 0.03
 
 	rewards = {
 		kw_reward_coastal_raids = {
@@ -240,7 +240,7 @@ kw_raid_the_coasts = {
 			repair_speed_factor = 0.05
 		}
 		kw_reward_ransom = {
-			navy_morale_factor = 0.02
+			naval_morale_factor = 0.02
 		}
 	}
 }
@@ -275,7 +275,7 @@ kw_sailors_pay = {
 			repair_speed_factor = 0.05
 		}
 		kw_reward_volunteer_crews = {
-			navy_morale_factor = 0.02
+			naval_morale_factor = 0.02
 		}
 	}
 }

@@ -42,17 +42,17 @@ COUNTRY_MODIFIERS = {
     "supply_consumption_factor", "org_loss_at_low_org_factor",
     "experience_gain_army_factor", "recon_factor", "attrition",
     # navy
-    "navy_org_factor", "navy_morale_factor", "navy_screen_attack_factor",
-    "navy_coordination_factor", "navy_max_range_factor", "navy_visibility",
+    "navy_org_factor", "naval_morale_factor", "navy_screen_attack_factor",
+    "naval_coordination", "navy_max_range_factor", "navy_visibility",
     "naval_retreat_chance", "positioning", "spotting_chance",
     "screening_efficiency", "repair_speed_factor",
 }
 UNIT_MODIFIERS = {
-    "attack", "defence", "breakthrough", "soft_attack", "hard_attack",
+    "attack", "defense", "breakthrough", "soft_attack", "hard_attack",
     "max_organisation", "max_strength",
 }
 UNIT_CATEGORIES = {
-    "category_infantry", "category_cavalry", "category_artillery",
+    "category_conventional_infantry", "category_cavalry", "category_artillery",
 }
 EQUIPMENT_TYPES = {
     "screen_ship", "capital_ship", "carrier", "submarine", "transport",
@@ -94,7 +94,7 @@ FOLDERS = [
 TRACKS = [
     # --- land, war of posts
     dict(id="kw_posts_foot", name="Foot of the Garrison", icon="kw_icon_foot",
-         bg="kw_bg_land", categories=["category_infantry"], multiplier=1.0,
+         bg="kw_bg_land", categories=["category_conventional_infantry"], multiplier=1.0,
          text="Garrison foot: trained bands, town companies and the shire musters."),
     dict(id="kw_posts_horse", name="Horse of the Outposts", icon="kw_icon_horse",
          bg="kw_bg_land", categories=["category_cavalry"], multiplier=1.5,
@@ -104,7 +104,7 @@ TRACKS = [
          text="Guns in batteries and the earthworks that shelter them."),
     # --- land, war of motion
     dict(id="kw_motion_foot", name="The Marching Foot", icon="kw_icon_foot",
-         bg="kw_bg_land", categories=["category_infantry"], multiplier=1.0,
+         bg="kw_bg_land", categories=["category_conventional_infantry"], multiplier=1.0,
          text="Foot that can cover ground: commanded musketeers and flying columns."),
     dict(id="kw_motion_horse", name="The Charge", icon="kw_icon_horse",
          bg="kw_bg_land", categories=["category_cavalry"], multiplier=1.5,
@@ -114,7 +114,7 @@ TRACKS = [
          text="Light guns with good teams, moving with the horse."),
     # --- land, new model
     dict(id="kw_model_foot", name="The Trained Regiment", icon="kw_icon_foot",
-         bg="kw_bg_land", categories=["category_infantry"], multiplier=1.0,
+         bg="kw_bg_land", categories=["category_conventional_infantry"], multiplier=1.0,
          text="Uniform drill, printed orders and sergeants who have read them."),
     dict(id="kw_model_horse", name="The Regular Troop", icon="kw_icon_horse",
          bg="kw_bg_land", categories=["category_cavalry"], multiplier=1.5,
@@ -153,7 +153,7 @@ GRAND_DOCTRINES = [
         milestones=[
             {"land_reinforce_rate": 0.01, "dig_in_speed_factor": 0.05},
             {"army_defence_factor": 0.05, "max_dig_in_factor": 0.05},
-            {"category_artillery": {"defence": 0.10},
+            {"category_artillery": {"defense": 0.10},
              "org_loss_at_low_org_factor": -0.05},
             {"army_defence_factor": 0.05, "land_reinforce_rate": 0.01},
         ],
@@ -190,7 +190,7 @@ GRAND_DOCTRINES = [
                  "experience_gain_army_factor": 0.10, "army_morale_factor": 0.05},
         milestones=[
             {"army_org_factor": 0.03, "land_reinforce_rate": 0.01},
-            {"category_infantry": {"max_organisation": 2}},
+            {"category_conventional_infantry": {"max_organisation": 2}},
             {"experience_gain_army_factor": 0.05, "planning_speed": 0.05},
             {"army_morale_factor": 0.03, "org_loss_at_low_org_factor": -0.05},
         ],
@@ -203,12 +203,12 @@ GRAND_DOCTRINES = [
         text="Hold the Channel and the Irish Sea with cruisers on station and convoys "
              "under escort. Whoever holds the Narrow Seas collects the customs, and "
              "whoever collects the customs can pay an army.",
-        effects={"navy_org_factor": 0.05, "navy_morale_factor": 0.05,
+        effects={"navy_org_factor": 0.05, "naval_morale_factor": 0.05,
                  "screening_efficiency": 0.05, "navy_screen_attack_factor": 0.05},
         milestones=[
             {"navy_org_factor": 0.03},
             {"screening_efficiency": 0.05, "spotting_chance": 0.03},
-            {"navy_morale_factor": 0.03, "repair_speed_factor": 0.10},
+            {"naval_morale_factor": 0.03, "repair_speed_factor": 0.10},
         ],
         tracks=["kw_seas_screens", "kw_seas_operations"],
         ai={"ENG": 55, "SCO": 20, "ULS": 15},
@@ -224,7 +224,7 @@ GRAND_DOCTRINES = [
         milestones=[
             {"naval_retreat_chance": 0.03},
             {"navy_screen_attack_factor": 0.05, "spotting_chance": 0.03},
-            {"navy_morale_factor": 0.03, "repair_speed_factor": 0.05},
+            {"naval_morale_factor": 0.03, "repair_speed_factor": 0.05},
         ],
         tracks=["kw_marque_screens", "kw_marque_operations"],
         ai={"ROY": 45, "IRE": 35, "SCT": 15},
@@ -240,9 +240,9 @@ SUBDOCTRINES = [
          icon="kw_icon_foot", xp=30, xp_type="army",
          text="The trained bands of the county, mustered at the shire town, exercised "
               "once a month and paid for by the county rate.",
-         effects={"category_infantry": {"defence": 0.05}},
+         effects={"category_conventional_infantry": {"defense": 0.05}},
          rewards=[
-             ("kw_reward_county_levies", {"category_infantry": {"defence": 0.05}}),
+             ("kw_reward_county_levies", {"category_conventional_infantry": {"defense": 0.05}}),
              ("kw_reward_watch_and_ward", {"dig_in_speed_factor": 0.05}),
              ("kw_reward_paid_musters", {"army_org_factor": 0.03}),
          ]),
@@ -283,7 +283,7 @@ SUBDOCTRINES = [
          effects={"category_artillery": {"soft_attack": 0.10}},
          rewards=[
              ("kw_reward_gun_pits", {"category_artillery": {"soft_attack": 0.05}}),
-             ("kw_reward_platforms", {"category_artillery": {"defence": 0.05}}),
+             ("kw_reward_platforms", {"category_artillery": {"defense": 0.05}}),
              ("kw_reward_powder_mills", {"supply_consumption_factor": -0.03}),
          ]),
     dict(id="kw_saps_and_mines", tracks=["kw_posts_ordnance"], name="Saps and Mines",
@@ -303,10 +303,10 @@ SUBDOCTRINES = [
          text="Commanded musketeers who go on ahead, line the hedges and hold the "
               "bridge until the battalions come up.",
          effects={"army_speed_factor": 0.03,
-                  "category_infantry": {"breakthrough": 0.05}},
+                  "category_conventional_infantry": {"breakthrough": 0.05}},
          rewards=[
-             ("kw_reward_commanded_party", {"category_infantry": {"breakthrough": 0.05}}),
-             ("kw_reward_light_arms", {"category_infantry": {"attack": 0.03}}),
+             ("kw_reward_commanded_party", {"category_conventional_infantry": {"breakthrough": 0.05}}),
+             ("kw_reward_light_arms", {"category_conventional_infantry": {"attack": 0.03}}),
              ("kw_reward_marching_order", {"army_speed_factor": 0.02}),
          ]),
     dict(id="kw_flying_column", tracks=["kw_motion_foot"], name="Flying Column",
@@ -338,7 +338,7 @@ SUBDOCTRINES = [
          effects={"category_cavalry": {"soft_attack": 0.10}},
          rewards=[
              ("kw_reward_carbines", {"category_cavalry": {"soft_attack": 0.05}}),
-             ("kw_reward_caracole", {"category_cavalry": {"defence": 0.05}}),
+             ("kw_reward_caracole", {"category_cavalry": {"defense": 0.05}}),
              ("kw_reward_troop_drill", {"cavalry_defence_factor": 0.03}),
          ]),
     dict(id="kw_galloper_guns", tracks=["kw_motion_ordnance"], name="Galloper Guns",
@@ -367,10 +367,10 @@ SUBDOCTRINES = [
          icon="kw_icon_foot", xp=40, xp_type="army",
          text="One printed exercise for the whole army, taught by sergeants who have "
               "been taught it themselves, and rehearsed until it is second nature.",
-         effects={"category_infantry": {"max_organisation": 2}},
+         effects={"category_conventional_infantry": {"max_organisation": 2}},
          rewards=[
              ("kw_reward_printed_orders",
-              {"category_infantry": {"max_organisation": 1}}),
+              {"category_conventional_infantry": {"max_organisation": 1}}),
              ("kw_reward_sergeants_files", {"army_org_factor": 0.03}),
              ("kw_reward_weekly_exercise", {"experience_gain_army_factor": 0.05}),
          ]),
@@ -400,7 +400,7 @@ SUBDOCTRINES = [
               "person of the general and used as the last reserve.",
          effects={"category_cavalry": {"max_organisation": 1}},
          rewards=[
-             ("kw_reward_household_troops", {"category_cavalry": {"defence": 0.05}}),
+             ("kw_reward_household_troops", {"category_cavalry": {"defense": 0.05}}),
              ("kw_reward_gentlemen_pensioners", {"army_morale_factor": 0.02}),
              ("kw_reward_guards_pay", {"experience_gain_army_factor": 0.05}),
          ]),
@@ -434,7 +434,7 @@ SUBDOCTRINES = [
          rewards=[
              ("kw_reward_lookout_frigates", {"spotting_chance": 0.05}),
              ("kw_reward_cruising_stations", {"navy_max_range_factor": 0.05}),
-             ("kw_reward_signal_books", {"navy_coordination_factor": 0.03}),
+             ("kw_reward_signal_books", {"naval_coordination": 0.03}),
          ]),
     dict(id="kw_close_blockade", tracks=["kw_seas_screens"], name="Close Blockade",
          icon="kw_icon_screens", xp=25, xp_type="navy",
@@ -451,10 +451,10 @@ SUBDOCTRINES = [
          icon="kw_icon_operations", xp=25, xp_type="navy",
          text="Colliers, cloth ships and the Irish packets sailed in company under "
               "escort, and no captain to leave the convoy for a chase.",
-         effects={"screening_efficiency": 0.05, "navy_morale_factor": 0.03},
+         effects={"screening_efficiency": 0.05, "naval_morale_factor": 0.03},
          rewards=[
              ("kw_reward_convoy_escort", {"screening_efficiency": 0.05}),
-             ("kw_reward_merchant_protection", {"navy_morale_factor": 0.02}),
+             ("kw_reward_merchant_protection", {"naval_morale_factor": 0.02}),
              ("kw_reward_pressed_crews", {"repair_speed_factor": 0.05}),
          ]),
     dict(id="kw_winter_guard", tracks=["kw_seas_operations"], name="The Winter Guard",
@@ -485,18 +485,18 @@ SUBDOCTRINES = [
          effects={"navy_screen_attack_factor": 0.05, "naval_retreat_chance": 0.05},
          rewards=[
              ("kw_reward_hellburners", {"navy_screen_attack_factor": 0.05}),
-             ("kw_reward_boarding_parties", {"navy_morale_factor": 0.03}),
+             ("kw_reward_boarding_parties", {"naval_morale_factor": 0.03}),
              ("kw_reward_chain_shot", {"screening_efficiency": 0.03}),
          ]),
     dict(id="kw_raid_the_coasts", tracks=["kw_marque_operations"],
          name="Raid the Coasts", icon="kw_icon_operations", xp=25, xp_type="navy",
          text="Landings on the enemy's coast for cattle, plate and ransom; a war that "
               "pays for itself and terrifies the county committees.",
-         effects={"spotting_chance": 0.05, "navy_morale_factor": 0.03},
+         effects={"spotting_chance": 0.05, "naval_morale_factor": 0.03},
          rewards=[
              ("kw_reward_coastal_raids", {"spotting_chance": 0.03}),
              ("kw_reward_plunder", {"repair_speed_factor": 0.05}),
-             ("kw_reward_ransom", {"navy_morale_factor": 0.02}),
+             ("kw_reward_ransom", {"naval_morale_factor": 0.02}),
          ]),
     dict(id="kw_sailors_pay", tracks=["kw_marque_operations"],
          name="Sailors' Pay", icon="kw_icon_operations", xp=25, xp_type="navy",
@@ -506,7 +506,7 @@ SUBDOCTRINES = [
          rewards=[
              ("kw_reward_prompt_prize_money", {"navy_org_factor": 0.02}),
              ("kw_reward_ship_keepers", {"repair_speed_factor": 0.05}),
-             ("kw_reward_volunteer_crews", {"navy_morale_factor": 0.02}),
+             ("kw_reward_volunteer_crews", {"naval_morale_factor": 0.02}),
          ]),
 ]
 

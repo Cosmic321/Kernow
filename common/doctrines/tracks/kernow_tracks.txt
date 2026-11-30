@@ -9,7 +9,7 @@ kw_posts_foot = {
 	mastery = {
 		multiplier = 1.0
 		categories = {
-			category_infantry
+			category_conventional_infantry
 		}
 	}
 }
@@ -48,7 +48,7 @@ kw_motion_foot = {
 	mastery = {
 		multiplier = 1.0
 		categories = {
-			category_infantry
+			category_conventional_infantry
 		}
 	}
 }
@@ -87,7 +87,7 @@ kw_model_foot = {
 	mastery = {
 		multiplier = 1.0
 		categories = {
-			category_infantry
+			category_conventional_infantry
 		}
 	}
 }

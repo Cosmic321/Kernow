@@ -57,7 +57,7 @@ kw_war_of_posts = {
 		}
 		{
 			category_artillery = {
-				defence = 0.1
+				defense = 0.1
 			}
 			org_loss_at_low_org_factor = -0.05
 		}
@@ -182,7 +182,7 @@ kw_new_model = {
 			land_reinforce_rate = 0.01
 		}
 		{
-			category_infantry = {
+			category_conventional_infantry = {
 				max_organisation = 2
 			}
 		}

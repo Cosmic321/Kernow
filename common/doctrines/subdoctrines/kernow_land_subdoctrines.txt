@@ -19,14 +19,14 @@ kw_shire_musters = {
 		base = 1
 	}
 
-	category_infantry = {
-		defence = 0.05
+	category_conventional_infantry = {
+		defense = 0.05
 	}
 
 	rewards = {
 		kw_reward_county_levies = {
-			category_infantry = {
-				defence = 0.05
+			category_conventional_infantry = {
+				defense = 0.05
 			}
 		}
 		kw_reward_watch_and_ward = {
@@ -172,7 +172,7 @@ kw_battery_works = {
 		}
 		kw_reward_platforms = {
 			category_artillery = {
-				defence = 0.05
+				defense = 0.05
 			}
 		}
 		kw_reward_powder_mills = {
@@ -242,18 +242,18 @@ kw_light_foot = {
 	}
 
 	army_speed_factor = 0.03
-	category_infantry = {
+	category_conventional_infantry = {
 		breakthrough = 0.05
 	}
 
 	rewards = {
 		kw_reward_commanded_party = {
-			category_infantry = {
+			category_conventional_infantry = {
 				breakthrough = 0.05
 			}
 		}
 		kw_reward_light_arms = {
-			category_infantry = {
+			category_conventional_infantry = {
 				attack = 0.03
 			}
 		}
@@ -366,7 +366,7 @@ kw_harquebusiers = {
 		}
 		kw_reward_caracole = {
 			category_cavalry = {
-				defence = 0.05
+				defense = 0.05
 			}
 		}
 		kw_reward_troop_drill = {
@@ -471,13 +471,13 @@ kw_regimental_drill = {
 		base = 1
 	}
 
-	category_infantry = {
+	category_conventional_infantry = {
 		max_organisation = 2
 	}
 
 	rewards = {
 		kw_reward_printed_orders = {
-			category_infantry = {
+			category_conventional_infantry = {
 				max_organisation = 1
 			}
 		}
@@ -586,7 +586,7 @@ kw_life_guard = {
 	rewards = {
 		kw_reward_household_troops = {
 			category_cavalry = {
-				defence = 0.05
+				defense = 0.05
 			}
 		}
 		kw_reward_gentlemen_pensioners = {
