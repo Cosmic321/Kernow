@@ -145,20 +145,45 @@ Confederates), Presbyterian vs Independent Ulster, London peace vs second war
 historical turning points, and each tree carries a what-if early unlock through
 political power costs on the expensive focuses.
 
-## Stage 4 — Technology — design locked, build starting
+## Stage 4 — Technology — DONE
 
-Approach (see `docs/tech_gui_anchors.txt`): the mod reuses vanilla root technology
-ids and folder ids so the existing technology screen draws the new trees, and
-overrides `common/technology_tags/00_technology.txt` so only period categories and
-folders exist. Vanilla tank and aircraft technology files are replaced with empty
-`technologies = { }` blocks, and no tank/aircraft equipment is defined.
+`python3 tools/validate.py` now parses the technology tree too: 72 technologies in
+7 files, unique ids, every `leads_to_tech`/`dependencies` target defined, every
+`folder` and `categories` entry declared in `common/technology_tags/00_technology.txt`,
+every technology localised, and every `start_year` a period year.
 
-Planned trees: Foot (pike & shot, firelocks), Horse (cavaliers, cuirassiers,
-dragoons), Ordnance (culverins, sakers, siege mortars), Fortification and
-siegecraft, Engineers and entrenchment, Logistics and baggage, Signals and
-intelligence, Manufactures and magazines, Natural philosophy, Naval (frigates,
-great ships, naval ordnance), plus drill/discipline doctrines that replace the
-1944 doctrine trees.
+| File (vanilla name reused) | Tree | Root technology | Technologies |
+|---|---|---|---|
+| `infantry.txt` | Foot | `infantry_weapons` | 16 — pike drill, shot drill, battalion, drill and discipline, veterans; small arms (matchlock, firelock, bayonet); highland warfare (clan levy, highland charge); seaborne raids |
+| `support.txt` | Support | `tech_support`, `motorised_infantry`, `basic_train` | 12 — engineers, field works, circumvallation, saps and mines; pack trains, commissariat, living off the country; baggage and artillery train |
+| `artillery.txt` | Ordnance | `gw_artillery` | 7 — culverin, saker, field batteries, siege mortars, bombard, ordnance train |
+| `armor.txt` | Horse | `gwtank` | 7 — cuirassiers, dragoons, scouts, the charge, mounted infantry, galloper guns |
+| `electronic_mechanical_engineering.txt` | Learning | `radio`, `electronic_mechanical_engineering` | 8 — scouts and patrols, ciphers, field intelligence; gunfoundry, ballistics, engineering science |
+| `industry.txt` | Industry | `construction1`, `basic_machine_tools`, `fuel_silos` | 12 — fortification, bastion, Italian trace, roads and bridges; weapon works, powder mills, clothing; storehouses, remount depots |
+| `MTG_naval.txt` | Navy | `early_ship_hull_light`, `early_ship_hull_cruiser`, `basic_battery`, `mtg_transport` | 11 — frigates, fire ships, convoy and escort; second and first rates; broadside; transport service |
+
+How the 1940s content was removed without touching the game's interface file: the
+technology screen draws one gridbox per *root technology id* (`infantry_weapons_tree`,
+`gw_artillery_tree`, `gwtank_tree`, ...). The mod reuses those ids, so the vanilla
+screen draws the period trees; and the vanilla technology files that define tanks,
+aircraft and the 1944 doctrines are overwritten with empty `technologies = { }`
+blocks — the only mechanism HOI4 gives a mod for deleting a technology. 21 files are
+blanked this way (`armor.txt` is the one exception: it now carries the Horse tree).
+Consequence: tank and aircraft equipment can no longer be unlocked by any
+technology, and the Air tab is intentionally empty; the doctrine tabs are empty and
+drill/discipline is delivered as ordinary technologies instead.
+
+Every tag starts with the 1642 baseline (`set_technology` in `history/countries/`,
+3 research slots): pike and shot, small arms, engineers, logistics, baggage,
+ordnance, horse, signals, natural philosophy, works, manufactures, magazines, and
+the four naval roots. Scotland and Montrose additionally start with Highland levies;
+Parliament with seaborne raids; Ireland and Ulster with clan levies.
+
+Known limitation: a mod cannot delete the technology *tabs* without shipping a
+replacement `interface/countrytechtreeview.gui`; the Air and doctrine tabs therefore
+open empty. Workaround if that matters later: put the siegecraft technologies into
+the unused `early_fighter` gridbox, which the anchor notes in
+`docs/tech_gui_anchors.txt` describe.
 
 ## Stage 5 — Units and warfare
 
