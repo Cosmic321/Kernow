@@ -846,6 +846,139 @@ def check_news_events(loc_keys):
     return count
 
 
+# ------------------------------------------------ 1.20 file-format guards ----
+# Every item below is a mistake that reached a playtest, or that the engine's
+# own error.log named by file.  They are cheap to re-check and each one breaks
+# the whole file it lives in when it regresses.
+SUBUNIT_CATEGORIES = {
+    # categories the 1.20 engine knows.  Reference list: the category_* tags used
+    # by Millennium Dawn's 1.20 sub-unit files, plus the vanilla special-forces
+    # and armour names those files do not use.
+    "category_front_line", "category_army", "category_all_infantry",
+    "category_conventional_infantry", "category_light_infantry",
+    "category_foot_inf", "category_non_militia", "category_militia",
+    "category_cavalry", "category_artillery", "category_mountaineers",
+    "category_special_forces", "category_recon", "category_marines",
+    "category_paratroopers", "category_all_airborne", "category_inf_airborne",
+    "category_mot_inf", "category_mech_inf", "category_apc",
+    "category_all_armor", "category_tanks", "category_real_tanks",
+    "category_light_tank", "category_medium_tank", "category_heavy_tank",
+    "category_super_heavy_tank", "category_modern_tank", "category_sp_artillery",
+    "category_anti_tank", "category_anti_air", "category_motorized",
+    "category_mechanized", "category_amphibious", "category_all_amphibous",
+    "category_plane", "category_ship",
+}
+EQUIPMENT_ARCHETYPES = {
+    # support_equipment and motorized_equipment were removed in 1.20: naming
+    # them in an 'archetype =' line is a hard 'Malformed token' error.
+    "infantry_equipment", "artillery_equipment",
+    "anti_tank_equipment", "anti_air_equipment",
+}
+IDEOLOGY_RULES_ONLY = {
+    # keys that belong on the ideology, not inside a types = { <type> = { } }
+    "can_collaborate", "can_create_collaboration_government",
+    "can_force_government", "can_send_volunteers", "can_create_factions",
+    "can_declare_war_on_same_ideology", "can_puppet", "can_lower_tension",
+    "can_guarantee_other_ideologies", "can_boost_other_ideologies",
+    "can_only_justify_war_on_threat_country",
+    "war_impact_on_world_tension", "faction_impact_on_world_tension",
+}
+
+
+def check_engine_format():
+    """Things that make the engine reject a file outright rather than skip a key."""
+    # -- country_tags: a map of tag -> path of the country file ----------------
+    tags = {}
+    for p in glob.glob(path("common", "country_tags", "*.txt")):
+        for n, line in enumerate(open(p, encoding="utf-8-sig"), 1):
+            line = line.split("#", 1)[0].strip()
+            if not line:
+                continue
+            m = re.match(r'^([A-Z]{3})\s*=\s*"([^"]+)"$', line)
+            if not m:
+                err(f"{os.path.basename(p)}:{n}: not a tag -> path line: {line}")
+                continue
+            tags[m.group(1)] = m.group(2)
+            if not os.path.exists(path("common", m.group(2))):
+                err(f"{os.path.basename(p)}:{n}: {m.group(1)} points at missing common/{m.group(2)}")
+    # -- every localisation file must start with a UTF-8 BOM -------------------
+    for p in glob.glob(path("localisation", "**", "*.yml"), recursive=True):
+        raw = open(p, "rb").read(3)
+        if raw != b"\xef\xbb\xbf":
+            err(f"{os.path.basename(p)}: missing UTF-8 BOM (the engine skips the whole file)")
+    # -- sub-unit files must not shadow vanilla's ------------------------------
+    for p in glob.glob(path("common", "units", "*.txt")):
+        name = os.path.basename(p)
+        if not name.startswith("kw_"):
+            err(f"common/units/{name}: shadows a vanilla unit file - prefix it with kw_")
+    # -- sub-unit categories and equipment archetypes -------------------------
+    archetypes = set(EQUIPMENT_ARCHETYPES)
+    for p in glob.glob(path("common", "units", "equipment", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"^\t([A-Za-z0-9_]+)\s*=\s*\{", text, re.M):
+            body, _ = _block_contents(text, m.end() - 1)
+            if re.search(r"\bis_archetype\s*=\s*yes", body):
+                archetypes.add(m.group(1))
+        for m in re.finditer(r"\barchetype\s*=\s*([A-Za-z0-9_]+)", text):
+            if m.group(1) not in archetypes:
+                err(f"{os.path.basename(p)}: archetype {m.group(1)} does not exist in 1.20")
+    for p in glob.glob(path("common", "units", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"\bcategories\s*=\s*\{", text):
+            body, _ = _block_contents(text, m.end() - 1)
+            for cat in body.split():
+                if cat.startswith("category_") and cat not in SUBUNIT_CATEGORIES:
+                    err(f"{os.path.basename(p)}: unknown sub-unit category {cat}")
+                elif not cat.startswith("category_"):
+                    err(f"{os.path.basename(p)}: {cat} is not a category token")
+    # -- ideologies: rules live on the ideology, not inside a type -------------
+    for p in glob.glob(path("common", "ideologies", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"\btypes\s*=\s*\{", text):
+            body, _ = _block_contents(text, m.end() - 1)
+            for key in IDEOLOGY_RULES_ONLY | {"modifiers"}:
+                if re.search(r"\b%s\s*=" % key, body):
+                    err(f"{os.path.basename(p)}: '{key}' inside a types block - it belongs on the ideology")
+    # -- victory points: one command per point, two parameters -----------------
+    for st in parse_states():
+        for site in st["vp_sites"]:
+            if site["tokens"] != 2:
+                err(f"{st['file']}: victory_points block with {site['tokens']} parameters "
+                    f"(the engine wants exactly province and value)")
+    # -- continents: list in continent.txt, index in definition.csv -----------
+    ct = path("map", "continent.txt")
+    if os.path.exists(ct):
+        body = strip_comments(open(ct, encoding="utf-8-sig").read())
+        body, _ = _block_contents(body, body.find("{"))
+        names = [t for t in body.split() if t not in ("{", "}")]
+        if any("=" in t for t in names):
+            err("map/continent.txt is the pre-1.20 province table; 1.20 wants a bare list of continents")
+        csv_p = path("map", "definition.csv")
+        rows = open(csv_p, encoding="utf-8-sig").read().splitlines()[1:]
+        for n, row in enumerate(rows, 2):
+            cols = row.split(";")
+            if len(cols) < 8:
+                err(f"definition.csv:{n}: only {len(cols)} columns")
+                continue
+            cont = cols[7].strip()
+            if not cont.isdigit():
+                err(f"definition.csv:{n}: continent column is '{cont}', not an index into continent.txt")
+            elif not (0 <= int(cont) <= len(names)):
+                err(f"definition.csv:{n}: continent index {cont} outside 1..{len(names)}")
+    # -- the launcher manifest must exist and match the folder manifest -------
+    km, dm = path("kernow.mod"), path("descriptor.mod")
+    if not os.path.exists(km):
+        err("kernow.mod is missing: without it replace_path is never applied")
+    elif os.path.exists(dm):
+        def replaces(p):
+            return {l.split("=", 1)[1].strip().strip('"')
+                    for l in open(p, encoding="utf-8-sig")
+                    if l.startswith("replace_path")}
+        if replaces(km) != replaces(dm):
+            err("kernow.mod and descriptor.mod disagree on replace_path")
+
+
+
 def main():
     verbose = "--verbose" in sys.argv
 
@@ -853,6 +986,9 @@ def main():
     for pat in ("common/**/*.txt", "events/*.txt", "history/**/*.txt", "map/*.txt"):
         for p in glob.glob(path(*pat.split("/")), recursive=True):
             check_braces(p)
+
+    # 1b. formats the engine rejects rather than skips
+    check_engine_format()
 
     definition = load_definition()
     land = {pid for pid, v in definition.items() if v["type"] == "land"}
