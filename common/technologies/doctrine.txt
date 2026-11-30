@@ -1,0 +1,271 @@
+technologies = {
+
+	grand_battleplan = {
+		army_org_factor = 0.02
+		path = {
+			leads_to_tech = kw_dutch_drill
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 0 y = 0 }
+		}
+		categories = {
+			land_doctrine
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_dutch_drill = {
+		army_morale_factor = 0.03
+		dependencies = {
+			grand_battleplan = 1
+		}
+		path = {
+			leads_to_tech = kw_brigade
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 0 y = 2 }
+		}
+		categories = {
+			land_doctrine
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_brigade = {
+		army_org_factor = 0.03
+		planning_speed = 0.05
+		dependencies = {
+			kw_dutch_drill = 1
+		}
+		path = {
+			leads_to_tech = kw_combined_arms
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 1 y = 4 }
+		}
+		categories = {
+			land_doctrine
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	mobile_warfare = {
+		army_org_factor = 0.02
+		path = {
+			leads_to_tech = kw_shallow_ranks
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 4 y = 0 }
+		}
+		categories = {
+			land_doctrine
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_shallow_ranks = {
+		military_experience_gain_factor = 0.05
+		dependencies = {
+			mobile_warfare = 1
+		}
+		path = {
+			leads_to_tech = kw_combined_arms
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 4 y = 2 }
+		}
+		categories = {
+			land_doctrine
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_combined_arms = {
+		army_org_factor = 0.03
+		planning_speed = 0.10
+		dependencies = {
+			kw_shallow_ranks = 1
+			kw_brigade = 1
+		}
+		doctrine = yes
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 5 y = 4 }
+		}
+		categories = {
+			land_doctrine
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	superior_firepower = {
+		army_morale_factor = 0.02
+		path = {
+			leads_to_tech = kw_volley
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 8 y = 0 }
+		}
+		categories = {
+			land_doctrine
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_volley = {
+		army_org_factor = 0.03
+		dependencies = {
+			superior_firepower = 1
+		}
+		path = {
+			leads_to_tech = kw_fire_and_movement
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 8 y = 2 }
+		}
+		categories = {
+			land_doctrine
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_fire_and_movement = {
+		planning_speed = 0.10
+		dependencies = {
+			kw_volley = 1
+		}
+		doctrine = yes
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 9 y = 4 }
+		}
+		categories = {
+			land_doctrine
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	mass_assault = {
+		army_morale_factor = 0.02
+		path = {
+			leads_to_tech = kw_clan_warfare
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 12 y = 0 }
+		}
+		categories = {
+			land_doctrine
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_clan_warfare = {
+		planning_speed = 0.05
+		dependencies = {
+			mass_assault = 1
+		}
+		path = {
+			leads_to_tech = kw_the_charge_doctrine
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 12 y = 2 }
+		}
+		categories = {
+			land_doctrine
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_the_charge_doctrine = {
+		army_org_factor = 0.02
+		military_experience_gain_factor = 0.10
+		dependencies = {
+			kw_clan_warfare = 1
+		}
+		doctrine = yes
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 13 y = 4 }
+		}
+		categories = {
+			land_doctrine
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

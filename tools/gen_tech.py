@@ -219,6 +219,45 @@ TREES["industry"] = ("industry_folder", [
   ["supply_consumption_factor = -0.03", "planning_speed = 0.05"]),
 ])
 
+TREES["doctrine"] = ("land_doctrine_folder", [
+ ("grand_battleplan", 0, 0, [], "The Dutch Brigade",
+  "The Dutch school of Maurice and Vere: small battalions, deep ranks and the drill book.",
+  ["army_org_factor = 0.02"]),
+ ("kw_dutch_drill", 0, 2, ["grand_battleplan"], "The Exercise of Arms",
+  "The printed exercise, practised by every company until the motions are automatic.",
+  ["army_morale_factor = 0.03"]),
+ ("kw_brigade", 1, 4, ["kw_dutch_drill"], "The Brigade",
+  "Battalions brigaded under one commander, with their own guns and horse.",
+  ["army_org_factor = 0.03", "planning_speed = 0.05"]),
+ ("mobile_warfare", 4, 0, [], "The Swedish Discipline",
+  "Gustavus's way: shallower ranks, more muskets, and aggression at every level.",
+  ["army_org_factor = 0.02"]),
+ ("kw_shallow_ranks", 4, 2, ["mobile_warfare"], "Shallow Ranks",
+  "Six deep instead of ten: more fire from the same frontage.",
+  ["military_experience_gain_factor = 0.05"]),
+ ("kw_combined_arms", 5, 4, ["kw_shallow_ranks", "kw_brigade"], "Combined Arms",
+  "Horse, foot and guns fighting as one command, and the training to do it.",
+  ["army_org_factor = 0.03", "planning_speed = 0.10"]),
+ ("superior_firepower", 8, 0, [], "Fire Discipline",
+  "The battalion that fires by ranks, together, at the word, beats one that fires at will.",
+  ["army_morale_factor = 0.02"]),
+ ("kw_volley", 8, 2, ["superior_firepower"], "Volley Fire",
+  "Three ranks firing at once into the smoke, then the countermarch.",
+  ["army_org_factor = 0.03"]),
+ ("kw_fire_and_movement", 9, 4, ["kw_volley"], "Fire and Movement",
+  "Half the battalion fires while the other half moves; the drill that wins a hedge line.",
+  ["planning_speed = 0.10"]),
+ ("mass_assault", 12, 0, [], "The Highland Way",
+  "War as the clans fight it: speed, surprise and the charge delivered at the run.",
+  ["army_morale_factor = 0.02"]),
+ ("kw_clan_warfare", 12, 2, ["mass_assault"], "Clan Warfare",
+  "Small columns, night marches and the target chosen by a local guide.",
+  ["planning_speed = 0.05"]),
+ ("kw_the_charge_doctrine", 13, 4, ["kw_clan_warfare"], "The Decisive Charge",
+  "Everything staked on one rush at the right moment, before the enemy can fire twice.",
+  ["army_org_factor = 0.02", "military_experience_gain_factor = 0.10"]),
+])
+
 TREES["siege"] = ("air_techs_folder", [
  ("early_fighter", 0, 0, [], "Siegecraft",
   "The art of the siege: approaches, trenches, mines and the storming party.",
@@ -423,6 +462,7 @@ CATEGORY_OF_TREE = {
     "electronic": "electronics", "industry": "industry",
     "naval": "naval_equipment",
     "siege": "cat_fortification",
+    "doctrine": "land_doctrine",
 }
 
 # What each technology unlocks (equipment archetypes and sub-units).
@@ -465,6 +505,8 @@ for tree, (folder, techs) in TREES.items():
             lines.append("\t\t\tleads_to_tech = %s" % child)
             lines.append("\t\t\tresearch_cost_coeff = 1")
             lines.append("\t\t}")
+        if tree == "doctrine":
+            lines.append("\t\tdoctrine = yes")
         lines.append("\t\tresearch_cost = 1.0")
         lines.append("\t\tstart_year = 1642")
         folders = [folder]

@@ -160,6 +160,7 @@ every technology localised, and every `start_year` a period year.
 | `armor.txt` | Horse | `gwtank` | 7 — cuirassiers, dragoons, scouts, the charge, mounted infantry, galloper guns |
 | `electronic_mechanical_engineering.txt` | Learning | `radio`, `electronic_mechanical_engineering` | 8 — scouts and patrols, ciphers, field intelligence; gunfoundry, ballistics, engineering science |
 | `industry.txt` | Industry | `construction1`, `basic_machine_tools`, `fuel_silos` | 12 — fortification, bastion, Italian trace, roads and bridges; weapon works, powder mills, clothing; storehouses, remount depots |
+| `doctrine.txt` | Drill | `grand_battleplan`, `mobile_warfare`, `superior_firepower`, `mass_assault` | 12 — the Dutch Brigade (exercise of arms, brigade), the Swedish Discipline (shallow ranks, combined arms), Fire Discipline (volley fire, fire and movement), the Highland Way (clan warfare, the decisive charge). Again vanilla root ids with `doctrine = yes`, so the Land Doctrine tab draws four period drill trees |
 | `siege.txt` | Siegecraft | `early_fighter`, `early_bomber` | 9 — approaches, trenches, mines and petards, circumvallation, storming parties, bombardment, great mortars. The root ids are vanilla aircraft ids, which is how the siegecraft tree occupies the otherwise dead Air tab (both the base and BBA air folders, so it shows with or without the DLC) |
 | `MTG_naval.txt` | Navy | `early_ship_hull_light`, `early_ship_hull_cruiser`, `basic_battery`, `mtg_transport` | 11 — frigates, fire ships, convoy and escort; second and first rates; broadside; transport service |
 
@@ -171,8 +172,8 @@ aircraft and the 1944 doctrines are overwritten with empty `technologies = { }`
 blocks — the only mechanism HOI4 gives a mod for deleting a technology. 21 files are
 blanked this way (`armor.txt` is the one exception: it now carries the Horse tree).
 Consequence: tank and aircraft equipment can no longer be unlocked by any
-technology, and the Air tab is intentionally empty; the doctrine tabs are empty and
-drill/discipline is delivered as ordinary technologies instead.
+technology. The Air tab is reused for Siegecraft and the Land Doctrine tab for four
+period drill trees, so only the Naval Doctrine tab remains empty.
 
 Every tag starts with the 1642 baseline (`set_technology` in `history/countries/`,
 3 research slots): pike and shot, small arms, engineers, logistics, baggage,
