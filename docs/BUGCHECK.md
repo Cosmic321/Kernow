@@ -141,6 +141,9 @@ Additional findings and fixes this cycle:
   subdoctrines, mastery), so they would never have appeared on the doctrine tab. Removed
   rather than shipped broken; drill and discipline remain in the Foot tree, and the
   doctrine tabs are documented as empty.
+* **Political cross-references** — the validator now also checks that every ruling
+  party and every `set_popularities` key is a defined ideology, and that every tag in
+  `common/country_tags` has both a `common/countries` definition and a history file.
 * **Three invalid law ids** — the starting laws used `early_mobilisation`,
   `partial_mobilisation` and `totally_mobilised`, none of which are real HOI4 economy
   laws; they would have failed silently at load and left those countries on the

@@ -25,14 +25,14 @@ docs/                     design notes and stage tracker
 | 1 | Map: 121 county states, 403 provinces, VPs, resources, strategic regions | **done** |
 | 2 | 7 factions, 5 ideologies, 48 characters, OOBs (75 divisions, 20 ships), flags | **done** |
 | 3 | Seven focus trees (292 focuses), 108 events, 8 news events, 5 decisions | **done** |
-| 4 | 72 period technologies; tanks, aircraft and 1944 doctrines removed | **done** |
+| 4 | 81 period technologies; tanks, aircraft and 1944 doctrines removed | **done** |
 | 5 | 9 pike-and-shot units, 9 equipment types, era org/speed/supply, war weariness | **done** |
 | 6 | War declarations, AI weighting, news art, loading screens, audit tooling | **done** except music |
 
 Run `python3 tools/validate.py`, `python3 tools/check_focus.py` and
 `python3 tools/audit.py` before shipping; all three currently report no errors
-(121 states, 403 provinces, 48 characters, 7 countries, 292 focuses, 102 events,
-75 divisions, 18 ships, 72 technologies).
+(121 states, 403 provinces, 48 characters, 7 countries, 292 focuses, 108 events,
+85 divisions, 20 ships, 81 technologies).
 
 Known limitations (and the workaround for each) are listed in `docs/STAGES.md`:
 music needs `.ogg` assets that cannot be generated here, and the Air and doctrine

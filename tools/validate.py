@@ -579,6 +579,25 @@ def main():
             if not m.group(1).startswith("ship_hull"):
                 err(f"{tag} fleet: unexpected ship definition {m.group(1)}")
 
+    # 7e. political definitions
+    ideols = set(re.findall(r"^\t([a-z_0-9]+) = \{", open(path("common", "ideologies",
+                                                             "00_kernow_ideologies.txt")).read(), re.M))
+    for p in glob.glob(path("history", "countries", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        tag = os.path.basename(p)[:3]
+        m = re.search(r"ruling_party = ([a-z_0-9]+)", text)
+        if not m:
+            err(f"{tag}: no ruling party")
+        elif m.group(1) not in ideols:
+            err(f"{tag}: ruling party {m.group(1)} is not a defined ideology")
+        m = re.search(r"set_popularities\s*=\s*\{([^}]*)\}", text)
+        if m:
+            for ideol in re.findall(r"([a-z_0-9]+)\s*=", m.group(1)):
+                if ideol not in ideols:
+                    err(f"{tag}: popularity for undefined ideology {ideol}")
+        if not os.path.exists(path("common", "countries", f"{tag}.txt")):
+            err(f"{tag}: no common/countries definition")
+
     # 8. summary json consistency
     jp = path("tools", "build", "state_summary.json")
     if os.path.exists(jp):
