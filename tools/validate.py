@@ -714,6 +714,8 @@ def check_doctrines(loc_keys):
             for c in cats:
                 if c not in unit_categories:
                     err(f"doctrine track {key}: category {c} is on no sub-unit")
+                if c not in SUBUNIT_CATEGORIES:
+                    err(f"doctrine track {key}: {c} is not a category the engine knows")
             for e in re.findall(r"([a-z_0-9]+)", equips.group(1)) if equips else []:
                 if e not in ("screen_ship", "capital_ship", "carrier", "submarine",
                              "transport_ship", "transport"):
@@ -731,6 +733,19 @@ def check_doctrines(loc_keys):
                     continue
                 if kind == "grand":
                     counts["grand"] += 1
+                # category_* = { } blocks (activation effects and rewards) may only
+                # carry the sub-unit modifiers the engine accepts there
+                for cm in re.finditer(r"\b(category_[a-z_0-9]+)\s*=\s*\{", body):
+                    if cm.group(1) not in SUBUNIT_CATEGORIES:
+                        err(f"{'grand doctrine' if kind == 'grand' else 'subdoctrine'} "
+                            f"{key}: {cm.group(1)} is not a category the engine knows")
+                    inner, _ = _block_contents(body, cm.end() - 1)
+                    for km in re.finditer(r"([a-z_0-9]+)\s*=", inner):
+                        if km.group(1) not in CATEGORY_BLOCK_KEYS:
+                            err(f"{'grand doctrine' if kind == 'grand' else 'subdoctrine'} "
+                                f"{key}: '{km.group(1)}' is not a sub-unit modifier "
+                                f"(use soft_attack/hard_attack/defense)")
+                if kind == "grand":
                     folder = re.search(r"\bfolder\s*=\s*([a-z_]+)", body)
                     if not folder:
                         err(f"grand doctrine {key} has no folder")
@@ -873,22 +888,22 @@ def check_news_events(loc_keys):
 # own error.log named by file.  They are cheap to re-check and each one breaks
 # the whole file it lives in when it regresses.
 SUBUNIT_CATEGORIES = {
-    # categories the 1.20 engine knows.  Reference list: the category_* tags used
-    # by Millennium Dawn's 1.20 sub-unit files, plus the vanilla special-forces
-    # and armour names those files do not use.
+    # Only the category names this install has *proven* the 1.20 engine knows:
+    # every one below appears on a sub-unit in a run of the game whose error.log
+    # did not reject it.  Sub-unit categories are declared in
+    # common/unit_tags/00_categories.txt, so a name a larger mod uses may still be
+    # one it declared itself - Millennium Dawn declares 73 of its own, which is
+    # how category_conventional_infantry slipped through in 0.5.5.
     "category_front_line", "category_army", "category_all_infantry",
-    "category_conventional_infantry", "category_light_infantry",
-    "category_foot_inf", "category_non_militia", "category_militia",
     "category_cavalry", "category_artillery", "category_mountaineers",
-    "category_special_forces", "category_recon", "category_marines",
-    "category_paratroopers", "category_all_airborne", "category_inf_airborne",
-    "category_mot_inf", "category_mech_inf", "category_apc",
-    "category_all_armor", "category_tanks", "category_real_tanks",
-    "category_light_tank", "category_medium_tank", "category_heavy_tank",
-    "category_super_heavy_tank", "category_modern_tank", "category_sp_artillery",
-    "category_anti_tank", "category_anti_air", "category_motorized",
-    "category_mechanized", "category_amphibious", "category_all_amphibous",
-    "category_plane", "category_ship",
+    "category_marines",
+}
+# Inner keys of a category_* = { } reward block.  The bare "attack" is not one of
+# them (soft_attack and hard_attack are), and the spelling is American "defense";
+# the British "defence" is only valid inside a terrain block.
+CATEGORY_BLOCK_KEYS = {
+    "soft_attack", "hard_attack", "defense", "breakthrough", "ap_attack",
+    "air_attack", "max_organisation", "max_strength", "combat_width",
 }
 EQUIPMENT_ARCHETYPES = {
     # support_equipment and motorized_equipment were removed in 1.20: naming
@@ -987,6 +1002,21 @@ def check_engine_format():
                 err(f"definition.csv:{n}: continent column is '{cont}', not an index into continent.txt")
             elif not (0 <= int(cont) <= len(names)):
                 err(f"definition.csv:{n}: continent index {cont} outside 1..{len(names)}")
+    # -- default.map: one unknown key and the engine drops the whole file ------
+    dm = path("map", "default.map")
+    if not os.path.exists(dm):
+        err("map/default.map is missing")
+    else:
+        keys = [l.split("=")[0].strip() for l in open(dm, encoding="utf-8-sig")
+                if "=" in l and not l.strip().startswith("#")]
+        if "max_provinces" in keys:
+            err("map/default.map has max_provinces (removed in 1.20; the engine "
+                "aborts the file at the first unknown key, leaving no province table)")
+        for need in ("definitions", "provinces", "positions", "terrain", "rivers",
+                     "heightmap", "tree_definition", "continent", "adjacencies"):
+            if need not in keys:
+                err(f"map/default.map has no {need} entry")
+
     # -- textures: the engine reads DXT1/3/5 without a DX10 header ------------
     for p in glob.glob(path("gfx", "**", "*.dds"), recursive=True):
         raw = open(p, "rb").read()
