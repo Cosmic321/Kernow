@@ -1,0 +1,18 @@
+# 1642 ship names for SCT: the King's men of Aberdeen.
+# The descriptor replaces common/units/names_ships, so these are the
+# only names a new hull can draw for this tag.
+
+SCT_KW_FRIGATE_NAMES_1 = {
+	name = KW_SHIP_NAMES_SCT
+	for_countries = { SCT }
+
+	type = ship
+	ship_types = { ship_hull_light }
+
+
+	unique = {
+		"Royal James" "King's Gift" "Huntly" "Bon Accord" "Marquis" "Ogilvy"
+		"Provost" "St Nicholas" "Loyalty of Aberdeen" "Montrose" "Strathbogie" "Fetteresso"
+		"Drum" "Crathes" "Dee" "Don" "Spey" "Findhorn"
+	}
+}

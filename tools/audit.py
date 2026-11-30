@@ -160,7 +160,7 @@ def audit_descriptor():
     needed = ["history/states", "history/countries", "history/units",
               "history/provinces", "common/technologies", "common/doctrines",
               "common/national_focus", "common/characters", "common/countries",
-              "common/country_tags", "events"]
+              "common/country_tags", "common/units/names_ships", "events"]
     missing = [n for n in needed if f'replace_path="{n}"' not in text]
     if missing:
         err("descriptor.mod does not replace: " + ", ".join(missing))
@@ -331,6 +331,124 @@ def audit_fleets():
     return fleets, ships
 
 
+def audit_references():
+    """Cross-references between content: ideas, events, equipment, focuses.
+
+    Every one of these is a silent failure in game: `add_ideas = something_typo`
+    adds nothing, `country_event = { id = ns.9 }` for an event that does not
+    exist fires nothing, and a decision that hands out equipment which is not
+    defined gives the player an empty stockpile.
+    """
+    ideas = set()
+    for p in glob.glob(os.path.join(ROOT, "common", "ideas", "*.txt")):
+        text = comment_strip(open(p, encoding="utf-8-sig").read())
+        ideas |= set(re.findall(r"^\t\t([a-z_0-9]+)\s*=\s*\{", text, re.M))
+    equipment = set()
+    for p in glob.glob(os.path.join(ROOT, "common", "units", "equipment", "*.txt")):
+        text = comment_strip(open(p, encoding="utf-8-sig").read())
+        equipment |= set(re.findall(r"^\t([a-z_0-9]+)\s*=\s*\{", text, re.M))
+    events = set()
+    for p in glob.glob(os.path.join(ROOT, "events", "*.txt")):
+        text = comment_strip(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"^\s*id = ([a-z_0-9]+\.[0-9]+)", text, re.M):
+            events.add(m.group(1))
+    focuses = set()
+    for p in glob.glob(os.path.join(ROOT, "common", "national_focus", "*.txt")):
+        text = comment_strip(open(p, encoding="utf-8-sig").read())
+        focuses |= set(re.findall(r"^\s*id = ([A-Za-z_0-9]+)", text, re.M))
+
+    scanned = 0
+    for folder in ("common/national_focus", "events", "common/decisions",
+                   "common/on_actions", "common/scripted_effects",
+                   "common/scripted_triggers"):
+        for p in glob.glob(os.path.join(ROOT, folder, "*.txt")):
+            text = comment_strip(open(p, encoding="utf-8-sig").read())
+            name = os.path.basename(p)
+            scanned += 1
+            for m in re.finditer(r"\b(?:country_event|news_event)\s*=\s*\{\s*id = ([a-z_0-9]+\.[0-9]+)", text):
+                if m.group(1) not in events:
+                    err(f"{name}: fires {m.group(1)}, which is not defined in events/")
+            for m in re.finditer(r"\b(?:add_ideas|add_timed_idea|has_idea|remove_ideas|remove_idea)"
+                                 r"\s*=\s*\{?\s*(?:idea\s*=\s*)?([a-z_0-9]+)", text):
+                idea = m.group(1)
+                if idea.startswith("kernow_") and idea not in ideas:
+                    err(f"{name}: refers to idea {idea}, which is not defined")
+            for m in re.finditer(r"add_equipment_to_stockpile\s*=\s*\{[^}]*?type = ([a-z_0-9]+)", text):
+                eq = m.group(1)
+                if eq.startswith("kw_") and eq not in equipment:
+                    err(f"{name}: hands out equipment {eq}, which is not defined")
+            for m in re.finditer(r"\b(?:complete_national_focus|has_completed_focus)\s*=\s*([A-Za-z_0-9]+)", text):
+                if m.group(1) not in focuses:
+                    err(f"{name}: refers to focus {m.group(1)}, which is not defined")
+    return scanned, len(ideas), len(events)
+
+
+def audit_ship_names():
+    """Ship name lists: coverage, duplicates and clashes with the starting fleet.
+
+    A name that is both in a country's name list and already on one of its ships
+    makes the game delete the ship — so the lists are filtered against the OOB
+    and checked against it here.
+    """
+    loc = ""
+    for p in glob.glob(os.path.join(ROOT, "localisation", "english", "*.yml")):
+        loc += open(p, encoding="utf-8-sig", errors="replace").read()
+    tags = []
+    for p in glob.glob(os.path.join(ROOT, "history", "units", "*.txt")):
+        tags.append(os.path.basename(p)[:3])
+    lists = 0
+    names_total = 0
+    for p in sorted(glob.glob(os.path.join(ROOT, "common", "units", "names_ships", "*.txt"))):
+        text = comment_strip(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"^([A-Z]{3}_[A-Za-z_0-9]+)\s*=\s*\{", text, re.M):
+            list_id = m.group(1)
+            start = text.index("{", m.start())
+            depth = 0
+            for i in range(start, len(text)):
+                if text[i] == "{":
+                    depth += 1
+                elif text[i] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        body = text[start + 1:i]
+                        break
+            lists += 1
+            countries = re.findall(r"for_countries\s*=\s*\{([^}]*)\}", body)
+            tag = countries[0].split()[0] if countries else None
+            if not tag:
+                err(f"ship name list {list_id} has no for_countries")
+                continue
+            theme = re.search(r"\bname = ([A-Za-z_0-9]+)", body)
+            if theme and theme.group(1) not in loc:
+                err(f"ship name list {list_id}: theme {theme.group(1)} is not localised")
+            types = re.search(r"ship_types\s*=\s*\{([^}]*)\}", body)
+            if not types or "ship_hull_light" not in types.group(1):
+                err(f"ship name list {list_id} does not cover ship_hull_light")
+            unique = re.search(r"unique\s*=\s*\{([^}]*)\}", body)
+            names = re.findall(r'"([^"]+)"', unique.group(1)) if unique else []
+            names_total += len(names)
+            if len(names) < 10:
+                warn(f"ship name list {list_id} has only {len(names)} names")
+            dupes = {n for n in names if names.count(n) > 1}
+            for d in sorted(dupes):
+                err(f"ship name list {list_id}: {d} appears twice")
+            oob = os.path.join(ROOT, "history", "units", f"{tag}_1642.txt")
+            if os.path.exists(oob):
+                taken = set(re.findall(
+                    r'ship = \{\s*\n\s*name = "([^"]+)"',
+                    comment_strip(open(oob, encoding="utf-8-sig").read())))
+                for clash in sorted(taken & set(names)):
+                    err(f"ship name list {list_id}: {clash} is already a ship of {tag} "
+                        f"(the game deletes duplicate names)")
+    covered = set()
+    for p in glob.glob(os.path.join(ROOT, "common", "units", "names_ships", "*.txt")):
+        covered |= set(re.findall(r"for_countries\s*=\s*\{ ?([A-Z]{3})", open(p).read()))
+    for tag in tags:
+        if tag not in covered:
+            err(f"{tag}: no period ship name list")
+    return lists, names_total
+
+
 def main():
     verbose = "--verbose" in sys.argv
     ids = audit_focus()
@@ -340,8 +458,12 @@ def main():
     replaces = audit_descriptor()
     divisions = audit_oob()
     fleets, ships = audit_fleets()
+    scanned, n_ideas, n_events = audit_references()
+    name_lists, name_count = audit_ship_names()
     print(f"focuses: {len(ids)}   events: {len(events)}   starting divisions: {divisions}   war declarations: {wars}   replaced folders: {replaces}")
     print(f"fleets: {fleets}   ships: {ships}")
+    print(f"cross-references: {scanned} files scanned, {n_ideas} ideas, {n_events} events")
+    print(f"ship names: {name_lists} lists, {name_count} names")
     print()
     if PROBLEMS["warn"]:
         print(f"{len(PROBLEMS['warn'])} warning(s)")

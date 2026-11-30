@@ -1,0 +1,21 @@
+# 1642 ship names for ENG: the Parliament's ships.
+# The descriptor replaces common/units/names_ships, so these are the
+# only names a new hull can draw for this tag.
+
+ENG_KW_FRIGATE_NAMES_1 = {
+	name = KW_SHIP_NAMES_ENG
+	for_countries = { ENG }
+
+	type = ship
+	ship_types = { ship_hull_light }
+
+
+	unique = {
+		"Constant Reformation" "Leopard" "Antelope" "Lion" "Charles" "Swallow"
+		"Entrance" "Foresight" "Nonsuch" "Adventure" "Garland" "Mary Rose"
+		"Bonaventure" "Convertine" "Samuel" "Fellowship" "Recovery" "Phoenix"
+		"Greyhound" "Roebuck" "Hart" "Katherine" "Star" "Crescent"
+		"Pearl" "Increase" "Freeman" "John" "William and John" "John and Abigail"
+		"Constant Elizabeth" "Fellowship of Dover" "Hopewell" "Diligence" "Providence of London"
+	}
+}

@@ -1,0 +1,18 @@
+# 1642 ship names for IRL: Ormond's ships.
+# The descriptor replaces common/units/names_ships, so these are the
+# only names a new hull can draw for this tag.
+
+IRL_KW_FRIGATE_NAMES_1 = {
+	name = KW_SHIP_NAMES_IRL
+	for_countries = { IRL }
+
+	type = ship
+	ship_types = { ship_hull_light }
+
+
+	unique = {
+		"Dublin" "Mary of Dublin" "Drogheda" "Tara" "Ormond" "Kildare"
+		"Wexford Frigate" "King's Pinnace" "Swan of Chester" "Pale" "St George" "Nymph"
+		"Chester" "Liverpool" "Beaumaris" "Holyhead"
+	}
+}

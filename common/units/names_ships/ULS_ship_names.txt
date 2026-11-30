@@ -1,0 +1,19 @@
+# 1642 ship names for ULS: the Laggan's ships.
+# The descriptor replaces common/units/names_ships, so these are the
+# only names a new hull can draw for this tag.
+
+ULS_KW_FRIGATE_NAMES_1 = {
+	name = KW_SHIP_NAMES_ULS
+	for_countries = { ULS }
+
+	type = ship
+	ship_types = { ship_hull_light }
+
+
+	unique = {
+		"Loyalty of Derry" "Enniskillen" "Londonderry" "Coleraine" "Belfast" "Antrim"
+		"Donegal" "Mountjoy" "Goodwill" "Comfort" "Foyle" "Bann"
+		"Lagan" "Massareene" "Toome" "Dungannon" "Strabane" "Raphoe"
+		"Clogher"
+	}
+}

@@ -224,3 +224,11 @@ module equipment ids, which cannot be verified without the game files).
   country-scope `army_*` modifiers used by advisors; and a `type = navy` trait on
   an army commander is silently useless, so the validator now checks the arm.
 
+* **A ship name list can delete your ships** — the game deletes a ship if its name
+  is also in the country's name list, whether it was built or spawned from the
+  OOB. Twelve of the first 172 period names were already carrying starting
+  frigates (*Constant Warwick*, *Warwick*, *Assurance*, *Providence*,
+  *Expedition*, …). `tools/gen_ship_names.py` now filters against the OOB, and
+  `audit.py` checks the clash again from the outside so a hand edit cannot
+  reintroduce it.
+

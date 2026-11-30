@@ -273,6 +273,21 @@ eight news events with four generated period paintings registered as sprites; an
 strategy file (arms-works and dockyard weighting, no air bases); and starting
 experience, equipment and manpower factors on every division template.
 
+## Stage 6o — Ship names — DONE
+
+`common/units/names_ships` is now replaced outright (14th `replace_path`), which
+removes the vanilla *HMS Daring* lists, and `tools/gen_ship_names.py` writes a
+period list for each of the seven tags — 160 names in all, from Parliament's
+*Constant Reformation* and *Nonsuch* to Ormond's *Swan of Chester* and the
+Laggan's *Loyalty of Derry*. Frigates built during the war now come out of the
+yards with names the period actually used.
+
+The list generator filters its own output against the tag's starting fleet, and
+`audit.py` checks it again, because of a nasty rule in the game: if a country has
+a ship and a name list that both use the same name, the ship is **deleted** —
+whether it came from the OOB or the yard. Twelve names had to go for that reason
+(*Constant Warwick*, *Warwick*, *Expedition*, *Assurance*, *Providence*, …).
+
 ## Stage 6n — Cosmetic tags — DONE
 
 A focus that decides what the country *is* should change what it is called.

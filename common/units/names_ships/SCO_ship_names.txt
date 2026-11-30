@@ -1,0 +1,19 @@
+# 1642 ship names for SCO: the Covenant's ships.
+# The descriptor replaces common/units/names_ships, so these are the
+# only names a new hull can draw for this tag.
+
+SCO_KW_FRIGATE_NAMES_1 = {
+	name = KW_SHIP_NAMES_SCO
+	for_countries = { SCO }
+
+	type = ship
+	ship_types = { ship_hull_light }
+
+
+	unique = {
+		"Unity" "Blessing" "Grace" "Providence" "Gift of God" "Mary"
+		"James" "Margaret" "Anne" "Elizabeth" "Katherine" "Rose"
+		"Lily" "Dolphin" "Falcon" "Swallow" "Speedwell" "Good Fortune"
+		"Bon Accord" "Leith" "Edinburgh" "Dundee" "St Andrews"
+	}
+}
