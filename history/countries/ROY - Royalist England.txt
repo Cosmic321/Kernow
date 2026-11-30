@@ -1,0 +1,31 @@
+ROY = {
+	set_politics = {
+		ruling_party = absolutist_royalist
+		elections_allowed = no
+	}
+	set_popularities = {
+		absolutist_royalist = 70
+		moderate_parliamentarian = 20
+		radical_parliamentarian = 5
+		covenanter = 5
+		catholic_confederate = 0
+	}
+	capital = 91
+	set_stability = 0.55
+	set_war_support = 0.6
+	research_slots = 2
+	# characters
+	recruit_character = ROY_charles_i
+	recruit_character = ROY_rupert
+	recruit_character = ROY_maurice
+	recruit_character = ROY_newcastle
+	recruit_character = ROY_hopton
+	recruit_character = ROY_goring
+	recruit_character = ROY_lindsey
+	recruit_character = ROY_derby
+	recruit_character = ROY_pennington
+	recruit_character = ROY_henrietta_maria
+	recruit_character = ROY_digby
+	recruit_character = ROY_hyde
+	oob = "ROY_1642"
+}

@@ -1,0 +1,17 @@
+bookmarks = {
+	bookmark = {
+		name = "BK_KERNOW_1642"
+		desc = "BK_KERNOW_1642_DESC"
+		date = 1642.8.22.12
+		picture = "GFX_select_date_1939"
+		default_country = "ROY"
+		default = yes
+	}
+	bookmark = {
+		name = "BK_KERNOW_1640"
+		desc = "BK_KERNOW_1640_DESC"
+		date = 1640.11.1.12
+		picture = "GFX_select_date_1936"
+		default_country = "ROY"
+	}
+}

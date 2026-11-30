@@ -1,0 +1,83 @@
+ROY_1642 = {
+	division_template = {
+		name = "Field Army"
+		regiments = {
+			infantry = { 0 0 }
+			infantry = { 1 0 }
+			infantry = { 2 0 }
+			infantry = { 3 0 }
+			infantry = { 4 0 }
+			cavalry = { 0 1 }
+			cavalry = { 1 1 }
+			artillery = { 2 1 }
+		}
+		support = { }
+	}
+	division_template = {
+		name = "Regiment of Horse"
+		regiments = {
+			cavalry = { 0 0 }
+			cavalry = { 1 0 }
+		}
+		support = { }
+	}
+	division_template = {
+		name = "Regiment of Foot"
+		regiments = {
+			infantry = { 0 0 }
+			infantry = { 1 0 }
+			infantry = { 2 0 }
+		}
+		support = { }
+	}
+	division_template = {
+		name = "Trained Band"
+		regiments = {
+			infantry = { 0 0 }
+			infantry = { 1 0 }
+		}
+		support = { }
+	}
+	units = {
+		division = {
+			name = "The King's Army"
+			location = 88
+			division_template = "Field Army"
+		}
+		division = {
+			name = "Prince Rupert's Horse"
+			location = 96
+			division_template = "Regiment of Horse"
+		}
+		division = {
+			name = "Prince Maurice's Horse"
+			location = 126
+			division_template = "Regiment of Horse"
+		}
+		division = {
+			name = "Newcastle's Northern Army"
+			location = 129
+			division_template = "Field Army"
+		}
+		division = {
+			name = "Hopton's Cornish Army"
+			location = 14
+			division_template = "Field Army"
+		}
+		division = {
+			name = "Welsh Levies"
+			location = 153
+			division_template = "Regiment of Foot"
+		}
+		division = {
+			name = "Goring's Horse"
+			location = 53
+			division_template = "Regiment of Horse"
+		}
+		division = {
+			name = "Oxford Garrison"
+			location = 91
+			division_template = "Trained Band"
+		}
+	}
+}

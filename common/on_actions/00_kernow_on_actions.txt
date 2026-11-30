@@ -1,0 +1,37 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			set_global_flag = kernow_started
+			if = {
+				limit = { date > 1642.8.20 }
+				set_global_flag = kernow_war_begun
+				ROY = { country_event = { id = kernow_events.1 days = 0 } }
+			}
+			if = {
+				limit = { date > 1641.10.20 date < 1642.8.20 }
+				IRE = { country_event = { id = kernow_events.3 days = 0 } }
+			}
+		}
+	}
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					date > 1642.8.20
+					has_global_flag = kernow_war_begun = no
+				}
+				set_global_flag = kernow_war_begun
+				ROY = { country_event = { id = kernow_events.1 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1641.10.20
+					date < 1641.12.31
+					has_global_flag = kernow_rebellion_begun = no
+				}
+				set_global_flag = kernow_rebellion_begun
+				IRE = { country_event = { id = kernow_events.3 days = 0 } }
+			}
+		}
+	}
+}

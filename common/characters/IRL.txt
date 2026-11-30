@@ -1,0 +1,37 @@
+characters = {
+	ROY_ormond = {
+		name = ROY_ormond
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_ormond }
+			army = { large = GFX_portrait_ROY_ormond }
+			navy = { large = GFX_portrait_ROY_ormond }
+		}
+		country_leader = {
+			ideology = absolutist_royalist
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 4
+			traits = { }
+		}
+	}
+	IRL_inchiquin = {
+		name = IRL_inchiquin
+		portraits = {
+			civilian = { large = GFX_portrait_IRL_inchiquin }
+			army = { large = GFX_portrait_IRL_inchiquin }
+			navy = { large = GFX_portrait_IRL_inchiquin }
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { }
+		}
+	}
+}

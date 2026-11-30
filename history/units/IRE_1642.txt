@@ -1,0 +1,60 @@
+IRE_1642 = {
+	division_template = {
+		name = "Field Army"
+		regiments = {
+			infantry = { 0 0 }
+			infantry = { 1 0 }
+			infantry = { 2 0 }
+			infantry = { 3 0 }
+			infantry = { 4 0 }
+			cavalry = { 0 1 }
+			cavalry = { 1 1 }
+			artillery = { 2 1 }
+		}
+		support = { }
+	}
+	division_template = {
+		name = "Regiment of Foot"
+		regiments = {
+			infantry = { 0 0 }
+			infantry = { 1 0 }
+			infantry = { 2 0 }
+		}
+		support = { }
+	}
+	division_template = {
+		name = "Trained Band"
+		regiments = {
+			infantry = { 0 0 }
+			infantry = { 1 0 }
+		}
+		support = { }
+	}
+	units = {
+		division = {
+			name = "Owen Roe O'Neill's Army"
+			location = 268
+			division_template = "Field Army"
+		}
+		division = {
+			name = "Preston's Leinster Army"
+			location = 308
+			division_template = "Field Army"
+		}
+		division = {
+			name = "Munster Army"
+			location = 347
+			division_template = "Regiment of Foot"
+		}
+		division = {
+			name = "Connacht Levies"
+			location = 295
+			division_template = "Regiment of Foot"
+		}
+		division = {
+			name = "Kilkenny Guard"
+			location = 308
+			division_template = "Trained Band"
+		}
+	}
+}

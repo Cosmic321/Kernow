@@ -1,0 +1,33 @@
+ENG = {
+	set_politics = {
+		ruling_party = moderate_parliamentarian
+		elections_allowed = no
+	}
+	set_popularities = {
+		moderate_parliamentarian = 55
+		radical_parliamentarian = 25
+		absolutist_royalist = 15
+		covenanter = 5
+		catholic_confederate = 0
+	}
+	capital = 69
+	set_stability = 0.65
+	set_war_support = 0.55
+	research_slots = 2
+	# characters
+	recruit_character = ENG_pym
+	recruit_character = ENG_essex
+	recruit_character = ENG_fairfax
+	recruit_character = ENG_cromwell
+	recruit_character = ENG_manchester
+	recruit_character = ENG_skippon
+	recruit_character = ENG_ireton
+	recruit_character = ENG_fairfax_snr
+	recruit_character = ENG_waller
+	recruit_character = ENG_warwick
+	recruit_character = ENG_batten
+	recruit_character = ENG_holles
+	recruit_character = ENG_vane
+	recruit_character = ENG_lilburne
+	oob = "ENG_1642"
+}

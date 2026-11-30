@@ -1,0 +1,7 @@
+ENG = { color = { 214 122 32 } }
+ROY = { color = { 150 26 34 } }
+SCO = { color = { 28 62 130 } }
+SCT = { color = { 120 40 52 } }
+IRE = { color = { 26 110 62 } }
+IRL = { color = { 210 74 74 } }
+ULS = { color = { 232 232 224 } }

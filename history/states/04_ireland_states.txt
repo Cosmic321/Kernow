@@ -1,0 +1,879 @@
+state = {
+	id = 89
+	name = "STATE_COUNTY_ANTRIM"
+	manpower = 10800
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+		}
+		1641.10.23 = {
+			owner = ULS
+			add_core_of = ULS
+			victory_points = {
+				262 3
+				260 2
+			}
+			buildings = {
+				infrastructure = 2
+
+				262 = { bunker = 3 naval_base = 2 }
+				260 = { naval_base = 1 }
+			}
+		}
+	}
+	provinces = { 259 260 261 262 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 90
+	name = "STATE_COUNTY_ARMAGH"
+	manpower = 6300
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				263 2
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 263 264 265 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 91
+	name = "STATE_COUNTY_CARLOW"
+	manpower = 3600
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				266 1
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 266 267 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 92
+	name = "STATE_COUNTY_CAVAN"
+	manpower = 8100
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				270 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 268 269 270 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 93
+	name = "STATE_COUNTY_CLARE"
+	manpower = 7200
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				274 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 271 272 273 274 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 94
+	name = "STATE_COUNTY_CORK"
+	manpower = 32400
+	state_category = city
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				278 4
+				276 1
+			}
+			buildings = {
+				infrastructure = 2
+
+				278 = { bunker = 3 naval_base = 2 }
+			}
+		}
+	}
+	provinces = { 275 276 277 278 279 280 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 95
+	name = "STATE_COUNTY_DONEGAL"
+	manpower = 8100
+	state_category = town
+	resources = {
+		oil = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				282 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 281 282 283 284 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 96
+	name = "STATE_COUNTY_DOWN"
+	manpower = 9000
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+		}
+		1641.10.23 = {
+			owner = ULS
+			add_core_of = ULS
+			victory_points = {
+				287 2
+				324 1
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 285 286 287 288 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 97
+	name = "STATE_COUNTY_DUBLIN"
+	manpower = 12600
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1642.8.22 = {
+			owner = IRL
+			add_core_of = IRL
+			victory_points = {
+				291 5
+				325 2
+			}
+			buildings = {
+				infrastructure = 3
+				arms_factory = 1
+				dockyard = 1
+
+				291 = { bunker = 4 naval_base = 3 }
+			}
+		}
+	}
+	provinces = { 289 290 291 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 98
+	name = "STATE_COUNTY_FERMANAGH"
+	manpower = 4500
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				294 2
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 292 293 294 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 99
+	name = "STATE_COUNTY_GALWAY"
+	manpower = 18000
+	state_category = large_town
+	resources = {
+		oil = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				298 3
+				298 1
+			}
+			buildings = {
+				infrastructure = 1
+
+				298 = { naval_base = 2 }
+			}
+		}
+	}
+	provinces = { 295 296 297 298 299 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 100
+	name = "STATE_COUNTY_KERRY"
+	manpower = 10800
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				304 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 300 301 302 303 304 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 101
+	name = "STATE_COUNTY_KILDARE"
+	manpower = 5400
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1642.8.22 = {
+			owner = IRL
+			add_core_of = IRL
+			victory_points = {
+				307 1
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 305 306 307 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 102
+	name = "STATE_COUNTY_KILKENNY"
+	manpower = 9000
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				311 4
+			}
+			buildings = {
+				infrastructure = 2
+
+				311 = { bunker = 3 }
+			}
+		}
+	}
+	provinces = { 308 309 310 311 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 103
+	name = "STATE_KINGS_COUNTY"
+	manpower = 6300
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				314 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 312 313 314 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 104
+	name = "STATE_COUNTY_LEITRIM"
+	manpower = 4500
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				317 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 315 316 317 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 105
+	name = "STATE_COUNTY_LIMERICK"
+	manpower = 12600
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				321 3
+			}
+			buildings = {
+				infrastructure = 2
+
+				321 = { bunker = 2 }
+			}
+		}
+	}
+	provinces = { 318 319 320 321 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 106
+	name = "STATE_COUNTY_LONGFORD"
+	manpower = 4500
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				322 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 322 323 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 107
+	name = "STATE_COUNTY_LOUTH"
+	manpower = 5400
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1642.8.22 = {
+			owner = IRL
+			add_core_of = IRL
+			victory_points = {
+				324 2
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 324 325 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 108
+	name = "STATE_COUNTY_MAYO"
+	manpower = 14400
+	state_category = town
+	resources = {
+		oil = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				330 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 326 327 328 329 330 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 109
+	name = "STATE_COUNTY_MEATH"
+	manpower = 8100
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1642.8.22 = {
+			owner = IRL
+			add_core_of = IRL
+			victory_points = {
+				332 2
+			}
+			buildings = {
+				infrastructure = 2
+
+				332 = { bunker = 2 }
+			}
+		}
+	}
+	provinces = { 331 332 333 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 110
+	name = "STATE_COUNTY_MONAGHAN"
+	manpower = 6300
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				336 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 334 335 336 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 111
+	name = "STATE_QUEENS_COUNTY"
+	manpower = 6300
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				338 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 337 338 339 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 112
+	name = "STATE_COUNTY_ROSCOMMON"
+	manpower = 8100
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				342 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 340 341 342 343 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 113
+	name = "STATE_COUNTY_SLIGO"
+	manpower = 5400
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				345 2
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 344 345 346 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 114
+	name = "STATE_COUNTY_TIPPERARY"
+	manpower = 18000
+	state_category = large_town
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				352 2
+				352 2
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 347 348 349 350 351 352 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 115
+	name = "STATE_COUNTY_TYRONE"
+	manpower = 8100
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				356 2
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 353 354 355 356 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 116
+	name = "STATE_COUNTY_WATERFORD"
+	manpower = 7200
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				359 3
+			}
+			buildings = {
+				infrastructure = 2
+
+				359 = { bunker = 3 naval_base = 2 }
+			}
+		}
+	}
+	provinces = { 357 358 359 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 117
+	name = "STATE_COUNTY_WESTMEATH"
+	manpower = 5400
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				360 1
+				342 2
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 360 361 362 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 118
+	name = "STATE_COUNTY_WEXFORD"
+	manpower = 9900
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+			victory_points = {
+				366 3
+			}
+			buildings = {
+				infrastructure = 2
+
+				366 = { bunker = 2 naval_base = 1 }
+			}
+		}
+	}
+	provinces = { 363 364 365 366 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 119
+	name = "STATE_COUNTY_WICKLOW"
+	manpower = 5400
+	state_category = rural
+	resources = {
+		chromium = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1642.8.22 = {
+			owner = IRL
+			add_core_of = IRL
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 367 368 369 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 120
+	name = "STATE_COUNTY_LONDONDERRY"
+	manpower = 5400
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = IRL
+			add_core_of = IRL
+		}
+		1641.10.23 = {
+			owner = IRE
+			add_core_of = IRE
+		}
+		1641.10.23 = {
+			owner = ULS
+			add_core_of = ULS
+			victory_points = {
+				372 3
+			}
+			buildings = {
+				infrastructure = 1
+
+				372 = { bunker = 3 naval_base = 2 }
+			}
+		}
+	}
+	provinces = { 370 371 372 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 121
+	name = "STATE_ISLE_OF_MAN"
+	manpower = 1800
+	state_category = pastoral
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				375 1
+			}
+			buildings = {
+				infrastructure = 1
+
+				375 = { bunker = 2 naval_base = 1 }
+			}
+		}
+	}
+	provinces = { 374 375 }
+	local_supplies = 0.0
+}
+

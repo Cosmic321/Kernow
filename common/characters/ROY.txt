@@ -1,0 +1,174 @@
+characters = {
+	ROY_charles_i = {
+		name = ROY_charles_i
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_charles_i }
+			army = { large = GFX_portrait_ROY_charles_i }
+			navy = { large = GFX_portrait_ROY_charles_i }
+		}
+		country_leader = {
+			ideology = absolutist_royalist
+			expire = "1649.1.30"
+		}
+		corps_commander = {
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { }
+		}
+	}
+	ROY_rupert = {
+		name = ROY_rupert
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_rupert }
+			army = { large = GFX_portrait_ROY_rupert }
+			navy = { large = GFX_portrait_ROY_rupert }
+		}
+		corps_commander = {
+			skill = 5
+			attack_skill = 6
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			traits = { }
+		}
+	}
+	ROY_maurice = {
+		name = ROY_maurice
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_maurice }
+			army = { large = GFX_portrait_ROY_maurice }
+			navy = { large = GFX_portrait_ROY_maurice }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { }
+		}
+	}
+	ROY_newcastle = {
+		name = ROY_newcastle
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_newcastle }
+			army = { large = GFX_portrait_ROY_newcastle }
+			navy = { large = GFX_portrait_ROY_newcastle }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { }
+		}
+	}
+	ROY_hopton = {
+		name = ROY_hopton
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_hopton }
+			army = { large = GFX_portrait_ROY_hopton }
+			navy = { large = GFX_portrait_ROY_hopton }
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { }
+		}
+	}
+	ROY_goring = {
+		name = ROY_goring
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_goring }
+			army = { large = GFX_portrait_ROY_goring }
+			navy = { large = GFX_portrait_ROY_goring }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { }
+		}
+	}
+	ROY_lindsey = {
+		name = ROY_lindsey
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_lindsey }
+			army = { large = GFX_portrait_ROY_lindsey }
+			navy = { large = GFX_portrait_ROY_lindsey }
+		}
+		corps_commander = {
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { }
+		}
+	}
+	ROY_derby = {
+		name = ROY_derby
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_derby }
+			army = { large = GFX_portrait_ROY_derby }
+			navy = { large = GFX_portrait_ROY_derby }
+		}
+		corps_commander = {
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			traits = { }
+		}
+	}
+	ROY_pennington = {
+		name = ROY_pennington
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_pennington }
+			army = { large = GFX_portrait_ROY_pennington }
+			navy = { large = GFX_portrait_ROY_pennington }
+		}
+		 navy_leader = {
+			skill = 2
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			coordination_skill = 3
+			traits = { }
+		}
+	}
+	ROY_henrietta_maria = {
+		name = ROY_henrietta_maria
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_henrietta_maria }
+			army = { large = GFX_portrait_ROY_henrietta_maria }
+			navy = { large = GFX_portrait_ROY_henrietta_maria }
+		}
+	}
+	ROY_digby = {
+		name = ROY_digby
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_digby }
+			army = { large = GFX_portrait_ROY_digby }
+			navy = { large = GFX_portrait_ROY_digby }
+		}
+	}
+	ROY_hyde = {
+		name = ROY_hyde
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_hyde }
+			army = { large = GFX_portrait_ROY_hyde }
+			navy = { large = GFX_portrait_ROY_hyde }
+		}
+	}
+}

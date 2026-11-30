@@ -1,0 +1,55 @@
+ULS_1642 = {
+	division_template = {
+		name = "Field Army"
+		regiments = {
+			infantry = { 0 0 }
+			infantry = { 1 0 }
+			infantry = { 2 0 }
+			infantry = { 3 0 }
+			infantry = { 4 0 }
+			cavalry = { 0 1 }
+			cavalry = { 1 1 }
+			artillery = { 2 1 }
+		}
+		support = { }
+	}
+	division_template = {
+		name = "Trained Band"
+		regiments = {
+			infantry = { 0 0 }
+			infantry = { 1 0 }
+		}
+		support = { }
+	}
+	division_template = {
+		name = "Regiment of Foot"
+		regiments = {
+			infantry = { 0 0 }
+			infantry = { 1 0 }
+			infantry = { 2 0 }
+		}
+		support = { }
+	}
+	units = {
+		division = {
+			name = "Laggan Army"
+			location = 370
+			division_template = "Field Army"
+		}
+		division = {
+			name = "Enniskillen Garrison"
+			location = 292
+			division_template = "Trained Band"
+		}
+		division = {
+			name = "Monro's Regiment"
+			location = 285
+			division_template = "Regiment of Foot"
+		}
+		division = {
+			name = "Carrickfergus Garrison"
+			location = 259
+			division_template = "Trained Band"
+		}
+	}
+}

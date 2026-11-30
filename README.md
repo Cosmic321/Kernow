@@ -1,1 +1,97 @@
-# Kernow
+# Kernow: The Wars of the Three Kingdoms (1642–1651)
+
+A total conversion for **Hearts of Iron IV 1.16.x** set in the English, Scottish and
+Irish civil wars. The map covers **Great Britain and Ireland only** — 121 states,
+387 land provinces, 16 sea zones.
+
+```
+descriptor.mod            mod manifest
+map/                      custom 2048x2048 map (provinces, heightmap, terrain, regions)
+history/states/           121 county states, 1640 / 1641 / 1642 history
+history/countries/        the seven factions
+history/units/            historical orders of battle
+common/ideologies/        five period ideologies (no fascism/democracy/communism)
+common/characters/        leaders, generals, admirals
+common/national_focus/    focus trees (in progress)
+events/                   the war, the rebellion, the Covenant
+tools/                    generators + static validator
+docs/                     design notes and stage tracker
+```
+
+## Status
+
+| Stage | Content | State |
+|---|---|---|
+| 1 | Map: 121 county states, provinces, VPs, resources, strategic regions | **done** |
+| 2 | 7 factions, 5 ideologies, 44 characters, OOBs, flags | **done** (advisors pending) |
+| 3 | Focus trees, decisions, battle events | **not started** |
+| 4 | 17th-century technology and equipment | not started |
+| 5 | Pike-and-shot units, siege warfare, religion/funding mechanics | not started |
+| 6 | Polish, AI, loading screens, balance | not started |
+
+`tools/validate.py` currently reports **0 errors** across 121 states, 403 provinces,
+44 characters and 7 countries.
+
+## Installing
+
+1. Copy this folder to `Documents/Paradox Interactive/Hearts of Iron IV/mod/kernow`.
+2. The launcher reads `descriptor.mod`; enable **Kernow: The Wars of the Three Kingdoms**.
+3. Start a new game and pick *The Standard at Nottingham* (22 August 1642) or
+   *The Long Parliament* (1 November 1640).
+
+## Rebuilding the generated content
+
+Everything under `map/`, `history/states/`, `history/units/`, `common/characters/`
+and the map/character localisation is **generated** from `tools/data/*.py`:
+
+```bash
+pip install numpy pillow
+python3 tools/build_map.py          # map binaries, definition.csv, states, regions
+python3 tools/build_characters.py   # characters, portraits, flags
+python3 tools/build_countries.py    # country history, OOBs, country localisation
+python3 tools/fix_localisation.py   # UTF-8 BOM for every .yml
+python3 tools/validate.py           # static checks (exit 1 on error)
+```
+
+Edit the data files, never the generated output — the next build overwrites it.
+
+## Design decisions
+
+* **One state per historic county, with the requested large-county exception.**
+  Yorkshire is split into its three ridings and Inverness-shire into north and
+  south, giving 42 English and 34 Scottish states (total 121 including the Isle of
+  Man, which is a separate lordship and a real naval prize). Set `split` in
+  `tools/data/counties.py` back to 40/33 if you want the strict county count.
+* **Population, not fantasy manpower.** Every state carries an estimate of its
+  1642 population; state manpower is 18% of that (men of military age). England
+  and Wales total 4.9 m, Scotland 0.84 m, Ireland 1.88 m — 1.25 m manpower in
+  total, so a 5% recruitment law yields about 60,000 men under arms, which is the
+  right order of magnitude for 1642–46.
+* **Both English parties core every English state**, exactly like a vanilla civil
+  war, so occupation and re-occupation behave properly.
+* **Ireland changes hands on 23 October 1641**, not 1642: the state history has a
+  separate date block for the rebellion.
+* **Resources are relocalised, not replaced** (steel → iron, tungsten → saltpetre,
+  chromium → tin, aluminium → copper, oil → timber, rubber → hemp) because resource
+  *types* are hardcoded. See `docs/MAP.md`.
+* **The 1640 bookmark is a political standoff**, not a second civil war: the
+  factions already exist as power blocs and the shooting starts in 1642. The
+  Confederate and Royalist-Scottish tags are dormant until their events.
+
+## Known limitations (honest list)
+
+* The map is **generated**, not hand-painted. Shapes are Voronoi counties on a
+  coarse coastline; it is recognisable and geographically sane but not survey
+  accurate. Rivers are flat (no river combat penalty yet) and the relief shading
+  is procedural. Validate in the map editor before release.
+* Advisors are not implemented yet: HOI4 advisors need idea tokens, which arrive
+  with the political mechanics in Stage 5.
+* Technology is still vanilla until Stage 4, so units use 1936 equipment names.
+* Nothing has been loaded in the actual game yet in this environment — the
+  validator catches syntax and reference errors, not runtime behaviour.
+
+## Roadmap
+
+Stage 3 (focus trees) is the next block: five tiers, four-plus branches, 8–15
+focuses per branch, four mutually exclusive decision points per tree, merge and
+cross-branch links, and a self-check table for every tree. See `docs/STAGES.md`.

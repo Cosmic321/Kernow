@@ -1,0 +1,22 @@
+ULS = {
+	set_politics = {
+		ruling_party = covenanter
+		elections_allowed = no
+	}
+	set_popularities = {
+		covenanter = 60
+		moderate_parliamentarian = 25
+		absolutist_royalist = 15
+		radical_parliamentarian = 0
+		catholic_confederate = 0
+	}
+	capital = 370
+	set_stability = 0.55
+	set_war_support = 0.7
+	research_slots = 1
+	# characters
+	recruit_character = ULS_stewart_r
+	recruit_character = ULS_stewart_w
+	recruit_character = ULS_monro
+	oob = "ULS_1642"
+}

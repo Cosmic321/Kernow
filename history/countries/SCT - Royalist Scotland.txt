@@ -1,0 +1,22 @@
+SCT = {
+	set_politics = {
+		ruling_party = absolutist_royalist
+		elections_allowed = no
+	}
+	set_popularities = {
+		absolutist_royalist = 60
+		covenanter = 40
+		moderate_parliamentarian = 0
+		radical_parliamentarian = 0
+		catholic_confederate = 0
+	}
+	capital = 173
+	set_stability = 0.4
+	set_war_support = 0.65
+	research_slots = 1
+	# characters
+	recruit_character = SCT_montrose
+	recruit_character = SCT_macolla
+	recruit_character = SCT_aboyne
+	oob = "SCT_1642"
+}

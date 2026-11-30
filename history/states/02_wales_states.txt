@@ -1,0 +1,340 @@
+state = {
+	id = 43
+	name = "STATE_ANGLESEY"
+	manpower = 2700
+	state_category = pastoral
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				150 1
+			}
+			buildings = {
+				infrastructure = 1
+
+				150 = { bunker = 1 }
+			}
+		}
+	}
+	provinces = { 376 377 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 44
+	name = "STATE_BRECKNOCKSHIRE"
+	manpower = 6300
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				142 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 141 142 143 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 45
+	name = "STATE_CARDIGANSHIRE"
+	manpower = 5400
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 144 145 146 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 46
+	name = "STATE_CARMARTHENSHIRE"
+	manpower = 8100
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				149 2
+			}
+			buildings = {
+				infrastructure = 1
+
+				148 = { naval_base = 1 }
+			}
+		}
+	}
+	provinces = { 147 148 149 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 47
+	name = "STATE_CARNARVONSHIRE"
+	manpower = 4500
+	state_category = rural
+	resources = {
+		oil = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				152 2
+			}
+			buildings = {
+				infrastructure = 1
+
+				150 = { naval_base = 1 }
+			}
+		}
+	}
+	provinces = { 150 151 152 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 48
+	name = "STATE_DENBIGHSHIRE"
+	manpower = 7200
+	state_category = rural
+	resources = {
+		steel = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				155 2
+				157 1
+			}
+			buildings = {
+				infrastructure = 1
+
+				155 = { bunker = 2 }
+			}
+		}
+	}
+	provinces = { 153 154 155 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 49
+	name = "STATE_FLINTSHIRE"
+	manpower = 3600
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				156 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 156 157 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 50
+	name = "STATE_GLAMORGANSHIRE"
+	manpower = 9900
+	state_category = town
+	resources = {
+		steel = 3
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				161 2
+				148 2
+			}
+			buildings = {
+				infrastructure = 2
+
+				159 = { naval_base = 4 }
+				161 = { naval_base = 1 }
+			}
+		}
+	}
+	provinces = { 158 159 160 161 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 51
+	name = "STATE_MERIONETHSHIRE"
+	manpower = 3600
+	state_category = rural
+	resources = {
+		oil = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				162 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 162 163 164 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 52
+	name = "STATE_MONTGOMERYSHIRE"
+	manpower = 5400
+	state_category = rural
+	resources = {
+		oil = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				167 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 165 166 167 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 53
+	name = "STATE_PEMBROKESHIRE"
+	manpower = 7200
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				170 2
+				169 1
+			}
+			buildings = {
+				infrastructure = 1
+
+				170 = { bunker = 2 naval_base = 2 }
+			}
+		}
+	}
+	provinces = { 168 169 170 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 54
+	name = "STATE_RADNORSHIRE"
+	manpower = 3240
+	state_category = pastoral
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				172 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 171 172 }
+	local_supplies = 0.0
+}
+

@@ -1,0 +1,24 @@
+IRE = {
+	set_politics = {
+		ruling_party = catholic_confederate
+		elections_allowed = no
+	}
+	set_popularities = {
+		catholic_confederate = 75
+		absolutist_royalist = 20
+		moderate_parliamentarian = 5
+		radical_parliamentarian = 0
+		covenanter = 0
+	}
+	capital = 308
+	set_stability = 0.5
+	set_war_support = 0.6
+	research_slots = 2
+	# characters
+	recruit_character = IRE_bellings
+	recruit_character = IRE_oneill
+	recruit_character = IRE_preston
+	recruit_character = IRE_barry
+	recruit_character = IRE_rinuccini
+	oob = "IRE_1642"
+}

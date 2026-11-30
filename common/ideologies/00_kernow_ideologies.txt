@@ -1,0 +1,103 @@
+ideologies = {
+
+	absolutist_royalist = {
+		types = {
+			absolutist_royalist = {
+				can_be_randomly_selected = no
+				can_collaborate = no
+				can_force_government = yes
+				can_send_volunteers = yes
+				can_create_factions = yes
+				can_declare_war_on_same_ideology = yes
+				war_impact_on_world_tension = 0.0
+				faction_impact_on_world_tension = 0.0
+				modifiers = {
+					war_support_factor = 0.05
+					stability_factor = 0.05
+				}
+			}
+		}
+		dynamic_faction_names = { }
+	}
+
+	moderate_parliamentarian = {
+		types = {
+			moderate_parliamentarian = {
+				can_be_randomly_selected = no
+				can_collaborate = no
+				can_force_government = yes
+				can_send_volunteers = yes
+				can_create_factions = yes
+				can_declare_war_on_same_ideology = yes
+				war_impact_on_world_tension = 0.0
+				faction_impact_on_world_tension = 0.0
+				modifiers = {
+					stability_factor = 0.05
+					political_power_factor = 0.05
+				}
+			}
+		}
+		dynamic_faction_names = { }
+	}
+
+	radical_parliamentarian = {
+		types = {
+			radical_parliamentarian = {
+				can_be_randomly_selected = no
+				can_collaborate = no
+				can_force_government = yes
+				can_send_volunteers = yes
+				can_create_factions = yes
+				can_declare_war_on_same_ideology = yes
+				war_impact_on_world_tension = 0.0
+				faction_impact_on_world_tension = 0.0
+				modifiers = {
+					war_support_factor = 0.10
+					recruitable_population_factor = 0.02
+					stability_factor = -0.05
+				}
+			}
+		}
+		dynamic_faction_names = { }
+	}
+
+	covenanter = {
+		types = {
+			covenanter = {
+				can_be_randomly_selected = no
+				can_collaborate = no
+				can_force_government = yes
+				can_send_volunteers = yes
+				can_create_factions = yes
+				can_declare_war_on_same_ideology = yes
+				war_impact_on_world_tension = 0.0
+				faction_impact_on_world_tension = 0.0
+				modifiers = {
+					defensive_war_stability_factor = 0.10
+					army_morale_factor = 0.05
+				}
+			}
+		}
+		dynamic_faction_names = { }
+	}
+
+	catholic_confederate = {
+		types = {
+			catholic_confederate = {
+				can_be_randomly_selected = no
+				can_collaborate = no
+				can_force_government = yes
+				can_send_volunteers = yes
+				can_create_factions = yes
+				can_declare_war_on_same_ideology = yes
+				war_impact_on_world_tension = 0.0
+				faction_impact_on_world_tension = 0.0
+				modifiers = {
+					stability_factor = 0.05
+					army_org_factor = 0.05
+				}
+			}
+		}
+		dynamic_faction_names = { }
+	}
+}

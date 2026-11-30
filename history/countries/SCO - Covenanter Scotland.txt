@@ -1,0 +1,24 @@
+SCO = {
+	set_politics = {
+		ruling_party = covenanter
+		elections_allowed = no
+	}
+	set_popularities = {
+		covenanter = 80
+		moderate_parliamentarian = 10
+		absolutist_royalist = 8
+		radical_parliamentarian = 2
+		catholic_confederate = 0
+	}
+	capital = 200
+	set_stability = 0.7
+	set_war_support = 0.45
+	research_slots = 2
+	# characters
+	recruit_character = SCO_argyll
+	recruit_character = SCO_leven
+	recruit_character = SCO_david_leslie
+	recruit_character = SCO_baillie
+	recruit_character = SCO_hamilton
+	oob = "SCO_1642"
+}

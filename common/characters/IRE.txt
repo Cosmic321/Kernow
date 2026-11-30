@@ -1,0 +1,69 @@
+characters = {
+	IRE_oneill = {
+		name = IRE_oneill
+		portraits = {
+			civilian = { large = GFX_portrait_IRE_oneill }
+			army = { large = GFX_portrait_IRE_oneill }
+			navy = { large = GFX_portrait_IRE_oneill }
+		}
+		corps_commander = {
+			skill = 5
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			traits = { }
+		}
+	}
+	IRE_preston = {
+		name = IRE_preston
+		portraits = {
+			civilian = { large = GFX_portrait_IRE_preston }
+			army = { large = GFX_portrait_IRE_preston }
+			navy = { large = GFX_portrait_IRE_preston }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { }
+		}
+	}
+	IRE_barry = {
+		name = IRE_barry
+		portraits = {
+			civilian = { large = GFX_portrait_IRE_barry }
+			army = { large = GFX_portrait_IRE_barry }
+			navy = { large = GFX_portrait_IRE_barry }
+		}
+		corps_commander = {
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { }
+		}
+	}
+	IRE_bellings = {
+		name = IRE_bellings
+		portraits = {
+			civilian = { large = GFX_portrait_IRE_bellings }
+			army = { large = GFX_portrait_IRE_bellings }
+			navy = { large = GFX_portrait_IRE_bellings }
+		}
+		country_leader = {
+			ideology = catholic_confederate
+		}
+	}
+	IRE_rinuccini = {
+		name = IRE_rinuccini
+		portraits = {
+			civilian = { large = GFX_portrait_IRE_rinuccini }
+			army = { large = GFX_portrait_IRE_rinuccini }
+			navy = { large = GFX_portrait_IRE_rinuccini }
+		}
+	}
+}

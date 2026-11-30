@@ -1,0 +1,4 @@
+ULS = {
+	graphical_culture = western_europe
+	graphical_culture_2d = western_europe
+}

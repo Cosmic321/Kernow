@@ -1,0 +1,83 @@
+supply_area = {
+	id = 1
+	name = "SUPPLYAREA_1"
+	value = 10.0
+	states = { 1 2 3 14 16 18 22 28 34 35 }
+}
+
+supply_area = {
+	id = 2
+	name = "SUPPLYAREA_2"
+	value = 10.0
+	states = { 6 9 10 13 31 38 }
+}
+
+supply_area = {
+	id = 3
+	name = "SUPPLYAREA_3"
+	value = 10.0
+	states = { 4 12 17 21 24 33 }
+}
+
+supply_area = {
+	id = 4
+	name = "SUPPLYAREA_4"
+	value = 10.0
+	states = { 8 15 20 25 27 29 30 32 36 39 }
+}
+
+supply_area = {
+	id = 5
+	name = "SUPPLYAREA_5"
+	value = 10.0
+	states = { 5 7 11 19 26 37 40 41 42 121 }
+}
+
+supply_area = {
+	id = 6
+	name = "SUPPLYAREA_6"
+	value = 10.0
+	states = { 23 43 44 45 46 47 48 49 50 51 52 53 54 }
+}
+
+supply_area = {
+	id = 7
+	name = "SUPPLYAREA_7"
+	value = 10.0
+	states = { 56 58 60 61 63 64 65 66 68 72 73 74 75 76 78 79 81 83 84 85 87 88 }
+}
+
+supply_area = {
+	id = 8
+	name = "SUPPLYAREA_8"
+	value = 10.0
+	states = { 55 57 59 62 67 69 70 71 77 80 82 86 }
+}
+
+supply_area = {
+	id = 9
+	name = "SUPPLYAREA_9"
+	value = 10.0
+	states = { 91 92 95 97 101 102 103 106 107 109 111 117 118 119 }
+}
+
+supply_area = {
+	id = 10
+	name = "SUPPLYAREA_10"
+	value = 10.0
+	states = { 93 94 100 105 114 116 }
+}
+
+supply_area = {
+	id = 11
+	name = "SUPPLYAREA_11"
+	value = 10.0
+	states = { 99 104 108 112 113 }
+}
+
+supply_area = {
+	id = 12
+	name = "SUPPLYAREA_12"
+	value = 10.0
+	states = { 89 90 96 98 110 115 120 }
+}

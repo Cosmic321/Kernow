@@ -1,0 +1,1267 @@
+state = {
+	id = 1
+	name = "STATE_BEDFORDSHIRE"
+	manpower = 8100
+	state_category = town
+	resources = {
+		steel = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				2 2
+			}
+			buildings = {
+				infrastructure = 3
+			}
+		}
+	}
+	provinces = { 1 2 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 2
+	name = "STATE_BERKSHIRE"
+	manpower = 10800
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				4 2
+				4 2
+			}
+			buildings = {
+				infrastructure = 3
+			}
+		}
+	}
+	provinces = { 3 4 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 3
+	name = "STATE_BUCKINGHAMSHIRE"
+	manpower = 13500
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				7 2
+			}
+			buildings = {
+				infrastructure = 3
+			}
+		}
+	}
+	provinces = { 5 6 7 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 4
+	name = "STATE_CAMBRIDGESHIRE"
+	manpower = 12600
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				9 2
+				8 1
+			}
+			buildings = {
+				infrastructure = 3
+			}
+		}
+	}
+	provinces = { 8 9 10 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 5
+	name = "STATE_CHESHIRE"
+	manpower = 12600
+	state_category = town
+	resources = {
+		steel = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				12 3
+				12 1
+			}
+			buildings = {
+				infrastructure = 3
+
+				12 = { bunker = 3 }
+				11 = { naval_base = 2 }
+			}
+		}
+	}
+	provinces = { 11 12 13 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 6
+	name = "STATE_CORNWALL"
+	manpower = 16200
+	state_category = large_town
+	resources = {
+		chromium = 6
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				14 2
+				17 1
+			}
+			buildings = {
+				infrastructure = 1
+
+				14 = { bunker = 2 }
+			}
+		}
+	}
+	provinces = { 14 15 16 17 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 7
+	name = "STATE_CUMBERLAND"
+	manpower = 8100
+	state_category = town
+	resources = {
+		steel = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				18 2
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 18 19 20 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 8
+	name = "STATE_DERBYSHIRE"
+	manpower = 12600
+	state_category = town
+	resources = {
+		steel = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				23 2
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 21 22 23 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 9
+	name = "STATE_DEVON"
+	manpower = 36000
+	state_category = city
+	resources = {
+		chromium = 3
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				28 3
+				26 3
+				27 1
+			}
+			buildings = {
+				infrastructure = 2
+				dockyard = 1
+
+				28 = { bunker = 3 }
+				26 = { naval_base = 4 }
+			}
+		}
+	}
+	provinces = { 24 25 26 27 28 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 10
+	name = "STATE_DORSET"
+	manpower = 12600
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				31 2
+				30 1
+				101 1
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 29 30 31 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 11
+	name = "STATE_DURHAM"
+	manpower = 9000
+	state_category = town
+	resources = {
+		steel = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				33 2
+				33 1
+			}
+			buildings = {
+				infrastructure = 2
+
+				32 = { naval_base = 2 }
+			}
+		}
+	}
+	provinces = { 32 33 34 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 12
+	name = "STATE_ESSEX"
+	manpower = 23400
+	state_category = large_town
+	resources = {
+		steel = 1
+		tungsten = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				37 2
+				107 2
+			}
+			buildings = {
+				infrastructure = 3
+			}
+		}
+	}
+	provinces = { 35 36 37 38 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 13
+	name = "STATE_GLOUCESTERSHIRE"
+	manpower = 23400
+	state_category = large_town
+	resources = {
+		steel = 3
+	}
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				42 3
+				159 4
+				41 1
+			}
+			buildings = {
+				infrastructure = 3
+				arms_factory = 1
+
+				42 = { bunker = 4 }
+			}
+		}
+	}
+	provinces = { 39 40 41 42 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 14
+	name = "STATE_HAMPSHIRE"
+	manpower = 19800
+	state_category = large_town
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				46 3
+				44 3
+				45 2
+			}
+			buildings = {
+				infrastructure = 3
+				dockyard = 2
+
+				46 = { bunker = 3 }
+				44 = { naval_base = 5 }
+				45 = { naval_base = 2 }
+			}
+		}
+	}
+	provinces = { 43 44 45 46 373 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 15
+	name = "STATE_HEREFORDSHIRE"
+	manpower = 9900
+	state_category = town
+	resources = {
+		steel = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				47 2
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 47 48 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 16
+	name = "STATE_HERTFORDSHIRE"
+	manpower = 10800
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				50 1
+				49 1
+			}
+			buildings = {
+				infrastructure = 3
+			}
+		}
+	}
+	provinces = { 49 50 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 17
+	name = "STATE_HUNTINGDONSHIRE"
+	manpower = 5400
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				51 1
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 51 52 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 18
+	name = "STATE_KENT"
+	manpower = 32400
+	state_category = city
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				55 2
+				56 2
+				54 3
+				53 2
+			}
+			buildings = {
+				infrastructure = 3
+				dockyard = 2
+
+				55 = { bunker = 3 }
+				53 = { naval_base = 6 }
+				54 = { naval_base = 3 }
+			}
+		}
+	}
+	provinces = { 53 54 55 56 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 19
+	name = "STATE_LANCASHIRE"
+	manpower = 21600
+	state_category = large_town
+	resources = {
+		steel = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				57 2
+				11 2
+				13 2
+				60 1
+			}
+			buildings = {
+				infrastructure = 2
+
+				57 = { bunker = 2 }
+			}
+		}
+	}
+	provinces = { 57 58 59 60 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 20
+	name = "STATE_LEICESTERSHIRE"
+	manpower = 14400
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				63 2
+			}
+			buildings = {
+				infrastructure = 3
+			}
+		}
+	}
+	provinces = { 61 62 63 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 21
+	name = "STATE_LINCOLNSHIRE"
+	manpower = 23400
+	state_category = large_town
+	resources = {
+		steel = 1
+		tungsten = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				68 2
+				65 1
+			}
+			buildings = {
+				infrastructure = 2
+
+				68 = { bunker = 2 }
+				65 = { naval_base = 1 }
+			}
+		}
+	}
+	provinces = { 64 65 66 67 68 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 22
+	name = "STATE_MIDDLESEX"
+	manpower = 54000
+	state_category = metropolis
+	resources = {
+		tungsten = 4
+	}
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				73 6
+				73 3
+				73 1
+			}
+			buildings = {
+				infrastructure = 4
+				arms_factory = 4
+				dockyard = 3
+
+				73 = { bunker = 3 }
+			}
+		}
+	}
+	provinces = { 69 70 71 72 73 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 23
+	name = "STATE_MONMOUTHSHIRE"
+	manpower = 7200
+	state_category = rural
+	resources = {
+		steel = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				76 2
+				161 1
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 74 75 76 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 24
+	name = "STATE_NORFOLK"
+	manpower = 32400
+	state_category = city
+	resources = {
+		rubber = 2
+		tungsten = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				80 3
+				52 1
+			}
+			buildings = {
+				infrastructure = 3
+			}
+		}
+	}
+	provinces = { 77 78 79 80 81 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 25
+	name = "STATE_NORTHAMPTONSHIRE"
+	manpower = 16200
+	state_category = large_town
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				83 2
+			}
+			buildings = {
+				infrastructure = 3
+			}
+		}
+	}
+	provinces = { 82 83 84 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 26
+	name = "STATE_NORTHUMBERLAND"
+	manpower = 8100
+	state_category = town
+	resources = {
+		steel = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				87 1
+				32 3
+				190 2
+			}
+			buildings = {
+				infrastructure = 1
+
+				87 = { bunker = 3 }
+			}
+		}
+	}
+	provinces = { 85 86 87 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 27
+	name = "STATE_NOTTINGHAMSHIRE"
+	manpower = 12600
+	state_category = town
+	resources = {
+		steel = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				89 3
+				66 2
+			}
+			buildings = {
+				infrastructure = 2
+
+				89 = { bunker = 3 }
+			}
+		}
+	}
+	provinces = { 88 89 90 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 28
+	name = "STATE_OXFORDSHIRE"
+	manpower = 14400
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				92 3
+			}
+			buildings = {
+				infrastructure = 3
+
+				92 = { bunker = 3 }
+			}
+		}
+	}
+	provinces = { 91 92 93 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 29
+	name = "STATE_RUTLAND"
+	manpower = 2160
+	state_category = pastoral
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				94 1
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 94 95 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 30
+	name = "STATE_SHROPSHIRE"
+	manpower = 16200
+	state_category = large_town
+	resources = {
+		steel = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				98 3
+				172 1
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 96 97 98 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 31
+	name = "STATE_SOMERSET"
+	manpower = 32400
+	state_category = city
+	resources = {
+		tungsten = 2
+		rubber = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				102 2
+				122 2
+				102 1
+			}
+			buildings = {
+				infrastructure = 2
+
+				102 = { bunker = 2 }
+			}
+		}
+	}
+	provinces = { 99 100 101 102 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 32
+	name = "STATE_STAFFORDSHIRE"
+	manpower = 16200
+	state_category = large_town
+	resources = {
+		steel = 3
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				105 2
+				105 1
+			}
+			buildings = {
+				infrastructure = 2
+				arms_factory = 2
+			}
+		}
+	}
+	provinces = { 103 104 105 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 33
+	name = "STATE_SUFFOLK"
+	manpower = 28800
+	state_category = city
+	resources = {
+		rubber = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				109 2
+				106 2
+			}
+			buildings = {
+				infrastructure = 3
+
+				109 = { naval_base = 2 }
+			}
+		}
+	}
+	provinces = { 106 107 108 109 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 34
+	name = "STATE_SURREY"
+	manpower = 18000
+	state_category = large_town
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				110 2
+				73 2
+			}
+			buildings = {
+				infrastructure = 3
+			}
+		}
+	}
+	provinces = { 110 111 112 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 35
+	name = "STATE_SUSSEX"
+	manpower = 16200
+	state_category = large_town
+	resources = {
+		steel = 2
+		oil = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				116 2
+				44 1
+				55 1
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 113 114 115 116 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 36
+	name = "STATE_WARWICKSHIRE"
+	manpower = 14400
+	state_category = town
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				119 2
+				119 2
+				117 1
+			}
+			buildings = {
+				infrastructure = 3
+				arms_factory = 1
+
+				119 = { bunker = 2 }
+			}
+		}
+	}
+	provinces = { 117 118 119 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 37
+	name = "STATE_WESTMORLAND"
+	manpower = 4500
+	state_category = rural
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				120 1
+			}
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 120 121 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 38
+	name = "STATE_WILTSHIRE"
+	manpower = 23400
+	state_category = large_town
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				124 2
+				122 1
+			}
+			buildings = {
+				infrastructure = 2
+
+				124 = { bunker = 2 }
+			}
+		}
+	}
+	provinces = { 122 123 124 125 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 39
+	name = "STATE_WORCESTERSHIRE"
+	manpower = 14400
+	state_category = town
+	resources = {
+		steel = 1
+	}
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				128 2
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 126 127 128 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 40
+	name = "STATE_NORTH_RIDING_OF_YORKSHIRE"
+	manpower = 21600
+	state_category = large_town
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				132 1
+				139 4
+				133 1
+			}
+			buildings = {
+				infrastructure = 2
+
+				132 = { bunker = 3 }
+			}
+		}
+	}
+	provinces = { 129 130 131 132 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 41
+	name = "STATE_EAST_RIDING_OF_YORKSHIRE"
+	manpower = 16200
+	state_category = large_town
+	history = {
+		1640.11.1 = {
+			owner = ROY
+			add_core_of = ROY
+		}
+		1642.8.22 = {
+			owner = ROY
+			add_core_of = ROY
+			add_core_of = ENG
+			victory_points = {
+				135 1
+				134 3
+			}
+			buildings = {
+				infrastructure = 2
+
+				134 = { naval_base = 3 }
+			}
+		}
+	}
+	provinces = { 133 134 135 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 42
+	name = "STATE_WEST_RIDING_OF_YORKSHIRE"
+	manpower = 34200
+	state_category = city
+	resources = {
+		steel = 2
+	}
+	history = {
+		1640.11.1 = {
+			owner = ENG
+			add_core_of = ENG
+		}
+		1642.8.22 = {
+			owner = ENG
+			add_core_of = ENG
+			add_core_of = ROY
+			victory_points = {
+				140 2
+				140 2
+				137 1
+			}
+			buildings = {
+				infrastructure = 2
+			}
+		}
+	}
+	provinces = { 136 137 138 139 140 }
+	local_supplies = 0.0
+}
+

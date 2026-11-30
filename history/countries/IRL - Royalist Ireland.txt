@@ -1,0 +1,21 @@
+IRL = {
+	set_politics = {
+		ruling_party = absolutist_royalist
+		elections_allowed = no
+	}
+	set_popularities = {
+		absolutist_royalist = 65
+		catholic_confederate = 20
+		moderate_parliamentarian = 15
+		radical_parliamentarian = 0
+		covenanter = 0
+	}
+	capital = 289
+	set_stability = 0.45
+	set_war_support = 0.5
+	research_slots = 2
+	# characters
+	recruit_character = ROY_ormond
+	recruit_character = IRL_inchiquin
+	oob = "IRL_1642"
+}

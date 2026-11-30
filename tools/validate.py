@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Kernow static validator.
+
+Cannot replace loading the mod in HOI4, but it catches the errors that make a
+mod fail silently: broken braces, provinces in no state or two states, states
+without owners or supply areas, missing localisation, duplicate keys, bad
+colour encoding, orphan province IDs and impossible manpower.
+
+    python3 tools/validate.py            # summary
+    python3 tools/validate.py --verbose  # every issue
+Exit code 1 if any ERROR-level problem is found.
+"""
+
+import csv
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ERRORS = []
+WARNS = []
+
+
+def err(msg):
+    ERRORS.append(msg)
+
+
+def warn(msg):
+    WARNS.append(msg)
+
+
+def path(*p):
+    return os.path.join(ROOT, *p)
+
+
+# ---------------------------------------------------------------- braces ----
+def strip_comments(text):
+    out = []
+    in_str = False
+    for line in text.splitlines():
+        res = []
+        in_str = False
+        i = 0
+        while i < len(line):
+            ch = line[i]
+            if ch == '"':
+                in_str = not in_str
+                res.append(ch)
+            elif ch == "#" and not in_str:
+                break
+            else:
+                res.append(ch)
+            i += 1
+        out.append("".join(res))
+    return "\n".join(out)
+
+
+def check_braces(p):
+    text = strip_comments(open(p, encoding="utf-8-sig", errors="replace").read())
+    depth = 0
+    for n, line in enumerate(text.splitlines(), 1):
+        depth += line.count("{") - line.count("}")
+        if depth < 0:
+            err(f"{os.path.relpath(p, ROOT)}:{n}: closing brace without opener")
+            return
+    if depth != 0:
+        err(f"{os.path.relpath(p, ROOT)}: unbalanced braces ({depth:+d})")
+
+
+# ------------------------------------------------------------- definition ---
+def load_definition():
+    p = path("map", "definition.csv")
+    rows = {}
+    with open(p, encoding="utf-8") as f:
+        r = csv.reader(f, delimiter=";")
+        header = next(r)
+        if header[0].lower() != "province":
+            err("definition.csv: missing header")
+        for row in r:
+            if not row or not row[0].strip():
+                continue
+            try:
+                pid = int(row[0])
+            except ValueError:
+                err(f"definition.csv: non-numeric province id {row[0]!r}")
+                continue
+            if pid in rows:
+                err(f"definition.csv: duplicate province id {pid}")
+            rows[pid] = {
+                "rgb": (int(row[1]), int(row[2]), int(row[3])),
+                "type": row[4],
+                "coastal": row[5],
+                "terrain": row[6],
+                "continent": row[7] if len(row) > 7 else "",
+            }
+    return rows
+
+
+# ----------------------------------------------------------------- states ---
+STATE_RE = re.compile(r"state\s*=\s*\{", re.I)
+
+
+def parse_states():
+    states = []
+    for p in sorted(glob.glob(path("history", "states", "*.txt"))):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        # crude block split on top-level "state = {"
+        idx = 0
+        while True:
+            m = STATE_RE.search(text, idx)
+            if not m:
+                break
+            depth = 0
+            start = m.end() - 1
+            i = start
+            while i < len(text):
+                if text[i] == "{":
+                    depth += 1
+                elif text[i] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                i += 1
+            block = text[start:i + 1]
+            idx = i + 1
+            st = {"file": os.path.basename(p), "raw": block}
+            mid = re.search(r"\bid\s*=\s*(\d+)", block)
+            mname = re.search(r'\bname\s*=\s*"([^"]+)"', block)
+            mman = re.search(r"\bmanpower\s*=\s*(\d+)", block)
+            mprov = re.search(r"\bprovinces\s*=\s*\{([^}]*)\}", block)
+            st["id"] = int(mid.group(1)) if mid else None
+            st["name"] = mname.group(1) if mname else None
+            st["manpower"] = int(mman.group(1)) if mman else 0
+            st["provinces"] = [int(x) for x in mprov.group(1).split()] if mprov else []
+            owners = re.findall(r"\bowner\s*=\s*([A-Z]{3})", block)
+            st["owners"] = owners
+            vps = re.findall(r"(\d+)\s+(\d+)\s*\n", block)
+            st["has_vp"] = "victory_points" in block
+            states.append(st)
+    return states
+
+
+# ------------------------------------------------------------------- run ----
+def main():
+    verbose = "--verbose" in sys.argv
+
+    # 1. brace balance everywhere
+    for pat in ("common/**/*.txt", "events/*.txt", "history/**/*.txt", "map/*.txt"):
+        for p in glob.glob(path(*pat.split("/")), recursive=True):
+            check_braces(p)
+
+    definition = load_definition()
+    land = {pid for pid, v in definition.items() if v["type"] == "land"}
+    sea = {pid for pid, v in definition.items() if v["type"] == "sea"}
+    if not definition:
+        err("definition.csv is empty")
+        return report(verbose)
+
+    # 2. colour encoding
+    for pid, v in definition.items():
+        r, g, b = v["rgb"]
+        if r + g * 256 + b * 65536 != pid:
+            err(f"definition.csv: province {pid} colour does not encode its id ({r},{g},{b})")
+
+    # 3. states
+    states = parse_states()
+    seen_states = set()
+    prov_owner = {}
+    for st in states:
+        if st["id"] is None:
+            err(f"{st['file']}: state without id")
+            continue
+        if st["id"] in seen_states:
+            err(f"duplicate state id {st['id']}")
+        seen_states.add(st["id"])
+        if not st["name"]:
+            err(f"state {st['id']} has no name key")
+        if not st["provinces"]:
+            err(f"state {st['id']} ({st['name']}) has no provinces")
+        if not st["owners"]:
+            err(f"state {st['id']} ({st['name']}) has no owner")
+        for pr in st["provinces"]:
+            if pr not in definition:
+                err(f"state {st['id']} references province {pr} not in definition.csv")
+            elif pr in sea:
+                err(f"state {st['id']} contains sea province {pr}")
+            if pr in prov_owner:
+                err(f"province {pr} in two states: {prov_owner[pr]} and {st['id']}")
+            prov_owner[pr] = st["id"]
+        if st["manpower"] < 100:
+            err(f"state {st['id']} has implausible manpower {st['manpower']}")
+
+    for pr in land:
+        if pr not in prov_owner:
+            err(f"land province {pr} belongs to no state")
+
+    # 4. strategic regions + supply areas
+    reg_text = strip_comments(open(path("map", "strategicregions.txt")).read())
+    regions = [int(x) for x in re.findall(r"\bid\s*=\s*(\d+)", reg_text)]
+    if len(regions) != len(set(regions)):
+        err("strategicregions.txt: duplicate region ids")
+    reg_provs = set()
+    for block in reg_text.split("strategic_region")[1:]:
+        m = re.search(r"provinces\s*=\s*\{([^}]*)\}", block)
+        if not m:
+            err("strategic region without provinces")
+            continue
+        for tok in m.group(1).split():
+            pr = int(tok)
+            if pr in reg_provs:
+                err(f"province {pr} in more than one strategic region")
+            reg_provs.add(pr)
+    missing = (land | sea) - reg_provs
+    if missing:
+        err(f"{len(missing)} provinces in no strategic region, e.g. {sorted(missing)[:10]}")
+    extra = reg_provs - (land | sea)
+    if extra:
+        err(f"strategic regions reference unknown provinces {sorted(extra)[:10]}")
+
+    sup_text = strip_comments(open(path("map", "supplyareas.txt")).read())
+    sup_states = set()
+    for block in sup_text.split("supply_area")[1:]:
+        m = re.search(r"states\s*=\s*\{([^}]*)\}", block)
+        if not m:
+            continue
+        for tok in m.group(1).split():
+            sid = int(tok)
+            if sid in sup_states:
+                err(f"state {sid} in more than one supply area")
+            sup_states.add(sid)
+    for st in states:
+        if st["id"] not in sup_states:
+            err(f"state {st['id']} ({st['name']}) in no supply area")
+
+    # 5. localisation
+    loc_keys = {}
+    for p in glob.glob(path("localisation", "english", "*.yml")):
+        for line in open(p, encoding="utf-8-sig", errors="replace"):
+            m = re.match(r"^\s*([A-Za-z0-9_.\-]+):\d*\s*\"", line)
+            if m:
+                k = m.group(1)
+                if k in loc_keys:
+                    err(f"duplicate localisation key {k} in {loc_keys[k]} and {os.path.basename(p)}")
+                loc_keys[k] = os.path.basename(p)
+    for st in states:
+        if st["name"] and st["name"] not in loc_keys:
+            err(f"missing localisation for {st['name']}")
+    for pr in sorted(land):
+        if f"PROV{pr}" not in loc_keys:
+            warn(f"missing province localisation PROV{pr}")
+
+    # 6. map files present
+    for f in ("provinces.bmp", "heightmap.bmp", "terrain.bmp", "rivers.bmp",
+              "trees.bmp", "world_normal.bmp", "default.map", "positions.txt",
+              "continent.txt", "adjacencies.csv", "terrain.txt"):
+        if not os.path.exists(path("map", f)):
+            err(f"missing map/{f}")
+    if os.path.exists(path("descriptor.mod")):
+        check_braces(path("descriptor.mod"))
+    else:
+        err("missing descriptor.mod")
+
+    # 7. manpower sanity
+    total = sum(st["manpower"] for st in states)
+    if total > 2_500_000:
+        warn(f"total state manpower {total:,} looks high for 1642")
+    if total < 400_000:
+        warn(f"total state manpower {total:,} looks low for 1642")
+
+    # 7b. cross-file references -------------------------------------------
+    tags = set()
+    for p in glob.glob(path("common", "country_tags", "*.txt")):
+        for m in re.finditer(r"^\s*([A-Z]{3})\s*=", strip_comments(open(p).read()), re.M):
+            tags.add(m.group(1))
+    for st in states:
+        for o in st["owners"]:
+            if o not in tags:
+                err(f"state {st['id']} owner {o} is not a defined country tag")
+
+    # characters
+    chars = {}
+    for p in glob.glob(path("common", "characters", "*.txt")):
+        tag_of_file = os.path.basename(p)[:3]
+        text = strip_comments(open(p).read())
+        for m in re.finditer(r"^\t([A-Za-z0-9_]+) = \{", text, re.M):
+            chars[m.group(1)] = tag_of_file
+        for m in re.finditer(r"ideology = ([a-z_]+)", text):
+            ideol = m.group(1)
+            if ideol not in open(path("common", "ideologies",
+                                      "00_kernow_ideologies.txt")).read():
+                err(f"{os.path.basename(p)}: unknown ideology {ideol}")
+    sprite_files = " ".join(open(p).read() for p in
+                            glob.glob(path("interface", "*.gfx")))
+    for cid in chars:
+        if f"GFX_portrait_{cid}" not in sprite_files:
+            err(f"character {cid} has no portrait sprite")
+
+    for p in glob.glob(path("history", "countries", "*.txt")):
+        text = strip_comments(open(p).read())
+        tag = text.split("=")[0].strip()
+        for m in re.finditer(r"recruit_character = ([A-Za-z0-9_]+)", text):
+            cid = m.group(1)
+            if cid not in chars:
+                err(f"{tag}: recruit_character {cid} is not defined")
+            elif chars[cid] != tag:
+                err(f"{tag}: recruit_character {cid} is defined under {chars[cid]}")
+        for m in re.finditer(r'oob = "([^"]+)"', text):
+            oob = m.group(1)
+            fp = path("history", "units", f"{tag}_1642.txt")
+            if not os.path.exists(fp) or oob not in open(fp).read():
+                err(f"{tag}: oob {oob} not found in history/units")
+        for m in re.finditer(r"capital = (\d+)", text):
+            cap = int(m.group(1))
+            owner = [st for st in states if cap in st["provinces"]]
+            if not owner:
+                err(f"{tag}: capital province {cap} is in no state")
+            elif tag not in owner[0]["owners"]:
+                err(f"{tag}: capital province {cap} is not owned by {tag}")
+
+    # events
+    for p in glob.glob(path("events", "*.txt")):
+        text = strip_comments(open(p).read())
+        for m in re.finditer(r"id = ([a-z_]+)\.(\d+)", text):
+            eid = f"{m.group(1)}.{m.group(2)}"
+            for suffix in ("t", "d"):
+                if f"{eid}.{suffix}" not in loc_keys:
+                    err(f"event {eid} missing localisation key {eid}.{suffix}")
+        for m in re.finditer(r"name = ([a-z_]+\.[0-9]+\.[a-z_]+)", text):
+            if m.group(1) not in loc_keys:
+                err(f"event option localisation missing: {m.group(1)}")
+        for m in re.finditer(r"target = ([A-Z]{3})", text):
+            if m.group(1) not in tags:
+                err(f"{os.path.basename(p)}: unknown target tag {m.group(1)}")
+
+    # flags
+    for t in sorted(tags):
+        if not os.path.exists(path("gfx", "flags", f"{t}.tga")):
+            err(f"missing flag gfx/flags/{t}.tga")
+
+    # bookmarks
+    bm = strip_comments(open(path("common", "bookmarks", "00_kernow_bookmarks.txt")).read())
+    for m in re.finditer(r"name = \"([^\"]+)\"", bm):
+        if m.group(1) not in loc_keys:
+            err(f"bookmark localisation missing: {m.group(1)}")
+    for m in re.finditer(r'default_country = "([A-Z]{3})"', bm):
+        if m.group(1) not in tags:
+            err(f"bookmark default_country {m.group(1)} is not a tag")
+
+    # 8. summary json consistency
+    jp = path("tools", "build", "state_summary.json")
+    if os.path.exists(jp):
+        summary = json.load(open(jp))
+        if len(summary["states"]) != len(states):
+            err(f"state_summary.json has {len(summary['states'])} states, files have {len(states)}")
+
+    print(f"provinces: {len(definition)} ({len(land)} land, {len(sea)} sea)")
+    print(f"states:    {len(states)}")
+    print(f"manpower:  {total:,} across all states")
+    return report(verbose)
+
+
+def report(verbose):
+    print()
+    if WARNS:
+        print(f"{len(WARNS)} warning(s)")
+        for w in WARNS[:200 if verbose else 12]:
+            print("  WARN ", w)
+        if not verbose and len(WARNS) > 12:
+            print(f"  ... {len(WARNS) - 12} more (--verbose)")
+    if ERRORS:
+        print(f"{len(ERRORS)} error(s)")
+        for e in ERRORS[:400 if verbose else 40]:
+            print("  ERROR", e)
+        return 1
+    print("OK - no errors")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
