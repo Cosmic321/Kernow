@@ -115,10 +115,35 @@ conscription laws will be replaced with period ones in Stage 5.
 
 ---
 
-## Stage 3 — Focus trees
+## Stage 3 — Focus trees — DONE
 
-Not started. Target: 5+ tiers, 4+ branches, 8–15 focuses per branch, 4 mutually
-exclusive points per tree, cross-branch links and merges, self-check table per tree.
+Seven trees, one per playable tag. All pass `tools/check_focus.py` (full report in
+`docs/focus_report.txt`).
+
+| Tree | Tag | Focuses | Tiers | Branches (focuses) | Mutex pairs | Cross-links | Merges | Chains |
+|---|---|---|---|---|---|---|---|---|
+| `eng_tree` Parliament | ENG | 61 | 8 | 4 (9/9/8/8) | 4 | 17 | 24 | 3 |
+| `roy_tree` Royalists | ROY | 47 | 7 | 4 (14/9/8/8) | 5 | 7 | 11 | 3 |
+| `sco_tree` Covenanters | SCO | 38 | 7 | 4 (8/8/8/8) | 5 | 5 | 10 | 3 |
+| `sct_tree` Montrose | SCT | 42 | 6 | 4 (8/8/8/8) | 4 | 6 | 10 | 3 |
+| `ire_tree` Confederates | IRE | 36 | 7 | 4 (9/8/8/8) | 4 | 2 | 9 | 3 |
+| `irl_tree` Ormond | IRL | 34 | 7 | 4 (8/8/8/8) | 4 | 1 | 7 | 3 |
+| `uls_tree` Ulster | ULS | 34 | 7 | 4 (8/8/8/8) | 4 | 1 | 8 | 3 |
+
+292 focuses in total; 77 of them fire a 2–3 option country event (77 national
+events across six namespaces). Chronological arcs: 1642 raising of the standard,
+1643 cessation and Oxford treaty, 1644 Marston Moor / Tippermuir, 1645 Naseby /
+Kilsyth / Philiphaugh, 1646 end of the first war, 1647 Engagement, 1648 second
+war / Preston / the Ulster war, 1649 Charles I executed / Ormond peace /
+Cromwell lands, 1650–51 Montrose's last rising, Worcester, the settlement.
+
+Alternate paths implemented as mutually exclusive pairs: negotiated settlement vs
+conquest (Parliament), royalist victory vs Oxford treaty (Royalists), kirk party vs
+Engagers (Covenanters), Catholic church vs toleration and King vs Pope (Irish
+Confederates), Presbyterian vs Independent Ulster, London peace vs second war
+(Ormond). Timed unlocks (`available = { date > 1643.9.15 }` etc.) gate the
+historical turning points, and each tree carries a what-if early unlock through
+political power costs on the expensive focuses.
 
 ## Stage 4 — Technology
 

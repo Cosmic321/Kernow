@@ -92,6 +92,6 @@ Edit the data files, never the generated output — the next build overwrites it
 
 ## Roadmap
 
-Stage 3 (focus trees) is the next block: five tiers, four-plus branches, 8–15
+Stage 3 is complete: seven focus trees (292 focuses) pass the design checker. Stage 4 (period technology) is the next block: five tiers, four-plus branches, 8–15
 focuses per branch, four mutually exclusive decision points per tree, merge and
 cross-branch links, and a self-check table for every tree. See `docs/STAGES.md`.
