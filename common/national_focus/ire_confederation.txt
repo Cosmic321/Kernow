@@ -439,13 +439,13 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = IRE_rinuccini
+		id = IRE_rinuccinis_mission
 		icon = GFX_goal_generic_political_pressure
 		x = 20
 		y = 4
 		cost = 10
-		title = IRE_rinuccini
-		desc = IRE_rinuccini_desc
+		title = IRE_rinuccinis_mission
+		desc = IRE_rinuccinis_mission_desc
 		prerequisite = { focus = IRE_the_king_and_the_pope }
 		completion_reward = {
 			add_stability = 0.05
@@ -476,7 +476,7 @@ focus_tree = {
 		cost = 12
 		title = IRE_the_nuncio
 		desc = IRE_the_nuncio_desc
-		prerequisite = { focus = IRE_rinuccini }
+		prerequisite = { focus = IRE_rinuccinis_mission }
 		completion_reward = {
 			add_stability = 0.05
 			add_political_power = 40
