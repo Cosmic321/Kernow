@@ -13,6 +13,8 @@ three report no errors.
   *Coin the Tin* (600 matchlocks for political power).
 * Two linked events: the Cornish muster (`kernow_roy.24`) and, three months on,
   the Cornish regiments refusing to cross the Tamar (`kernow_roy.25`).
+* Sir Bevill Grenville also gets a real portrait — the seventeenth-century NPG
+  engraving — so 22 of the 69 characters now have a period likeness.
 * Counts: 69 characters, 39 advisors, 24 decisions, 125 events.
 
 ## 0.5.3 — the AI templates release

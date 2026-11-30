@@ -36,6 +36,12 @@ PORTRAITS = {
         (0.28, 0.15, 0.73, 0.65),
         "after William Dobson, *James Graham, 1st Marquess of Montrose*, c. 1640",
     ),
+    "ROY_bevill_grenville": (
+        "sir-bevil-grenville-portrait-painting-ro-1.jpg",
+        (0.225, 0.13, 0.65, 0.55),
+        "17th-century engraving of *Sir Bevil Grenville*, National Portrait Gallery "
+        "(NPG D34929)",
+    ),
     "ENG_essex": (
         "robert-devereux-3rd-earl-of-essex-portra-3.jpg",
         (0.29, 0.22, 0.71, 0.67),

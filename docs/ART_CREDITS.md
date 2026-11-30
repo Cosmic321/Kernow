@@ -58,8 +58,8 @@ which lists all five with equal weight.
 
 ## Character portraits
 
-Twenty-one of the sixty-three characters have a real portrait cut from a
-public-domain painting, drawing or engraving; the other forty-two keep the flat
+Twenty-two of the sixty-nine characters have a real portrait cut from a
+public-domain painting, drawing or engraving; the other forty-seven keep the flat
 placeholder until a likeness is found. Each is 156 × 210, uncompressed TGA,
 written top-down by `tools/data/tga.py` (see the note below) and cut by
 `tools/make_portraits.py` from the crop box recorded in
@@ -77,6 +77,7 @@ written top-down by `tools/data/tga.py` (see the note below) and cut by
 | `ENG_warwick` | Robert Rich, Earl of Warwick | Anthony van Dyck, *Robert Rich, 2nd Earl of Warwick*, c. 1637, Metropolitan Museum of Art |
 | `IRE_oneill` | Owen Roe O'Neill | 17th-century engraving of *Owen Roe O'Neill* |
 | `IRL_inchiquin` | Murrough O'Brien, Earl of Inchiquin | *Murrough O'Brien, 1st Earl of Inchiquin*, 17th century |
+| `ROY_bevill_grenville` | Sir Bevill Grenville | 17th-century engraving of *Sir Bevil Grenville*, National Portrait Gallery (NPG D34929) |
 | `ROY_charles_i` | Charles I | Anthony van Dyck, *Equestrian Portrait of Charles I* (detail), c. 1637–38, National Gallery, London |
 | `ROY_goring` | George Goring, Lord Goring | English school, engraving of *George Goring, Lord Goring*, 17th century |
 | `ROY_henrietta_maria` | Henrietta Maria | Anthony van Dyck, *Queen Henrietta Maria*, 1635 |
@@ -89,7 +90,7 @@ written top-down by `tools/data/tga.py` (see the note below) and cut by
 | `SCO_leven` | Alexander Leslie, Earl of Leven | after Alexander Cooper, *Alexander Leslie, 1st Earl of Leven*, 17th century |
 | `SCT_montrose` | James Graham, Marquess of Montrose | after William Dobson, *James Graham, 1st Marquess of Montrose*, c. 1640 |
 
-`docs/previews/portraits.jpg` is a contact sheet of the twenty-one, at the size
+`docs/previews/portraits.jpg` is a contact sheet of the twenty-two, at the size
 the game draws them.
 
 ### The TGA origin bug
