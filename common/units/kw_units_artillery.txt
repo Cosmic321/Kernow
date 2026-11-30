@@ -14,7 +14,6 @@ sub_units = {
 			category_front_line
 			category_artillery
 			category_army
-			category_all_infantry
 		}
 		combat_width = 3
 		max_organisation = 30

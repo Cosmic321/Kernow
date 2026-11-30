@@ -19,13 +19,13 @@ kw_shire_musters = {
 		base = 1
 	}
 
-	category_conventional_infantry = {
+	category_all_infantry = {
 		defense = 0.05
 	}
 
 	rewards = {
 		kw_reward_county_levies = {
-			category_conventional_infantry = {
+			category_all_infantry = {
 				defense = 0.05
 			}
 		}
@@ -202,13 +202,13 @@ kw_saps_and_mines = {
 
 	dig_in_speed_factor = 0.05
 	category_artillery = {
-		attack = 0.05
+		soft_attack = 0.05
 	}
 
 	rewards = {
 		kw_reward_approaches = {
 			category_artillery = {
-				attack = 0.05
+				soft_attack = 0.05
 			}
 		}
 		kw_reward_petards = {
@@ -242,19 +242,19 @@ kw_light_foot = {
 	}
 
 	army_speed_factor = 0.03
-	category_conventional_infantry = {
+	category_all_infantry = {
 		breakthrough = 0.05
 	}
 
 	rewards = {
 		kw_reward_commanded_party = {
-			category_conventional_infantry = {
+			category_all_infantry = {
 				breakthrough = 0.05
 			}
 		}
 		kw_reward_light_arms = {
-			category_conventional_infantry = {
-				attack = 0.03
+			category_all_infantry = {
+				soft_attack = 0.03
 			}
 		}
 		kw_reward_marching_order = {
@@ -396,7 +396,7 @@ kw_galloper_guns = {
 
 	army_speed_factor = 0.03
 	category_artillery = {
-		attack = 0.05
+		soft_attack = 0.05
 	}
 
 	rewards = {
@@ -408,7 +408,7 @@ kw_galloper_guns = {
 		}
 		kw_reward_swift_battery = {
 			category_artillery = {
-				attack = 0.05
+				soft_attack = 0.05
 			}
 		}
 	}
@@ -471,13 +471,13 @@ kw_regimental_drill = {
 		base = 1
 	}
 
-	category_conventional_infantry = {
+	category_all_infantry = {
 		max_organisation = 2
 	}
 
 	rewards = {
 		kw_reward_printed_orders = {
-			category_conventional_infantry = {
+			category_all_infantry = {
 				max_organisation = 1
 			}
 		}

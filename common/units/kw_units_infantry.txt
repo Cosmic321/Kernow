@@ -12,7 +12,6 @@ sub_units = {
 		group = infantry
 		categories = {
 			category_front_line
-			category_conventional_infantry
 			category_army
 			category_all_infantry
 		}
@@ -49,7 +48,6 @@ sub_units = {
 		group = infantry
 		categories = {
 			category_front_line
-			category_conventional_infantry
 			category_army
 			category_all_infantry
 		}
@@ -85,7 +83,6 @@ sub_units = {
 		group = infantry
 		categories = {
 			category_front_line
-			category_conventional_infantry
 			category_army
 			category_all_infantry
 			category_mountaineers
@@ -120,7 +117,6 @@ sub_units = {
 		group = infantry
 		categories = {
 			category_front_line
-			category_conventional_infantry
 			category_army
 			category_all_infantry
 		}
@@ -152,7 +148,6 @@ sub_units = {
 		group = infantry
 		categories = {
 			category_front_line
-			category_conventional_infantry
 			category_army
 			category_all_infantry
 			category_marines

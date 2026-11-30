@@ -15,7 +15,6 @@ sub_units = {
 			category_front_line
 			category_cavalry
 			category_army
-			category_all_infantry
 		}
 		combat_width = 2
 		max_organisation = 65
@@ -52,7 +51,6 @@ sub_units = {
 			category_front_line
 			category_cavalry
 			category_army
-			category_all_infantry
 		}
 		combat_width = 2
 		max_organisation = 55

@@ -171,7 +171,7 @@ kw_new_model = {
 
 	milestones = {
 		{
-			category_conventional_infantry = {
+			category_all_infantry = {
 				max_organisation = 2
 			}
 		}

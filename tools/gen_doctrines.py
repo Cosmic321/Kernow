@@ -47,12 +47,15 @@ COUNTRY_MODIFIERS = {
     "naval_retreat_chance", "positioning", "spotting_chance",
     "screening_efficiency", "repair_speed_factor",
 }
+# NOTE: inside a category_* = { } reward the 1.20 engine accepts soft_attack and
+# hard_attack but not the bare "attack", and "defense" spelled American; the
+# British "defence" is only valid inside a terrain block.
 UNIT_MODIFIERS = {
-    "attack", "defense", "breakthrough", "soft_attack", "hard_attack",
+    "soft_attack", "defense", "breakthrough", "hard_attack",
     "max_organisation", "max_strength",
 }
 UNIT_CATEGORIES = {
-    "category_conventional_infantry", "category_cavalry", "category_artillery",
+    "category_all_infantry", "category_cavalry", "category_artillery",
 }
 EQUIPMENT_TYPES = {
     "screen_ship", "capital_ship", "carrier", "submarine", "transport",
@@ -94,7 +97,7 @@ FOLDERS = [
 TRACKS = [
     # --- land, war of posts
     dict(id="kw_posts_foot", name="Foot of the Garrison", icon="kw_icon_foot",
-         bg="kw_bg_land", categories=["category_conventional_infantry"], multiplier=1.0,
+         bg="kw_bg_land", categories=["category_all_infantry"], multiplier=1.0,
          text="Garrison foot: trained bands, town companies and the shire musters."),
     dict(id="kw_posts_horse", name="Horse of the Outposts", icon="kw_icon_horse",
          bg="kw_bg_land", categories=["category_cavalry"], multiplier=1.5,
@@ -104,7 +107,7 @@ TRACKS = [
          text="Guns in batteries and the earthworks that shelter them."),
     # --- land, war of motion
     dict(id="kw_motion_foot", name="The Marching Foot", icon="kw_icon_foot",
-         bg="kw_bg_land", categories=["category_conventional_infantry"], multiplier=1.0,
+         bg="kw_bg_land", categories=["category_all_infantry"], multiplier=1.0,
          text="Foot that can cover ground: commanded musketeers and flying columns."),
     dict(id="kw_motion_horse", name="The Charge", icon="kw_icon_horse",
          bg="kw_bg_land", categories=["category_cavalry"], multiplier=1.5,
@@ -114,7 +117,7 @@ TRACKS = [
          text="Light guns with good teams, moving with the horse."),
     # --- land, new model
     dict(id="kw_model_foot", name="The Trained Regiment", icon="kw_icon_foot",
-         bg="kw_bg_land", categories=["category_conventional_infantry"], multiplier=1.0,
+         bg="kw_bg_land", categories=["category_all_infantry"], multiplier=1.0,
          text="Uniform drill, printed orders and sergeants who have read them."),
     dict(id="kw_model_horse", name="The Regular Troop", icon="kw_icon_horse",
          bg="kw_bg_land", categories=["category_cavalry"], multiplier=1.5,
@@ -190,7 +193,7 @@ GRAND_DOCTRINES = [
         effects={"army_org_factor": 0.08, "land_reinforce_rate": 0.03,
                  "experience_gain_army_factor": 0.10, "army_morale_factor": 0.05},
         milestones=[
-            {"category_conventional_infantry": {"max_organisation": 2}},
+            {"category_all_infantry": {"max_organisation": 2}},
             {"army_morale_factor": 0.03, "org_loss_at_low_org_factor": -0.05},
             {"experience_gain_army_factor": 0.05, "planning_speed": 0.05},
         ],
@@ -238,9 +241,9 @@ SUBDOCTRINES = [
          icon="kw_icon_foot", xp=30, xp_type="army",
          text="The trained bands of the county, mustered at the shire town, exercised "
               "once a month and paid for by the county rate.",
-         effects={"category_conventional_infantry": {"defense": 0.05}},
+         effects={"category_all_infantry": {"defense": 0.05}},
          rewards=[
-             ("kw_reward_county_levies", {"category_conventional_infantry": {"defense": 0.05}}),
+             ("kw_reward_county_levies", {"category_all_infantry": {"defense": 0.05}}),
              ("kw_reward_watch_and_ward", {"dig_in_speed_factor": 0.05}),
              ("kw_reward_paid_musters", {"army_org_factor": 0.03}),
          ]),
@@ -289,9 +292,9 @@ SUBDOCTRINES = [
          text="Approaches dug by night, galleries under the counterscarp and powder "
               "in the mine: the slow artillery of the siege line.",
          effects={"dig_in_speed_factor": 0.05,
-                  "category_artillery": {"attack": 0.05}},
+                  "category_artillery": {"soft_attack": 0.05}},
          rewards=[
-             ("kw_reward_approaches", {"category_artillery": {"attack": 0.05}}),
+             ("kw_reward_approaches", {"category_artillery": {"soft_attack": 0.05}}),
              ("kw_reward_petards", {"category_artillery": {"breakthrough": 0.05}}),
              ("kw_reward_mine_galleries", {"org_loss_at_low_org_factor": -0.03}),
          ]),
@@ -301,10 +304,10 @@ SUBDOCTRINES = [
          text="Commanded musketeers who go on ahead, line the hedges and hold the "
               "bridge until the battalions come up.",
          effects={"army_speed_factor": 0.03,
-                  "category_conventional_infantry": {"breakthrough": 0.05}},
+                  "category_all_infantry": {"breakthrough": 0.05}},
          rewards=[
-             ("kw_reward_commanded_party", {"category_conventional_infantry": {"breakthrough": 0.05}}),
-             ("kw_reward_light_arms", {"category_conventional_infantry": {"attack": 0.03}}),
+             ("kw_reward_commanded_party", {"category_all_infantry": {"breakthrough": 0.05}}),
+             ("kw_reward_light_arms", {"category_all_infantry": {"soft_attack": 0.03}}),
              ("kw_reward_marching_order", {"army_speed_factor": 0.02}),
          ]),
     dict(id="kw_flying_column", tracks=["kw_motion_foot"], name="Flying Column",
@@ -344,11 +347,11 @@ SUBDOCTRINES = [
          text="Light drakes limbered to fast teams, galloping with the horse and "
               "unlimbering where the line breaks.",
          effects={"army_speed_factor": 0.03,
-                  "category_artillery": {"attack": 0.05}},
+                  "category_artillery": {"soft_attack": 0.05}},
          rewards=[
              ("kw_reward_light_carriages", {"army_speed_factor": 0.02}),
              ("kw_reward_draught_horses", {"supply_consumption_factor": -0.03}),
-             ("kw_reward_swift_battery", {"category_artillery": {"attack": 0.05}}),
+             ("kw_reward_swift_battery", {"category_artillery": {"soft_attack": 0.05}}),
          ]),
     dict(id="kw_flying_battery", tracks=["kw_motion_ordnance"], name="The Flying Battery",
          icon="kw_icon_ordnance", xp=30, xp_type="army",
@@ -365,10 +368,10 @@ SUBDOCTRINES = [
          icon="kw_icon_foot", xp=40, xp_type="army",
          text="One printed exercise for the whole army, taught by sergeants who have "
               "been taught it themselves, and rehearsed until it is second nature.",
-         effects={"category_conventional_infantry": {"max_organisation": 2}},
+         effects={"category_all_infantry": {"max_organisation": 2}},
          rewards=[
              ("kw_reward_printed_orders",
-              {"category_conventional_infantry": {"max_organisation": 1}}),
+              {"category_all_infantry": {"max_organisation": 1}}),
              ("kw_reward_sergeants_files", {"army_org_factor": 0.03}),
              ("kw_reward_weekly_exercise", {"experience_gain_army_factor": 0.05}),
          ]),
