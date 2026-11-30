@@ -1,103 +1,168 @@
+# The five creeds of 1642.
+#
+# 1.20 splits an ideology into an outer block (colour, rules, world-tension
+# weights, country modifiers) and a list of *types* inside it (the parties a
+# country can actually have).  Our earlier file put the can_*/modifiers keys
+# inside the type, which is what the load thread rejected 40 times: rules belong
+# in a `rules = { }` block on the ideology, and the tension weights and
+# modifiers on the ideology itself.  Each ideology here has exactly one type of
+# the same name, so `has_government = covenanter` and `ruling_party =
+# covenanter` keep working.
 ideologies = {
 
 	absolutist_royalist = {
 		types = {
-			absolutist_royalist = {
-				can_be_randomly_selected = no
-				can_collaborate = no
-				can_force_government = yes
-				can_send_volunteers = yes
-				can_create_factions = yes
-				can_declare_war_on_same_ideology = yes
-				war_impact_on_world_tension = 0.0
-				faction_impact_on_world_tension = 0.0
-				modifiers = {
-					war_support_factor = 0.05
-					stability_factor = 0.05
-				}
-			}
+			absolutist_royalist = { }
 		}
-		dynamic_faction_names = { }
+
+		color = { 122 24 32 }
+
+		rules = {
+			can_create_collaboration_government = no
+			can_force_government = yes
+			can_send_volunteers = yes
+			can_create_factions = yes
+			can_declare_war_on_same_ideology = yes
+			can_puppet = yes
+			can_lower_tension = no
+			can_only_justify_war_on_threat_country = yes
+			can_guarantee_other_ideologies = yes
+			can_boost_other_ideologies = yes
+		}
+
+		war_impact_on_world_tension = 0.0
+		faction_impact_on_world_tension = 0.0
+
+		modifiers = {
+			war_support_factor = 0.05
+			stability_factor = 0.05
+		}
+
+		can_be_boosted = yes
 	}
 
 	moderate_parliamentarian = {
 		types = {
-			moderate_parliamentarian = {
-				can_be_randomly_selected = no
-				can_collaborate = no
-				can_force_government = yes
-				can_send_volunteers = yes
-				can_create_factions = yes
-				can_declare_war_on_same_ideology = yes
-				war_impact_on_world_tension = 0.0
-				faction_impact_on_world_tension = 0.0
-				modifiers = {
-					stability_factor = 0.05
-					political_power_factor = 0.05
-				}
-			}
+			moderate_parliamentarian = { }
 		}
-		dynamic_faction_names = { }
+
+		color = { 190 140 60 }
+
+		rules = {
+			can_create_collaboration_government = no
+			can_force_government = yes
+			can_send_volunteers = yes
+			can_create_factions = yes
+			can_declare_war_on_same_ideology = yes
+			can_puppet = yes
+			can_lower_tension = no
+			can_only_justify_war_on_threat_country = yes
+			can_guarantee_other_ideologies = yes
+			can_boost_other_ideologies = yes
+		}
+
+		war_impact_on_world_tension = 0.0
+		faction_impact_on_world_tension = 0.0
+
+		modifiers = {
+			stability_factor = 0.05
+			political_power_factor = 0.05
+		}
+
+		can_be_boosted = yes
 	}
 
 	radical_parliamentarian = {
 		types = {
-			radical_parliamentarian = {
-				can_be_randomly_selected = no
-				can_collaborate = no
-				can_force_government = yes
-				can_send_volunteers = yes
-				can_create_factions = yes
-				can_declare_war_on_same_ideology = yes
-				war_impact_on_world_tension = 0.0
-				faction_impact_on_world_tension = 0.0
-				modifiers = {
-					war_support_factor = 0.10
-					recruitable_population_factor = 0.02
-					stability_factor = -0.05
-				}
-			}
+			radical_parliamentarian = { }
 		}
-		dynamic_faction_names = { }
+
+		color = { 200 90 40 }
+
+		rules = {
+			can_create_collaboration_government = no
+			can_force_government = yes
+			can_send_volunteers = yes
+			can_create_factions = yes
+			can_declare_war_on_same_ideology = yes
+			can_puppet = yes
+			can_lower_tension = no
+			can_only_justify_war_on_threat_country = yes
+			can_guarantee_other_ideologies = yes
+			can_boost_other_ideologies = yes
+		}
+
+		war_impact_on_world_tension = 0.0
+		faction_impact_on_world_tension = 0.0
+
+		modifiers = {
+			war_support_factor = 0.10
+			recruitable_population_factor = 0.02
+			stability_factor = -0.05
+		}
+
+		can_be_boosted = yes
 	}
 
 	covenanter = {
 		types = {
-			covenanter = {
-				can_be_randomly_selected = no
-				can_collaborate = no
-				can_force_government = yes
-				can_send_volunteers = yes
-				can_create_factions = yes
-				can_declare_war_on_same_ideology = yes
-				war_impact_on_world_tension = 0.0
-				faction_impact_on_world_tension = 0.0
-				modifiers = {
-					defensive_war_stability_factor = 0.10
-					army_morale_factor = 0.05
-				}
-			}
+			covenanter = { }
 		}
-		dynamic_faction_names = { }
+
+		color = { 30 70 140 }
+
+		rules = {
+			can_create_collaboration_government = no
+			can_force_government = yes
+			can_send_volunteers = yes
+			can_create_factions = yes
+			can_declare_war_on_same_ideology = yes
+			can_puppet = yes
+			can_lower_tension = no
+			can_only_justify_war_on_threat_country = yes
+			can_guarantee_other_ideologies = yes
+			can_boost_other_ideologies = yes
+		}
+
+		war_impact_on_world_tension = 0.0
+		faction_impact_on_world_tension = 0.0
+
+		modifiers = {
+			defensive_war_stability_factor = 0.10
+			army_morale_factor = 0.05
+		}
+
+		can_be_boosted = yes
 	}
 
 	catholic_confederate = {
 		types = {
-			catholic_confederate = {
-				can_be_randomly_selected = no
-				can_collaborate = no
-				can_force_government = yes
-				can_send_volunteers = yes
-				can_create_factions = yes
-				can_declare_war_on_same_ideology = yes
-				war_impact_on_world_tension = 0.0
-				faction_impact_on_world_tension = 0.0
-				modifiers = {
-					stability_factor = 0.05
-					army_org_factor = 0.05
-				}
-			}
+			catholic_confederate = { }
 		}
-		dynamic_faction_names = { }
+
+		color = { 30 120 70 }
+
+		rules = {
+			can_create_collaboration_government = no
+			can_force_government = yes
+			can_send_volunteers = yes
+			can_create_factions = yes
+			can_declare_war_on_same_ideology = yes
+			can_puppet = yes
+			can_lower_tension = no
+			can_only_justify_war_on_threat_country = yes
+			can_guarantee_other_ideologies = yes
+			can_boost_other_ideologies = yes
+		}
+
+		war_impact_on_world_tension = 0.0
+		faction_impact_on_world_tension = 0.0
+
+		modifiers = {
+			stability_factor = 0.05
+			army_org_factor = 0.05
+		}
+
+		can_be_boosted = yes
 	}
 }
