@@ -66,6 +66,21 @@ Done except advisors.
   Covenant, Ormond's Dublin army, Owen Roe O'Neill's Ulster army, the Laggan army.
 * Flags and ideology flag variants generated as TGA.
 
+### Starting armies (autumn 1642)
+
+| Tag | Divisions | Composition |
+|---|---|---|
+| ENG | 24 | Essex's twelve foot regiments, six horse, dragoons, London trained bands, Fairfax and the Eastern Association, Hull and Portsmouth garrisons |
+| ROY | 20 | the King's foot at Shrewsbury, Rupert/Wilmot/Maurice/Digby horse, Newcastle's northern army, Hopton's Cornish army, artillery train |
+| SCO | 8 | Leven's Army of the Covenant, Leslie's horse, Argyll's highlanders |
+| SCT | 5 | Montrose, Mac Colla's Irish brigade, Gordon levies (Aberdeenshire and Banffshire) |
+| IRE | 8 | Owen Roe's Ulster army, Preston's Leinster army, Munster, Connacht |
+| IRL | 5 | Ormond's Dublin army, Inchiquin's horse, Pale garrisons |
+| ULS | 5 | the Laggan army, Derry, Enniskillen, Carrickfergus |
+
+75 divisions in total. Regiments are one battalion each so that 12 foot regiments
+read as ~12,000 men at Edgehill, which is what the sources give.
+
 ### Fixes
 
 9. SCT's capital (Angus) was owned by SCO at the 1642 start — a stateless country.
@@ -77,6 +92,13 @@ Done except advisors.
 11. Localisation files rebuilt as UTF-8 with BOM (HOI4 requirement).
 12. Event options reference opinion modifiers — created
     `common/opinion_modifiers/00_kernow_opinion.txt`.
+13. First OOBs used abstract "field army" blocks. Replaced with the named Edgehill
+    regiments and their actual muster towns.
+14. Divisions were mustering in states held by the other side (Kent for Goring,
+    Meath for the Confederates, Fermanagh for the Laggan). Moved, and the validator
+    now fails the build if a regiment musters in enemy territory.
+15. Hull and the East Riding moved to Parliament — the King besieged Hull in July
+    1642, so it cannot be Royalist at the start.
 
 ### Population / manpower audit
 
