@@ -220,6 +220,25 @@ Confederation, the Covenant bond, the King's army, the Laggan army).
 Not done yet: naval equipment (starting fleets need the MTG module equipment ids),
 recruitment laws relocalised to period terms, and AI strategy weighting.
 
-## Stage 6 — Polish
+## Stage 6 — Polish — PARTIAL
 
-Not started.
+Done: five period decisions (`kernow_raise_the_trained_bands`,
+`kernow_quarter_a_regiment`, `kernow_impose_a_contribution`,
+`kernow_storm_or_starve`, `kernow_call_out_the_posse`) in the ordinary
+political-action category, with cooldowns, AI weighting and localisation; the
+war-weariness rule in `on_monthly`; idea, unit, equipment and decision localisation;
+and the three checkers (`validate.py`, `check_focus.py`, `audit.py`) that are meant
+to be run before every release.
+
+Still to do:
+* AI strategy weighting per tag (the file format is country-scoped and easy to get
+  wrong without the game files, so it is left out rather than half-done);
+* news events — they need a `picture = GFX_news_...` sprite that only the base game
+  provides, so they need a chosen vanilla sprite before they can be written;
+* loading screens and music — both need binary assets (a `.dds` loading screen and
+  `.ogg` tracks), which cannot be generated in this environment;
+* starting fleets — needs the exact MTG module equipment ids;
+* a second OOB pass against per-county troop strengths rather than per-regiment
+  establishments.
+* The Air and doctrine technology tabs cannot be removed without shipping a
+  replacement `interface/countrytechtreeview.gui`.

@@ -92,6 +92,6 @@ Edit the data files, never the generated output — the next build overwrites it
 
 ## Roadmap
 
-Stage 3 is complete: seven focus trees (292 focuses) pass the design checker. Stage 4 (period technology) is the next block: five tiers, four-plus branches, 8–15
+Stages 3, 4 and 5 are complete and Stage 6 is partially done: seven focus trees (292 focuses), 72 period technologies, nine period sub-units and nine equipment types, 102 events and five decisions. Stage 6's remaining items (AI weighting, news, art, music, fleets) are listed in docs/STAGES.md.
 focuses per branch, four mutually exclusive decision points per tree, merge and
 cross-branch links, and a self-check table for every tree. See `docs/STAGES.md`.
