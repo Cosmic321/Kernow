@@ -1134,6 +1134,17 @@ def check_retired_names():
          "use experience_gain_army_factor"),
         (r"(?<![A-Za-z0-9_])construction_speed_factor\b",
          "use production_speed_buildings_factor"),
+        # round-six log: "Unknown trigger-type: stability" / bare comparisons
+        (r"(?<![A-Za-z0-9_.])stability\s*[<>]",
+         "stability is not a trigger; use has_stability"),
+        (r"(?<![A-Za-z0-9_.])war_support\s*[<>]",
+         "war_support is not a trigger; use has_war_support"),
+        (r"(?<![A-Za-z0-9_.])manpower\s*[<>]",
+         "manpower is not a trigger; use has_manpower"),
+        # round-six log: 'invalid database object for effect/trigger: naval_equipment'
+        (r"type\s*=\s*naval_equipment\b",
+         "add_equipment_to_stockpile takes an equipment or archetype name "
+         "(ship_hull_light_1, infantry_equipment), not the technology category"),
     ]
     hits = 0
     for pat in ("common/**/*.txt", "events/*.txt", "history/**/*.txt"):
@@ -1218,7 +1229,10 @@ def check_replaces():
                 f'would load with none of the mod\'s content')
     for rel in paths:
         full = path(*rel.split("/"))
-        if os.path.isdir(full) and not glob.glob(os.path.join(full, "*")):
+        if not os.path.isdir(full):
+            err(f'descriptor.mod replaces "{rel}" but the mod has no such folder: '
+                f'a replacement needs a folder to replace the vanilla one with')
+        elif not glob.glob(os.path.join(full, "*")):
             err(f"{rel}/ is empty: remove the folder or give it content")
     return len(paths)
 

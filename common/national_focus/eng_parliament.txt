@@ -68,7 +68,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = kernow_navy_for_parliament
 			navy_experience = 25
-			add_equipment_to_stockpile = { type = naval_equipment amount = 200 }
+			add_equipment_to_stockpile = { type = ship_hull_light_1 amount = 200 }
 		}
 	}
 
@@ -314,7 +314,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 40
 			navy_experience = 25
-			add_equipment_to_stockpile = { type = naval_equipment amount = 300 }
+			add_equipment_to_stockpile = { type = ship_hull_light_1 amount = 300 }
 		}
 	}
 
@@ -735,7 +735,7 @@ focus_tree = {
 		prerequisite = { focus = ENG_blockade_the_king }
 		completion_reward = {
 			navy_experience = 20
-			add_equipment_to_stockpile = { type = naval_equipment amount = 250 }
+			add_equipment_to_stockpile = { type = ship_hull_light_1 amount = 250 }
 		}
 	}
 	focus = {

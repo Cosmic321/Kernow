@@ -766,3 +766,36 @@ builder wrote it at 2048x2048, i.e. 3.4x too large, and that rule is now checked
 Checkers: `validate.py` OK (518 provinces, 387 land, 131 sea incl. province 0),
 `check_focus.py` OK, `audit.py` OK, `repair_map.py --check` clean, each new guard
 fault-injected.
+
+## Cycle 20 — round six: five of ours, 39,166 of theirs  ✗ still crashes
+
+39,171 lines, and exactly five name a Kernow file:
+
+| Line | Error | Fix |
+|---|---|---|
+| `ai_templates/kernow_templates.txt:62` | `Unknown trigger-type: manpower` | the term was `manpower > 0.5` inside `upgrade_prio`; removed (the proven `has_war = yes` carries it) |
+| `on_actions/00_kernow_on_actions.txt:128` | `Unknown trigger-type: stability` | `has_stability < 0.45` |
+| `focus/eng_parliament.txt:71,317,738`, `events/kernow_parliament_events.txt:107` | `invalid database object for effect/trigger: naval_equipment` | `add_equipment_to_stockpile` takes an equipment, not the technology category: `ship_hull_light_1` |
+
+Everything else came from base-game and DLC folders. The important discovery of
+this cycle is *why* the earlier replacements did not silence them:
+**`replace_path` does not reach a folder mounted from a DLC.** The proof is in
+the log - `common/ai_navy/goals/goals_FRA.txt` parsed although
+`replace_path="common/ai_navy"` was in place, and the MIO folder's contents
+included `RAJ_GOE_organization .txt`, a Graveyard of Empires file. The mod is
+mounted last, so a same-named file in the mod wins: 202 such files are now stubs.
+
+Eight more folders are replaced outright (scripted_localisation 1,675 lines,
+ai_strategy 1,467, scripted_effects 1,086, on_actions 567, scripted_triggers 175,
+ai_strategy_plans 121, unit_leader 109, dynamic_modifiers 43), and every folder
+in the replace list now exists as a folder in the mod.
+
+The crash itself did not move: `C0000005` at `0x…BECD03BD`, 19 s after device
+creation, at "initialising game", with the log ending inside base-game
+`scripted_effects` / `on_actions` / `ai_strategy` content. The next test carries
+`-crash_data_log`, whose `meta.yml` ends with `LastRead: <file>` - the file the
+engine was reading when it died - and a DLC-off run, which separates
+DLC-mounted content from the base game's.
+
+Checkers: `validate.py` OK (518 provinces, 40 replaced folders, all present),
+`check_focus.py` OK, `audit.py` OK, three new retired-name rules fault-injected.

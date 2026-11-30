@@ -810,3 +810,27 @@ wrong.
 `tools/build_map.py` still rebuilds a map from the county tables, so it now
 refuses to run without `--force`: it would overwrite the new map and
 `history/states` with the old one.
+
+## Stage 6z — round six: DLC content, and only five lines of ours  — DONE (crash open)
+
+The sixth log is 39,171 lines and five of them are ours: `manpower` and
+`stability` used as triggers, and four `add_equipment_to_stockpile = { type =
+naval_equipment }` calls, where the field wants an equipment and not the
+technology category. Fixed, and all three are build errors now.
+
+The rest is the discovery that matters: **`replace_path` hides the base game's
+folder but not a DLC's copy of it.** The log parsed
+`common/ai_navy/goals/goals_FRA.txt` with the replacement in place, and showed a
+Graveyard of Empires file inside the MIO folder. The mod is mounted last, so a
+file of the same name in the mod wins - `tools/stub_from_log.py` reads an error
+log and writes exactly those stubs (202 this cycle).
+
+Eight folders are now replaced outright: scripted_localisation, scripted_effects,
+scripted_triggers, on_actions, ai_strategy, ai_strategy_plans, dynamic_modifiers
+and unit_leader. The mod ships nothing in the first five, and the log proved none
+of its files calls a vanilla scripted effect or trigger, so nothing is lost.
+
+The crash is unchanged (`0x…BECD03BD`, 19 s after device creation, "initialising
+game"). The next test is instrumented: `-crash_data_log` writes `LastRead:` into
+the crash `meta.yml`, and a DLC-off run tells us whether a DLC-mounted file is
+involved.

@@ -1,0 +1,4 @@
+# Kernow: stub that overrides the base game's / DLC's copy of this file.
+# The original is 1936 content keyed to tags, characters and focus trees
+# this mod removes; a replace_path does not reach files mounted from a DLC
+# folder, so the override is done by file name.

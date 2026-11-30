@@ -104,7 +104,7 @@ country_event = {
 	option = {
 		name = kernow_eng.6.b
 		navy_experience = 30
-		add_equipment_to_stockpile = { type = naval_equipment amount = 200 }
+		add_equipment_to_stockpile = { type = ship_hull_light_1 amount = 200 }
 	}
 }
 

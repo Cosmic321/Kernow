@@ -7,7 +7,7 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.6.1"
+version="0.6.2"
 supported_version="1.20.*"
 
 # Total conversion: these folders are replaced outright so that no vanilla 1936
@@ -47,6 +47,14 @@ replace_path="common/technology_sharing"
 replace_path="common/units/codenames_operatives"
 replace_path="common/units/names_railway_guns"
 replace_path="portraits"
+replace_path="common/scripted_localisation"
+replace_path="common/scripted_effects"
+replace_path="common/scripted_triggers"
+replace_path="common/on_actions"
+replace_path="common/ai_strategy"
+replace_path="common/ai_strategy_plans"
+replace_path="common/dynamic_modifiers"
+replace_path="common/unit_leader"
 
 # Throughout: these folders hold base-game systems a 1642 conversion has no use
 # for - 1936 ideas, decisions and their categories, leader traits, naval AI

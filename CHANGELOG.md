@@ -1,5 +1,60 @@
 # Changelog
 
+## 0.6.2 — the round-six log: DLC content that replace_path cannot reach
+
+The file exception is gone; the game now loads content and dies at "initialising
+game" (`C0000005` at `0x…BECD03BD`, 19 s after device creation). The sixth log is
+39,171 lines long and, for the first time, only five of them are ours.
+
+### Our five lines
+
+* `common/ai_templates/kernow_templates.txt:62` — `manpower > 0.5` inside an
+  `upgrade_prio` modifier. `manpower` is not a trigger; the term is gone and the
+  proven `has_war = yes` beside it carries the intent.
+* `common/on_actions/00_kernow_on_actions.txt:128` — `stability < 0.45`; the
+  trigger is `has_stability`.
+* four `add_equipment_to_stockpile = { type = naval_equipment }` (three focus
+  rewards, one event) — `naval_equipment` is a technology *category*, not an
+  equipment. They now give `ship_hull_light_1`, which is the equipment our OOBs
+  already use for the frigates.
+
+All three classes are build errors from now on.
+
+### Why the log was still full of vanilla 1936 content
+
+`replace_path` hides the *base game's* copy of a folder. It does not hide a copy
+mounted from a DLC - and the log proved it: `replace_path="common/ai_navy"` was in
+place, yet `common/ai_navy/goals/goals_FRA.txt` was parsed, and the MIO folder it
+was parsing contained `organizations/RAJ_GOE_organization .txt`, a Graveyard of
+Empires file. In the VFS the mod is mounted last, so a file of the same name in
+the mod wins: those copies are now stubbed.
+
+Eight more folders are replaced outright - `common/scripted_localisation` (1,675
+lines), `common/ai_strategy` (1,467), `common/scripted_effects` (1,086),
+`common/on_actions` (567), `common/scripted_triggers` (175),
+`common/ai_strategy_plans` (121), `common/unit_leader` (109) and
+`common/dynamic_modifiers` (43) - and every folder the mod replaces now exists in
+the mod, so the replacement is unambiguous. 202 stub files cover the DLC-mounted
+copies the log named, written by the new `tools/stub_from_log.py`, which reads an
+error log and stubs exactly the files in folders we already replace.
+
+Nothing in this mod used a vanilla scripted effect, trigger or on_action: the
+mod ships none of its own, and the log showed no unknown-effect or unknown-trigger
+line from our files, so replacing those folders costs us nothing.
+
+### The crash
+
+Still standing, and now the whole log around it is base-game/DLC content
+referencing tags, characters, focuses and decisions this conversion removes
+(~5,300 lines before this release, dominated by `Unknown trigger-type: <TAG>`,
+`Invalid country leader trait`, `Unable to find focus tree with ID` and
+`Invalid Decision ID`). Those are the files that were being processed when it
+died. Next steps for the next test are in `docs/INSTALL.md`: run with
+`-crash_data_log` (the crash `meta.yml` then ends with `LastRead: <file>`, which
+names the file the engine was on) and, as a 30-second experiment, disable the
+DLCs in the launcher - if the game starts without them, the culprit is a
+DLC-mounted file and `tools/stub_from_log.py` will stub it.
+
 ## 0.6.1 — the regenerated map, and the file exception it exposed
 
 The map folder was replaced with a regenerated one (517 provinces, land ids 1-387

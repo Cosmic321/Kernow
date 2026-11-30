@@ -65,6 +65,20 @@ renaming back to `kernow` before each launch:
 
 | Rename before launching | What a clean load proves |
 |---|---|
+**When it crashes, make the crash name the file.** Add `-crash_data_log` to the
+launch options in Steam (right-click HOI4 → Properties → Launch Options:
+`-debug -crash_data_log`). The next crash writes
+`Documents/Paradox Interactive/Hearts of Iron IV/crashes/hoi4_*/meta.yml`, whose
+last line is `LastRead: <file>` - the file the engine was reading when it died.
+That single line is worth more than any log: the sixth log had 39,171 lines and
+none of them was the last thing read.
+
+**One 30-second experiment worth doing before anything else:** disable every DLC
+in the launcher's playset and start the mod again. DLC content is mounted
+separately from the base game and `replace_path` does not reach it; if the game
+starts without DLCs, the culprit is a DLC file, and `tools/stub_from_log.py`
+turns the next error log into same-named stub overrides for exactly those files.
+
 | ~~`map` → `map_off`~~ **done** | **it still crashed, so the map is not the fault** — the run ends on vanilla's map complaining that our states claim provinces 1–387, which is the expected signature of the folder being gone. Do not test the map again |
 | `gfx` → `gfx_off` | the fault is in a texture (loading screens, main menu, portraits, flags) rather than in data |
 | `interface` → `interface_off` | the fault is in a `.gfx` sprite definition |

@@ -1,0 +1,3 @@
+# Kernow replaces this folder: none of its vanilla 1936 content is used by a
+# 1642 total conversion.  The file exists so that the folder is present and
+# the replacement is unambiguous.

@@ -59,7 +59,6 @@ kw_line = {
 			modifier = {
 				add = 3
 				has_war = yes
-				manpower > 0.5
 			}
 		}
 

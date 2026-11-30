@@ -1,0 +1,5 @@
+# Kernow: stub that overrides the copy of this file that the base game or a
+# DLC mounts under the same path.  replace_path hides the base game's folder
+# but not a DLC's, and in the VFS the mod is mounted last, so this file wins.
+# The original is 1936 content keyed to tags, characters and focus trees this
+# total conversion removes.
