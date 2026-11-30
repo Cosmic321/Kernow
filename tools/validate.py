@@ -321,6 +321,28 @@ def main():
             elif tag not in owner[0]["owners"]:
                 err(f"{tag}: capital province {cap} is not owned by {tag}")
 
+    # orders of battle: locations must be in territory the tag holds at 1642
+    state_of_prov = {pr: st for st in states for pr in st["provinces"]}
+    start_owners = {}
+    for st in states:
+        raw = st["raw"]
+        m = re.search(r"1642\.8\.22\s*=\s*\{([^}]*owner = [A-Z]{3})", raw)
+        start_owners[st["id"]] = re.findall(r"owner = ([A-Z]{3})", raw)[-1] if st["owners"] else None
+    for p in glob.glob(path("history", "units", "*.txt")):
+        tag = os.path.basename(p)[:3]
+        text = strip_comments(open(p).read())
+        divs = re.findall(r'division = \{\s*name = "([^"]+)"\s*location = (\d+)', text)
+        for name, loc in divs:
+            st = state_of_prov.get(int(loc))
+            if st is None:
+                err(f"{tag} OOB: {name} location {loc} is in no state")
+                continue
+            owner = st["owners"][-1] if st["owners"] else None
+            if owner != tag:
+                err(f"{tag} OOB: {name} musters in {st['name']} which belongs to {owner}")
+        if len(divs) < 4:
+            warn(f"{tag} starts with only {len(divs)} divisions")
+
     # events
     for p in glob.glob(path("events", "*.txt")):
         text = strip_comments(open(p).read())

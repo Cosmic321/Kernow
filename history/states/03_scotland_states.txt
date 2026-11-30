@@ -120,9 +120,9 @@ state = {
 			add_core_of = SCO
 		}
 		1642.8.22 = {
-			owner = SCO
-			add_core_of = SCO
+			owner = SCT
 			add_core_of = SCT
+			add_core_of = SCO
 			victory_points = {
 				187 1
 			}

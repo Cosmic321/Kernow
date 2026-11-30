@@ -1212,13 +1212,13 @@ state = {
 	state_category = large_town
 	history = {
 		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
+			owner = ENG
+			add_core_of = ENG
 		}
 		1642.8.22 = {
-			owner = ROY
-			add_core_of = ROY
+			owner = ENG
 			add_core_of = ENG
+			add_core_of = ROY
 			victory_points = {
 				135 1
 				134 3

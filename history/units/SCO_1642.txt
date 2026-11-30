@@ -1,13 +1,16 @@
 SCO_1642 = {
 	division_template = {
+		name = "Regiment of Foot"
+		regiments = {
+			infantry = { 0 0 }
+		}
+		support = { }
+	}
+	division_template = {
 		name = "Army of the Covenant"
 		regiments = {
 			infantry = { 0 0 }
 			infantry = { 1 0 }
-			infantry = { 2 0 }
-			infantry = { 3 0 }
-			cavalry = { 4 0 }
-			artillery = { 0 1 }
 		}
 		support = { }
 	}
@@ -15,30 +18,6 @@ SCO_1642 = {
 		name = "Regiment of Horse"
 		regiments = {
 			cavalry = { 0 0 }
-			cavalry = { 1 0 }
-		}
-		support = { }
-	}
-	division_template = {
-		name = "Field Army"
-		regiments = {
-			infantry = { 0 0 }
-			infantry = { 1 0 }
-			infantry = { 2 0 }
-			infantry = { 3 0 }
-			infantry = { 4 0 }
-			cavalry = { 0 1 }
-			cavalry = { 1 1 }
-			artillery = { 2 1 }
-		}
-		support = { }
-	}
-	division_template = {
-		name = "Regiment of Foot"
-		regiments = {
-			infantry = { 0 0 }
-			infantry = { 1 0 }
-			infantry = { 2 0 }
 		}
 		support = { }
 	}
@@ -52,24 +31,34 @@ SCO_1642 = {
 	}
 	units = {
 		division = {
+			name = "Leven's Regiment of Foot"
+			location = 200
+			division_template = "Regiment of Foot"
+		}
+		division = {
+			name = "Baillie's Regiment of Foot"
+			location = 224
+			division_template = "Regiment of Foot"
+		}
+		division = {
+			name = "Loudoun's Regiment of Foot"
+			location = 184
+			division_template = "Regiment of Foot"
+		}
+		division = {
+			name = "Lindsay's Regiment of Foot"
+			location = 206
+			division_template = "Regiment of Foot"
+		}
+		division = {
 			name = "Army of the Covenant"
 			location = 200
 			division_template = "Army of the Covenant"
 		}
 		division = {
-			name = "Leslie's Horse"
+			name = "Leslie's Regiment of Horse"
 			location = 230
 			division_template = "Regiment of Horse"
-		}
-		division = {
-			name = "Army of the West"
-			location = 224
-			division_template = "Field Army"
-		}
-		division = {
-			name = "Fife Regiment"
-			location = 206
-			division_template = "Regiment of Foot"
 		}
 		division = {
 			name = "Argyll's Highlanders"

@@ -64,7 +64,7 @@ ENGLAND = [
     ("Worcestershire", "Worcester", 52.19, -2.22, 80, 3, 2, "plains", {"steel": 1}, [("Worcester", 2)], "ROY"),
     # Yorkshire: the largest county in England, split into its three historic ridings
     ("North Riding of Yorkshire", "Northallerton", 54.34, -1.43, 120, 4, 2, "hills", {}, [("Northallerton", 1), ("York", 53.96, -1.08, 4), ("Scarborough", 54.28, -0.40, 1)], "ROY"),
-    ("East Riding of Yorkshire", "Beverley", 53.84, -0.43, 90, 3, 2, "plains", {}, [("Beverley", 1), ("Hull", 53.74, -0.33, 3)], "ROY"),
+    ("East Riding of Yorkshire", "Beverley", 53.84, -0.43, 90, 3, 2, "plains", {}, [("Beverley", 1), ("Hull", 53.74, -0.33, 3)], "ENG"),
     ("West Riding of Yorkshire", "Wakefield", 53.68, -1.50, 190, 5, 2, "hills", {"steel": 2}, [("Wakefield", 2), ("Leeds", 53.80, -1.55, 2), ("Sheffield", 53.38, -1.47, 1)], "ENG"),
 ]
 
@@ -88,7 +88,7 @@ SCOTLAND = [
     ("Angus", "Forfar", 56.64, -2.89, 55, 3, 2, "hills", {}, [("Forfar", 1), ("Dundee", 56.46, -2.97, 2), ("Montrose", 56.71, -2.47, 1)], "SCO"),
     ("Argyllshire", "Inveraray", 56.23, -5.07, 30, 4, 1, "hills", {"oil": 2}, [("Inveraray", 1), ("Campbeltown", 55.42, -5.61, 1)], "SCO"),
     ("Ayrshire", "Ayr", 55.46, -4.63, 55, 3, 2, "hills", {}, [("Ayr", 2)], "SCO"),
-    ("Banffshire", "Banff", 57.66, -2.52, 25, 2, 1, "hills", {}, [("Banff", 1)], "SCO"),
+    ("Banffshire", "Banff", 57.66, -2.52, 25, 2, 1, "hills", {}, [("Banff", 1)], "SCT"),
     ("Berwickshire", "Duns", 55.78, -2.34, 20, 2, 2, "hills", {}, [("Duns", 1)], "SCO"),
     ("Buteshire", "Rothesay", 55.83, -5.06, 8, 2, 1, "hills", {}, [("Rothesay", 1)], "SCO"),
     ("Caithness", "Wick", 58.44, -3.09, 12, 2, 1, "hills", {}, [("Wick", 1)], "SCO"),
