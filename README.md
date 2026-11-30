@@ -2,7 +2,7 @@
 
 A total conversion for **Hearts of Iron IV 1.20.x** set in the English, Scottish and
 Irish civil wars. The map covers **Great Britain and Ireland only** — 121 states,
-387 land provinces, 139 sea zones.
+387 land provinces, 130 sea zones.
 
 ```
 descriptor.mod            mod manifest (inside the folder)
@@ -30,7 +30,7 @@ docs/                     player guide, design notes, stage tracker
 
 | Stage | Content | State |
 |---|---|---|
-| 1 | Map: 121 county states, 526 provinces, VPs, resources, strategic regions | **done** |
+| 1 | Map: 121 county states, 518 provinces, VPs, resources, strategic regions | **done** |
 | 2 | 7 factions, 5 ideologies, 69 characters, 39 advisors, 9 commander traits | **done** |
 | 3 | Seven focus trees (292 focuses), 125 events, 15 news events, 24 decisions | **done** |
 | 4 | 81 period technologies; tanks, aircraft and 1944 doctrines removed | **done** |
@@ -39,7 +39,7 @@ docs/                     player guide, design notes, stage tracker
 
 Run `python3 tools/validate.py`, `python3 tools/check_focus.py` and
 `python3 tools/audit.py` before shipping; all three currently report no errors
-(121 states, 526 provinces, 69 characters, 39 advisors, 7 countries, 292 focuses,
+(121 states, 518 provinces, 69 characters, 39 advisors, 7 countries, 292 focuses,
 125 events, 85 divisions, 20 ships, 81 technologies, 5 grand doctrines with 13
 tracks and 26 subdoctrines, 10 AI division templates).
 

@@ -17,8 +17,8 @@ Done.
 * 121 states (42 English after the Yorkshire riding split, 12 Welsh, 34 Scottish
   after the Inverness split, 32 Irish, plus the Isle of Man).
 * 387 land provinces, 2–6 per county, cut by geodesic Voronoi so every province is
-  contiguous. 139 sea zones (sixteen named areas, cut small enough that no
-  province's bounding box exceeds the engine's 256 px limit - see Stage 6x).
+  contiguous. 130 sea zones (re-cut on 0.6.1; every bounding box stays under the
+  engine's 256 px limit - see Stages 6x and 6y).
 * Victory points on 130 towns, weighted (London 6, Bristol 4, Oxford 3, York 4,
   Edinburgh 5, Dublin 4, Kilkenny 4 …).
 * Resources placed by period industry: Wealden and Forest of Dean iron, Staffordshire
@@ -753,3 +753,60 @@ fault-injecting the bug in a scratch copy.
 
 The crash itself did not move (`0x...BF48FA20`, 17 s after device creation). With
 nothing of ours left in the log, the ladder continues at `gfx` → `gfx_off`.
+
+## Stage 6y — the regenerated map, and the plumbing it did not bring  — DONE
+
+The map folder was regenerated outside this repository: 517 provinces, land ids
+1-387 unchanged, the sea re-cut from 139 zones to 130, with new definition.csv
+colours, positions, unitstacks, buildings and sixteen strategic-region files.
+The result is measurably better than what it replaced - unique colours, no stray
+pixel, every province one 4-connected blob, no ambiguous corner, every box under
+256 px, every sea zone in exactly one naval region - so it is kept, and this stage
+is about the files around it that the generator did not write.
+
+**The dialog this stage fixes:**
+
+```
+File exception!   Exception in: , line: 524.
+Description: Could not open file: .    Reason: not found
+```
+
+`virtualfilesystem.cpp:524`, with the offending name *empty*. `map/default.map`
+had lost four lines - `adjacency_rules`, `ambient_object`, `seasons` and
+`tree = { 3 4 7 10 }` - and the exe holds each of those paths as a fixed string:
+a key left out of the file is not "use the vanilla default", it is an empty path,
+which is the dot in "Could not open file: .". The base game's file and Millennium
+Dawn's both declare the same thirteen keys; ours declares them again.
+
+Three more repairs, all in `tools/repair_map.py` (new, and `--check`-able):
+
+* **province 0** was declared `land` with terrain `unknown`. It is the filler for
+  pixels no province owns and has no pixels at all, so as land it is a land
+  province with no state, no strategic region and no terrain. The base game and
+  EaW both declare it `sea` / `ocean`.
+* **`map/buildings.txt`** had one row. The base game writes one `supply_node` per
+  land province and one `air_base` per state, and the exe logs a line for every
+  gap. It now has 387 supply nodes (at each province's centroid, so the game's
+  point-in-province lookup cannot miss) and 121 air bases.
+* **nine localisation keys** (`PROV518`..`PROV526`) named sea provinces that no
+  longer exist.
+
+Two legacy files stay deleted: `map/strategicregions.txt` (the engine reads the
+folder) and `map/supplyareas.txt` (1.20 has no path string for it; supply comes
+from the supply nodes). `map/terrain.txt` is legacy too and is now optional -
+it only maps terrain.bmp palette colours to categories, and provincial terrain
+comes from definition.csv, which the new map preserved (244 hills, 143 plains,
+the same mix as before).
+
+`tools/validate.py` grew a `check_map_plumbing()` and lost the rules that were
+really assumptions about *our* generator: definition.csv no longer has to carry a
+header or id-encoded colours (unique colours are what the engine needs), province
+0 is exempt from the geometry rules, and the strategic regions are read from the
+folder. It also learned the engine's tree-map rule - `trees.bmp` is 75/256 of
+`provinces.bmp` in each direction, i.e. **600x600** on a 2048-square map, which
+is what the base game does (5632x2048 -> 1650x600) and what our own builder had
+wrong.
+
+`tools/build_map.py` still rebuilds a map from the county tables, so it now
+refuses to run without `--force`: it would overwrite the new map and
+`history/states` with the old one.

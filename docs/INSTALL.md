@@ -129,6 +129,16 @@ this mod actually ships:
   `common/military_industrial_organization`, `common/country_leader/00_traits.txt`
   or the vanilla decision files mean the build predates 0.6.0, which replaces all
   of those folders.
+* `File exception! ... Exception in: , line: 524. Description: Could not open
+  file: .  Reason: not found` means the build predates 0.6.1: `map/default.map`
+  was missing its `adjacency_rules`, `ambient_object` and `seasons` keys, and the
+  engine opens an empty path for each one it does not find. If it still appears on
+  0.6.1 or later, the name in the message will no longer be empty - that is a file
+  this install lacks, usually because the base game's `map/adjacency_rules.txt`,
+  `map/ambient_object.txt` or `map/seasons.txt` is missing (verify the game files
+  in Steam). Running with `-debug -crash_data_log` and reading `LastRead:` in
+  `Documents/Paradox Interactive/Hearts of Iron IV/crashes/hoi4_*/meta.yml` names
+  the last file the engine opened.
 * **Expected in every log, on any build:** the voice-over DLC's duplicate sound
   names (`Sound with name 'bel_fr_idle_001' already added` and friends, ~544
   lines), `incorrect checksum for DLC`, the `GER_paratrooper_*.dds` duplicate

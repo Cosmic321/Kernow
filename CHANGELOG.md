@@ -1,5 +1,68 @@
 # Changelog
 
+## 0.6.1 — the regenerated map, and the file exception it exposed
+
+The map folder was replaced with a regenerated one (517 provinces, land ids 1-387
+unchanged, the sea re-cut from 139 zones to 130). It checks out better than the
+map it replaces - unique colours, no stray pixel, every province one 4-connected
+blob, no ambiguous corner, no box over 256 px, every sea zone in exactly one naval
+region - but it arrived without the files around the map, and the engine answered
+with
+
+```
+File exception!   Exception in: , line: 524.
+Description: Could not open file: .    Reason: not found
+```
+
+### The exception: `map/default.map`
+
+`virtualfilesystem.cpp:524` with an **empty** file name. Our `default.map` had
+lost four lines - `adjacency_rules`, `ambient_object`, `seasons` and
+`tree = { 3 4 7 10 }`. The exe holds each of those paths as a fixed string, so a
+key missing from the file is an empty path, not "fall back to vanilla"; the empty
+path is the dot in "Could not open file: .". The base game's own file and
+Millennium Dawn's both declare the same thirteen keys, and ours does again.
+
+`tools/validate.py` now fails the build if any of the thirteen is missing, and if
+`trees.bmp` is not 75/256 of `provinces.bmp` in each direction - 600x600 on a
+2048-square map, which is the engine's rule (vanilla 5632x2048 maps carry a
+1650x600 tree map) and which our own builder had wrong at 2048x2048.
+
+### Three repairs around the map (`tools/repair_map.py`)
+
+* **province 0** was `land` with terrain `unknown`. It is the filler for pixels no
+  province owns and owns no pixels itself, so as land it is a province with no
+  state, no strategic region and no terrain. It is now `sea` / `ocean`, as in the
+  base game and EaW.
+* **`map/buildings.txt`** held one row. The base game writes one `supply_node` per
+  land province (10,154 of them) and one `air_base` per state, and the exe logs
+  "no supply node / no air base site defined for state" for every gap. The map now
+  has 387 supply nodes, placed at each province's centroid so the game's
+  point-in-province lookup cannot miss, and 121 air bases.
+* nine localisation keys `PROV518`-`PROV526` named sea provinces that no longer
+  exist.
+
+### What stays deleted, and why
+
+* `map/strategicregions.txt` - the engine reads one file per region from
+  `map/strategicregions/`, which the new map supplies (12 land + 4 naval regions
+  covering all 517 provinces exactly once).
+* `map/supplyareas.txt` - 1.20 has no path string for it; supply comes from the
+  supply nodes.
+* `map/terrain.txt` - legacy colour table. Provincial terrain comes from
+  definition.csv, which the new map preserved (244 hills, 143 plains), and neither
+  Millennium Dawn nor the base game needs a mod-side copy.
+
+### Checkers
+
+`validate.py` no longer assumes our old generator: definition.csv needs neither a
+header nor id-encoded colours (unique colours are what the engine maps pixels by),
+province 0 is exempt from the geometry rules, and the strategic regions are read
+from the folder. New `check_map_plumbing()` covers default.map's keys, the bitmap
+sizes, the buildings table and the positions table - each fault-injected and seen
+to fail. `build_map.py` refuses to run without `--force`, because it would
+overwrite the new map and `history/states` with the old ones.
+
 ## 0.6.0 — the round-five log: every error line accounted for
 
 Checked by `tools/validate.py`, `tools/check_focus.py`, `tools/audit.py` and

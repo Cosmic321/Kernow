@@ -1,5 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
+
+# ---------------------------------------------------------------------------
+# LEGACY AND REBUILD-ONLY.  From 0.6.1 the map in this repository is generated
+# outside it (517 provinces, land ids 1-387 unchanged, the sea re-cut into 130
+# zones, positions/unitstacks/strategic regions regenerated).  This script still
+# rebuilds the whole map from the county tables - and it also rewrites
+# history/states and the province name localisation - so running it by accident
+# throws that work away.  It now refuses to run without --force.
+#
+# tools/repair_map.py is the tool that works on the current map; tools/validate.py
+# is what checks it.
+# ---------------------------------------------------------------------------
 """
 Kernow 1642 map builder.
 
@@ -17,13 +30,14 @@ and Ireland only:
     map/continent.txt        continents
     map/terrain.txt          terrain palette
     map/positions.txt        unit/building anchor points
-    map/strategicregions.txt strategic + naval regions
-    map/supplyareas.txt      supply areas
+    map/strategicregions/    one file per region, the 1.20 form
+                             (supply areas are legacy: 1.20 supplies come from
+                             the supply_node rows in map/buildings.txt)
     map/adjacencies.csv      straits
     history/states/*.txt     121 states, 1640 and 1642 history blocks
     localisation/english/kernow_map_l_english.yml
 
-Run:  python3 tools/build_map.py [--quick]
+Run:  python3 tools/build_map.py --force [--quick]
 Needs: numpy, pillow
 """
 
@@ -39,6 +53,13 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import counties, coastline as coast  # noqa: E402
+
+import sys as _sys
+
+if "--force" not in _sys.argv:
+    _sys.exit("tools/build_map.py rebuilds the entire map and history/states.\n"
+              "The map is now generated outside this repository - use\n"
+              "tools/repair_map.py to fix its plumbing.  Pass --force to rebuild.")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -866,8 +887,9 @@ def clear_colour_count(fp):
         fh.write(raw)
 
 
-def write_indexed(name, palette_of, header_colours=0):
-    img = Image.fromarray(np.zeros((H, W), np.uint8), "P")
+def write_indexed(name, palette_of, header_colours=0, size=None):
+    hh, ww = size or (H, W)
+    img = Image.fromarray(np.zeros((hh, ww), np.uint8), "P")
     pal = []
     for i in range(256):
         pal.extend(palette_of(i))
@@ -882,7 +904,10 @@ def write_indexed(name, palette_of, header_colours=0):
 write_indexed("rivers.bmp",
               lambda i: (0, 0, 0) if i == 0 else (40 + i // 3, 90 + i // 4, 160 + i // 3))
 # trees: only the palette indices listed in default.map count as trees
-write_indexed("trees.bmp", lambda i: TREE_PALETTE.get(i, (0, 0, 0)))
+# trees.bmp is 75/256 of provinces.bmp in each direction (vanilla: 5632x2048 ->
+# 1650x600), so a 2048-square map takes a 600-square tree map.
+write_indexed("trees.bmp", lambda i: TREE_PALETTE.get(i, (0, 0, 0)),
+              size=(H * 75 // 256, W * 75 // 256))
 
 # world_normal.bmp: flat normal
 normal = np.zeros((H, W, 3), np.uint8)
@@ -1178,8 +1203,23 @@ for rname, zones in NAVAL_REGIONS:
     reg_records.append((reg_id, rname, provs, True))
     reg_id += 1
 
-with open(os.path.join(ROOT, "map", "strategicregions.txt"), "w") as f:
-    f.write("\n".join(reg_lines))
+# 1.20 reads one file per region from map/strategicregions/; the old single
+# strategicregions.txt is ignored by the engine.
+_reg_dir = os.path.join(ROOT, "map", "strategicregions")
+os.makedirs(_reg_dir, exist_ok=True)
+for _f in os.listdir(_reg_dir):
+    if _f.endswith(".txt"):
+        os.remove(os.path.join(_reg_dir, _f))
+_rid = 0
+for _line in reg_lines:
+    if _line.startswith("strategic_region"):
+        _rid += 1
+        _buf = []
+    _buf.append(_line)
+    if _line == "}":
+        with open(os.path.join(_reg_dir, f"{_rid}-STRATEGICREGION_{_rid}.txt"), "w") as f:
+            f.write("\n".join(_buf) + "\n")
+        _buf = []
 
 sup_lines = []
 for i, (rid, rname, provs, naval) in enumerate([r for r in reg_records if not r[3]], start=1):

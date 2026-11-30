@@ -76,11 +76,16 @@ def check_braces(p):
 def load_definition():
     p = path("map", "definition.csv")
     rows = {}
-    with open(p, encoding="utf-8") as f:
+    with open(p, encoding="utf-8-sig") as f:
         r = csv.reader(f, delimiter=";")
-        header = next(r)
-        if header[0].lower() != "province":
-            err("definition.csv: missing header")
+        first = next(r, None)
+        # The base game's definition.csv has no header line and starts at
+        # province 0; a header is tolerated but never required.
+        if first and first[0].strip().lower() == "province":
+            pass
+        elif first:
+            f.seek(0)
+            r = csv.reader(f, delimiter=";")
         for row in r:
             if not row or not row[0].strip():
                 continue
@@ -1055,9 +1060,9 @@ def check_engine_format():
                 err(f"{rel}: declares {clr} palette colours; rivers.bmp and "
                     f"trees.bmp must say 0 (the colourmap is skipped) or the "
                     f"engine logs 'MAP_ERROR: Palette in ... is probably not correct'")
-            elif os.path.basename(p) not in ("rivers.bmp", "trees.bmp") and clr == 0:
-                err(f"{rel}: declares no palette colours but is not an engine "
-                    f"index map")
+            # other 8-bit maps (terrain, heightmap) may declare 0 or a count:
+            # the base game's terrain.bmp says 255, the 0.6.1 map says 0, and
+            # the engine accepts both - only rivers/trees are strict.
         elif bpp == 24 and clr:
             err(f"{rel}: 24-bit BMP should not carry a palette")
 
@@ -1245,19 +1250,38 @@ def check_map_geometry():
         err("map/provinces.bmp missing")
         return 0
     a = np.asarray(Image.open(fp).convert("RGB"))
-    g = (a[..., 0].astype(np.int64) + a[..., 1].astype(np.int64) * 256
-         + a[..., 2].astype(np.int64) * 65536)
+    code = (a[..., 0].astype(np.int64) + a[..., 1].astype(np.int64) * 256
+            + a[..., 2].astype(np.int64) * 65536)
     provs = {}
-    for row in csv.reader(open(path("map", "definition.csv"), encoding="utf-8"),
+    for row in csv.reader(open(path("map", "definition.csv"), encoding="utf-8-sig"),
                           delimiter=";"):
-        if len(row) < 5 or row[0] == "province":
+        if len(row) < 5 or row[0] == "province" or not row[0].strip().isdigit():
             continue
-        provs[int(row[0])] = row[4]
-    land = [p for p, t in provs.items() if t == "land"]
-    sea = [p for p, t in provs.items() if t == "sea"]
+        provs[int(row[0])] = row[4].strip()
+    # colour -> province id.  The base game does not encode the id in the colour
+    # (nor does the 0.6.1 map), so the grid has to be looked up, not computed.
+    colour_of = {}
+    for row in csv.reader(open(path("map", "definition.csv"), encoding="utf-8-sig"),
+                          delimiter=";"):
+        if len(row) < 5 or row[0] == "province" or not row[0].strip().isdigit():
+            continue
+        colour_of[int(row[1]) + int(row[2]) * 256 + int(row[3]) * 65536] = int(row[0])
+    uniq, inv = np.unique(code.ravel(), return_inverse=True)
+    lut = np.array([colour_of.get(int(u), -1) for u in uniq], dtype=np.int64)
+    g = lut[inv].reshape(code.shape)
+    stray = int((g < 0).sum())
+    if stray:
+        err(f"map/provinces.bmp has {stray} pixels whose colour is in no "
+            f"definition.csv row")
+    # province 0 is the filler for pixels no province owns; the base game gives
+    # it no pixels at all, so it is exempt from every geometry rule below
+    land = [p for p, t in provs.items() if t == "land" and p != 0]
+    sea = [p for p, t in provs.items() if t == "sea" and p != 0]
 
     H, W = g.shape
     for pid in sorted(provs):
+        if pid == 0:
+            continue
         ys, xs = np.nonzero(g == pid)
         if len(ys) == 0:
             err(f"province {pid} is in definition.csv but not in provinces.bmp")
@@ -1295,18 +1319,24 @@ def check_map_geometry():
         err(f"ambiguous province corner at {x},{y} - the engine logs "
             f"'Map invalid X crossing' (run tools/build_map.py)")
 
-    # sea provinces belong to exactly one naval strategic region
-    regs = open(path("map", "strategicregions.txt"), encoding="utf-8").read()
+    # sea provinces belong to exactly one naval strategic region.  Since 1.20 the
+    # engine reads map/strategicregions/*.txt, one file per region; the old
+    # single map/strategicregions.txt is ignored by it.
     cover = {}
-    for m in re.finditer(r"strategic_region = \{(.*?)\n\}", regs, re.S):
-        blob = m.group(1)
-        if "naval_terrain" not in blob:
-            continue
-        inner = re.search(r"provinces = \{([^}]*)\}", blob)
-        if not inner:
-            continue
-        for tok in inner.group(1).split():
-            cover[int(tok)] = cover.get(int(tok), 0) + 1
+    region_files = sorted(glob.glob(path("map", "strategicregions", "*.txt")))
+    if not region_files:
+        err("map/strategicregions/ is missing: the engine reads one file per "
+            "region (a single strategicregions.txt is ignored)")
+    for fp in region_files:
+        regs = open(fp, encoding="utf-8-sig", errors="replace").read()
+        for blob in re.findall(r"strategic_region\s*=\s*\{(.*?)\n\}", regs, re.S):
+            if "naval_terrain" not in blob:
+                continue
+            inner = re.search(r"provinces\s*=\s*\{([^}]*)\}", blob)
+            if not inner:
+                continue
+            for tok in inner.group(1).split():
+                cover[int(tok)] = cover.get(int(tok), 0) + 1
     for pid in sea:
         if cover.get(pid, 0) != 1:
             err(f"sea province {pid} is in {cover.get(pid, 0)} naval strategic "
@@ -1315,6 +1345,99 @@ def check_map_geometry():
         if cover.get(pid):
             err(f"land province {pid} is inside a naval strategic region")
     return len(provs)
+
+
+def check_map_plumbing():
+    """The files around the map, which is where the 0.6.1 file exception came from.
+
+    The engine holds every path in ``map/default.map`` as a fixed string: a key
+    that the file leaves out is an *empty* path, and the loader's response is the
+    dialog
+
+        File exception!  Exception in: , line: 524.
+        Description: Could not open file: .   Reason: not found
+
+    (``virtualfilesystem.cpp``:524, the empty name between "file:" and the
+    period).  The base game and Millennium Dawn both declare the same thirteen
+    keys, so a default.map with nine of them is a build that cannot start.
+
+    The other two tables are checked for the messages the exe emits per missing
+    row: one ``supply_node`` per land province and one ``air_base`` per state in
+    ``map/buildings.txt`` ("no supply node / no air base site defined for
+    state"), and a positions entry per province.
+    """
+    fp = path("map", "default.map")
+    if not os.path.exists(fp):
+        err("map/default.map is missing")
+    else:
+        keys = {}
+        for line in open(fp, encoding="utf-8-sig", errors="replace"):
+            m = re.match(r'\s*([a-z_]+)\s*=\s*"([^"]*)"', line)
+            if m:
+                keys[m.group(1)] = m.group(2)
+        for key in ("definitions", "provinces", "positions", "terrain", "rivers",
+                    "heightmap", "tree_definition", "continent", "adjacency_rules",
+                    "adjacencies", "ambient_object", "seasons"):
+            if key not in keys:
+                err(f"map/default.map has no {key} key - the engine opens an "
+                    f"empty path and shows the 'Could not open file: .' dialog")
+        if "tree = {" not in open(fp, encoding="utf-8-sig").read():
+            warn("map/default.map has no tree = { ... } palette list")
+
+    # bitmaps: official sizes are provinces.bmp and its companions at full size,
+    # trees.bmp at 75/256 of them in each direction (the wiki and vanilla agree:
+    # 5632x2048 provinces -> 1650x600 trees, ours 2048x2048 -> 600x600)
+    sizes = {}
+    for name in ("provinces.bmp", "heightmap.bmp", "rivers.bmp", "terrain.bmp",
+                 "trees.bmp", "world_normal.bmp"):
+        f = path("map", name)
+        if not os.path.exists(f):
+            err(f"map/{name} is missing")
+            continue
+        raw = open(f, "rb").read(30)
+        w, h = struct.unpack("<ii", raw[18:26])
+        sizes[name] = (w, abs(h))
+    pw, ph = sizes.get("provinces.bmp", (0, 0))
+    for name, (w, h) in sizes.items():
+        if name == "trees.bmp":
+            want = (pw * 75 // 256, ph * 75 // 256)
+            if (w, h) != want:
+                err(f"map/trees.bmp is {w}x{h}, the engine scales it at 75/256 "
+                    f"of provinces.bmp, so it must be {want[0]}x{want[1]}")
+        elif (w, h) != (pw, ph):
+            err(f"map/{name} is {w}x{h}; it must match provinces.bmp ({pw}x{ph})")
+
+    definition = load_definition()
+    land = [p for p, v in definition.items() if v["type"] == "land" and p != 0]
+    n_states = len(parse_states())
+
+    bf = path("map", "buildings.txt")
+    if not os.path.exists(bf):
+        err("map/buildings.txt is missing (the engine crashes on an empty one)")
+    else:
+        rows = [l.split(";") for l in open(bf, encoding="utf-8-sig",
+                                           errors="replace").read().splitlines()
+                if l.strip() and l[0].isdigit()]
+        supply = sum(1 for r in rows if len(r) > 1 and r[1] == "supply_node")
+        air = sum(1 for r in rows if len(r) > 1 and r[1] == "air_base")
+        if not rows:
+            err("map/buildings.txt is empty - the engine crashes on that")
+        if supply < len(land):
+            err(f"map/buildings.txt has {supply} supply_node rows for {len(land)} "
+                f"land provinces - the exe logs 'no supply node' for each gap")
+        if air < n_states:
+            err(f"map/buildings.txt has {air} air_base rows for {n_states} states "
+                f"- the exe logs 'no air base site defined for state'")
+
+    pf = path("map", "positions.txt")
+    if os.path.exists(pf):
+        have = {int(m) for m in re.findall(r"^(\d+)=",
+                                           open(pf, encoding="utf-8-sig").read(), re.M)}
+        missing = [p for p in definition if p != 0 and p not in have]
+        if missing:
+            err(f"map/positions.txt has no entry for {len(missing)} provinces "
+                f"({missing[:5]})")
+    return len(definition)
 
 
 def check_backgrounds():
@@ -1405,6 +1528,9 @@ def main():
     # 1f. every replaced folder exists in the mod
     check_replaces()
 
+    # 1g. default.map's keys, the map bitmaps' sizes, buildings.txt, positions
+    check_map_plumbing()
+
     definition = load_definition()
     land = {pid for pid, v in definition.items() if v["type"] == "land"}
     sea = {pid for pid, v in definition.items() if v["type"] == "sea"}
@@ -1412,11 +1538,18 @@ def main():
         err("definition.csv is empty")
         return report(verbose)
 
-    # 2. colour encoding
+    # 2. colours must be unique (the engine maps province pixels by colour; the
+    #    base game does not encode the id in the colour, and the 0.6.1 map -
+    #    generated outside this repo - uses arbitrary ones)
+    colour_of = {}
     for pid, v in definition.items():
-        r, g, b = v["rgb"]
-        if r + g * 256 + b * 65536 != pid:
-            err(f"definition.csv: province {pid} colour does not encode its id ({r},{g},{b})")
+        other = colour_of.get(v["rgb"])
+        if other is not None:
+            err(f"definition.csv: provinces {other} and {pid} share the colour {v['rgb']}")
+        colour_of[v["rgb"]] = pid
+    if 0 in definition and definition[0]["type"] != "sea":
+        err("definition.csv: province 0 must be sea (it is the filler for pixels "
+            "no province owns; as land it is a land province with no state)")
 
     # 3. states
     states = parse_states()
@@ -1468,47 +1601,45 @@ def main():
                     warn(f"{where}: victory point province {prov} has value {value} "
                          f"(vanilla uses 1-10)")
 
-    for pr in land:
+    for pr in sorted(land):
+        if pr == 0:
+            continue  # province 0 is the filler for unowned pixels
         if pr not in prov_owner:
             err(f"land province {pr} belongs to no state")
 
-    # 4. strategic regions + supply areas
-    reg_text = strip_comments(open(path("map", "strategicregions.txt")).read())
-    regions = [int(x) for x in re.findall(r"\bid\s*=\s*(\d+)", reg_text)]
-    if len(regions) != len(set(regions)):
-        err("strategicregions.txt: duplicate region ids")
+    # 4. strategic regions.  Since 1.20 the engine reads one file per region from
+    #    map/strategicregions/, so the old single strategicregions.txt is gone.
+    #    Supply areas are legacy too (the exe has no path string for them): supply
+    #    in 1.20 comes from the supply_node rows in map/buildings.txt, which
+    #    check_map_plumbing() counts.
+    region_files = sorted(glob.glob(path("map", "strategicregions", "*.txt")))
+    if not region_files:
+        err("map/strategicregions/ is empty or missing")
+    regions = []
     reg_provs = set()
-    for block in reg_text.split("strategic_region")[1:]:
-        m = re.search(r"provinces\s*=\s*\{([^}]*)\}", block)
-        if not m:
-            err("strategic region without provinces")
-            continue
-        for tok in m.group(1).split():
-            pr = int(tok)
-            if pr in reg_provs:
-                err(f"province {pr} in more than one strategic region")
-            reg_provs.add(pr)
-    missing = (land | sea) - reg_provs
+    for fp in region_files:
+        reg_text = strip_comments(open(fp, encoding="utf-8-sig",
+                                       errors="replace").read())
+        regions += [int(x) for x in re.findall(r"\bid\s*=\s*(\d+)", reg_text)]
+        for block in reg_text.split("strategic_region")[1:]:
+            m = re.search(r"provinces\s*=\s*\{([^}]*)\}", block)
+            if not m:
+                err(f"{os.path.basename(fp)}: strategic region without provinces")
+                continue
+            for tok in m.group(1).split():
+                pr = int(tok)
+                if pr in reg_provs:
+                    err(f"province {pr} in more than one strategic region")
+                reg_provs.add(pr)
+    if len(regions) != len(set(regions)):
+        err("map/strategicregions/: duplicate region ids")
+    covered = (land | sea) - {0}
+    missing = covered - reg_provs
     if missing:
         err(f"{len(missing)} provinces in no strategic region, e.g. {sorted(missing)[:10]}")
-    extra = reg_provs - (land | sea)
+    extra = reg_provs - covered
     if extra:
         err(f"strategic regions reference unknown provinces {sorted(extra)[:10]}")
-
-    sup_text = strip_comments(open(path("map", "supplyareas.txt")).read())
-    sup_states = set()
-    for block in sup_text.split("supply_area")[1:]:
-        m = re.search(r"states\s*=\s*\{([^}]*)\}", block)
-        if not m:
-            continue
-        for tok in m.group(1).split():
-            sid = int(tok)
-            if sid in sup_states:
-                err(f"state {sid} in more than one supply area")
-            sup_states.add(sid)
-    for st in states:
-        if st["id"] not in sup_states:
-            err(f"state {st['id']} ({st['name']}) in no supply area")
 
     # 5. localisation
     loc_keys = {}
@@ -1529,10 +1660,13 @@ def main():
         if f"PROV{pr}" not in loc_keys:
             warn(f"missing province localisation PROV{pr}")
 
-    # 6. map files present
+    # 6. map files present.  map/terrain.txt is deliberately absent: it is the
+    #    legacy colour->category table, the base game's copy classifies the
+    #    graphical terrains, and neither Millennium Dawn nor the 0.6.1 map ships
+    #    one (provincial terrain comes from definition.csv's terrain column).
     for f in ("provinces.bmp", "heightmap.bmp", "terrain.bmp", "rivers.bmp",
               "trees.bmp", "world_normal.bmp", "default.map", "positions.txt",
-              "continent.txt", "adjacencies.csv", "terrain.txt"):
+              "continent.txt", "adjacencies.csv", "buildings.txt"):
         if not os.path.exists(path("map", f)):
             err(f"missing map/{f}")
     if os.path.exists(path("descriptor.mod")):

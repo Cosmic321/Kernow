@@ -726,3 +726,43 @@ every `replace_path` folder the mod claims to populate really has its file in it
 The crash is unchanged (same `0x...BF48FA20`, 17 s after `Done creating device`)
 and now has no error of ours left to blame. The bisect ladder stands at `gfx` →
 `gfx_off`, then `interface` → `interface_off`.
+
+## Cycle 19 — the regenerated map and the file exception  ✔
+
+The map folder was regenerated outside the repository and the game now answers
+with a dialog instead of a silent crash:
+
+```
+File exception!   Exception in: , line: 524.
+Description: Could not open file: .    Reason: not found
+```
+
+`virtualfilesystem.cpp:524` with an empty name. Cause: `map/default.map` had been
+cut from thirteen keys to nine, dropping `adjacency_rules`, `ambient_object`,
+`seasons` and `tree = { 3 4 7 10 }`. The exe resolves those three as fixed paths;
+a missing key leaves the path empty, and the empty path is the dot. Restored to the
+base game's / Millennium Dawn's shape, and `validate.py` now refuses a default.map
+without them.
+
+The regenerated map itself is a keeper - checked independently of the generator:
+517 provinces, 0 duplicate colours, 0 pixels outside definition.csv, 0 provinces
+without pixels (bar the filler id 0), 0 non-contiguous provinces, 0 ambiguous
+corners, no bounding box above 256 px, 12 land + 4 naval regions covering all 517
+exactly once, all 387 state provinces still land, all 7 naval bases land and
+coastal.
+
+Three things around it were missing and are now written by
+`tools/repair_map.py`: province 0 (land/unknown -> sea/ocean), `map/buildings.txt`
+(1 row -> 387 supply nodes + 121 air bases), and nine sea localisation keys for
+provinces that no longer exist. The legacy `strategicregions.txt` /
+`supplyareas.txt` / `terrain.txt` stay deleted - the engine reads the folder for
+regions, has no path string for supply areas in 1.20, and takes provincial terrain
+from definition.csv.
+
+`trees.bmp` is 600x600, which looks wrong and is right: the engine scales the tree
+map at 75/256 of the province map (vanilla: 5632x2048 -> 1650x600). Our own
+builder wrote it at 2048x2048, i.e. 3.4x too large, and that rule is now checked.
+
+Checkers: `validate.py` OK (518 provinces, 387 land, 131 sea incl. province 0),
+`check_focus.py` OK, `audit.py` OK, `repair_map.py --check` clean, each new guard
+fault-injected.
