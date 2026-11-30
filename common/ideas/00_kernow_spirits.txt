@@ -1,0 +1,187 @@
+ideas = {
+
+	country = {
+
+		# ------------------------------------------------------------- Royalist
+		kernow_oxford_court = {
+			modifier = {
+				political_power_gain = 0.10
+				stability_factor = 0.05
+			}
+		}
+		kernow_cavalier_spirit = {
+			modifier = {
+				cavalry_attack_factor = 0.10
+				cavalry_defence_factor = 0.05
+			}
+		}
+		kernow_royalist_army = {
+			modifier = {
+				army_org_factor = 0.05
+				army_morale_factor = 0.05
+			}
+		}
+		kernow_welsh_recruits = {
+			modifier = {
+				recruitable_population_factor = 0.02
+				army_morale_factor = 0.05
+			}
+		}
+		kernow_irish_brigade = {
+			modifier = {
+				army_attack_factor = 0.10
+				army_org_factor = -0.05
+			}
+		}
+		kernow_scottish_royalists = {
+			modifier = {
+				army_defence_factor = 0.10
+				planning_effect = 0.05
+			}
+		}
+		kernow_queens_purse = {
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+				consumer_goods_factor = -0.02
+			}
+		}
+		kernow_western_association = {
+			modifier = {
+				max_dig_in_factor = 0.10
+				defence_factor = 0.05
+			}
+		}
+		kernow_royalist_navy = {
+			modifier = {
+				navy_org_factor = 0.05
+			}
+		}
+
+		# ---------------------------------------------------------- Parliament
+		kernow_city_loan = {
+			modifier = {
+				political_power_gain = 0.10
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+		kernow_navy_for_parliament = {
+			modifier = {
+				navy_org_factor = 0.10
+				navy_morale_factor = 0.10
+			}
+		}
+		kernow_eastern_association = {
+			modifier = {
+				recruitable_population_factor = 0.02
+				army_org_factor = 0.05
+			}
+		}
+		kernow_presbyterian_settlement = {
+			modifier = {
+				stability_factor = 0.10
+				political_power_gain = 0.05
+			}
+		}
+		kernow_independent_army = {
+			modifier = {
+				army_attack_factor = 0.10
+				army_morale_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+		kernow_new_model_army = {
+			modifier = {
+				army_org_factor = 0.10
+				army_attack_factor = 0.05
+				planning_effect = 0.05
+			}
+		}
+		kernow_puritan_zeal = {
+			modifier = {
+				army_morale_factor = 0.10
+				war_support_factor = 0.05
+				stability_factor = -0.03
+			}
+		}
+		kernow_self_denying_ordinance = {
+			modifier = {
+				political_power_gain = 0.05
+				army_org_factor = 0.05
+			}
+		}
+
+		# ------------------------------------------------------------ Scotland
+		kernow_covenant_bond = {
+			modifier = {
+				army_morale_factor = 0.10
+				war_support_factor = 0.05
+			}
+		}
+		kernow_army_of_the_covenant = {
+			modifier = {
+				army_org_factor = 0.05
+				army_defence_factor = 0.10
+			}
+		}
+		kernow_kirk_authority = {
+			modifier = {
+				stability_factor = 0.10
+				political_power_gain = 0.05
+			}
+		}
+		kernow_highland_levies = {
+			modifier = {
+				recruitable_population_factor = 0.03
+				army_morale_factor = 0.05
+			}
+		}
+
+		# ------------------------------------------------------------- Ireland
+		kernow_confederation = {
+			modifier = {
+				stability_factor = 0.05
+				army_org_factor = 0.05
+				political_power_gain = 0.05
+			}
+		}
+		kernow_irish_regiments = {
+			modifier = {
+				army_attack_factor = 0.05
+				army_morale_factor = 0.10
+			}
+		}
+		kernow_ormond_authority = {
+			modifier = {
+				stability_factor = 0.05
+				army_defence_factor = 0.05
+			}
+		}
+		kernow_laggan_army = {
+			modifier = {
+				army_defence_factor = 0.10
+				recruitable_population_factor = 0.02
+			}
+		}
+
+		# ------------------------------------------------- shared / negatives
+		kernow_war_weariness = {
+			modifier = {
+				war_support_factor = -0.15
+				stability_factor = -0.10
+				army_morale_factor = -0.05
+			}
+		}
+		kernow_ship_money_fleet = {
+			modifier = {
+				navy_org_factor = 0.10
+				navy_coordination_factor = 0.05
+			}
+		}
+		kernow_plundered_countryside = {
+			modifier = {
+				industrial_capacity_factory = -0.05
+				stability_factor = -0.05
+			}
+		}
+	}
+}

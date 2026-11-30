@@ -1,0 +1,855 @@
+focus_tree = {
+	id = roy_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ROY
+		}
+	}
+
+	default = no
+
+	# =========================================================================
+	# TIER 0 - the standard goes up
+	# =========================================================================
+	focus = {
+		id = ROY_raise_the_standard
+		icon = GFX_goal_generic_propaganda
+		x = 6
+		y = 0
+		cost = 5
+		title = ROY_raise_the_standard
+		desc = ROY_raise_the_standard_desc
+		completion_reward = {
+			add_war_support = 0.10
+			army_experience = 25
+			add_ideas = kernow_royalist_army
+			set_country_flag = roy_standard_raised
+			country_event = { id = kernow_roy.1 days = 5 }
+		}
+	}
+
+	# =========================================================================
+	# TIER 1 - four branches
+	# =========================================================================
+	focus = {
+		id = ROY_the_kings_army
+		icon = GFX_goal_generic_army_effort
+		x = 2
+		y = 2
+		cost = 8
+		title = ROY_the_kings_army
+		desc = ROY_the_kings_army_desc
+		prerequisite = { focus = ROY_raise_the_standard }
+		completion_reward = {
+			army_experience = 20
+			add_manpower = 6000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 }
+		}
+	}
+
+	focus = {
+		id = ROY_court_at_oxford
+		icon = GFX_goal_generic_political_pressure
+		x = 8
+		y = 2
+		cost = 8
+		title = ROY_court_at_oxford
+		desc = ROY_court_at_oxford_desc
+		prerequisite = { focus = ROY_raise_the_standard }
+		completion_reward = {
+			add_political_power = 75
+			add_ideas = kernow_oxford_court
+			set_country_flag = roy_oxford_court
+		}
+	}
+
+	focus = {
+		id = ROY_the_western_design
+		icon = GFX_goal_generic_demand_territory
+		x = 14
+		y = 2
+		cost = 8
+		title = ROY_the_western_design
+		desc = ROY_the_western_design_desc
+		prerequisite = { focus = ROY_raise_the_standard }
+		completion_reward = {
+			add_state_core = 13
+			add_state_core = 31
+			add_state_core = 10
+			add_ideas = kernow_western_association
+			country_event = { id = kernow_roy.2 days = 10 }
+		}
+	}
+
+	focus = {
+		id = ROY_ireland_and_beyond
+		icon = GFX_goal_generic_military_sphere
+		x = 20
+		y = 2
+		cost = 8
+		title = ROY_ireland_and_beyond
+		desc = ROY_ireland_and_beyond_desc
+		prerequisite = { focus = ROY_raise_the_standard }
+		completion_reward = {
+			IRE = { add_opinion_modifier = { target = ROY modifier = kernow_royalist_trust } }
+			add_political_power = 25
+			set_country_flag = roy_irish_talks
+		}
+	}
+
+	# =========================================================================
+	# TIER 2 - the branches fork
+	# =========================================================================
+	# --- army branch ---------------------------------------------------------
+	focus = {
+		id = ROY_ruperts_horse
+		icon = GFX_goal_generic_army_effort
+		x = 0
+		y = 4
+		cost = 10
+		title = ROY_ruperts_horse
+		desc = ROY_ruperts_horse_desc
+		prerequisite = { focus = ROY_the_kings_army }
+		completion_reward = {
+			add_ideas = kernow_cavalier_spirit
+			army_experience = 25
+			add_equipment_to_stockpile = { type = cavalry_equipment amount = 2500 }
+			set_country_flag = roy_cavaliers
+		}
+	}
+
+	focus = {
+		id = ROY_the_foot_reformed
+		icon = GFX_goal_generic_army_doctrine
+		x = 2
+		y = 4
+		cost = 10
+		title = ROY_the_foot_reformed
+		desc = ROY_the_foot_reformed_desc
+		prerequisite = { focus = ROY_the_kings_army }
+		completion_reward = {
+			army_experience = 20
+			add_manpower = 8000
+			add_ideas = kernow_royalist_army
+		}
+	}
+
+	focus = {
+		id = ROY_the_artillery_train
+		icon = GFX_goal_generic_construct_military
+		x = 4
+		y = 4
+		cost = 10
+		title = ROY_the_artillery_train
+		desc = ROY_the_artillery_train_desc
+		prerequisite = { focus = ROY_the_kings_army }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 120 }
+			army_experience = 15
+			add_research_slot = 0
+			custom_effect_tooltip = roy_artillery_tt
+		}
+	}
+
+	# --- court branch --------------------------------------------------------
+	focus = {
+		id = ROY_oxford_parliament
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 4
+		cost = 10
+		title = ROY_oxford_parliament
+		desc = ROY_oxford_parliament_desc
+		prerequisite = { focus = ROY_court_at_oxford }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			country_event = { id = kernow_roy.3 days = 15 }
+		}
+	}
+
+	focus = {
+		id = ROY_the_queens_purse
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 8
+		y = 4
+		cost = 10
+		title = ROY_the_queens_purse
+		desc = ROY_the_queens_purse_desc
+		prerequisite = { focus = ROY_court_at_oxford }
+		completion_reward = {
+			add_ideas = kernow_queens_purse
+			add_political_power = 25
+			country_event = { id = kernow_roy.4 days = 20 }
+		}
+	}
+
+	focus = {
+		id = ROY_the_war_party
+		icon = GFX_goal_generic_secret_weapon
+		x = 10
+		y = 4
+		cost = 10
+		title = ROY_the_war_party
+		desc = ROY_the_war_party_desc
+		prerequisite = { focus = ROY_court_at_oxford }
+		mutually_exclusive = { focus = ROY_the_peace_party }
+		completion_reward = {
+			add_war_support = 0.10
+			army_experience = 20
+			add_political_power = -25
+			set_country_flag = roy_war_party
+		}
+	}
+
+	focus = {
+		id = ROY_the_peace_party
+		icon = GFX_goal_generic_national_unity
+		x = 12
+		y = 4
+		cost = 10
+		title = ROY_the_peace_party
+		desc = ROY_the_peace_party_desc
+		prerequisite = { focus = ROY_court_at_oxford }
+		mutually_exclusive = { focus = ROY_the_war_party }
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = -0.10
+			add_political_power = 40
+			set_country_flag = roy_peace_party
+			ENG = { add_opinion_modifier = { target = ROY modifier = kernow_royalist_trust } }
+		}
+	}
+
+	# --- west branch ---------------------------------------------------------
+	focus = {
+		id = ROY_wales_mustered
+		icon = GFX_goal_generic_army_effort
+		x = 14
+		y = 4
+		cost = 10
+		title = ROY_wales_mustered
+		desc = ROY_wales_mustered_desc
+		prerequisite = { focus = ROY_the_western_design }
+		completion_reward = {
+			add_ideas = kernow_welsh_recruits
+			add_manpower = 9000
+			add_state_core = 50
+			add_state_core = 48
+			set_country_flag = roy_wales
+		}
+	}
+
+	focus = {
+		id = ROY_the_severn_valley
+		icon = GFX_goal_generic_demand_territory
+		x = 16
+		y = 4
+		cost = 10
+		title = ROY_the_severn_valley
+		desc = ROY_the_severn_valley_desc
+		prerequisite = { focus = ROY_the_western_design }
+		completion_reward = {
+			add_state_core = 23
+			add_state_core = 15
+			army_experience = 15
+			country_event = { id = kernow_roy.5 days = 25 }
+		}
+	}
+
+	# --- alliance branch -----------------------------------------------------
+	focus = {
+		id = ROY_the_irish_brigade
+		icon = GFX_goal_generic_military_sphere
+		x = 18
+		y = 4
+		cost = 12
+		title = ROY_the_irish_brigade
+		desc = ROY_the_irish_brigade_desc
+		prerequisite = { focus = ROY_ireland_and_beyond }
+		mutually_exclusive = { focus = ROY_the_scottish_alliance }
+		completion_reward = {
+			add_ideas = kernow_irish_brigade
+			add_manpower = 7000
+			IRE = { add_opinion_modifier = { target = ROY modifier = kernow_royalist_trust } }
+			set_country_flag = roy_irish_brigade
+			country_event = { id = kernow_roy.6 days = 20 }
+		}
+	}
+
+	focus = {
+		id = ROY_the_scottish_alliance
+		icon = GFX_goal_generic_military_sphere
+		x = 21
+		y = 4
+		cost = 12
+		title = ROY_the_scottish_alliance
+		desc = ROY_the_scottish_alliance_desc
+		prerequisite = { focus = ROY_ireland_and_beyond }
+		mutually_exclusive = { focus = ROY_the_irish_brigade }
+		completion_reward = {
+			add_ideas = kernow_scottish_royalists
+			SCT = { add_opinion_modifier = { target = ROY modifier = kernow_royalist_trust } }
+			add_manpower = 4000
+			set_country_flag = roy_scottish_alliance
+		}
+	}
+
+	focus = {
+		id = ROY_foreign_aid
+		icon = GFX_goal_generic_major_war
+		x = 23
+		y = 4
+		cost = 12
+		title = ROY_foreign_aid
+		desc = ROY_foreign_aid_desc
+		prerequisite = { focus = ROY_ireland_and_beyond }
+		completion_reward = {
+			add_political_power = 50
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 8000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 80 }
+			set_country_flag = roy_foreign_aid
+		}
+	}
+
+	# =========================================================================
+	# TIER 3 - historical battles and the first merges
+	# =========================================================================
+	focus = {
+		id = ROY_edgehill
+		icon = GFX_goal_generic_army_effort
+		x = 0
+		y = 6
+		cost = 12
+		title = ROY_edgehill
+		desc = ROY_edgehill_desc
+		prerequisite = { focus = ROY_ruperts_horse }
+		prerequisite = { focus = ROY_the_foot_reformed }
+		available = { date > 1642.10.1 }
+		completion_reward = {
+			army_experience = 40
+			add_war_support = 0.05
+			country_event = { id = kernow_roy.7 days = 3 }
+		}
+	}
+
+	focus = {
+		id = ROY_newbury
+		icon = GFX_goal_generic_army_effort
+		x = 2
+		y = 6
+		cost = 12
+		title = ROY_newbury
+		desc = ROY_newbury_desc
+		prerequisite = { focus = ROY_the_foot_reformed }
+		available = { date > 1643.6.1 }
+		bypass = { has_country_flag = roy_newbury_fought }
+		completion_reward = {
+			army_experience = 30
+			country_event = { id = kernow_roy.8 days = 3 }
+		}
+	}
+
+	focus = {
+		id = ROY_hold_the_north
+		icon = GFX_goal_generic_defence
+		x = 4
+		y = 6
+		cost = 12
+		title = ROY_hold_the_north
+		desc = ROY_hold_the_north_desc
+		prerequisite = { focus = ROY_the_artillery_train }
+		available = { date > 1643.6.1 }
+		mutually_exclusive = { focus = ROY_strike_south }
+		completion_reward = {
+			add_ideas = kernow_royalist_army
+			add_manpower = 6000
+			add_state_core = 40
+			set_country_flag = roy_hold_north
+		}
+	}
+
+	focus = {
+		id = ROY_strike_south
+		icon = GFX_goal_generic_army_effort
+		x = 5
+		y = 6
+		cost = 12
+		title = ROY_strike_south
+		desc = ROY_strike_south_desc
+		prerequisite = { focus = ROY_the_artillery_train }
+		mutually_exclusive = { focus = ROY_hold_the_north }
+		completion_reward = {
+			army_experience = 25
+			add_war_support = 0.05
+			set_country_flag = roy_strike_south
+			country_event = { id = kernow_roy.9 days = 10 }
+		}
+	}
+
+	focus = {
+		id = ROY_arrest_the_ringleaders
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 6
+		cost = 12
+		title = ROY_arrest_the_ringleaders
+		desc = ROY_arrest_the_ringleaders_desc
+		prerequisite = { focus = ROY_oxford_parliament }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.05
+			add_war_support = 0.05
+			set_country_flag = roy_impeachment
+		}
+	}
+
+	focus = {
+		id = ROY_the_king_in_person
+		icon = GFX_goal_generic_propaganda
+		x = 8
+		y = 6
+		cost = 12
+		title = ROY_the_king_in_person
+		desc = ROY_the_king_in_person_desc
+		prerequisite = { focus = ROY_the_queens_purse }
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = 0.05
+			army_experience = 15
+			set_country_flag = roy_king_campaigns
+		}
+	}
+
+	focus = {
+		id = ROY_appeal_to_the_counties
+		icon = GFX_goal_generic_national_unity
+		x = 10
+		y = 6
+		cost = 12
+		title = ROY_appeal_to_the_counties
+		desc = ROY_appeal_to_the_counties_desc
+		prerequisite = { focus = ROY_the_war_party }
+		prerequisite = { focus = ROY_the_peace_party }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 40
+			add_manpower = 5000
+			country_event = { id = kernow_roy.10 days = 15 }
+		}
+	}
+
+
+	focus = {
+		id = ROY_the_gloucester_siege
+		icon = GFX_goal_generic_construct_military
+		x = 12
+		y = 6
+		cost = 12
+		title = ROY_the_gloucester_siege
+		desc = ROY_the_gloucester_siege_desc
+		prerequisite = { focus = ROY_the_western_design }
+		available = { date > 1643.6.1 }
+		completion_reward = {
+			army_experience = 20
+			add_war_support = 0.05
+			country_event = { id = kernow_roy.23 days = 5 }
+		}
+	}
+	focus = {
+		id = ROY_bristol
+		icon = GFX_goal_generic_demand_territory
+		x = 14
+		y = 6
+		cost = 15
+		title = ROY_bristol
+		desc = ROY_bristol_desc
+		prerequisite = { focus = ROY_wales_mustered }
+		prerequisite = { focus = ROY_the_severn_valley }
+		available = { date > 1643.2.1 }
+		completion_reward = {
+			add_state_core = 13
+			army_experience = 30
+			add_war_support = 0.05
+			country_event = { id = kernow_roy.11 days = 5 }
+		}
+	}
+
+	focus = {
+		id = ROY_cornwall_rising
+		icon = GFX_goal_generic_army_effort
+		x = 16
+		y = 6
+		cost = 12
+		title = ROY_cornwall_rising
+		desc = ROY_cornwall_rising_desc
+		prerequisite = { focus = ROY_the_severn_valley }
+		completion_reward = {
+			add_manpower = 7000
+			add_state_core = 6
+			add_state_core = 9
+			set_country_flag = roy_cornwall
+		}
+	}
+
+	focus = {
+		id = ROY_the_catholic_army
+		icon = GFX_goal_generic_military_sphere
+		x = 18
+		y = 6
+		cost = 15
+		title = ROY_the_catholic_army
+		desc = ROY_the_catholic_army_desc
+		prerequisite = { focus = ROY_the_irish_brigade }
+		prerequisite = { focus = ROY_the_queens_purse }
+		completion_reward = {
+			add_manpower = 8000
+			add_ideas = kernow_irish_brigade
+			add_stability = -0.05
+			IRE = { add_opinion_modifier = { target = ROY modifier = kernow_covenant_bond } }
+			set_country_flag = roy_catholic_army
+		}
+	}
+
+	focus = {
+		id = ROY_the_highland_rising
+		icon = GFX_goal_generic_military_sphere
+		x = 21
+		y = 6
+		cost = 15
+		title = ROY_the_highland_rising
+		desc = ROY_the_highland_rising_desc
+		prerequisite = { focus = ROY_the_scottish_alliance }
+		completion_reward = {
+			SCT = { add_opinion_modifier = { target = ROY modifier = kernow_covenant_bond } }
+			add_manpower = 5000
+			set_country_flag = roy_montrose
+			country_event = { id = kernow_roy.12 days = 30 }
+		}
+	}
+
+	focus = {
+		id = ROY_the_queens_regiments
+		icon = GFX_goal_generic_major_war
+		x = 23
+		y = 6
+		cost = 12
+		title = ROY_the_queens_regiments
+		desc = ROY_the_queens_regiments_desc
+		prerequisite = { focus = ROY_foreign_aid }
+		completion_reward = {
+			add_manpower = 6000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
+			add_ideas = kernow_queens_purse
+		}
+	}
+
+	# =========================================================================
+	# TIER 4
+	# =========================================================================
+	focus = {
+		id = ROY_the_northern_crisis
+		icon = GFX_goal_generic_defence
+		x = 1
+		y = 8
+		cost = 15
+		title = ROY_the_northern_crisis
+		desc = ROY_the_northern_crisis_desc
+		prerequisite = { focus = ROY_edgehill }
+		available = { date > 1644.6.1 }
+		completion_reward = {
+			country_event = { id = kernow_roy.13 days = 3 }
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = ROY_lostwithiel
+		icon = GFX_goal_generic_army_effort
+		x = 3
+		y = 8
+		cost = 15
+		title = ROY_lostwithiel
+		desc = ROY_lostwithiel_desc
+		prerequisite = { focus = ROY_cornwall_rising }
+		available = { date > 1644.8.1 }
+		completion_reward = {
+			army_experience = 35
+			add_war_support = 0.05
+			country_event = { id = kernow_roy.14 days = 3 }
+		}
+	}
+
+	focus = {
+		id = ROY_the_oxford_spring
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 8
+		cost = 15
+		title = ROY_the_oxford_spring
+		desc = ROY_the_oxford_spring_desc
+		prerequisite = { focus = ROY_arrest_the_ringleaders }
+		prerequisite = { focus = ROY_the_king_in_person }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			add_manpower = 4000
+			set_country_flag = roy_oxford_spring
+		}
+	}
+
+	focus = {
+		id = ROY_uxbridge
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 8
+		cost = 15
+		title = ROY_uxbridge
+		desc = ROY_uxbridge_desc
+		prerequisite = { focus = ROY_appeal_to_the_counties }
+		available = { date > 1645.1.1 }
+		mutually_exclusive = { focus = ROY_fight_to_the_end }
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = -0.10
+			set_country_flag = roy_uxbridge
+			country_event = { id = kernow_roy.15 days = 5 }
+		}
+	}
+
+	focus = {
+		id = ROY_fight_to_the_end
+		icon = GFX_goal_generic_secret_weapon
+		x = 11
+		y = 8
+		cost = 15
+		title = ROY_fight_to_the_end
+		desc = ROY_fight_to_the_end_desc
+		prerequisite = { focus = ROY_appeal_to_the_counties }
+		mutually_exclusive = { focus = ROY_uxbridge }
+		completion_reward = {
+			add_war_support = 0.10
+			add_ideas = kernow_cavalier_spirit
+			army_experience = 25
+			set_country_flag = roy_fight_to_end
+		}
+	}
+
+	focus = {
+		id = ROY_the_second_civil_war
+		icon = GFX_goal_generic_major_war
+		x = 13
+		y = 8
+		cost = 15
+		title = ROY_the_second_civil_war
+		desc = ROY_the_second_civil_war_desc
+		prerequisite = { focus = ROY_bristol }
+		available = { date > 1648.1.1 }
+		completion_reward = {
+			country_event = { id = kernow_roy.16 days = 5 }
+			add_war_support = 0.10
+			set_country_flag = roy_second_civil_war
+		}
+	}
+
+	focus = {
+		id = ROY_the_engagement
+		icon = GFX_goal_generic_military_sphere
+		x = 16
+		y = 8
+		cost = 15
+		title = ROY_the_engagement
+		desc = ROY_the_engagement_desc
+		prerequisite = { focus = ROY_the_highland_rising }
+		available = { date > 1648.4.1 }
+		completion_reward = {
+			add_manpower = 8000
+			SCO = { add_opinion_modifier = { target = ROY modifier = kernow_royalist_trust } }
+			country_event = { id = kernow_roy.17 days = 10 }
+		}
+	}
+
+	focus = {
+		id = ROY_the_ormond_landing
+		icon = GFX_goal_generic_demand_territory
+		x = 19
+		y = 8
+		cost = 15
+		title = ROY_the_ormond_landing
+		desc = ROY_the_ormond_landing_desc
+		prerequisite = { focus = ROY_the_catholic_army }
+		prerequisite = { focus = ROY_the_second_civil_war }
+		available = { date > 1649.1.1 }
+		completion_reward = {
+			add_manpower = 6000
+			IRL = { add_opinion_modifier = { target = ROY modifier = kernow_royalist_trust } }
+			set_country_flag = roy_ormond_landing
+		}
+	}
+
+	focus = {
+		id = ROY_the_restoration_plot
+		icon = GFX_goal_generic_major_war
+		x = 22
+		y = 8
+		cost = 15
+		title = ROY_the_restoration_plot
+		desc = ROY_the_restoration_plot_desc
+		prerequisite = { focus = ROY_the_queens_regiments }
+		available = { date > 1650.1.1 }
+		completion_reward = {
+			add_political_power = 100
+			set_country_flag = roy_restoration_plot
+			country_event = { id = kernow_roy.18 days = 10 }
+		}
+	}
+
+	# =========================================================================
+	# TIER 5 - the road to the end
+	# =========================================================================
+	focus = {
+		id = ROY_the_martyrdom
+		icon = GFX_goal_generic_propaganda
+		x = 8
+		y = 10
+		cost = 20
+		title = ROY_the_martyrdom
+		desc = ROY_the_martyrdom_desc
+		prerequisite = { focus = ROY_fight_to_the_end }
+		available = { date > 1649.1.1 }
+		completion_reward = {
+			add_ideas = kernow_puritan_zeal
+			add_war_support = 0.05
+			country_event = { id = kernow_roy.19 days = 3 }
+		}
+	}
+
+	focus = {
+		id = ROY_absolute_rule
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 10
+		cost = 20
+		title = ROY_absolute_rule
+		desc = ROY_absolute_rule_desc
+		prerequisite = { focus = ROY_the_oxford_spring }
+		mutually_exclusive = { focus = ROY_balanced_settlement }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = -0.05
+			add_war_support = 0.05
+			set_country_flag = roy_absolute
+		}
+	}
+
+	focus = {
+		id = ROY_balanced_settlement
+		icon = GFX_goal_generic_national_unity
+		x = 10
+		y = 10
+		cost = 20
+		title = ROY_balanced_settlement
+		desc = ROY_balanced_settlement_desc
+		prerequisite = { focus = ROY_uxbridge }
+		mutually_exclusive = { focus = ROY_absolute_rule }
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 60
+			set_country_flag = roy_settlement
+		}
+	}
+
+	focus = {
+		id = ROY_the_crown_restored
+		icon = GFX_goal_generic_major_war
+		x = 12
+		y = 10
+		cost = 20
+		title = ROY_the_crown_restored
+		desc = ROY_the_crown_restored_desc
+		prerequisite = { focus = ROY_the_second_civil_war }
+		prerequisite = { focus = ROY_uxbridge }
+		available = { date > 1650.1.1 }
+		completion_reward = {
+			add_political_power = 150
+			add_stability = 0.05
+			set_country_flag = roy_crown_restored
+			country_event = { id = kernow_roy.20 days = 5 }
+		}
+	}
+
+	focus = {
+		id = ROY_the_new_model_broken
+		icon = GFX_goal_generic_army_effort
+		x = 15
+		y = 10
+		cost = 20
+		title = ROY_the_new_model_broken
+		desc = ROY_the_new_model_broken_desc
+		prerequisite = { focus = ROY_fight_to_the_end }
+		prerequisite = { focus = ROY_the_engagement }
+		completion_reward = {
+			army_experience = 40
+			add_war_support = 0.05
+			set_country_flag = roy_new_model_broken
+		}
+	}
+
+	focus = {
+		id = ROY_ireland_lost
+		icon = GFX_goal_generic_demand_territory
+		x = 19
+		y = 10
+		cost = 20
+		title = ROY_ireland_lost
+		desc = ROY_ireland_lost_desc
+		prerequisite = { focus = ROY_the_ormond_landing }
+		prerequisite = { focus = ROY_the_engagement }
+		completion_reward = {
+			add_stability = -0.05
+			add_war_support = -0.05
+			add_manpower = 4000
+			set_country_flag = roy_ireland_lost
+		}
+	}
+
+	# =========================================================================
+	# TIER 6 - outcomes (cross-branch merges)
+	# =========================================================================
+	focus = {
+		id = ROY_the_crown_victorious
+		icon = GFX_goal_generic_major_war
+		x = 8
+		y = 12
+		cost = 25
+		title = ROY_the_crown_victorious
+		desc = ROY_the_crown_victorious_desc
+		prerequisite = { focus = ROY_absolute_rule }
+		prerequisite = { focus = ROY_the_new_model_broken }
+		completion_reward = {
+			add_political_power = 200
+			add_stability = 0.10
+			country_event = { id = kernow_roy.21 days = 3 }
+		}
+	}
+
+	focus = {
+		id = ROY_the_throne_regained
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 12
+		cost = 25
+		title = ROY_the_throne_regained
+		desc = ROY_the_throne_regained_desc
+		prerequisite = { focus = ROY_the_crown_restored }
+		prerequisite = { focus = ROY_balanced_settlement }
+		completion_reward = {
+			add_political_power = 150
+			add_stability = 0.15
+			country_event = { id = kernow_roy.22 days = 3 }
+		}
+	}
+}

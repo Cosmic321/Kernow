@@ -1,0 +1,424 @@
+add_namespace = kernow_roy
+
+# 1 - recruiting after the standard
+country_event = {
+	id = kernow_roy.1
+	title = kernow_roy.1.t
+	desc = kernow_roy.1.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.1.a
+		add_manpower = 8000
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_roy.1.b
+		add_political_power = 60
+		add_stability = 0.05
+	}
+}
+
+# 2 - the western design
+country_event = {
+	id = kernow_roy.2
+	title = kernow_roy.2.t
+	desc = kernow_roy.2.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.2.a
+		army_experience = 25
+		set_country_flag = roy_march_bristol
+	}
+	option = {
+		name = kernow_roy.2.b
+		add_manpower = 5000
+		set_country_flag = roy_hold_cornwall
+	}
+}
+
+# 3 - the Oxford parliament
+country_event = {
+	id = kernow_roy.3
+	title = kernow_roy.3.t
+	desc = kernow_roy.3.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.3.a
+		add_political_power = 50
+		add_stability = 0.05
+	}
+	option = {
+		name = kernow_roy.3.b
+		add_political_power = 100
+		add_stability = -0.05
+		add_war_support = 0.05
+	}
+}
+
+# 4 - the queen's purse
+country_event = {
+	id = kernow_roy.4
+	title = kernow_roy.4.t
+	desc = kernow_roy.4.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.4.a
+		add_political_power = 75
+		add_stability = -0.05
+	}
+	option = {
+		name = kernow_roy.4.b
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 }
+		add_political_power = -25
+	}
+}
+
+# 5 - the Severn crossings
+country_event = {
+	id = kernow_roy.5
+	title = kernow_roy.5.t
+	desc = kernow_roy.5.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.5.a
+		army_experience = 20
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_roy.5.b
+		add_stability = 0.05
+		add_political_power = 40
+	}
+}
+
+# 6 - the Irish brigade
+country_event = {
+	id = kernow_roy.6
+	title = kernow_roy.6.t
+	desc = kernow_roy.6.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.6.a
+		add_manpower = 9000
+		add_stability = -0.05
+		IRE = { add_opinion_modifier = { target = ROY modifier = kernow_royalist_trust } }
+	}
+	option = {
+		name = kernow_roy.6.b
+		add_political_power = 50
+		add_stability = 0.05
+		IRE = { add_opinion_modifier = { target = ROY modifier = kernow_betrayal } }
+	}
+}
+
+# 7 - Edgehill
+country_event = {
+	id = kernow_roy.7
+	title = kernow_roy.7.t
+	desc = kernow_roy.7.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.7.a
+		army_experience = 30
+		add_war_support = 0.05
+		set_country_flag = roy_advance_london
+	}
+	option = {
+		name = kernow_roy.7.b
+		add_stability = 0.05
+		army_experience = 10
+		set_country_flag = roy_winter_quarters
+	}
+}
+
+# 8 - Newbury
+country_event = {
+	id = kernow_roy.8
+	title = kernow_roy.8.t
+	desc = kernow_roy.8.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.8.a
+		add_war_support = 0.05
+		army_experience = 20
+	}
+	option = {
+		name = kernow_roy.8.b
+		add_stability = 0.05
+		add_political_power = 30
+	}
+}
+
+# 9 - strike south
+country_event = {
+	id = kernow_roy.9
+	title = kernow_roy.9.t
+	desc = kernow_roy.9.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.9.a
+		add_manpower = 6000
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_roy.9.b
+		add_political_power = 40
+		add_stability = 0.05
+	}
+}
+
+# 10 - appeal to the counties
+country_event = {
+	id = kernow_roy.10
+	title = kernow_roy.10.t
+	desc = kernow_roy.10.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.10.a
+		add_manpower = 6000
+		add_stability = -0.03
+	}
+	option = {
+		name = kernow_roy.10.b
+		add_stability = 0.08
+		add_political_power = 30
+	}
+}
+
+# 11 - Bristol
+country_event = {
+	id = kernow_roy.11
+	title = kernow_roy.11.t
+	desc = kernow_roy.11.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.11.a
+		army_experience = 30
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_roy.11.b
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+# 12 - Montrose
+country_event = {
+	id = kernow_roy.12
+	title = kernow_roy.12.t
+	desc = kernow_roy.12.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.12.a
+		add_manpower = 4000
+		SCT = { add_opinion_modifier = { target = ROY modifier = kernow_covenant_bond } }
+	}
+	option = {
+		name = kernow_roy.12.b
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+		SCT = { add_opinion_modifier = { target = ROY modifier = kernow_royalist_trust } }
+	}
+}
+
+# 13 - the northern crisis
+country_event = {
+	id = kernow_roy.13
+	title = kernow_roy.13.t
+	desc = kernow_roy.13.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.13.a
+		add_manpower = 5000
+		add_war_support = -0.05
+		set_country_flag = roy_north_reinforced
+	}
+	option = {
+		name = kernow_roy.13.b
+		add_stability = 0.05
+		army_experience = 20
+		set_country_flag = roy_north_abandoned
+	}
+}
+
+# 14 - Lostwithiel
+country_event = {
+	id = kernow_roy.14
+	title = kernow_roy.14.t
+	desc = kernow_roy.14.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.14.a
+		army_experience = 30
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_roy.14.b
+		add_stability = 0.05
+		add_manpower = 3000
+	}
+}
+
+# 15 - Uxbridge
+country_event = {
+	id = kernow_roy.15
+	title = kernow_roy.15.t
+	desc = kernow_roy.15.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.15.a
+		add_political_power = 60
+		add_war_support = -0.10
+		set_country_flag = roy_treaty_offered
+	}
+	option = {
+		name = kernow_roy.15.b
+		add_political_power = 30
+		add_stability = 0.05
+	}
+}
+
+# 16 - the second civil war
+country_event = {
+	id = kernow_roy.16
+	title = kernow_roy.16.t
+	desc = kernow_roy.16.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.16.a
+		add_manpower = 8000
+		add_war_support = 0.10
+	}
+	option = {
+		name = kernow_roy.16.b
+		add_political_power = 60
+		add_stability = 0.05
+	}
+}
+
+# 17 - the Engagement
+country_event = {
+	id = kernow_roy.17
+	title = kernow_roy.17.t
+	desc = kernow_roy.17.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.17.a
+		add_manpower = 7000
+		SCO = { add_opinion_modifier = { target = ROY modifier = kernow_covenant_bond } }
+	}
+	option = {
+		name = kernow_roy.17.b
+		add_political_power = 50
+		add_stability = -0.03
+	}
+}
+
+# 18 - the restoration plot
+country_event = {
+	id = kernow_roy.18
+	title = kernow_roy.18.t
+	desc = kernow_roy.18.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.18.a
+		add_political_power = 75
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_roy.18.b
+		add_stability = 0.05
+		add_manpower = 3000
+	}
+}
+
+# 19 - the martyrdom
+country_event = {
+	id = kernow_roy.19
+	title = kernow_roy.19.t
+	desc = kernow_roy.19.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.19.a
+		add_war_support = 0.10
+		add_stability = -0.10
+		set_country_flag = roy_martyr
+	}
+	option = {
+		name = kernow_roy.19.b
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+# 20 - the crown restored
+country_event = {
+	id = kernow_roy.20
+	title = kernow_roy.20.t
+	desc = kernow_roy.20.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.20.a
+		add_political_power = 100
+		add_stability = 0.10
+	}
+	option = {
+		name = kernow_roy.20.b
+		add_war_support = 0.10
+		add_manpower = 8000
+	}
+}
+
+# 21 - the crown victorious
+country_event = {
+	id = kernow_roy.21
+	title = kernow_roy.21.t
+	desc = kernow_roy.21.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.21.a
+		add_stability = 0.15
+		add_political_power = 100
+	}
+	option = {
+		name = kernow_roy.21.b
+		add_war_support = 0.10
+		add_manpower = 5000
+	}
+}
+
+# 22 - the throne regained
+country_event = {
+	id = kernow_roy.22
+	title = kernow_roy.22.t
+	desc = kernow_roy.22.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.22.a
+		add_stability = 0.15
+		add_political_power = 75
+	}
+	option = {
+		name = kernow_roy.22.b
+		add_war_support = 0.05
+		add_manpower = 6000
+	}
+}
+
+# 23 - the siege of Gloucester
+country_event = {
+	id = kernow_roy.23
+	title = kernow_roy.23.t
+	desc = kernow_roy.23.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_roy.23.a
+		army_experience = 25
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_roy.23.b
+		add_stability = 0.05
+		add_manpower = 3000
+	}
+}
