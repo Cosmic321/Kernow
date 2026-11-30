@@ -1,0 +1,38 @@
+tree           focus tiers branch mutex cross merge chain events gated
+eng_tree          61     8      4     4    17    24     3     21    16
+    branch ENG_raise_the_army              9 focuses
+    branch ENG_the_scottish_embassy        9 focuses
+    branch ENG_the_city_and_the_purse      8 focuses
+    branch ENG_the_fleet                   8 focuses
+ire_tree          36     7      4     4     2     9     3     10     3
+    branch IRE_the_general_assembly        9 focuses
+    branch IRE_the_ulster_army             8 focuses
+    branch IRE_the_pale                    8 focuses
+    branch IRE_the_king_and_the_pope       8 focuses
+irl_tree          34     7      4     4     1     7     3     10     9
+    branch IRL_the_dublin_government       8 focuses
+    branch IRL_the_leinster_army           8 focuses
+    branch IRL_the_confederate_war         8 focuses
+    branch IRL_the_kings_war               8 focuses
+roy_tree          47     7      4     5     7    11     3     23    14
+    branch ROY_court_at_oxford            14 focuses
+    branch ROY_the_kings_army              9 focuses
+    branch ROY_the_western_design          8 focuses
+    branch ROY_ireland_and_beyond          8 focuses
+sco_tree          38     7      4     5     5    10     3     12     9
+    branch SCO_the_general_assembly        8 focuses
+    branch SCO_leven_army                  8 focuses
+    branch SCO_the_highlands               8 focuses
+    branch SCO_england_and_the_covenant    8 focuses
+sct_tree          42     6      4     4     6    10     3     10     5
+    branch SCT_the_lowlands                9 focuses
+    branch SCT_the_gordons                 8 focuses
+    branch SCT_the_highland_war            8 focuses
+    branch SCT_mac_colla                   8 focuses
+uls_tree          34     7      4     4     1     8     3      9     8
+    branch ULS_the_laggan                  8 focuses
+    branch ULS_the_irish_war               8 focuses
+    branch ULS_the_covenant_bond           8 focuses
+    branch ULS_the_parliament_alliance     8 focuses
+
+all focus trees pass the design rules
