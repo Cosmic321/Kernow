@@ -16,9 +16,13 @@ Each iteration:
    whose `path=` is an absolute path to this repository, so the loop never depends
    on which playset the launcher has selected;
 3. launches `hoi4.exe -debug -crash_data_log -mod=<that .mod>`;
-4. waits. If the process is **still alive after 150 s** it reached the menu — done.
-   If it dies, the newest `crashes\hoi4_*\` directory and `logs\error.log` are
-   copied to `runs\NNN\`;
+4. waits. If the process is **still alive after 150 s** it reached the menu — done
+   (confirm on screen that it is the 1642 menu, not vanilla). If it dies, the newest
+   `crashes\hoi4_*\` directory and `logs\error.log` are copied to `runs\NNN\`, and
+   `meta.yml` is read for three things: `Mods:` (the only proof the mod was
+   actually loaded — if it does not list Kernow the loop stops with exit 4 rather
+   than spend twenty launches testing vanilla), `LastRead:` (the file the engine
+   was reading when it died, thanks to `-crash_data_log`) and `LaunchArguments:`;
 5. classifies the log into stable signatures and compares them with every previous
    run, so only *new* errors are acted on;
 6. applies the one fix that is mechanically decidable — a file a DLC mounts inside
@@ -44,12 +48,16 @@ or double-click `tools\autotest.bat`. Flags that matter:
 | flag | why |
 |---|---|
 | `--game "D:\...\hoi4.exe"` | if Steam is not in a default location and auto-detect misses it |
-| `--userdir "..."` | non-standard `Documents` (OneDrive-redirected is common) |
+| `--userdir "..."` | non-standard `Documents`; `OneDrive\Documents` is tried automatically, anything stranger needs the flag |
 | `--install PATH` | the mod lives somewhere other than this repository |
 | `--max-runs N` | default 20, about 10 minutes of failing runs |
 | `--success-after S` | how long "alive" has to mean "reached the menu" (default 150 s) |
 | `--no-fix` | classify and report only, change nothing |
 | `--classify some\error.log` | offline: no game, just show what the loop would do with a log |
+
+Exit codes: `0` it reached the menu, `2` the mod's own checks fail (nothing was
+launched), `3` nothing mechanical left — hand over, `4` the run did not load the
+mod.
 
 Every change is a commit, and the loop prints the commit it started from, so
 `git reset --hard <that>` undoes the whole session. `runs\` is ignored by git; the

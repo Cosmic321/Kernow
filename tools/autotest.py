@@ -119,10 +119,14 @@ def find_userdir(explicit):
     env = os.environ.get("HOI4_USERDIR")
     if env:
         return env
-    docs = os.path.join(os.path.expanduser("~"), "Documents",
-                        "Paradox Interactive", "Hearts of Iron IV")
-    if os.path.isdir(docs):
-        return docs
+    home = os.path.expanduser("~")
+    for base in (os.path.join(home, "Documents"),
+                 os.path.join(home, "OneDrive", "Documents"),
+                 os.path.join(home, "OneDrive", "Dokumente"),
+                 os.path.join(home, "Documents", "My Games")):
+        docs = os.path.join(base, "Paradox Interactive", "Hearts of Iron IV")
+        if os.path.isdir(docs):
+            return docs
     sys.exit("Paradox user directory not found.  Pass --userdir "
              "\"%USERPROFILE%\\Documents\\Paradox Interactive\\Hearts of Iron IV\"")
 
@@ -150,11 +154,36 @@ def newest(paths):
 
 
 def crash_dir(userdir, since):
-    for d in sorted(glob.glob(os.path.join(userdir, "crashes", "hoi4_*")),
-                    key=os.path.getmtime, reverse=True):
-        if os.path.getmtime(d) >= since - 5:
-            return d
-    return None
+    """Newest crash folder touched by this run.
+
+    The directory's own mtime is not enough: if the engine (or a test) reuses a
+    folder, only the files inside are rewritten.
+    """
+    best, best_t = None, 0
+    for d in glob.glob(os.path.join(userdir, "crashes", "hoi4_*")):
+        stamps = [os.path.getmtime(d)]
+        for name in ("meta.yml", "exception.txt"):
+            f = os.path.join(d, name)
+            if os.path.exists(f):
+                stamps.append(os.path.getmtime(f))
+        t = max(stamps)
+        if t > best_t:
+            best, best_t = d, t
+    return best if best and best_t >= since - 5 else None
+
+
+def parse_meta(meta):
+    """Crash metadata is the only place that states which mods were loaded.
+
+    HasMods / Mods / LaunchArguments / LastRead - the last one only when the game
+    was started with -crash_data_log, which this loop always passes.
+    """
+    info = {}
+    for line in meta.splitlines():
+        if ":" in line and not line.lstrip().startswith("#"):
+            key, _, value = line.partition(":")
+            info[key.strip()] = value.strip()
+    return info
 
 
 def classify(text):
@@ -252,13 +281,17 @@ def git(*args, check=False):
 
 
 def run_validators():
+    """Exit code is the contract: all three tools exit non-zero on any error."""
     failures = []
     for tool in ("validate.py", "audit.py", "check_focus.py"):
         p = subprocess.run([sys.executable, os.path.join(TOOLS, tool)],
                            capture_output=True, text=True)
-        tail = (p.stdout or p.stderr).strip().splitlines()[-1:] or [""]
-        if p.returncode != 0 or "OK" not in tail[0]:
-            failures.append(f"{tool}: {tail[0]}")
+        if p.returncode != 0:
+            lines = (p.stdout or p.stderr).strip().splitlines()
+            detail = [l for l in lines if "error" in l.lower()][:3] or lines[-3:]
+            failures.append(f"{tool} (exit {p.returncode}): " + " | ".join(detail))
+        else:
+            log(f"  checks: {tool} ok")
     return failures
 
 
@@ -374,17 +407,29 @@ def main(argv=None):
 
         if outcome == "alive":
             log(f"  still running after {elapsed:.0f}s - it reached the menu.  Done.")
+            log("  Confirm it is Kernow on screen (1642 bookmarks, England / "
+                "Scotland / Ireland), not the vanilla 1936 menu.")
             write_summary(rd, f"## Run {n}: SUCCESS\n\nAlive after {elapsed:.0f} s, "
-                              f"no crash directory.\n")
+                              f"no crash directory.\n\nConfirm on screen that the "
+                              f"menu is Kernow's 1642 one, not vanilla.\n")
             return 0
+
+        if meta:
+            info = parse_meta(meta)
+            loaded = info.get("Mods", "") + " " + info.get("HasMods", "")
+            log(f"  meta: HasMods={info.get('HasMods', '?')} "
+                f"Mods={info.get('Mods', '?')}")
+            if info.get("LastRead"):
+                log(f"  meta: LastRead={info['LastRead']}")
+            if "kernow" not in loaded.lower():
+                log("  STOPPING: the crash metadata does not list the mod, so this")
+                log("  run tested vanilla, not Kernow.  Enable the mod in the launcher")
+                log("  playset or fix --game / --install, then run again.")
+                return 4
 
         log(f"  {outcome} after {elapsed:.0f}s"
             + (f", return code {code}" if code is not None else "")
             + (", crash directory copied" if cdir else ", no crash directory"))
-        if "kernow" not in (text + meta).lower():
-            log("  WARNING: 'kernow' appears nowhere in the log or meta - the mod was")
-            log("           probably not loaded.  Enable it in the launcher playset or")
-            log("           pass --mod-arg, then run again.")
 
         sigs = classify(text)
         new = {k: v for k, v in sigs.items() if k not in previous}
