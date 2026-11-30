@@ -1,0 +1,6 @@
+common/doctrines/grand_doctrines/special_forces_grand_doctrines.txt
+common/factions/rules/groups/rule_groups.txt
+common/special_projects/projects/air_projects.txt
+common/special_projects/projects/land_projects.txt
+common/special_projects/projects/naval_projects.txt
+common/special_projects/projects/rocket_projects.txt

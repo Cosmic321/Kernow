@@ -1,0 +1,21 @@
+Application: HOI4 
+Version: Operation Postern v1.20.1.0.0fd1 
+Date/Time: 2026-11-30 07:10:18
+
+Unhandled Exception C0000005 (EXCEPTION_ACCESS_VIOLATION) at address 0x00007FF6BECD03BD
+
+Stack Trace: 
+  1    hoi4.exe                 PHYSFS_swapULE64 (+ 921293)
+  2    hoi4.exe                 PHYSFS_swapULE64 (+ 5553540)
+  3    hoi4.exe                 PHYSFS_swapULE64 (+ 5362751)
+  4    hoi4.exe                 PHYSFS_swapULE64 (+ 5597225)
+  5    hoi4.exe                 (function-name not available) (+ 0)
+  6    hoi4.exe                 (function-name not available) (+ 0)
+  7    hoi4.exe                 (function-name not available) (+ 0)
+  8    hoi4.exe                 (function-name not available) (+ 0)
+  9    hoi4.exe                 (function-name not available) (+ 0)
+  10   hoi4.exe                 PHYSFS_writeULE64 (+ 423042)
+  11   hoi4.exe                 PHYSFS_writeULE64 (+ 558)
+  12   KERNEL32.DLL             BaseThreadInitThunk (+ 23)
+  13   ntdll.dll                RtlUserThreadStart (+ 44)
+  14   ntdll.dll                RtlUserThreadStart (+ 44)
