@@ -25,9 +25,11 @@ Each iteration:
    was reading when it died, thanks to `-crash_data_log`) and `LaunchArguments:`;
 5. classifies the log into stable signatures and compares them with every previous
    run, so only *new* errors are acted on;
-6. applies the one fix that is mechanically decidable — a file a DLC mounts inside
-   a folder the mod already replaces gets a same-name stub, which is exactly what
-   `tools/stub_from_log.py` does — re-runs the checks, and commits;
+6. applies the one fix that is mechanically decidable — a base-game file inside a
+   folder the mod already replaces gets a same-name stub, which is exactly what
+   `tools/stub_from_log.py` does — re-runs the checks, and commits. A stub cannot
+   beat a *DLC's* copy of a file (the DLC is mounted after the mod), which is what
+   `--disable-dlcs` is for;
 7. stops when there is nothing mechanical left: two consecutive runs with the same
    errors and no available fix.
 
@@ -53,6 +55,7 @@ or double-click `tools\autotest.bat`. Flags that matter:
 | `--max-runs N` | default 20, about 10 minutes of failing runs |
 | `--success-after S` | how long "alive" has to mean "reached the menu" (default 150 s) |
 | `--no-fix` | classify and report only, change nothing |
+| `--disable-dlcs` | write `dlc_load.json` with every DLC disabled (backed up once). A 1642 total conversion has no use for 1936 DLC content, and DLC content cannot be stubbed out |
 | `--classify some\error.log` | offline: no game, just show what the loop would do with a log |
 
 Exit codes: `0` it reached the menu, `2` the mod's own checks fail (nothing was
@@ -65,8 +68,9 @@ artifacts are for reading, not for shipping.
 
 ## What it can solve, and what it cannot
 
-**Can:** DLC-mounted files inside replaced folders (all 202+ stubs of rounds six
-and seven were this), and it can keep doing so at ~90 s per iteration.
+**Can:** base-game files inside replaced folders, and it can keep doing so at ~90 s
+per iteration. It cannot remove DLC content — twenty runs of writing stubs proved
+that, because a DLC mounts after the mod — so `--disable-dlcs` is the tool for that.
 
 **Cannot:** an access violation with no error line, a broken map invariant, a
 missing localisation key, or anything that needs to know *why*. Those are what the

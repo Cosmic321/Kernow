@@ -40,6 +40,8 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -196,6 +198,49 @@ def clear_session(userdir, keep_backup=True):
         return dst
     shutil.rmtree(src, ignore_errors=True)
     return "(deleted)"
+
+
+def dlc_files(game_exe):
+    """Every .dlc the game knows about, as dlc_load.json wants them."""
+    game_dir = os.path.dirname(game_exe)
+    out = []
+    for base, _dirs, files in os.walk(os.path.join(game_dir, "dlc")):
+        for f in files:
+            if f.endswith(".dlc"):
+                rel = os.path.relpath(os.path.join(base, f), game_dir)
+                out.append(rel.replace(os.sep, "/"))
+    return sorted(out)
+
+
+def read_dlc_load(userdir):
+    path = os.path.join(userdir, "dlc_load.json")
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def disable_dlcs(userdir, game_exe, mod_name):
+    """Write dlc_load.json with every DLC disabled, keeping a one-time backup.
+
+    A DLC mounts its folders after the mod, so a same-name stub in the mod does
+    *not* remove DLC content - that is why twenty runs produced the same 7,504
+    lines after the stubs were written.  Only disabling the DLC removes it, and
+    a 1642 total conversion has no use for 1936 DLC content.
+    """
+    path = os.path.join(userdir, "dlc_load.json")
+    if os.path.exists(path) and not os.path.exists(path + ".kernow-bak"):
+        shutil.copy2(path, path + ".kernow-bak")
+    data = read_dlc_load(userdir)
+    data.setdefault("enabled_mods", [])
+    entry = f"mod/{mod_name}.mod"
+    if entry not in data["enabled_mods"]:
+        data["enabled_mods"].append(entry)
+    data["disabled_dlcs"] = dlc_files(game_exe)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, indent=2)
+    return data["disabled_dlcs"]
 
 
 def parse_meta(meta):
@@ -379,6 +424,10 @@ def main(argv=None):
     ap.add_argument("--success-after", type=int, default=150,
                     help="alive this long means it reached the menu (default 150)")
     ap.add_argument("--no-fix", action="store_true", help="classify only, change nothing")
+    ap.add_argument("--disable-dlcs", action="store_true",
+                    help="write dlc_load.json with every DLC disabled (backed up once); "
+                         "DLC content is mounted after the mod and cannot be stubbed out")
+    ap.add_argument("--last-address", default="", help=argparse.SUPPRESS)
     ap.add_argument("--keep-session", action="store_true",
                     help="do not clear session_persistence before each launch")
     ap.add_argument("--dry-run", action="store_true", help="one run, report, no commits")
@@ -429,6 +478,21 @@ def main(argv=None):
         log("Git for Windows (winget install Git.Git) enables one-commit-per-fix.")
 
     modfile = write_mod_file(userdir, mod_root)
+    if args.disable_dlcs:
+        names = disable_dlcs(userdir, exe, "kernow_autotest")
+        log(f"dlcs disabled: {len(names)} (dlc_load.json backed up as "
+            f"dlc_load.json.kernow-bak)")
+        if not names:
+            log("  no .dlc files found next to the game - nothing to disable")
+    else:
+        state = read_dlc_load(userdir)
+        off = state.get("disabled_dlcs", [])
+        log(f"dlcs disabled: {len(off)} (dlc_load.json)")
+        if not off:
+            log("  note: with DLCs enabled their copy of a replaced folder still")
+            log("  loads - the mod is mounted before them, so a same-name stub loses.")
+            log("  That is why twenty runs in a row produced the same 7,504 lines.")
+            log("  Add --disable-dlcs for a clean run.")
     mod_arg = args.mod_arg if args.mod_arg else modfile
     launch_args = ["-debug", "-crash_data_log", f"-mod={mod_arg}"]
     launch_args += [a for a in args.extra_args.split() if a]
@@ -440,9 +504,12 @@ def main(argv=None):
 
     backed_up = False
     prev_lastread = ""
+    prev_hash = ""
     for n in range(1, args.max_runs + 1):
         started = time.time()
         log(f"\n=== run {n} ===")
+        if args.disable_dlcs:
+            disable_dlcs(userdir, exe, "kernow_autotest")
         session_fix = False
         if not args.keep_session:
             moved = clear_session(userdir, keep_backup=not backed_up)
@@ -462,6 +529,7 @@ def main(argv=None):
 
         cdir = crash_dir(userdir, started)
         meta = ""
+        address = ""
         if cdir:
             for name in ("meta.yml", "exception.txt", "dump.bin"):
                 src = os.path.join(cdir, name)
@@ -470,6 +538,11 @@ def main(argv=None):
             if os.path.exists(os.path.join(cdir, "meta.yml")):
                 meta = open(os.path.join(cdir, "meta.yml"), encoding="utf-8-sig",
                             errors="replace").read()
+            exc = os.path.join(cdir, "exception.txt")
+            if os.path.exists(exc):
+                m = re.search(r"at address (0x[0-9A-Fa-f]+)",
+                              open(exc, encoding="utf-8-sig", errors="replace").read())
+                address = m.group(1) if m else ""
 
         if outcome == "alive":
             log(f"  still running after {elapsed:.0f}s - it reached the menu.  Done.")
@@ -519,11 +592,27 @@ def main(argv=None):
 
         write_summary(rd, summary(n, outcome, elapsed, text, sigs, new, ours, stuck, meta))
 
+        text_hash = hashlib.sha1(text.encode("utf-8", "replace")).hexdigest()
+        same_log = text_hash == prev_hash
+        prev_hash = text_hash
         previous |= set(sigs)
-        if not fixes and not session_fix:
+        # An identical log after a fix means the fix did nothing - that is a stall
+        # whatever was attempted.  Twenty identical runs is what this replaces.
+        if same_log and not session_fix:
+            stall += 1
+        elif not fixes and not session_fix:
             stall += 1
         else:
             stall = 0
+        if address:
+            log(f"  crash address: {address}"
+                + ("" if not args.last_address else
+                   ("  (unchanged)" if address == args.last_address else
+                    f"  (was {args.last_address} - the crash MOVED)")))
+            args.last_address = address
+        if stuck and not args.disable_dlcs and not read_dlc_load(userdir).get("disabled_dlcs"):
+            log("  the stub was written and the error is still there: DLC content is")
+            log("  mounted after the mod.  Re-run with --disable-dlcs to take it out.")
         if stall >= 2:
             log("\nnothing mechanical left: two runs with the same errors and no fix")
             log("available.  runs/ is on disk for an agent or a human; see")

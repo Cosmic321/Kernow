@@ -45,10 +45,12 @@ launch.
 
 ## Rules learned the hard way
 
-1. **`replace_path` hides the base game's copy of a folder, not a DLC's.** A file a
-   DLC mounts at the same path still loads; the mod is mounted last, so a same-name
-   file in the mod wins. That is what `tools/stub_from_log.py` and every
-   `common/**/*.txt` stub are for, and what `autotest.py` automates.
+1. **`replace_path` hides the base game's copy of a folder, not a DLC's** — and a
+   DLC's copy is mounted *after* the mod, so a same-name stub does **not** override
+   it either. Twenty identical runs proved that: stubs written in run 1 were still
+   being ignored in run 20. Stubs only beat base-game content. To remove DLC
+   content, disable the DLC (`python tools\autotest.py --disable-dlcs`, which writes
+   `dlc_load.json`), because a 1642 conversion has no use for 1936 DLC content.
 2. **`replace_path` also works on `map/` subfolders** — `map/strategicregions` and
    `map/supplyareas` are replaced for that reason.
 3. **Triggers are `has_stability`, `has_war_support`, `has_manpower`.** `stability`,

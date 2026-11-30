@@ -6,7 +6,7 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.6.4"
+version="0.6.5"
 supported_version="1.20.*"
 
 # Total conversion: these folders are replaced outright so that no vanilla 1936
@@ -52,7 +52,6 @@ replace_path="common/scripted_triggers"
 replace_path="common/on_actions"
 replace_path="common/ai_strategy"
 replace_path="common/ai_strategy_plans"
-replace_path="common/dynamic_modifiers"
 replace_path="common/unit_leader"
 replace_path="map/strategicregions"
 replace_path="map/supplyareas"
@@ -61,6 +60,13 @@ replace_path="common/factions/templates"
 replace_path="common/focus_inlay_windows"
 replace_path="common/ai_equipment"
 replace_path="common/collections"
+replace_path="common/scripted_guis"
+replace_path="common/autonomous_states"
+replace_path="common/intelligence_agencies"
+replace_path="common/intelligence_agency_upgrades"
+replace_path="common/bop"
+replace_path="common/peace_conference/cost_modifiers"
+replace_path="common/special_projects"
 replace_path="common/peace_conference/ai_peace"
 
 # Throughout: these folders hold base-game systems a 1642 conversion has no use
