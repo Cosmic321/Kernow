@@ -1,0 +1,566 @@
+focus_tree = {
+	id = uls_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ULS
+		}
+	}
+
+	default = no
+
+	focus = {
+		id = ULS_the_province_of_ulster
+		icon = GFX_goal_generic_political_pressure
+		x = 12
+		y = 0
+		cost = 5
+		title = ULS_the_province_of_ulster
+		desc = ULS_the_province_of_ulster_desc
+		completion_reward = {
+			add_political_power = 25
+			country_event = { id = kernow_uls.1 days = 5 }
+		}
+	}
+
+	focus = {
+		id = ULS_the_laggan
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 2
+		cost = 10
+		title = ULS_the_laggan
+		desc = ULS_the_laggan_desc
+		prerequisite = { focus = ULS_the_province_of_ulster }
+		completion_reward = {
+			add_manpower = 5000
+			add_ideas = kernow_laggan_army
+		}
+	}
+
+	focus = {
+		id = ULS_the_londonderry_garrison
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 4
+		cost = 10
+		title = ULS_the_londonderry_garrison
+		desc = ULS_the_londonderry_garrison_desc
+		prerequisite = { focus = ULS_the_laggan }
+		completion_reward = {
+			add_manpower = 3000
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = ULS_the_monro_army
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 4
+		cost = 10
+		title = ULS_the_monro_army
+		desc = ULS_the_monro_army_desc
+		prerequisite = { focus = ULS_the_laggan }
+		mutually_exclusive = { focus = ULS_the_laggan_army }
+		available = { date > 1642.4.1 }
+		completion_reward = {
+			add_manpower = 6000
+			army_experience = 15
+			add_ideas = kernow_army_of_the_covenant
+		}
+	}
+
+	focus = {
+		id = ULS_the_laggan_army
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 6
+		cost = 10
+		title = ULS_the_laggan_army
+		desc = ULS_the_laggan_army_desc
+		prerequisite = { focus = ULS_the_londonderry_garrison }
+		mutually_exclusive = { focus = ULS_the_monro_army }
+		completion_reward = {
+			add_manpower = 5000
+			army_experience = 20
+			set_country_flag = uls_laggan_army
+		}
+	}
+
+	focus = {
+		id = ULS_the_settler_parliament
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 8
+		cost = 10
+		title = ULS_the_settler_parliament
+		desc = ULS_the_settler_parliament_desc
+		prerequisite = { focus = ULS_the_laggan_army }
+		completion_reward = {
+			add_political_power = 60
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = ULS_the_presbyterian_ulster
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 8
+		cost = 10
+		title = ULS_the_presbyterian_ulster
+		desc = ULS_the_presbyterian_ulster_desc
+		prerequisite = { focus = ULS_the_laggan_army }
+		mutually_exclusive = { focus = ULS_the_independent_question }
+		completion_reward = {
+			add_political_power = 40
+			add_stability = 0.08
+			set_country_flag = uls_presbyterian
+		}
+	}
+
+	focus = {
+		id = ULS_a_protestant_ulster
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 10
+		cost = 12
+		title = ULS_a_protestant_ulster
+		desc = ULS_a_protestant_ulster_desc
+		prerequisite = { focus = ULS_the_settler_parliament }
+		prerequisite = { focus = ULS_the_presbyterian_ulster }
+		completion_reward = {
+			add_manpower = 6000
+			add_stability = 0.05
+			country_event = { id = kernow_uls.7 days = 5 }
+		}
+	}
+
+	focus = {
+		id = ULS_the_protestant_kingdom
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 12
+		cost = 10
+		title = ULS_the_protestant_kingdom
+		desc = ULS_the_protestant_kingdom_desc
+		prerequisite = { focus = ULS_a_protestant_ulster }
+		available = { date > 1652.1.1 }
+		completion_reward = {
+			add_political_power = 90
+			add_stability = 0.1
+			country_event = { id = kernow_uls.9 days = 5 }
+		}
+	}
+
+	focus = {
+		id = ULS_the_irish_war
+		icon = GFX_goal_generic_political_pressure
+		x = 9
+		y = 2
+		cost = 10
+		title = ULS_the_irish_war
+		desc = ULS_the_irish_war_desc
+		prerequisite = { focus = ULS_the_province_of_ulster }
+		completion_reward = {
+			add_war_support = 0.08
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = ULS_the_garrison_line
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 4
+		cost = 10
+		title = ULS_the_garrison_line
+		desc = ULS_the_garrison_line_desc
+		prerequisite = { focus = ULS_the_irish_war }
+		completion_reward = {
+			add_manpower = 3000
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = ULS_the_independent_question
+		icon = GFX_goal_generic_political_pressure
+		x = 11
+		y = 4
+		cost = 10
+		title = ULS_the_independent_question
+		desc = ULS_the_independent_question_desc
+		prerequisite = { focus = ULS_the_irish_war }
+		mutually_exclusive = { focus = ULS_the_presbyterian_ulster }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+			set_country_flag = uls_independents
+		}
+	}
+
+	focus = {
+		id = ULS_the_raids
+		icon = GFX_goal_generic_political_pressure
+		x = 9
+		y = 6
+		cost = 12
+		title = ULS_the_raids
+		desc = ULS_the_raids_desc
+		prerequisite = { focus = ULS_the_garrison_line }
+		prerequisite = { focus = ULS_the_independent_question }
+		completion_reward = {
+			add_manpower = 4000
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = ULS_benburb
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 8
+		cost = 10
+		title = ULS_benburb
+		desc = ULS_benburb_desc
+		prerequisite = { focus = ULS_the_raids }
+		available = { date > 1646.6.1 }
+		completion_reward = {
+			add_manpower = 4000
+			add_war_support = 0.05
+			country_event = { id = kernow_uls.4 days = 5 }
+		}
+	}
+
+	focus = {
+		id = ULS_the_reconquest
+		icon = GFX_goal_generic_political_pressure
+		x = 11
+		y = 8
+		cost = 10
+		title = ULS_the_reconquest
+		desc = ULS_the_reconquest_desc
+		prerequisite = { focus = ULS_the_raids }
+		available = { date > 1647.1.1 }
+		completion_reward = {
+			add_manpower = 6000
+			army_experience = 15
+			country_event = { id = kernow_uls.5 days = 5 }
+		}
+	}
+
+	focus = {
+		id = ULS_the_ulster_army
+		icon = GFX_goal_generic_political_pressure
+		x = 9
+		y = 10
+		cost = 12
+		title = ULS_the_ulster_army
+		desc = ULS_the_ulster_army_desc
+		prerequisite = { focus = ULS_benburb }
+		prerequisite = { focus = ULS_the_reconquest }
+		completion_reward = {
+			add_manpower = 7000
+			army_experience = 20
+			add_ideas = kernow_laggan_army
+		}
+	}
+
+	focus = {
+		id = ULS_the_scots_break
+		icon = GFX_goal_generic_political_pressure
+		x = 9
+		y = 12
+		cost = 10
+		title = ULS_the_scots_break
+		desc = ULS_the_scots_break_desc
+		prerequisite = { focus = ULS_the_ulster_army }
+		completion_reward = {
+			add_political_power = 60
+			add_war_support = 0.05
+			country_event = { id = kernow_uls.6 days = 5 }
+		}
+	}
+
+	focus = {
+		id = ULS_the_covenant_bond
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 2
+		cost = 10
+		title = ULS_the_covenant_bond
+		desc = ULS_the_covenant_bond_desc
+		prerequisite = { focus = ULS_the_province_of_ulster }
+		completion_reward = {
+			add_political_power = 40
+			add_stability = 0.05
+			add_ideas = kernow_covenant_bond
+		}
+	}
+
+	focus = {
+		id = ULS_the_kirk
+		icon = GFX_goal_generic_political_pressure
+		x = 14
+		y = 4
+		cost = 10
+		title = ULS_the_kirk
+		desc = ULS_the_kirk_desc
+		prerequisite = { focus = ULS_the_covenant_bond }
+		completion_reward = {
+			add_political_power = 40
+			add_stability = 0.08
+			add_ideas = kernow_kirk_authority
+		}
+	}
+
+	focus = {
+		id = ULS_the_scots_levies
+		icon = GFX_goal_generic_political_pressure
+		x = 18
+		y = 4
+		cost = 10
+		title = ULS_the_scots_levies
+		desc = ULS_the_scots_levies_desc
+		prerequisite = { focus = ULS_the_covenant_bond }
+		completion_reward = {
+			add_manpower = 6000
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = ULS_the_general_assembly
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 6
+		cost = 12
+		title = ULS_the_general_assembly
+		desc = ULS_the_general_assembly_desc
+		prerequisite = { focus = ULS_the_kirk }
+		prerequisite = { focus = ULS_the_scots_levies }
+		completion_reward = {
+			add_political_power = 60
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = ULS_the_kirk_party
+		icon = GFX_goal_generic_political_pressure
+		x = 14
+		y = 8
+		cost = 10
+		title = ULS_the_kirk_party
+		desc = ULS_the_kirk_party_desc
+		prerequisite = { focus = ULS_the_general_assembly }
+		mutually_exclusive = { focus = ULS_the_english_alliance }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			set_country_flag = uls_kirk_party
+		}
+	}
+
+	focus = {
+		id = ULS_the_english_alliance
+		icon = GFX_goal_generic_political_pressure
+		x = 18
+		y = 8
+		cost = 10
+		title = ULS_the_english_alliance
+		desc = ULS_the_english_alliance_desc
+		prerequisite = { focus = ULS_the_general_assembly }
+		mutually_exclusive = { focus = ULS_the_kirk_party }
+		completion_reward = {
+			add_political_power = 50
+			add_manpower = 5000
+			set_country_flag = uls_english_alliance
+		}
+	}
+
+	focus = {
+		id = ULS_the_scots_break_off
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 10
+		cost = 12
+		title = ULS_the_scots_break_off
+		desc = ULS_the_scots_break_off_desc
+		prerequisite = { focus = ULS_the_kirk_party }
+		prerequisite = { focus = ULS_the_english_alliance }
+		available = { date > 1647.6.1 }
+		completion_reward = {
+			add_political_power = 60
+			add_stability = 0.05
+			country_event = { id = kernow_uls.8 days = 5 }
+		}
+	}
+
+	focus = {
+		id = ULS_a_covenanted_ulster
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 12
+		cost = 10
+		title = ULS_a_covenanted_ulster
+		desc = ULS_a_covenanted_ulster_desc
+		prerequisite = { focus = ULS_the_scots_break_off }
+		available = { date > 1648.1.1 }
+		completion_reward = {
+			add_political_power = 90
+			add_manpower = 5000
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = ULS_the_parliament_alliance
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 2
+		cost = 10
+		title = ULS_the_parliament_alliance
+		desc = ULS_the_parliament_alliance_desc
+		prerequisite = { focus = ULS_the_province_of_ulster }
+		completion_reward = {
+			add_political_power = 40
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = ULS_the_supply_from_england
+		icon = GFX_goal_generic_political_pressure
+		x = 20
+		y = 4
+		cost = 10
+		title = ULS_the_supply_from_england
+		desc = ULS_the_supply_from_england_desc
+		prerequisite = { focus = ULS_the_parliament_alliance }
+		completion_reward = {
+			add_manpower = 3000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 }
+		}
+	}
+
+	focus = {
+		id = ULS_the_adventurers
+		icon = GFX_goal_generic_political_pressure
+		x = 24
+		y = 4
+		cost = 10
+		title = ULS_the_adventurers
+		desc = ULS_the_adventurers_desc
+		prerequisite = { focus = ULS_the_parliament_alliance }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = ULS_the_new_model
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 6
+		cost = 12
+		title = ULS_the_new_model
+		desc = ULS_the_new_model_desc
+		prerequisite = { focus = ULS_the_supply_from_england }
+		prerequisite = { focus = ULS_the_adventurers }
+		available = { date > 1649.6.1 }
+		completion_reward = {
+			add_manpower = 5000
+			army_experience = 25
+			country_event = { id = kernow_uls.10 days = 5 }
+		}
+	}
+
+	focus = {
+		id = ULS_the_settlement_1652
+		icon = GFX_goal_generic_political_pressure
+		x = 20
+		y = 8
+		cost = 10
+		title = ULS_the_settlement_1652
+		desc = ULS_the_settlement_1652_desc
+		prerequisite = { focus = ULS_the_new_model }
+		mutually_exclusive = { focus = ULS_the_plantation }
+		completion_reward = {
+			add_political_power = 60
+			add_stability = 0.08
+		}
+	}
+
+	focus = {
+		id = ULS_the_plantation
+		icon = GFX_goal_generic_political_pressure
+		x = 24
+		y = 8
+		cost = 10
+		title = ULS_the_plantation
+		desc = ULS_the_plantation_desc
+		prerequisite = { focus = ULS_the_new_model }
+		mutually_exclusive = { focus = ULS_the_settlement_1652 }
+		completion_reward = {
+			add_manpower = 5000
+			add_stability = 0.05
+			set_country_flag = uls_plantation
+		}
+	}
+
+	focus = {
+		id = ULS_the_protestant_interest
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 10
+		cost = 12
+		title = ULS_the_protestant_interest
+		desc = ULS_the_protestant_interest_desc
+		prerequisite = { focus = ULS_the_settlement_1652 }
+		prerequisite = { focus = ULS_the_plantation }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = ULS_the_committee
+		icon = GFX_goal_generic_political_pressure
+		x = 25
+		y = 4
+		cost = 10
+		title = ULS_the_committee
+		desc = ULS_the_committee_desc
+		prerequisite = { focus = ULS_the_parliament_alliance }
+		completion_reward = {
+			add_political_power = 50
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+		}
+	}
+
+	focus = {
+		id = ULS_the_kingdom_settled
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 12
+		cost = 12
+		title = ULS_the_kingdom_settled
+		desc = ULS_the_kingdom_settled_desc
+		prerequisite = { focus = ULS_the_protestant_interest }
+		prerequisite = { focus = ULS_the_protestant_kingdom }
+		available = { date > 1653.1.1 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.1
+			country_event = { id = kernow_uls.11 days = 5 }
+		}
+	}
+
+}

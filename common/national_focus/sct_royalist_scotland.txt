@@ -582,4 +582,77 @@ focus_tree = {
 			add_manpower = 3000
 		}
 	}
+	focus = {
+		id = SCT_the_muster
+		icon = GFX_goal_generic_army_effort
+		x = 19
+		y = 4
+		cost = 10
+		title = SCT_the_muster
+		desc = SCT_the_muster_desc
+		prerequisite = { focus = SCT_the_lowlands }
+		completion_reward = {
+			add_manpower = 4000
+			add_political_power = 30
+		}
+	}
+	focus = {
+		id = SCT_the_burghs
+		icon = GFX_goal_generic_political_pressure
+		x = 24
+		y = 6
+		cost = 12
+		title = SCT_the_burghs
+		desc = SCT_the_burghs_desc
+		prerequisite = { focus = SCT_the_lowlands }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = SCT_the_royalist_lowlands
+		icon = GFX_goal_generic_national_unity
+		x = 19
+		y = 10
+		cost = 20
+		title = SCT_the_royalist_lowlands
+		desc = SCT_the_royalist_lowlands_desc
+		prerequisite = { focus = SCT_the_committee_royalist }
+		prerequisite = { focus = SCT_the_muster }
+		completion_reward = {
+			add_manpower = 5000
+			add_stability = 0.05
+			add_war_support = 0.03
+		}
+	}
+	focus = {
+		id = SCT_the_westland
+		icon = GFX_goal_generic_demand_territory
+		x = 25
+		y = 4
+		cost = 10
+		title = SCT_the_westland
+		desc = SCT_the_westland_desc
+		prerequisite = { focus = SCT_the_lowlands }
+		completion_reward = {
+			add_manpower = 3000
+			add_political_power = 30
+		}
+	}
+	focus = {
+		id = SCT_the_clyde
+		icon = GFX_goal_generic_army_effort
+		x = 25
+		y = 6
+		cost = 12
+		title = SCT_the_clyde
+		desc = SCT_the_clyde_desc
+		prerequisite = { focus = SCT_the_westland }
+		prerequisite = { focus = SCT_the_burghs }
+		completion_reward = {
+			add_manpower = 4000
+			army_experience = 10
+		}
+	}
 }

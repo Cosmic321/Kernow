@@ -1,0 +1,562 @@
+focus_tree = {
+	id = irl_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = IRL
+		}
+	}
+
+	default = no
+
+	focus = {
+		id = IRL_the_viceroys_commission
+		icon = GFX_goal_generic_political_pressure
+		x = 12
+		y = 0
+		cost = 5
+		title = IRL_the_viceroys_commission
+		desc = IRL_the_viceroys_commission_desc
+		completion_reward = {
+			add_political_power = 25
+			country_event = { id = kernow_irl.1 days = 5 }
+		}
+	}
+
+	focus = {
+		id = IRL_the_dublin_government
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 2
+		cost = 10
+		title = IRL_the_dublin_government
+		desc = IRL_the_dublin_government_desc
+		prerequisite = { focus = IRL_the_viceroys_commission }
+		completion_reward = {
+			add_political_power = 40
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = IRL_the_protestant_interest
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 4
+		cost = 10
+		title = IRL_the_protestant_interest
+		desc = IRL_the_protestant_interest_desc
+		prerequisite = { focus = IRL_the_dublin_government }
+		completion_reward = {
+			add_political_power = 40
+			add_stability = 0.05
+			set_country_flag = irl_protestant_interest
+		}
+	}
+
+	focus = {
+		id = IRL_the_ormond_peace
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 4
+		cost = 10
+		title = IRL_the_ormond_peace
+		desc = IRL_the_ormond_peace_desc
+		prerequisite = { focus = IRL_the_dublin_government }
+		available = { date > 1643.9.15 }
+		completion_reward = {
+			add_political_power = 50
+			add_war_support = 0.05
+			country_event = { id = kernow_irl.2 days = 5 }
+		}
+	}
+
+	focus = {
+		id = IRL_the_kings_commission
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 6
+		cost = 12
+		title = IRL_the_kings_commission
+		desc = IRL_the_kings_commission_desc
+		prerequisite = { focus = IRL_the_protestant_interest }
+		prerequisite = { focus = IRL_the_ormond_peace }
+		completion_reward = {
+			add_political_power = 50
+			add_manpower = 4000
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = IRL_the_land_settlement
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 8
+		cost = 10
+		title = IRL_the_land_settlement
+		desc = IRL_the_land_settlement_desc
+		prerequisite = { focus = IRL_the_kings_commission }
+		mutually_exclusive = { focus = IRL_the_plantation_restored }
+		completion_reward = {
+			add_political_power = 40
+			add_stability = 0.08
+		}
+	}
+
+	focus = {
+		id = IRL_the_court_at_dublin
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 8
+		cost = 10
+		title = IRL_the_court_at_dublin
+		desc = IRL_the_court_at_dublin_desc
+		prerequisite = { focus = IRL_the_kings_commission }
+		completion_reward = {
+			add_political_power = 60
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = IRL_a_royalist_ireland
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 10
+		cost = 12
+		title = IRL_a_royalist_ireland
+		desc = IRL_a_royalist_ireland_desc
+		prerequisite = { focus = IRL_the_land_settlement }
+		prerequisite = { focus = IRL_the_court_at_dublin }
+		available = { date > 1649.1.1 }
+		completion_reward = {
+			add_political_power = 80
+			add_manpower = 6000
+			add_war_support = 0.05
+			country_event = { id = kernow_irl.7 days = 5 }
+		}
+	}
+
+	focus = {
+		id = IRL_the_lords_of_the_pale
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 12
+		cost = 10
+		title = IRL_the_lords_of_the_pale
+		desc = IRL_the_lords_of_the_pale_desc
+		prerequisite = { focus = IRL_a_royalist_ireland }
+		completion_reward = {
+			add_manpower = 5000
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = IRL_the_leinster_army
+		icon = GFX_goal_generic_political_pressure
+		x = 9
+		y = 2
+		cost = 10
+		title = IRL_the_leinster_army
+		desc = IRL_the_leinster_army_desc
+		prerequisite = { focus = IRL_the_viceroys_commission }
+		completion_reward = {
+			add_manpower = 5000
+			army_experience = 15
+			add_ideas = kernow_ormond_authority
+		}
+	}
+
+	focus = {
+		id = IRL_the_dublin_regiments
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 4
+		cost = 10
+		title = IRL_the_dublin_regiments
+		desc = IRL_the_dublin_regiments_desc
+		prerequisite = { focus = IRL_the_leinster_army }
+		completion_reward = {
+			add_manpower = 4000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+		}
+	}
+
+	focus = {
+		id = IRL_the_garrisons
+		icon = GFX_goal_generic_political_pressure
+		x = 11
+		y = 4
+		cost = 10
+		title = IRL_the_garrisons
+		desc = IRL_the_garrisons_desc
+		prerequisite = { focus = IRL_the_leinster_army }
+		completion_reward = {
+			add_manpower = 3000
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = IRL_the_field_army
+		icon = GFX_goal_generic_political_pressure
+		x = 9
+		y = 6
+		cost = 12
+		title = IRL_the_field_army
+		desc = IRL_the_field_army_desc
+		prerequisite = { focus = IRL_the_dublin_regiments }
+		prerequisite = { focus = IRL_the_garrisons }
+		completion_reward = {
+			add_manpower = 4000
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = IRL_the_marches
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 8
+		cost = 10
+		title = IRL_the_marches
+		desc = IRL_the_marches_desc
+		prerequisite = { focus = IRL_the_field_army }
+		mutually_exclusive = { focus = IRL_the_artillery_train }
+		completion_reward = {
+			add_war_support = 0.03
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = IRL_the_artillery_train
+		icon = GFX_goal_generic_political_pressure
+		x = 11
+		y = 8
+		cost = 10
+		title = IRL_the_artillery_train
+		desc = IRL_the_artillery_train_desc
+		prerequisite = { focus = IRL_the_field_army }
+		mutually_exclusive = { focus = IRL_the_marches }
+		completion_reward = {
+			army_experience = 10
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 40 }
+		}
+	}
+
+	focus = {
+		id = IRL_the_last_army
+		icon = GFX_goal_generic_political_pressure
+		x = 9
+		y = 10
+		cost = 12
+		title = IRL_the_last_army
+		desc = IRL_the_last_army_desc
+		prerequisite = { focus = IRL_the_marches }
+		prerequisite = { focus = IRL_the_artillery_train }
+		completion_reward = {
+			add_manpower = 6000
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = IRL_the_kings_regiments
+		icon = GFX_goal_generic_political_pressure
+		x = 9
+		y = 12
+		cost = 10
+		title = IRL_the_kings_regiments
+		desc = IRL_the_kings_regiments_desc
+		prerequisite = { focus = IRL_the_last_army }
+		available = { date > 1644.1.1 }
+		completion_reward = {
+			add_manpower = 5000
+			add_war_support = 0.05
+			country_event = { id = kernow_irl.5 days = 5 }
+		}
+	}
+
+	focus = {
+		id = IRL_the_confederate_war
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 2
+		cost = 10
+		title = IRL_the_confederate_war
+		desc = IRL_the_confederate_war_desc
+		prerequisite = { focus = IRL_the_viceroys_commission }
+		completion_reward = {
+			add_war_support = 0.05
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = IRL_the_cessation
+		icon = GFX_goal_generic_political_pressure
+		x = 14
+		y = 4
+		cost = 10
+		title = IRL_the_cessation
+		desc = IRL_the_cessation_desc
+		prerequisite = { focus = IRL_the_confederate_war }
+		mutually_exclusive = { focus = IRL_the_cessation_broken }
+		available = { date > 1643.9.15 }
+		completion_reward = {
+			add_political_power = 60
+			add_war_support = 0.03
+			country_event = { id = kernow_irl.2 days = 5 }
+		}
+	}
+
+	focus = {
+		id = IRL_the_cessation_broken
+		icon = GFX_goal_generic_political_pressure
+		x = 18
+		y = 4
+		cost = 10
+		title = IRL_the_cessation_broken
+		desc = IRL_the_cessation_broken_desc
+		prerequisite = { focus = IRL_the_confederate_war }
+		mutually_exclusive = { focus = IRL_the_cessation }
+		completion_reward = {
+			add_manpower = 5000
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = IRL_the_garrison_war
+		icon = GFX_goal_generic_political_pressure
+		x = 14
+		y = 6
+		cost = 10
+		title = IRL_the_garrison_war
+		desc = IRL_the_garrison_war_desc
+		prerequisite = { focus = IRL_the_cessation }
+		completion_reward = {
+			add_stability = 0.03
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = IRL_the_ulster_war
+		icon = GFX_goal_generic_political_pressure
+		x = 18
+		y = 6
+		cost = 10
+		title = IRL_the_ulster_war
+		desc = IRL_the_ulster_war_desc
+		prerequisite = { focus = IRL_the_cessation_broken }
+		completion_reward = {
+			add_manpower = 4000
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = IRL_the_sea_ports
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 8
+		cost = 12
+		title = IRL_the_sea_ports
+		desc = IRL_the_sea_ports_desc
+		prerequisite = { focus = IRL_the_garrison_war }
+		prerequisite = { focus = IRL_the_ulster_war }
+		completion_reward = {
+			add_stability = 0.05
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+		}
+	}
+
+	focus = {
+		id = IRL_the_confederate_peace
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 10
+		cost = 10
+		title = IRL_the_confederate_peace
+		desc = IRL_the_confederate_peace_desc
+		prerequisite = { focus = IRL_the_sea_ports }
+		available = { date > 1648.1.1 }
+		completion_reward = {
+			add_political_power = 70
+			add_stability = 0.08
+			country_event = { id = kernow_irl.6 days = 5 }
+		}
+	}
+
+	focus = {
+		id = IRL_the_second_ormond_peace
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 12
+		cost = 10
+		title = IRL_the_second_ormond_peace
+		desc = IRL_the_second_ormond_peace_desc
+		prerequisite = { focus = IRL_the_confederate_peace }
+		available = { date > 1649.1.1 }
+		completion_reward = {
+			add_manpower = 8000
+			add_war_support = 0.08
+			country_event = { id = kernow_irl.8 days = 5 }
+		}
+	}
+
+	focus = {
+		id = IRL_the_kings_war
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 2
+		cost = 10
+		title = IRL_the_kings_war
+		desc = IRL_the_kings_war_desc
+		prerequisite = { focus = IRL_the_viceroys_commission }
+		completion_reward = {
+			add_political_power = 40
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = IRL_the_irish_regiments_to_england
+		icon = GFX_goal_generic_political_pressure
+		x = 20
+		y = 4
+		cost = 10
+		title = IRL_the_irish_regiments_to_england
+		desc = IRL_the_irish_regiments_to_england_desc
+		prerequisite = { focus = IRL_the_kings_war }
+		available = { date > 1643.11.1 }
+		completion_reward = {
+			add_manpower = 6000
+			country_event = { id = kernow_irl.3 days = 5 }
+		}
+	}
+
+	focus = {
+		id = IRL_the_plantation_restored
+		icon = GFX_goal_generic_political_pressure
+		x = 24
+		y = 4
+		cost = 10
+		title = IRL_the_plantation_restored
+		desc = IRL_the_plantation_restored_desc
+		prerequisite = { focus = IRL_the_kings_war }
+		mutually_exclusive = { focus = IRL_the_land_settlement }
+		completion_reward = {
+			add_political_power = 40
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = IRL_the_london_peace
+		icon = GFX_goal_generic_political_pressure
+		x = 20
+		y = 6
+		cost = 10
+		title = IRL_the_london_peace
+		desc = IRL_the_london_peace_desc
+		prerequisite = { focus = IRL_the_irish_regiments_to_england }
+		mutually_exclusive = { focus = IRL_the_second_war }
+		completion_reward = {
+			add_political_power = 60
+			add_stability = 0.08
+			set_country_flag = irl_london_peace
+		}
+	}
+
+	focus = {
+		id = IRL_the_second_war
+		icon = GFX_goal_generic_political_pressure
+		x = 24
+		y = 6
+		cost = 10
+		title = IRL_the_second_war
+		desc = IRL_the_second_war_desc
+		prerequisite = { focus = IRL_the_plantation_restored }
+		mutually_exclusive = { focus = IRL_the_london_peace }
+		completion_reward = {
+			add_manpower = 5000
+			add_war_support = 0.08
+			set_country_flag = irl_second_war
+		}
+	}
+
+	focus = {
+		id = IRL_the_cromwell_danger
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 8
+		cost = 12
+		title = IRL_the_cromwell_danger
+		desc = IRL_the_cromwell_danger_desc
+		prerequisite = { focus = IRL_the_london_peace }
+		prerequisite = { focus = IRL_the_second_war }
+		available = { date > 1649.8.1 }
+		completion_reward = {
+			add_manpower = 7000
+			add_war_support = 0.05
+			country_event = { id = kernow_irl.9 days = 5 }
+		}
+	}
+
+	focus = {
+		id = IRL_the_restoration
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 10
+		cost = 10
+		title = IRL_the_restoration
+		desc = IRL_the_restoration_desc
+		prerequisite = { focus = IRL_the_cromwell_danger }
+		available = { date > 1650.1.1 }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = IRL_the_reward_of_loyalty
+		icon = GFX_goal_generic_political_pressure
+		x = 24
+		y = 12
+		cost = 10
+		title = IRL_the_reward_of_loyalty
+		desc = IRL_the_reward_of_loyalty_desc
+		prerequisite = { focus = IRL_the_restoration }
+		completion_reward = {
+			add_political_power = 60
+			add_manpower = 4000
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = IRL_the_royalist_settlement
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 12
+		cost = 12
+		title = IRL_the_royalist_settlement
+		desc = IRL_the_royalist_settlement_desc
+		prerequisite = { focus = IRL_the_restoration }
+		prerequisite = { focus = IRL_a_royalist_ireland }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.1
+			country_event = { id = kernow_irl.10 days = 5 }
+		}
+	}
+
+}
