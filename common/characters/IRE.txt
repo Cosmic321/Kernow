@@ -1,4 +1,20 @@
 characters = {
+	IRE_muskerry = {
+		name = IRE_muskerry
+		portraits = {
+			civilian = { large = GFX_portrait_IRE_muskerry }
+			army = { large = GFX_portrait_IRE_muskerry }
+			navy = { large = GFX_portrait_IRE_muskerry }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { }
+		}
+	}
 	IRE_oneill = {
 		name = IRE_oneill
 		portraits = {

@@ -1,4 +1,36 @@
 characters = {
+	ROY_astley = {
+		name = ROY_astley
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_astley }
+			army = { large = GFX_portrait_ROY_astley }
+			navy = { large = GFX_portrait_ROY_astley }
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			traits = { }
+		}
+	}
+	ROY_loughborough = {
+		name = ROY_loughborough
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_loughborough }
+			army = { large = GFX_portrait_ROY_loughborough }
+			navy = { large = GFX_portrait_ROY_loughborough }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			traits = { }
+		}
+	}
 	ROY_charles_i = {
 		name = ROY_charles_i
 		portraits = {

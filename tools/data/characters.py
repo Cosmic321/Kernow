@@ -8,6 +8,10 @@ roles: leader / general / admiral / advisor (a character can hold several).
 """
 
 CHARACTERS = [
+    dict(id="ROY_astley", name="Sir Jacob Astley", tag="ROY", roles=["general"], skills=[4, 4, 3, 3, 2]),
+    dict(id="ROY_loughborough", name="Henry Hastings, Lord Loughborough", tag="ROY", roles=["general"], skills=[3, 2, 4, 3, 2]),
+    dict(id="IRE_muskerry", name="Donough MacCarthy, Viscount Muskerry", tag="IRE", roles=["general"], skills=[3, 3, 3, 2, 2]),
+    dict(id="ULS_montgomery", name="Hugh Montgomery, Viscount Montgomery", tag="ULS", roles=["general"], skills=[3, 4, 2, 3, 2]),
     # ---------------------------------------------------------------- Royalists
     dict(id="ROY_charles_i", name="Charles I", tag="ROY", roles=["leader", "general"],
          ideology="absolutist_royalist", skills=(2, 2, 3, 2, 2), expire="1649.1.30"),

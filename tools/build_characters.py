@@ -134,7 +134,8 @@ def main():
     loc = ['l_english:']
     for i, c in enumerate(CHARACTERS):
         fn = f"{c['id']}.tga"
-        make_portrait(c["id"], c["name"], i).save(
+        seed = sum(ord(ch) * (j + 1) for j, ch in enumerate(c["id"]))
+        make_portrait(c["id"], c["name"], seed).save(
             os.path.join(ROOT, "gfx", "leaders", "kernow", fn))
         sprites.append(
             f'\tspriteType = {{\n\t\tname = "GFX_portrait_{c["id"]}"\n'

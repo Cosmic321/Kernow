@@ -1,4 +1,20 @@
 characters = {
+	ULS_montgomery = {
+		name = ULS_montgomery
+		portraits = {
+			civilian = { large = GFX_portrait_ULS_montgomery }
+			army = { large = GFX_portrait_ULS_montgomery }
+			navy = { large = GFX_portrait_ULS_montgomery }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			traits = { }
+		}
+	}
 	ULS_stewart_r = {
 		name = ULS_stewart_r
 		portraits = {

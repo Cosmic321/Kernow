@@ -1,5 +1,21 @@
 spriteTypes = {
 	spriteType = {
+		name = "GFX_portrait_ROY_astley"
+		texturefile = "gfx/leaders/kernow/ROY_astley.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_ROY_loughborough"
+		texturefile = "gfx/leaders/kernow/ROY_loughborough.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_IRE_muskerry"
+		texturefile = "gfx/leaders/kernow/IRE_muskerry.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_ULS_montgomery"
+		texturefile = "gfx/leaders/kernow/ULS_montgomery.tga"
+	}
+	spriteType = {
 		name = "GFX_portrait_ROY_charles_i"
 		texturefile = "gfx/leaders/kernow/ROY_charles_i.tga"
 	}
