@@ -23,7 +23,7 @@ continent` lines, the `.mod` file is missing.
    * *The Long Parliament* — 1 November 1640, the Bishops' Wars and the Irish
      rebellion still ahead.
 
-The mod replaces seventeen vanilla content folders outright (see `kernow.mod`), so
+The mod replaces thirty-two vanilla content folders outright (see `kernow.mod`), so
 it cannot be combined with other total conversions; it can be combined with
 cosmetic or music mods.
 
@@ -65,7 +65,7 @@ renaming back to `kernow` before each launch:
 
 | Rename before launching | What a clean load proves |
 |---|---|
-| ~~`map` → `map_off`~~ **done** | **it still crashed, so the map is not the fault** — the run ends on vanilla's map complaining that our states claim provinces 1–403, which is the expected signature of the folder being gone. Do not test the map again |
+| ~~`map` → `map_off`~~ **done** | **it still crashed, so the map is not the fault** — the run ends on vanilla's map complaining that our states claim provinces 1–387, which is the expected signature of the folder being gone. Do not test the map again |
 | `gfx` → `gfx_off` | the fault is in a texture (loading screens, main menu, portraits, flags) rather than in data |
 | `interface` → `interface_off` | the fault is in a `.gfx` sprite definition |
 | `common/doctrines` → `doctrines_off` | the doctrine tree is the fault |
@@ -95,8 +95,8 @@ this mod actually ships:
   (`01_england_states.txt` … `04_ireland_states.txt`). Those names come from an
   older build, or from a second state mod loading alongside this one. Delete every
   other mod that touches `history/states`, or start a fresh mod folder.
-* `Malformed token` on a number above 403 is a vanilla province id belonging to
-  another mod's states; this mod's provinces are numbered 1–403.
+* `Malformed token` on a number above 526 is a vanilla province id belonging to
+  another mod's states; this mod's provinces are numbered 1–526.
 * `Both "Worcestershire" and "South Tyrol"`, `prov N has no continent` and
   `division_types has unknown token` are the signature of the `.mod` file being
   missing: vanilla's 1936 states, provinces and division-name files are loading
@@ -115,6 +115,30 @@ this mod actually ships:
   menu) means the mod folder is installed without `kernow.mod`, or is from 0.5.8 or
   earlier: `gfx/loadingscreens` is in `replace_path` from 0.5.9, which is what
   removes the base game's 126 screens.
+* `Unexpected token: <BOM>ideas` (an invisible byte before `ideas`) means
+  `common/ideas/00_kernow_spirits.txt` from 0.5.9, whose byte order mark made the
+  engine drop every national spirit. Fixed in 0.6.0.
+* `MAP_ERROR: Palette in rivers.bmp is probably not correct` on 0.5.7 or 0.5.9 is
+  the DEB header claiming 256 palette colours; 0.6.0 writes 0, which is what the
+  engine expects. `Province N has TOO LARGE BOX` and `Map invalid X crossing` on
+  any build before 0.6.0 mean the sea zones are too big or two provinces meet only
+  at a corner - both are fixed in the 0.6.0 map, which `tools/validate.py` now
+  refuses to build without.
+* Six hundred lines from `portraits`, `common/ai_navy`,
+  `common/factions`, `common/raids`, `common/operations`, `common/technology_sharing`,
+  `common/military_industrial_organization`, `common/country_leader/00_traits.txt`
+  or the vanilla decision files mean the build predates 0.6.0, which replaces all
+  of those folders.
+* **Expected in every log, on any build:** the voice-over DLC's duplicate sound
+  names (`Sound with name 'bel_fr_idle_001' already added` and friends, ~544
+  lines), `incorrect checksum for DLC`, the `GER_paratrooper_*.dds` duplicate
+  textures, and the `equipmentdesigner/graphic_db` tag lines (~47). They come from
+  base-game and DLC files; no mod can remove them without deleting the content
+  they belong to.
+* `Unknown trigger-type: GER` (or any tag) inside `common/ideas/*` means the build
+  is **working as designed**: `common/ideas` is the one vanilla folder this mod
+  may not replace, because the laws live in it (see below), so the ~168 lines the
+  base game's national spirits produce stay in the log. Do not "fix" them.
 * `Unexpected token: navy_morale_factor`, `Invalid subunit category`,
   `Malformed token: support_equipment`, `set victory points takes 2 parameters` and
   `has mismatched number of tracks and milestones` were bugs of ours against 1.20,

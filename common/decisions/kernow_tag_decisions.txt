@@ -1,4 +1,4 @@
-﻿# Period decisions, one set per tag.
+# Period decisions, one set per tag.
 #
 # Everything here uses the ordinary political-action category, costs political
 # power, has a cooldown and is weighted for the AI.  The generic war measures

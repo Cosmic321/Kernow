@@ -1031,16 +1031,33 @@ def check_engine_format():
         if len(raw) < 54 or raw[:2] != b"BM":
             err(f"{rel}: not a BMP file")
             continue
+        off = struct.unpack("<I", raw[10:14])[0]
         w, h = struct.unpack("<ii", raw[18:26])
         bpp = struct.unpack("<H", raw[28:30])[0]
         clr = struct.unpack("<I", raw[46:50])[0]
         if bpp <= 8:
-            want = 1 << bpp
-            if clr != want:
-                err(f"{rel}: {bpp}-bit BMP declares {clr} palette entries, not {want} "
+            # rivers.bmp and trees.bmp are the engine's own index maps: the
+            # 256-entry colourmap must be physically there, but the header must
+            # claim *no* colours, because the loader skips the palette when
+            # biClrUsed is 0 and calls anything else "probably not correct"
+            # (see the HOI4 wiki's rivers.bmp note; vanilla and Millennium Dawn
+            # both write 0).  terrain.bmp is the opposite: vanilla declares 255
+            # entries there and the engine never complains, so any non-zero
+            # count is fine.
+            palette_bytes = (off - 54) // 4 if off else 0
+            if palette_bytes < (1 << bpp):
+                err(f"{rel}: {bpp}-bit BMP carries only {palette_bytes} palette "
+                    f"entries, the engine drops it "
                     f"('MAP_ERROR: Palette in ... is probably not correct')")
-            elif os.path.getsize(p) < 54 + want * 4 + w * h:
+            elif os.path.getsize(p) < 54 + palette_bytes * 4 + w * h:
                 err(f"{rel}: {bpp}-bit BMP is shorter than its palette + pixels")
+            elif os.path.basename(p) in ("rivers.bmp", "trees.bmp") and clr != 0:
+                err(f"{rel}: declares {clr} palette colours; rivers.bmp and "
+                    f"trees.bmp must say 0 (the colourmap is skipped) or the "
+                    f"engine logs 'MAP_ERROR: Palette in ... is probably not correct'")
+            elif os.path.basename(p) not in ("rivers.bmp", "trees.bmp") and clr == 0:
+                err(f"{rel}: declares no palette colours but is not an engine "
+                    f"index map")
         elif bpp == 24 and clr:
             err(f"{rel}: 24-bit BMP should not carry a palette")
 
@@ -1101,6 +1118,17 @@ def check_retired_names():
          "two '=' in one trigger; use NOT = { has_global_flag = x }"),
         (r"^\s*research_slots\s*=",
          "research_slots is not an effect; use set_research_slots"),
+        (r"(?<![A-Za-z0-9_])navy_morale_factor\b",
+         "navy_morale_factor is not a modifier; use naval_morale_factor"),
+        (r"(?<![A-Za-z0-9_])navy_coordination_factor\b",
+         "navy_coordination_factor is not a modifier; use naval_coordination"),
+        (r"(?<![A-Za-z0-9_])defence_factor\b",
+         "there is no bare defence_factor; use army_defence_factor or "
+         "naval_defence_factor"),
+        (r"(?<![A-Za-z0-9_])military_experience_gain_factor\b",
+         "use experience_gain_army_factor"),
+        (r"(?<![A-Za-z0-9_])construction_speed_factor\b",
+         "use production_speed_buildings_factor"),
     ]
     hits = 0
     for pat in ("common/**/*.txt", "events/*.txt", "history/**/*.txt"):
@@ -1124,6 +1152,169 @@ def check_retired_names():
                 f"- remove the '{m.group(1)} = {{ }}' wrapper")
             hits += 1
     return hits
+
+
+def check_boms():
+    """The engine's .txt parser chokes on a UTF-8 BOM; localisation needs one.
+
+    This is not cosmetic: a BOM at the top of a ``common/ideas`` file made the
+    engine reject the whole file in the 0.5.9 playtest log ("Unexpected token:
+    \ufeffideas"), so every national spirit silently vanished.  The reverse is
+    true of ``.yml``: Hearts of Iron IV reads localisation only when the file
+    starts with a BOM.
+    """
+    game_files = []
+    for pat in ("common/**/*.txt", "events/*.txt", "history/**/*.txt",
+                "interface/*.gfx", "interface/*.gui", "gfx/**/*.gfx",
+                "gfx/**/*.gui", "map/*.txt", "map/*.csv", "localisation/**/*.yml"):
+        game_files += glob.glob(path(*pat.split("/")), recursive=True)
+    for p in game_files:
+        with open(p, "rb") as fh:
+            bom = fh.read(3) == b"\xef\xbb\xbf"
+        rel = os.path.relpath(p, ROOT)
+        if p.endswith(".yml"):
+            if not bom:
+                err(f"{rel}: localisation file has no UTF-8 BOM, the engine "
+                    f"will not read it")
+        elif bom:
+            err(f"{rel}: UTF-8 BOM at the start of a game file - the parser "
+                f"rejects the first token (run tools/strip_bom.py)")
+
+
+def check_replaces():
+    """Every replace_path must point at a folder this mod actually ships.
+
+    A replace_path with no folder behind it is how a total conversion silently
+    loads the base game's 1936 content next to its own: the round-five log shows
+    what that costs - six hundred lines from vanilla ideas, decisions, portraits,
+    naval AI goals and MIOs, all keyed to tags the mod removes.
+    """
+    mod = path("descriptor.mod")
+    if not os.path.exists(mod):
+        return 0
+    text = open(mod, encoding="utf-8-sig", errors="replace").read()
+    paths = re.findall(r'replace_path="([^"]+)"', text)
+    # A replace_path with no folder behind it is the "delete the vanilla folder"
+    # form: the engine loads an empty folder, which is how history/provinces,
+    # common/units/names and the other 1936 content we ship nothing for is
+    # removed.  Only the folders we claim to populate are checked by name.
+    populated = {
+        "common/decisions": "kernow_decisions.txt",
+        "common/decisions/categories": "kw_decision_categories.txt",
+        "common/country_leader": "00_kernow_advisor_traits.txt",
+        "common/characters": "ENG.txt",
+        "gfx/loadingscreens": "kernow_load_0.dds",
+    }
+    for rel, must in populated.items():
+        if rel not in paths:
+            err(f'descriptor.mod does not replace "{rel}"')
+        elif not os.path.exists(path(*rel.split("/"), must)):
+            err(f'{rel} is replaced but {rel}/{must} is missing - the folder '
+                f'would load with none of the mod\'s content')
+    for rel in paths:
+        full = path(*rel.split("/"))
+        if os.path.isdir(full) and not glob.glob(os.path.join(full, "*")):
+            err(f"{rel}/ is empty: remove the folder or give it content")
+    return len(paths)
+
+
+def check_map_geometry():
+    """The three map properties the engine logs about, checked statically.
+
+    A playtest is the only way to see the engine's own map messages, so these
+    mirror them exactly:
+
+    * "Province N has TOO LARGE BOX" - any province whose bounding box is wider
+      or taller than 256 px.  The 0.5.9 map tripped it on all sixteen sea zones,
+      because one Voronoi cell covered the whole Atlantic; the sea is now cut
+      into ~140 compact zones by ``tools/build_map.py``.
+    * "Map invalid X crossing. Please fix pixels at coords: x,y" - a 2x2 pixel
+      block whose provinces meet only at the corner.
+    * a province that is not one contiguous blob (the engine tolerates it but
+      the AI and the frontline code do not), and a sea province outside the
+      naval strategic regions.
+    """
+    try:
+        import numpy as np
+        from PIL import Image
+    except ImportError:
+        warn("numpy/Pillow not installed - province geometry not checked")
+        return 0
+    fp = path("map", "provinces.bmp")
+    if not os.path.exists(fp):
+        err("map/provinces.bmp missing")
+        return 0
+    a = np.asarray(Image.open(fp).convert("RGB"))
+    g = (a[..., 0].astype(np.int64) + a[..., 1].astype(np.int64) * 256
+         + a[..., 2].astype(np.int64) * 65536)
+    provs = {}
+    for row in csv.reader(open(path("map", "definition.csv"), encoding="utf-8"),
+                          delimiter=";"):
+        if len(row) < 5 or row[0] == "province":
+            continue
+        provs[int(row[0])] = row[4]
+    land = [p for p, t in provs.items() if t == "land"]
+    sea = [p for p, t in provs.items() if t == "sea"]
+
+    H, W = g.shape
+    for pid in sorted(provs):
+        ys, xs = np.nonzero(g == pid)
+        if len(ys) == 0:
+            err(f"province {pid} is in definition.csv but not in provinces.bmp")
+            continue
+        if ys.max() - ys.min() + 1 > 256 or xs.max() - xs.min() + 1 > 256:
+            err(f"province {pid} has a {xs.max() - xs.min() + 1}x"
+                f"{ys.max() - ys.min() + 1} bounding box - the engine logs "
+                f"'TOO LARGE BOX' above 256")
+        if len(ys) < 8:
+            err(f"province {pid} has {len(ys)} pixels; the engine wants at least 8")
+        # contiguity (4-connected)
+        seen = np.zeros_like(g, dtype=bool)
+        stack = [(int(xs[0]), int(ys[0]))]
+        seen[stack[0][1], stack[0][0]] = True
+        n = 0
+        while stack:
+            x, y = stack.pop()
+            n += 1
+            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= nx < W and 0 <= ny < H and g[ny, nx] == pid and not seen[ny, nx]:
+                    seen[ny, nx] = True
+                    stack.append((nx, ny))
+        if n != len(ys):
+            err(f"province {pid} is not contiguous ({n} of {len(ys)} pixels "
+                f"connected to the first one)")
+
+    A = g[:-1, :-1]
+    B = g[:-1, 1:]
+    C = g[1:, :-1]
+    D = g[1:, 1:]
+    all_diff = (A != B) & (A != C) & (A != D) & (B != C) & (B != D) & (C != D)
+    chequer = (A == D) & (B == C) & (A != B)
+    bad = np.argwhere(all_diff | chequer)
+    for y, x in bad[:10]:
+        err(f"ambiguous province corner at {x},{y} - the engine logs "
+            f"'Map invalid X crossing' (run tools/build_map.py)")
+
+    # sea provinces belong to exactly one naval strategic region
+    regs = open(path("map", "strategicregions.txt"), encoding="utf-8").read()
+    cover = {}
+    for m in re.finditer(r"strategic_region = \{(.*?)\n\}", regs, re.S):
+        blob = m.group(1)
+        if "naval_terrain" not in blob:
+            continue
+        inner = re.search(r"provinces = \{([^}]*)\}", blob)
+        if not inner:
+            continue
+        for tok in inner.group(1).split():
+            cover[int(tok)] = cover.get(int(tok), 0) + 1
+    for pid in sea:
+        if cover.get(pid, 0) != 1:
+            err(f"sea province {pid} is in {cover.get(pid, 0)} naval strategic "
+                f"regions, expected 1")
+    for pid in land:
+        if cover.get(pid):
+            err(f"land province {pid} is inside a naval strategic region")
+    return len(provs)
 
 
 def check_backgrounds():
@@ -1199,11 +1390,20 @@ def main():
     # 1b. formats the engine rejects rather than skips
     check_engine_format()
 
+    # 1b2. byte-order marks: fatal in .txt, required in .yml
+    check_boms()
+
     # 1c. frontend art: loading screens, main menu, picker database
     screens = check_backgrounds()
 
     # 1d. names the engine rejects (regressions of the 0.5.9 fixes)
     check_retired_names()
+
+    # 1e. province boxes, corners, contiguity, naval coverage
+    check_map_geometry()
+
+    # 1f. every replaced folder exists in the mod
+    check_replaces()
 
     definition = load_definition()
     land = {pid for pid, v in definition.items() if v["type"] == "land"}

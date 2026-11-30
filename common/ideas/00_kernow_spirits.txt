@@ -1,4 +1,4 @@
-﻿ideas = {
+ideas = {
 
 	country = {
 
@@ -48,7 +48,7 @@
 		kernow_western_association = {
 			modifier = {
 				max_dig_in_factor = 0.10
-				defence_factor = 0.05
+				army_defence_factor = 0.05
 			}
 		}
 		kernow_royalist_navy = {
@@ -67,7 +67,7 @@
 		kernow_navy_for_parliament = {
 			modifier = {
 				navy_org_factor = 0.10
-				navy_morale_factor = 0.10
+				naval_morale_factor = 0.10
 			}
 		}
 		kernow_eastern_association = {
@@ -174,7 +174,7 @@
 		kernow_ship_money_fleet = {
 			modifier = {
 				navy_org_factor = 0.10
-				navy_coordination_factor = 0.05
+				naval_coordination = 0.05
 			}
 		}
 		kernow_plundered_countryside = {

@@ -650,3 +650,79 @@ the portraits and the flags — if the game loads cleanly there, the fault is a
 texture, and the DDS headers are then the place to look), then `interface` →
 `interface_off` for the sprite definitions. Both are single-folder renames per
 `docs/INSTALL.md`.
+
+## Cycle 18 — fifth log: every remaining line is base-game content  ✔
+
+The 0.5.9 build produced 2,118 lines. Exactly **one** of them names a file this
+mod ships:
+
+```
+[04:20:44] Error: "Unexpected token: \ufeffideas, near line: 1" in file: "common/ideas/00_kernow_spirits.txt" near line: 187
+```
+
+That is a UTF-8 byte order mark at the top of the file. The engine's `.txt` parser
+does not strip it - it reads it as a token, rejects the `ideas = {` key and drops
+the whole file, so the mod had been running with **no national spirits at all**
+since 0.5.9 introduced the BOM during an edit. It is the cheapest possible bug and
+the most damaging one in this cycle. `validate.py` now checks byte order marks in
+both directions (never in `.txt`/`.gfx`/`.gui`/`.csv`, always in `.yml`) and
+`tools/strip_bom.py` fixes an accidental one.
+
+Everything else is base-game. Classified by the file the engine blames:
+
+| Lines | File (vanilla) | What it is |
+|---|---|---|
+| 544 | `sound/ww_vo.asset`, `sound/gui/*.asset` | the base game and a voice-over DLC define the same sounds; `Sound with name X already added`, `Could not load sound file`, `SoundEffect ... already has category` |
+| 296 | *(no file named)* | `TAG - is not in the tag list`, emitted while `portraits` and `common/ideas` are parsed - both now replaced |
+| 196 + 281 | `common/ideas/*`, `common/factions/goals/*` | `Unknown trigger-type` / `Invalid trigger` from 1936 ideology and tag triggers |
+| 168 | `common/ideas/*` | **kept on purpose** - the vanilla laws live in this folder and the mod's history sets them by name (`volunteer_only`, `civilian_economy`, `free_trade`); replacing it would delete conscription, economy and trade from every country |
+| 171 + 38 | `common/ai_navy/goals/*`, `gfx/.../graphic_db/*` | `Expected 'default', a continent name or a country tag` |
+| 129 | `portraits/*.txt` | vanilla character portraits for characters that do not exist here, plus 26 `Unexpected token: continent` |
+| 91 + 55 | `common/ai_navy/goals/*` | `Invalid country tag: blocked_for` / `available_for` - 1936 tags again |
+| 48 + 11 | `common/military_industrial_organization/*` | MIOs keyed to 1936 tags, one of them a `PHI_vicente_lava` "trigger" |
+| 47 | `gfx/interface/equipmentdesigner/graphic_db/*` | vanilla tank/plane/ship icon databases |
+| 21 + 21 + 15 + 13 + 11 + 7 + 2 + 1 | `common/technology_sharing`, `common/factions`, `common/raids`, `common/units/codenames_operatives`, `common/units/names_railway_guns`, `common/country_leader/00_traits.txt`, `common/ai_faction_theaters`, `common/scorers` | 1936 systems a 1642 conversion does not use |
+| 16 | *(no file named)* | `SPA has no original tag...` - Spanish Civil War tags in vanilla AI data |
+| 16 | `map/provinces.bmp` | `Province N has TOO LARGE BOX` |
+| 7 | `map/provinces.bmp` | `Map invalid X crossing` |
+| 6 | `gfx/models/units/*` | duplicated paratrooper textures in the base game |
+| 1 | - | `incorrect checksum for DLC` |
+
+### What was actually ours
+
+* **The BOM** (above).
+* **`navy_morale_factor`, `navy_coordination_factor`, bare `defence_factor`** in
+  `common/ideas/00_kernow_spirits.txt` - flagged by the *fourth* log and still
+  present. The 1.20 names are `naval_morale_factor` (Millennium Dawn uses it),
+  `naval_coordination` (this mod's doctrines use it and parse cleanly) and
+  `army_defence_factor` (the neighbouring spirits use it and parse cleanly).
+* **`MAP_ERROR: Palette in rivers.bmp is probably not correct`**, still there
+  after 0.5.7, and this time we can say exactly why. The wiki's rivers.bmp note:
+  the colourmap must be physically present but the DIB header must declare
+  **0 colours**, because the engine then skips the palette; declaring 256 is what
+  it calls "probably not correct". Kaiserreich's map has `biClrUsed = 0` for
+  rivers and trees and 255 for terrain - and our 0.5.7 fix asserted 256, i.e. it
+  changed the file in the wrong direction. Both files now declare 0.
+* **Sixteen `TOO LARGE BOX`** - one per sea zone, because a Voronoi cell covered
+  the whole Atlantic (850 × 925 px). EarthToHoI4 pins the threshold at 256 px
+  ("vanilla's largest 173 x 280"). The sea is now 139 compact zones, every box
+  under 248 px, every zone one contiguous piece, slivers merged, and the naval
+  strategic regions rebuilt to cover all of them exactly once.
+* **Seven `Map invalid X crossing`** - a 2 × 2 block with four different
+  provinces at one corner. A scan of the old `provinces.bmp` finds exactly seven
+  such blocks, at the seven coordinates in the log. `build_map.py` now clears
+  them, checks that no province was torn in two, and repairs the one
+  (pre-existing) disconnected province the map shipped.
+
+### Files that changed shape
+
+`tools/validate.py` gained five permanent guards so this cycle cannot repeat:
+BOMs, the five retired modifier/trigger names, province boxes, contiguous
+provinces and unambiguous corners, the palette-header rule, and a check that
+every `replace_path` folder the mod claims to populate really has its file in it.
+
+### Next
+
+The crash is unchanged (same `0x...BF48FA20`, 17 s after `Done creating device`)
+and now has no error of ours left to blame. The bisect ladder stands at `gfx` →
+`gfx_off`, then `interface` → `interface_off`.

@@ -349,22 +349,413 @@ sea_pixels = ~land
 sy, sx = np.nonzero(sea_pixels)
 sea_pts = np.stack([sx, sy], 1).astype(np.float32)
 sea_seeds = np.array([to_px(lon, lat) for lon, lat, _, _ in coast.SEA_ZONES], np.float32)
-sea_owner = np.zeros(len(sea_pts), np.int32)
+area_owner = np.zeros(len(sea_pts), np.int32)
 for start in range(0, len(sea_pts), chunk):
     block = sea_pts[start:start + chunk]
     d = ((block[:, None, :] - sea_seeds[None, :, :]) ** 2).sum(-1)
-    sea_owner[start:start + chunk] = d.argmin(1)
+    area_owner[start:start + chunk] = d.argmin(1)
 
-sea_keys = []
-for i, (lon, lat, key, disp) in enumerate(coast.SEA_ZONES):
-    pk = next_key
-    next_key += 1
-    sea_keys.append(pk)
-    prov_names[pk] = disp
-    prov_terrain[pk] = "ocean"
-    prov_is_land[pk] = False
-sea_key_arr = np.array(sea_keys, np.int32)
-prov_grid[sy, sx] = sea_key_arr[sea_owner]
+# One province per named sea area is not enough for the engine.  It prints
+# "Province N has TOO LARGE BOX. Perhaps pixels are spread around the world in
+# provinces.bmp" for any province whose bounding box is wider or taller than
+# 256 px (EarthToHoI4's MAX_BOX_PX, measured against the base game, whose
+# largest sea box is 173 x 280), and a Voronoi cell the size of the Atlantic is
+# 850 x 925.  Each area is therefore cut into sub-cells on a grid, any cell that
+# still has a long box or a stray island of pixels is split again, and every
+# piece is broken into 4-connected parts - so each finished sea province is
+# compact and contiguous.  Slivers under MIN_SEA_PX are then merged into the
+# neighbour they share the longest border with, because the engine also
+# complains about provinces with almost no pixels.  The 16 area names survive
+# as the naval strategic regions and as the prefix of each sub-province's name.
+MAX_SEA_BOX = 248          # engine warning threshold is 256
+SEA_SUB_SPACING = 240      # grid spacing of the sub-cell seeds, in map pixels
+MIN_SEA_PX = 5000          # smaller pieces are merged into a neighbour
+
+area_grid = np.full((H, W), -1, np.int32)
+area_grid[sy, sx] = area_owner
+
+
+def bbox_of(mask):
+    ys, xs = np.nonzero(mask)
+    return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
+
+
+def assign_to_seeds(mask, seeds):
+    """Nearest-seed split of a boolean mask; returns one mask per seed."""
+    ys, xs = np.nonzero(mask)
+    pts = np.stack([xs, ys], 1).astype(np.float32)
+    sd = np.asarray(seeds, np.float32)
+    owner = np.zeros(len(pts), np.int32)
+    for start in range(0, len(pts), chunk):
+        block = pts[start:start + chunk]
+        d = ((block[:, None, :] - sd[None, :, :]) ** 2).sum(-1)
+        owner[start:start + chunk] = d.argmin(1)
+    out = []
+    for j in range(len(sd)):
+        m = np.zeros_like(mask)
+        sel = owner == j
+        if sel.any():
+            m[ys[sel], xs[sel]] = True
+            out.append(m)
+    return out
+
+
+def split_seeds(mask):
+    """Two seeds across the long side of a mask, so the next split halves it."""
+    x0, y0, x1, y1 = bbox_of(mask)
+    ys, xs = np.nonzero(mask)
+    if x1 - x0 >= y1 - y0:
+        a, b = x0 + (x1 - x0) // 4, x0 + 3 * (x1 - x0) // 4
+        my = int(np.median(ys))
+        pairs = [(a, my), (b, my)]
+    else:
+        a, b = y0 + (y1 - y0) // 4, y0 + 3 * (y1 - y0) // 4
+        mx = int(np.median(xs))
+        pairs = [(mx, a), (mx, b)]
+    seeds = []
+    for (px_, py_) in pairs:
+        if not mask[py_, px_]:
+            d = (xs - px_) ** 2 + (ys - py_) ** 2
+            k = int(np.argmin(d))
+            px_, py_ = int(xs[k]), int(ys[k])
+        seeds.append((px_, py_))
+    return seeds
+
+
+def connected_pieces(mask):
+    """Split a mask into its 4-connected components (each becomes one province)."""
+    ys, xs = np.nonzero(mask)
+    left = np.zeros_like(mask)
+    left[ys, xs] = True
+    pieces = []
+    while left.any():
+        ys, xs = np.nonzero(left)
+        start = (int(xs[0]), int(ys[0]))
+        seen = np.zeros_like(mask)
+        seen[start[1], start[0]] = True
+        stack = [start]
+        comp = []
+        while stack:
+            x, y = stack.pop()
+            comp.append((x, y))
+            for nx_, ny_ in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= nx_ < W and 0 <= ny_ < H and left[ny_, nx_] and not seen[ny_, nx_]:
+                    seen[ny_, nx_] = True
+                    stack.append((nx_, ny_))
+        piece = np.zeros_like(mask)
+        cx = np.array([p[0] for p in comp]); cy = np.array([p[1] for p in comp])
+        piece[cy, cx] = True
+        left[cy, cx] = False
+        pieces.append(piece)
+    return pieces
+
+
+def cut_into_cells(mask, seeds=None):
+    """Sub-cells of mask whose bounding boxes fit MAX_SEA_BOX."""
+    if seeds is None:
+        x0, y0, x1, y1 = bbox_of(mask)
+        seeds = [(gx, gy)
+                 for gx in range(x0 + SEA_SUB_SPACING // 2, x1 + 1, SEA_SUB_SPACING)
+                 for gy in range(y0 + SEA_SUB_SPACING // 2, y1 + 1, SEA_SUB_SPACING)
+                 if mask[gy, gx]]
+        if not seeds:
+            ys, xs = np.nonzero(mask)
+            seeds = [(int(xs.mean()), int(ys.mean()))]
+    cells = []
+    todo = [(mask, seeds)]
+    rounds = 0
+    while todo:
+        rounds += 1
+        m, s = todo.pop()
+        if rounds > 4000:                      # safety valve: band-cut instead
+            x0, y0, x1, y1 = bbox_of(m)
+            nx = max(1, -(-(x1 - x0 + 1) // MAX_SEA_BOX))
+            ny = max(1, -(-(y1 - y0 + 1) // MAX_SEA_BOX))
+            for iy in range(ny):
+                for ix in range(nx):
+                    band = np.zeros_like(m)
+                    ax = x0 + (x1 - x0 + 1) * ix // nx
+                    bx = x0 + (x1 - x0 + 1) * (ix + 1) // nx
+                    ay = y0 + (y1 - y0 + 1) * iy // ny
+                    by = y0 + (y1 - y0 + 1) * (iy + 1) // ny
+                    band[ay:by, ax:bx] = m[ay:by, ax:bx]
+                    if band.any():
+                        cells.append(band)
+            continue
+        for part in assign_to_seeds(m, s):
+            x0, y0, x1, y1 = bbox_of(part)
+            if x1 - x0 + 1 <= MAX_SEA_BOX and y1 - y0 + 1 <= MAX_SEA_BOX:
+                cells.append(part)
+            else:
+                todo.append((part, split_seeds(part)))
+    return cells
+
+
+sea_prov_area = {}          # province id -> area key
+for i, (lon, lat, akey, disp) in enumerate(coast.SEA_ZONES):
+    mask = area_grid == i
+    if not mask.any():
+        continue
+    pieces = []
+    for cell in cut_into_cells(mask):
+        pieces.extend(connected_pieces(cell))
+    pieces.sort(key=lambda m: (bbox_of(m)[1], bbox_of(m)[0]))
+    for part in pieces:
+        pk = next_key
+        next_key += 1
+        ys, xs = np.nonzero(part)
+        prov_grid[ys, xs] = pk
+        prov_terrain[pk] = "ocean"
+        prov_is_land[pk] = False
+        sea_prov_area[pk] = akey
+
+
+def border_contacts(pid):
+    """How many touching pixels each neighbouring province shares with pid."""
+    mask = prov_grid == pid
+    counts = {}
+    for cur, nb in ((mask[:, :-1], prov_grid[:, 1:]),
+                    (mask[:, 1:], prov_grid[:, :-1]),
+                    (mask[:-1, :], prov_grid[1:, :]),
+                    (mask[1:, :], prov_grid[:-1, :])):
+        ys, xs = np.nonzero(cur)
+        if len(ys) == 0:
+            continue
+        vals, cnts = np.unique(nb[ys, xs], return_counts=True)
+        for v, c in zip(vals, cnts):
+            v = int(v)
+            if v != pid:
+                counts[v] = counts.get(v, 0) + int(c)
+    return counts
+
+
+sea_ids = sorted(sea_prov_area)
+counts = {pid: int((prov_grid == pid).sum()) for pid in sea_ids}
+boxes = {pid: bbox_of(prov_grid == pid) for pid in sea_ids}
+merged = 0
+for pass_no in range(4):
+    again = False
+    for pid in sorted(sea_prov_area):
+        if pid not in sea_prov_area or counts[pid] >= MIN_SEA_PX:
+            continue
+        x0, y0, x1, y1 = boxes[pid]
+        best = None
+        for cand, contact in border_contacts(pid).items():
+            if cand not in sea_prov_area:
+                continue
+            cx0, cy0, cx1, cy1 = boxes[cand]
+            if max(x1, cx1) - min(x0, cx0) + 1 > MAX_SEA_BOX or \
+                    max(y1, cy1) - min(y0, cy0) + 1 > MAX_SEA_BOX:
+                continue
+            if best is None or contact > best[1]:
+                best = (cand, contact)
+        if best is None:
+            continue                             # try again in the next pass
+        cand = best[0]
+        prov_grid[prov_grid == pid] = cand
+        counts[cand] += counts[pid]
+        cx0, cy0, cx1, cy1 = boxes[cand]
+        boxes[cand] = (min(x0, cx0), min(y0, cy0), max(x1, cx1), max(y1, cy1))
+        del sea_prov_area[pid], counts[pid], boxes[pid]
+        merged += 1
+        again = True
+    if not again:
+        break
+
+# A pocket of water smaller than the engine's minimum (8 px) that no sea zone can
+# take without growing its box is swallowed by the land province around it.
+micro = 0
+for pid in sorted(sea_prov_area):
+    if counts[pid] >= 64:
+        continue
+    contacts = border_contacts(pid)
+    if not contacts:
+        raise SystemExit(f"[map] sea province {pid} has {counts[pid]} pixels and "
+                         f"no neighbour at all")
+    cand = max(contacts, key=contacts.get)
+    prov_grid[prov_grid == pid] = cand
+    del sea_prov_area[pid], counts[pid], boxes[pid]
+    micro += 1
+print(f"[map] sea zones: {merged} slivers merged, {micro} water pockets absorbed")
+
+# close the id gaps the merges left, so the province table stays 1..N
+land_max = max(p for p in prov_names if prov_is_land[p])
+remap = np.arange(int(prov_grid.max()) + 2, dtype=np.int32)
+for n, pid in enumerate(sorted(sea_prov_area)):
+    remap[pid] = land_max + 1 + n
+prov_grid = remap[prov_grid]
+sea_prov_area = {int(remap[p]): a for p, a in sea_prov_area.items()}
+for pid in list(prov_names):
+    if not prov_is_land[pid]:
+        del prov_names[pid], prov_terrain[pid], prov_is_land[pid]
+for pid, akey in sea_prov_area.items():
+    prov_names[pid] = ""
+    prov_terrain[pid] = "ocean"
+    prov_is_land[pid] = False
+next_key = land_max + len(sea_prov_area) + 1
+boxes = {pid: bbox_of(prov_grid == pid) for pid in sea_prov_area}
+
+# name them, area by area, in map order
+sea_area_provs = {key: [] for (_, _, key, _) in coast.SEA_ZONES}
+for i, (lon, lat, akey, disp) in enumerate(coast.SEA_ZONES):
+    ids_here = sorted([p for p in sea_prov_area if sea_prov_area[p] == akey],
+                      key=lambda p: (boxes[p][1], boxes[p][0]))
+    if not ids_here:
+        pk = next_key
+        next_key += 1
+        prov_terrain[pk] = "ocean"
+        prov_is_land[pk] = False
+        prov_names[pk] = disp
+        sea_area_provs[akey] = [pk]
+        continue
+    for n, pk in enumerate(ids_here):
+        prov_names[pk] = disp if n == 0 else f"{disp} {n + 1}"
+        sea_area_provs[akey].append(pk)
+
+# ----------------------------------------------------------------------------
+# ambiguous province corners ("X crossings")
+# ----------------------------------------------------------------------------
+# Where four pixels meet like
+#     A | B
+#     --+--
+#     C | D
+# and all four are different provinces (or the two provinces alternate A/B, A/B
+# like a chequerboard) there is no edge between any pair, so the engine cannot
+# decide which provinces are adjacent and logs
+#     Map invalid X crossing. Please fix pixels at coords: x,y
+# once per corner.  Giving the corner pixel to the province above it turns the
+# block into an ordinary vertical edge contact.  The build refuses to finish if
+# the pass cannot clear every corner or if it tears a province apart.
+
+print("[map] removing ambiguous province corners")
+
+
+def ambiguous_corners(grid):
+    a = grid[:-1, :-1]
+    b = grid[:-1, 1:]
+    c = grid[1:, :-1]
+    d = grid[1:, 1:]
+    all_diff = (a != b) & (a != c) & (a != d) & (b != c) & (b != d) & (c != d)
+    chequer = (a == d) & (b == c) & (a != b)
+    return np.argwhere(all_diff | chequer)
+
+
+def corner_is_ambiguous(grid, y, x):
+    a = grid[y, x]
+    b = grid[y, x + 1]
+    c = grid[y + 1, x]
+    d = grid[y + 1, x + 1]
+    all_diff = a != b and a != c and a != d and b != c and b != d and c != d
+    chequer = a == d and b == c and a != b
+    return all_diff or chequer
+
+
+def is_connected(mask):
+    """Is this province's pixel set one 4-connected piece?"""
+    ys, xs = np.nonzero(mask)
+    if len(ys) == 0:
+        return False
+    seen = np.zeros_like(mask)
+    h, w = mask.shape
+    stack = [(int(xs[0]), int(ys[0]))]
+    seen[stack[0][1], stack[0][0]] = True
+    n = 0
+    while stack:
+        x, y = stack.pop()
+        n += 1
+        for nx_, ny_ in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= nx_ < w and 0 <= ny_ < h and mask[ny_, nx_] and not seen[ny_, nx_]:
+                seen[ny_, nx_] = True
+                stack.append((nx_, ny_))
+    return n == len(ys)
+
+
+# Each candidate reassignment moves one pixel of the 2x2 block onto one of the
+# other three provinces: ((target dy, dx), (source dy, dx)).
+CANDIDATES = (((1, 1), (0, 1)),    # bottom-right takes the province above it
+              ((1, 0), (0, 0)),    # bottom-left takes the province above it
+              ((0, 1), (0, 0)),    # top-right takes the top-left province
+              ((1, 1), (1, 0)))    # bottom-right takes the bottom-left province
+
+def clean_corners():
+    """Resolve every ambiguous corner; refuses to return if any survive."""
+    before = len(ambiguous_corners(prov_grid))
+    touched = set()
+    for _ in range(256):
+        spots = ambiguous_corners(prov_grid)
+        if len(spots) == 0:
+            break
+        for y, x in spots:
+            y, x = int(y), int(x)
+            if not corner_is_ambiguous(prov_grid, y, x):
+                continue                  # an earlier fix already resolved it
+            for (dy, dx), (sy_, sx_) in CANDIDATES:
+                donor = int(prov_grid[y + sy_, x + sx_])
+                loser = int(prov_grid[y + dy, x + dx])
+                if donor == loser:
+                    continue
+                prov_grid[y + dy, x + dx] = donor
+                if corner_is_ambiguous(prov_grid, y, x):
+                    prov_grid[y + dy, x + dx] = loser
+                    continue
+                if is_connected(prov_grid == loser) and is_connected(prov_grid == donor):
+                    touched.update((loser, donor))
+                    break
+                prov_grid[y + dy, x + dx] = loser
+            else:
+                raise SystemExit(f"[map] could not resolve the corner at {x},{y} "
+                                 f"without splitting a province")
+    left = len(ambiguous_corners(prov_grid))
+    if left:
+        raise SystemExit(f"[map] {left} ambiguous corners could not be removed")
+    return before, touched
+
+
+before, touched = clean_corners()
+print(f"[map] ambiguous corners: {before} fixed, 0 left "
+      f"({len(touched)} provinces re-checked for contiguity)")
+
+# ----------------------------------------------------------------------------
+# disconnected land fragments
+# ----------------------------------------------------------------------------
+# The county splitter can leave a province with a stray pixel or a small
+# offshore piece that does not touch its main body - one such province is
+# already in the 0.5.9 map.  A province has to be one contiguous blob, so every
+# fragment but the largest is handed to the neighbour it shares the most border
+# with.
+
+print("[map] repairing disconnected province fragments")
+repaired = 0
+for pid in sorted(p for p in prov_names if prov_is_land[p]):
+    pieces = connected_pieces(prov_grid == pid)
+    if len(pieces) <= 1:
+        continue
+    pieces.sort(key=lambda m: -int(m.sum()))
+    for piece in pieces[1:]:
+        contacts = {}
+        for cur, nb in ((piece[:, :-1], prov_grid[:, 1:]),
+                        (piece[:, 1:], prov_grid[:, :-1]),
+                        (piece[:-1, :], prov_grid[1:, :]),
+                        (piece[1:, :], prov_grid[:-1, :])):
+            ys, xs = np.nonzero(cur)
+            if len(ys) == 0:
+                continue
+            vals, cnts = np.unique(nb[ys, xs], return_counts=True)
+            for v, c in zip(vals, cnts):
+                v = int(v)
+                if v != pid:
+                    contacts[v] = contacts.get(v, 0) + int(c)
+        if not contacts:
+            raise SystemExit(f"[map] province {pid} has a fragment with no neighbour")
+        target = max(contacts, key=contacts.get)
+        ys, xs = np.nonzero(piece)
+        prov_grid[ys, xs] = target
+        repaired += 1
+print(f"[map] disconnected fragments: {repaired} reassigned to neighbours")
+
+before, touched = clean_corners()
+if before:
+    print(f"[map] ambiguous corners: {before} fixed after the fragment repair")
 
 # ----------------------------------------------------------------------------
 # adjacency / coastal flags
@@ -450,18 +841,41 @@ terr_img.save(os.path.join(ROOT, "map", "terrain.bmp"))
 # trees.bmp and rivers.bmp: all zero, but they must still be *valid* 8-bit BMPs.
 # Pillow writes no palette at all for a "P" image that has never been given one,
 # and the engine says so on load: 'MAP_ERROR: Palette in rivers.bmp is probably
-# not correct'.  A 256-entry table is mandatory for an indexed file.
+# not correct'.  A 256-entry table is mandatory.
+#
+# The other half of that message is the DIB header.  The engine *expects*
+# biClrUsed = 0 for these two files: a 256-entry colourmap has to be physically
+# present, but the header must claim no colours so that the loader skips it,
+# which is exactly how the base game's own rivers.bmp and trees.bmp are written.
+# Saying "256 colours" - what Pillow does, and what 0.5.7 wrongly enforced - is
+# what the engine calls "probably not correct".  terrain.bmp is the opposite
+# case: vanilla declares 255 entries there and never complains, so it is left
+# alone.
 print("[map] writing trees.bmp and rivers.bmp")
 TREE_PALETTE = {3: (24, 48, 20), 4: (32, 60, 26), 7: (40, 72, 32), 10: (48, 84, 38)}
 
 
-def write_indexed(name, palette_of):
+def clear_colour_count(fp):
+    """Set biClrUsed and biClrImportant to 0, keeping the 256-entry colourmap."""
+    with open(fp, "rb") as fh:
+        raw = bytearray(fh.read())
+    if raw[:2] != b"BM":
+        raise SystemExit(f"{fp} is not a BMP")
+    raw[46:54] = b"\0" * 8
+    with open(fp, "wb") as fh:
+        fh.write(raw)
+
+
+def write_indexed(name, palette_of, header_colours=0):
     img = Image.fromarray(np.zeros((H, W), np.uint8), "P")
     pal = []
     for i in range(256):
         pal.extend(palette_of(i))
     img.putpalette(pal)
-    img.save(os.path.join(ROOT, "map", name))
+    fp = os.path.join(ROOT, "map", name)
+    img.save(fp)
+    if header_colours == 0:
+        clear_colour_count(fp)
 
 
 # rivers: index 0 is land; 1..255 are river pixels, shaded from dark to light blue
@@ -734,8 +1148,6 @@ NAVAL_REGIONS = [
     ("Irish Sea", ["IRISH_SEA", "ST_GEORGES_CHANNEL"]),
     ("The Minch and the North", ["MINCH", "MORAY_FIRTH", "ORKNEY_WATERS", "SHETLAND_WATERS", "NORTH_ATLANTIC", "ATLANTIC"]),
 ]
-sea_key_by_local = {key: k for (_, _, key, _), k in zip(coast.SEA_ZONES, sea_keys)}
-
 reg_lines = []
 reg_id = 1
 reg_records = []
@@ -755,7 +1167,7 @@ for rname in LAND_REGIONS:
     reg_records.append((reg_id, rname, provs, False))
     reg_id += 1
 for rname, zones in NAVAL_REGIONS:
-    provs = [sea_key_by_local[z] for z in zones]
+    provs = [k for z in zones for k in sea_area_provs[z]]
     reg_lines.append("strategic_region = {")
     reg_lines.append(f"\tid = {reg_id}")
     reg_lines.append(f'\tname = "STRATEGICREGION_{reg_id}"')
@@ -856,8 +1268,7 @@ for st in summary["states"]:
     key = st["name"].upper().replace(" ", "_").replace("-", "_").replace("'", "")
     loc.append(f' STATE_{key}:0 "{st["name"]}"')
 for key, disp in sorted(prov_names.items()):
-    if prov_is_land[key]:
-        loc.append(f' PROV{key}:0 "{disp}"')
+    loc.append(f' PROV{key}:0 "{disp}"')
 for rid, rname, provs, naval in reg_records:
     loc.append(f' STRATEGICREGION_{rid}:0 "{rname}"')
 for i, (rid, rname, provs, naval) in enumerate([r for r in reg_records if not r[3]], start=1):

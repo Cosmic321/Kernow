@@ -1,4 +1,4 @@
-﻿# Period war measures, available to the seven civil-war tags through the ordinary
+# Period war measures, available to the seven civil-war tags through the ordinary
 # political-action decision category.
 generic_political_actions = {
 

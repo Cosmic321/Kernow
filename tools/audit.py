@@ -157,11 +157,14 @@ def audit_descriptor():
         err("descriptor.mod missing")
         return 0
     text = open(path, encoding="utf-8-sig", errors="replace").read()
+    # common/ideas is deliberately *not* replaced: the vanilla laws live there
+    # (00 Laws.txt), and this mod's history files set vanilla laws by name.
     needed = ["history/states", "history/countries", "history/units",
               "history/provinces", "common/technologies", "common/doctrines",
               "common/national_focus", "common/characters", "common/countries",
               "common/country_tags", "common/units/names_ships", "events",
-              "gfx/loadingscreens"]
+              "gfx/loadingscreens", "common/decisions",
+              "common/decisions/categories", "common/country_leader", "portraits"]
     missing = [n for n in needed if f'replace_path="{n}"' not in text]
     if missing:
         err("descriptor.mod does not replace: " + ", ".join(missing))

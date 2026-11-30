@@ -17,7 +17,8 @@ Done.
 * 121 states (42 English after the Yorkshire riding split, 12 Welsh, 34 Scottish
   after the Inverness split, 32 Irish, plus the Isle of Man).
 * 387 land provinces, 2–6 per county, cut by geodesic Voronoi so every province is
-  contiguous. 16 sea zones.
+  contiguous. 139 sea zones (sixteen named areas, cut small enough that no
+  province's bounding box exceeds the engine's 256 px limit - see Stage 6x).
 * Victory points on 130 towns, weighted (London 6, Bristol 4, Oxford 3, York 4,
   Edinburgh 5, Dublin 4, Kilkenny 4 …).
 * Resources placed by period industry: Wealden and Forest of Dean iron, Staffordshire
@@ -257,7 +258,7 @@ equipment unlocked by the naval technologies so more can be built; **loading
 screens** (three generated period paintings converted to DXT5 `.dds` and registered
 in `gfx/loadingscreens/loadingscreen_settings.txt`, long since replaced — see
 Stage 6w); and `replace_path` entries in
-`kernow.mod` for seventeen vanilla folders, so no 1936 country, state, order of
+`kernow.mod` for seventeen vanilla folders (thirty-two from Stage 6x), so no 1936 country, state, order of
 battle, focus tree, event or technology loads alongside the 1642 content.
 
 Six **political turning-point events** were added in the `kernow_pol` namespace and
@@ -696,3 +697,59 @@ Still to do across the whole mod:
   establishments;
 * an air doctrine folder — deliberately absent, because nothing flies and the tab
   would be empty content of the kind this stage exists to remove.
+
+## Stage 6x — every error line, and a three-times-checked pass — DONE
+
+The fifth playtest log contains exactly one error in a Kernow file, and it is a
+byte order mark: `common/ideas/00_kernow_spirits.txt` began with a BOM, the
+engine's `.txt` parser read it as a token, and **every national spirit in the mod
+silently stopped loading** from 0.5.9 onward. The BOM came from the 0.5.9 edit
+pass itself. Removed; `validate.py` now checks both directions (never a BOM in
+`.txt`/`.gfx`/`.gui`/`.csv`, always one in `.yml`) and `tools/strip_bom.py` fixes
+an accidental one.
+
+Three names the fourth log had already flagged were still in the same file
+(`navy_morale_factor`, `navy_coordination_factor`, bare `defence_factor`) and are
+now `naval_morale_factor`, `naval_coordination`, `army_defence_factor`. Five
+retired names are build errors now.
+
+The map got the two fixes the engine had been asking for since 0.5.5:
+
+* `MAP_ERROR: Palette in rivers.bmp` was self-inflicted in 0.5.7 - the DIB header
+  must declare **0** palette colours (the colourmap is present but skipped), and
+  0.5.7 enforced 256. Kaiserreich's map confirms 0/0/255 for rivers/trees/terrain.
+* All sixteen sea zones tripped `TOO LARGE BOX` because each was one Voronoi cell
+  of an ocean (the Atlantic's box was 850 × 925 px against a 256 px limit). The
+  sea is now 139 zones: grid sub-cells, re-split while a box is long, broken into
+  4-connected pieces, slivers merged into their longest-border neighbour, water
+  pockets absorbed by the land around them. The sixteen area names survive as the
+  four naval strategic regions and as each zone's name prefix.
+* The seven `Map invalid X crossing` corners - four different provinces meeting at
+  one 2 × 2 block - are cleared, with a contiguity check that refuses to finish if
+  a province would be torn, and the one disconnected province the map shipped is
+  repaired.
+
+The remaining ~600 log lines were vanilla 1936 content, and the folders behind
+them are now in `replace_path` (32 folders in total): decisions and their
+categories, portraits, leader traits, naval AI goals, faction goals, MIOs,
+operations, raids, tech-sharing groups, operative codenames, railway-gun names,
+AI faction theatres and scorers. The mod ships its own decisions, one decision
+category, advisor traits and loading screens; the rest have no 1642 equivalent
+and are deleted outright, the way `history/provinces` already was.
+
+**`common/ideas` is the exception, and it is deliberate.** Replacing it looked
+like the single biggest win - 168 lines - until the law check: the vanilla laws
+are defined in that folder, and all seven of the mod's history files set
+`volunteer_only`, `civilian_economy` and `free_trade` by name, renaming them in
+localisation instead of redefining them. Replacing the folder would have deleted
+conscription, economy and trade from a mod that cannot start without them. The
+spirits file merges with the vanilla ones instead, and `validate.py` now records
+that decision so a later pass does not "tidy" it away.
+
+`validate.py` gained six guards this stage - BOMs, retired names, province boxes,
+contiguity and corners, sea/naval-region coverage, the palette-header rule and the
+"a replace_path folder must contain what we say it does" check - each verified by
+fault-injecting the bug in a scratch copy.
+
+The crash itself did not move (`0x...BF48FA20`, 17 s after device creation). With
+nothing of ours left in the log, the ladder continues at `gfx` → `gfx_off`.

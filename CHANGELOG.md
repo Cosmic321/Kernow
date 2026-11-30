@@ -1,5 +1,122 @@
 # Changelog
 
+## 0.6.0 — the round-five log: every error line accounted for
+
+Checked by `tools/validate.py`, `tools/check_focus.py`, `tools/audit.py` and
+`tools/make_backgrounds.py --check`; all four report no errors.
+
+The fifth playtest log (2,118 lines) is the first one in which **not a single
+line is an error in a Kernow file** except one, and that one was ours: a byte
+order mark. Everything else is base-game or DLC content keyed to the 1936 world
+this mod removes. This release fixes that last line, removes the base-game
+content that produces the rest, and fixes two map properties the engine was
+warning about.
+
+### The one error of ours: a BOM that deleted the national spirits
+
+```
+Error: "Unexpected token: ﻿ideas, near line: 1" in file: "common/ideas/00_kernow_spirits.txt"
+```
+
+The file began with a UTF-8 byte order mark, which the engine's `.txt` parser
+treats as a token — so it rejected the first key and **loaded none of the 28
+national spirits**. (The BOM was introduced by the 0.5.9 edit pass itself.)
+Removed, and `tools/validate.py` now fails the build on a BOM in any `.txt`,
+`.gfx`, `.gui` or `.csv`, while insisting that `.yml` localisation keeps its own.
+`tools/strip_bom.py` is the fixer.
+
+Two more of our own names that the *fourth* log had flagged were still in the
+spirit file — `navy_morale_factor`, `navy_coordination_factor` and a bare
+`defence_factor` — and are now `naval_morale_factor`, `naval_coordination` and
+`army_defence_factor`. All three classes are build errors from now on.
+
+### The map: two warnings, both real, both gone
+
+* **`MAP_ERROR: Palette in rivers.bmp is probably not correct`** — 0.5.7 gave
+  rivers.bmp and trees.bmp a 256-entry palette and told the DIB header there were
+  256 colours. That is backwards: the colourmap must be *physically* present but
+  the header must say **zero** colours, because the engine then skips reading it.
+  The base game writes 0 (checked against Kaiserreich's map: rivers 0, trees 0,
+  terrain 255). `build_map.py` now clears `biClrUsed`/`biClrImportant` for those
+  two files only.
+* **`Province N has TOO LARGE BOX`** — one line for each of the sixteen sea
+  zones, because one Voronoi cell covered the whole Atlantic (850 × 925 px
+  against the engine's 256 px limit). The sea is now cut into **139 compact
+  zones**: sub-cells on a grid, split again while a box is too long, broken into
+  4-connected pieces, slivers under 5,000 px merged into the neighbour they share
+  the most border with, and a 2-pixel water pocket that could not be merged
+  absorbed by the land around it. The 16 area names survive as the four naval
+  strategic regions and as the name prefix of each zone ("North Sea 3").
+* **`Map invalid X crossing. Please fix pixels at coords: x,y`** — seven lines.
+  Each was a 2 × 2 block where four different provinces met at one corner, so no
+  pair shares an edge; an eighth corner of the same kind was created by the sea
+  split and cleared with it. `build_map.py` finds every such corner, hands one
+  pixel to a neighbour, and refuses to finish if that would tear a province
+  apart — it also repairs the one disconnected province the old map shipped.
+* `tools/validate.py` now checks all of it on every build: box sizes, ambiguous
+  corners, contiguity of all 526 provinces, sea provinces each in exactly one
+  naval strategic region, and the palette-header rule for each indexed BMP.
+
+### The rest of the log: base-game content a 1642 conversion cannot use
+
+About 600 of the remaining lines come from vanilla folders that only make sense
+in 1936. Thirty-two folders are now in `replace_path` — the mod ships its own
+decisions, decision categories, advisor traits and loading screens, and deletes
+the rest outright (`history/provinces`, `common/units/names` and the other
+"no content of ours" entries already worked that way):
+
+| Replaced | Lines it produced |
+|---|---|
+| `portraits` | 129 + 26 `Unexpected token: continent` + 6 `unknown continent` |
+| `common/ai_navy` | 65 + 36 `Invalid country tag: blocked_for` |
+| `common/military_industrial_organization` | 48 + 11 `PHI_vicente_lava` |
+| `common/operations` | 23 (incl. 4 `Unknown technology folder naval_folder`) |
+| `common/technology_sharing` | 21 |
+| `common/factions` | 21 + the `math expression`/`Error: ""` lines |
+| `common/raids` | 15 |
+| `common/units/codenames_operatives`, `common/units/names_railway_guns` | 24 |
+| `common/country_leader` | 7 |
+| `common/decisions` (+ its `categories`) | the vanilla decision files and their focus/idea triggers |
+| `common/ai_faction_theaters`, `common/scorers` | 3 |
+
+`common/ideas` is the one folder that **cannot** go: the vanilla laws live in it
+(`common/ideas/00 Laws.txt` in Kaiserreich's copy, `_manpower.txt`/`_economic.txt`
+in EaW's), and every one of this mod's history files sets vanilla laws by name
+(`volunteer_only`, `civilian_economy`, `free_trade`) - the mod renames them in
+localisation rather than redefining them. Replacing the folder would have deleted
+conscription, economy and trade. It stays merged, so its ~168 lines
+(`Unknown trigger-type: GER` and friends - vanilla ideas whose `allowed` blocks
+name tags this conversion does not have) stay too.
+
+Replacing `common/decisions` is what stops the flood the fourth log showed
+(1,871 `has_completed_focus` lines from vanilla `SPR.txt`, `GER.txt`, `SOV.txt`
+and friends): those files are 1936 political actions, and every one of them
+references a focus this mod does not have.
+
+What is left in the log, and why it is not fixable from here:
+
+* `Unknown trigger-type: <TAG>` inside `common/ideas/*` (~168): vanilla national
+  spirits for countries that do not exist here, in the folder the laws live in.
+* `Sound with name 'bel_fr_idle_001' already added` and the matching
+  `Could not load sound file` / `SoundEffect ... already has category` lines
+  (~544): the base game and its voice-over DLC both define the same sound. A mod
+  can only silence them by replacing `sound` outright, which would delete every
+  effect in the game.
+* `incorrect checksum for DLC` (1), `Duplicate texture 'GER_paratrooper_*.dds'`
+  (6) and `has no original tag` (16): base-game/DLC data, untouched by this mod.
+* `Expected 'default', a continent name or a country tag` in
+  `gfx/interface/equipmentdesigner/graphic_db` (47): vanilla tank/plane/ship icon
+  databases keyed to 1936 tags. They are cosmetic lookups for a designer a 1642
+  mod barely uses, and replacing the folder would blank the ship designer's hull
+  icons, so they stay.
+
+### Crash
+
+Unchanged: `C0000005` at `0x00007FF6BF48FA20`, 17 seconds after `Done creating
+device`. With no error left in our own content, the next rung of the bisect
+ladder in `docs/INSTALL.md` is `gfx` → `gfx_off`, then `interface` →
+`interface_off`.
+
 ## 0.5.9 — the round-four log, and the frontend art
 
 Checked by `tools/validate.py`, `tools/check_focus.py`, `tools/audit.py` and

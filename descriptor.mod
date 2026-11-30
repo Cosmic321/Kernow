@@ -6,7 +6,7 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.5.9"
+version="0.6.0"
 supported_version="1.20.*"
 
 # Total conversion: these folders are replaced outright so that no vanilla 1936
@@ -32,3 +32,26 @@ replace_path="common/ai_templates"
 replace_path="common/bookmarks"
 replace_path="events"
 replace_path="gfx/loadingscreens"
+replace_path="common/decisions"
+replace_path="common/decisions/categories"
+replace_path="common/country_leader"
+replace_path="common/ai_navy"
+replace_path="common/ai_faction_theaters"
+replace_path="common/factions"
+replace_path="common/military_industrial_organization"
+replace_path="common/operations"
+replace_path="common/raids"
+replace_path="common/scorers"
+replace_path="common/technology_sharing"
+replace_path="common/units/codenames_operatives"
+replace_path="common/units/names_railway_guns"
+replace_path="portraits"
+
+# Throughout: these folders hold base-game systems a 1642 conversion has no use
+# for - 1936 ideas, decisions and their categories, leader traits, naval AI
+# goals, faction goals, MIOs, operations, raids, tech-sharing groups, operative
+# codenames and railway-gun names.  Every vanilla file in them is keyed to tags,
+# ideologies and focuses this mod removes, so the engine parses them, rejects
+# them and logs a line each (about 600 lines in the round-five playtest).  The
+# mod ships its own replacements for ideas, decisions, decision categories,
+# advisor traits and the loading screens; the rest get a placeholder file.
