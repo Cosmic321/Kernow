@@ -138,10 +138,58 @@ def parse_states():
             st["provinces"] = [int(x) for x in mprov.group(1).split()] if mprov else []
             owners = re.findall(r"\bowner\s*=\s*([A-Z]{3})", block)
             st["owners"] = owners
-            vps = re.findall(r"(\d+)\s+(\d+)\s*\n", block)
-            st["has_vp"] = "victory_points" in block
+            st["vp_sites"] = state_victory_points(block)
+            st["has_vp"] = bool(st["vp_sites"])
             states.append(st)
     return states
+
+
+VP_RE = re.compile(r"victory_points\s*=\s*\{")
+
+
+def _block_contents(text, open_brace):
+    """Return the text inside the brace block that starts at open_brace."""
+    depth = 0
+    for i in range(open_brace, len(text)):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[open_brace + 1:i], i
+    return "", len(text)
+
+
+def state_victory_points(block):
+    """Every victory_points block in a state, with its enclosing scope chain.
+
+    Returns a list of dicts: {"pairs": [(prov, value), ...], "parents": [...],
+    "offset": n}.  The engine treats a victory_points block nested inside a
+    dated history block as the script command "set victory points", which then
+    fails with "takes 2 parameters", so the scope chain matters.
+    """
+    sites = []
+    stack = []
+    for m in re.finditer(r"([A-Za-z0-9_.]+)\s*=\s*\{|[{}]", block):
+        tok = m.group(0)
+        if tok == "{" or m.group(1):
+            key = m.group(1)
+            stack.append(key)
+            if key == "victory_points":
+                body, end = _block_contents(block, m.end() - 1)
+                pairs = []
+                toks = body.split()
+                for j in range(0, len(toks) - 1, 2):
+                    try:
+                        pairs.append((int(toks[j]), int(toks[j + 1])))
+                    except ValueError:
+                        pairs.append((None, None))
+                sites.append({"pairs": pairs, "parents": stack[:-1],
+                              "offset": m.start(), "tokens": len(toks)})
+        elif tok == "}":
+            if stack:
+                stack.pop()
+    return sites
 
 
 # ------------------------------------------------------------------- run ----
@@ -766,6 +814,28 @@ def main():
             prov_owner[pr] = st["id"]
         if st["manpower"] < 100:
             err(f"state {st['id']} has implausible manpower {st['manpower']}")
+        for site in st["vp_sites"]:
+            where = f"state {st['id']} ({st['name']})"
+            chain = [p for p in site["parents"] if p]
+            if chain[-1:] != ["history"]:
+                err(f"{where}: victory_points must sit directly in history = {{ }}, "
+                    f"not in {' > '.join(chain) or 'the state root'} "
+                    f"(nested blocks parse as 'set victory points takes 2 parameters')")
+            if site["tokens"] % 2:
+                err(f"{where}: victory_points has an odd number of values")
+            seen_vp = set()
+            for prov, value in site["pairs"]:
+                if prov is None:
+                    err(f"{where}: victory_points has a non-numeric entry")
+                    continue
+                if prov not in st["provinces"]:
+                    err(f"{where}: victory point province {prov} is not in the state")
+                if prov in seen_vp:
+                    err(f"{where}: duplicate victory point province {prov}")
+                seen_vp.add(prov)
+                if not 1 <= value <= 10:
+                    warn(f"{where}: victory point province {prov} has value {value} "
+                         f"(vanilla uses 1-10)")
 
     for pr in land:
         if pr not in prov_owner:

@@ -12,14 +12,14 @@ state = {
 			owner = SCT
 			add_core_of = SCT
 			add_core_of = SCO
-			victory_points = {
-				175 3
-			}
 			buildings = {
 				infrastructure = 2
 
 				175 = { naval_base = 2 }
 			}
+		}
+		victory_points = {
+			175 3
 		}
 	}
 	provinces = { 173 174 175 176 }
@@ -40,14 +40,13 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				179 1
-				206 2
-				178 1
-			}
 			buildings = {
 				infrastructure = 2
 			}
+		}
+		victory_points = {
+			178 1
+			179 1
 		}
 	}
 	provinces = { 177 178 179 }
@@ -71,12 +70,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				183 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			183 1
 		}
 	}
 	provinces = { 180 181 182 183 384 385 }
@@ -97,12 +96,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				186 2
-			}
 			buildings = {
 				infrastructure = 2
 			}
+		}
+		victory_points = {
+			186 2
 		}
 	}
 	provinces = { 184 185 186 }
@@ -123,12 +122,12 @@ state = {
 			owner = SCT
 			add_core_of = SCT
 			add_core_of = SCO
-			victory_points = {
-				187 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			187 1
 		}
 	}
 	provinces = { 187 188 }
@@ -149,12 +148,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				189 1
-			}
 			buildings = {
 				infrastructure = 2
 			}
+		}
+		victory_points = {
+			189 1
 		}
 	}
 	provinces = { 189 190 }
@@ -175,9 +174,6 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				195 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
@@ -201,12 +197,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				192 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			192 1
 		}
 	}
 	provinces = { 191 192 }
@@ -227,12 +223,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				194 1
-			}
 			buildings = {
 				infrastructure = 2
 			}
+		}
+		victory_points = {
+			194 1
 		}
 	}
 	provinces = { 193 194 }
@@ -253,14 +249,14 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				196 1
-			}
 			buildings = {
 				infrastructure = 2
 
 				196 = { bunker = 2 }
 			}
+		}
+		victory_points = {
+			196 1
 		}
 	}
 	provinces = { 195 196 }
@@ -281,12 +277,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				198 2
-			}
 			buildings = {
 				infrastructure = 2
 			}
+		}
+		victory_points = {
+			198 2
 		}
 	}
 	provinces = { 197 198 199 }
@@ -307,10 +303,6 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				200 5
-				200 2
-			}
 			buildings = {
 				infrastructure = 3
 				arms_factory = 1
@@ -318,6 +310,9 @@ state = {
 
 				200 = { bunker = 4 naval_base = 3 }
 			}
+		}
+		victory_points = {
+			200 5
 		}
 	}
 	provinces = { 200 201 202 }
@@ -338,12 +333,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				203 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			203 1
 		}
 	}
 	provinces = { 203 204 205 }
@@ -367,16 +362,15 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				208 1
-				207 1
-				202 1
-			}
 			buildings = {
 				infrastructure = 2
 
 				206 = { naval_base = 2 }
 			}
+		}
+		victory_points = {
+			207 1
+			208 1
 		}
 	}
 	provinces = { 206 207 208 }
@@ -400,14 +394,14 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				212 2
-			}
 			buildings = {
 				infrastructure = 1
 
 				212 = { naval_base = 1 }
 			}
+		}
+		victory_points = {
+			212 2
 		}
 	}
 	provinces = { 209 210 211 212 383 }
@@ -431,12 +425,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				215 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			215 1
 		}
 	}
 	provinces = { 213 214 215 216 }
@@ -457,12 +451,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				218 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			218 1
 		}
 	}
 	provinces = { 217 218 }
@@ -483,12 +477,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				219 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			219 1
 		}
 	}
 	provinces = { 219 220 }
@@ -535,15 +529,14 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				227 1
-				241 3
-			}
 			buildings = {
 				infrastructure = 2
 
 				227 = { bunker = 2 }
 			}
+		}
+		victory_points = {
+			227 1
 		}
 	}
 	provinces = { 224 225 226 227 }
@@ -564,12 +557,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				228 1
-			}
 			buildings = {
 				infrastructure = 2
 			}
+		}
+		victory_points = {
+			228 1
 		}
 	}
 	provinces = { 228 229 }
@@ -590,13 +583,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				231 1
-				231 1
-			}
 			buildings = {
 				infrastructure = 2
 			}
+		}
+		victory_points = {
+			231 1
 		}
 	}
 	provinces = { 230 231 }
@@ -617,12 +609,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				232 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			232 1
 		}
 	}
 	provinces = { 232 233 }
@@ -643,14 +635,14 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				379 1
-			}
 			buildings = {
 				infrastructure = 1
 
 				379 = { bunker = 1 naval_base = 1 }
 			}
+		}
+		victory_points = {
+			379 1
 		}
 	}
 	provinces = { 378 379 }
@@ -671,12 +663,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				234 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			234 1
 		}
 	}
 	provinces = { 234 235 }
@@ -700,12 +692,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				237 2
-			}
 			buildings = {
 				infrastructure = 2
 			}
+		}
+		victory_points = {
+			237 2
 		}
 	}
 	provinces = { 236 237 238 239 }
@@ -726,13 +718,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				240 2
-				240 1
-			}
 			buildings = {
 				infrastructure = 2
 			}
+		}
+		victory_points = {
+			240 2
 		}
 	}
 	provinces = { 240 241 }
@@ -756,13 +747,13 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				244 1
-				382 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			244 1
+			382 1
 		}
 	}
 	provinces = { 242 243 244 382 }
@@ -783,12 +774,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				245 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			245 1
 		}
 	}
 	provinces = { 245 246 247 }
@@ -809,12 +800,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				248 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			248 1
 		}
 	}
 	provinces = { 248 249 }
@@ -835,14 +826,14 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				252 3
-			}
 			buildings = {
 				infrastructure = 2
 
 				252 = { bunker = 4 }
 			}
+		}
+		victory_points = {
+			252 3
 		}
 	}
 	provinces = { 250 251 252 }
@@ -866,12 +857,12 @@ state = {
 			owner = SCO
 			add_core_of = SCO
 			add_core_of = SCT
-			victory_points = {
-				254 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			254 1
 		}
 	}
 	provinces = { 253 254 255 }

@@ -12,9 +12,6 @@ state = {
 			owner = ROY
 			add_core_of = ROY
 			add_core_of = ENG
-			victory_points = {
-				150 1
-			}
 			buildings = {
 				infrastructure = 1
 
@@ -40,12 +37,12 @@ state = {
 			owner = ROY
 			add_core_of = ROY
 			add_core_of = ENG
-			victory_points = {
-				142 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			142 1
 		}
 	}
 	provinces = { 141 142 143 }
@@ -89,14 +86,14 @@ state = {
 			owner = ROY
 			add_core_of = ROY
 			add_core_of = ENG
-			victory_points = {
-				149 2
-			}
 			buildings = {
 				infrastructure = 1
 
 				148 = { naval_base = 1 }
 			}
+		}
+		victory_points = {
+			149 2
 		}
 	}
 	provinces = { 147 148 149 }
@@ -120,14 +117,14 @@ state = {
 			owner = ROY
 			add_core_of = ROY
 			add_core_of = ENG
-			victory_points = {
-				152 2
-			}
 			buildings = {
 				infrastructure = 1
 
 				150 = { naval_base = 1 }
 			}
+		}
+		victory_points = {
+			152 2
 		}
 	}
 	provinces = { 150 151 152 }
@@ -151,15 +148,14 @@ state = {
 			owner = ROY
 			add_core_of = ROY
 			add_core_of = ENG
-			victory_points = {
-				155 2
-				157 1
-			}
 			buildings = {
 				infrastructure = 1
 
 				155 = { bunker = 2 }
 			}
+		}
+		victory_points = {
+			155 2
 		}
 	}
 	provinces = { 153 154 155 }
@@ -180,12 +176,12 @@ state = {
 			owner = ROY
 			add_core_of = ROY
 			add_core_of = ENG
-			victory_points = {
-				156 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			156 1
 		}
 	}
 	provinces = { 156 157 }
@@ -209,16 +205,15 @@ state = {
 			owner = ROY
 			add_core_of = ROY
 			add_core_of = ENG
-			victory_points = {
-				161 2
-				148 2
-			}
 			buildings = {
 				infrastructure = 2
 
 				159 = { naval_base = 4 }
 				161 = { naval_base = 1 }
 			}
+		}
+		victory_points = {
+			161 2
 		}
 	}
 	provinces = { 158 159 160 161 }
@@ -242,12 +237,12 @@ state = {
 			owner = ROY
 			add_core_of = ROY
 			add_core_of = ENG
-			victory_points = {
-				162 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			162 1
 		}
 	}
 	provinces = { 162 163 164 }
@@ -271,12 +266,12 @@ state = {
 			owner = ROY
 			add_core_of = ROY
 			add_core_of = ENG
-			victory_points = {
-				167 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			167 1
 		}
 	}
 	provinces = { 165 166 167 }
@@ -297,15 +292,15 @@ state = {
 			owner = ROY
 			add_core_of = ROY
 			add_core_of = ENG
-			victory_points = {
-				170 2
-				169 1
-			}
 			buildings = {
 				infrastructure = 1
 
 				170 = { bunker = 2 naval_base = 2 }
 			}
+		}
+		victory_points = {
+			169 1
+			170 2
 		}
 	}
 	provinces = { 168 169 170 }
@@ -326,12 +321,12 @@ state = {
 			owner = ROY
 			add_core_of = ROY
 			add_core_of = ENG
-			victory_points = {
-				172 1
-			}
 			buildings = {
 				infrastructure = 1
 			}
+		}
+		victory_points = {
+			172 1
 		}
 	}
 	provinces = { 171 172 }

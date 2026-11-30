@@ -273,6 +273,48 @@ eight news events with four generated period paintings registered as sprites; an
 strategy file (arms-works and dockyard weighting, no air bases); and starting
 experience, equipment and manpower factors on every division template.
 
+## Stage 6q — Real art, and a victory-point bug that mattered — DONE
+
+Two jobs in one pass: replace the placeholder loading screens with paintings, and fix
+what a player's `error.log` turned out to be pointing at.
+
+### Loading screens
+The three generated images are gone. Five public-domain paintings of the wars of the
+three kingdoms are shipped at 1280 × 720 DXT1 and listed in
+`gfx/loadingscreens/loadingscreen_settings.txt`:
+
+0. *The Battle of Edge Hill, 23 October 1642* — Victorian coloured engraving;
+1. Andrew Carrick Gow, *Cromwell at Dunbar* (1886);
+2. Charles Landseer, *The Eve of the Battle of Edge Hill* (1845) — the painted
+   companion to screen 0, and the two read as one pair;
+3. an unattributed 19th-century cavalry melee, traditionally *Marston Moor*;
+4. Van Dyck, *Equestrian Portrait of Charles I* (c. 1637–38), cropped to the King,
+   his horse and the page with the helmet.
+
+Each is cropped on its subject rather than letterboxed, so nothing is padded or
+stretched. `docs/ART_CREDITS.md` records artist, date, collection and the exact
+`convert` command for each; `docs/previews/loading_<n>.jpg` are 960 × 540 previews
+written straight from the shipped DDS, so the crop and orientation can be checked
+without the game. No AI-generated or stock image is used anywhere in the mod, and the
+reason is written down where the next person will look for it.
+
+### Victory points
+`build_map.py` had been emitting `victory_points` *inside* the dated history block,
+which the engine parses as the effect `set_victory_points` and rejects with "takes 2
+parameters"; duplicated provinces and out-of-state provinces were in the same block.
+All 121 states now carry a single, sorted, de-duplicated `victory_points` block
+directly under `history`, 139 sites in total. `validate.py` grew a brace-walking
+check that fails on a nested block, an odd token count, a duplicate province or a
+province outside the state, and reproduces the engine's complaint when fed the old
+data.
+
+### Log triage
+Everything else in the pasted log — the mysterious `1-bedfordshire.txt`, the
+"Malformed token" province ids, the temperature-interval warnings, the German voice
+lines and DLC checksums — was traced to vanilla data or to a second state mod, not to
+this tree. The full reasoning, including how to tell the two apart, is Cycle 11 of
+`docs/BUGCHECK.md`.
+
 ## Stage 6p — War endings and AI — DONE
 
 **Capitulation news.** `events/kernow_end_events.txt` adds seven news events, one

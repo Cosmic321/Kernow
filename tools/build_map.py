@@ -619,7 +619,10 @@ for sid, c in enumerate(COUNTIES, start=1):
     rival = CLAIM.get(owner, "")
     if rival:
         lines.append(f"\t\t\tadd_core_of = {rival}")
-    vp_lines = []
+    # victory points are a *history-level* key (their own scope), never inside a
+    # dated block: writing them inside 1642.8.22 = { } makes the engine parse a
+    # "set victory points" command and log "takes 2 parameters".
+    vp_pairs = {}
     for entry in vps:
         if len(entry) == 2:
             tname, tval = entry[0], entry[1]
@@ -627,12 +630,8 @@ for sid, c in enumerate(COUNTIES, start=1):
         else:
             tname, tl, tn, tval = entry[0], entry[1], entry[2], entry[3]
         pk = prov_at(tl, tn)
-        if pk:
-            vp_lines.append(f"\t\t\t\t{pk} {tval}")
-    if vp_lines:
-        lines.append("\t\t\tvictory_points = {")
-        lines.extend(vp_lines)
-        lines.append("\t\t\t}")
+        if pk and pk in keys:
+            vp_pairs[pk] = max(vp_pairs.get(pk, 0), int(tval))
     bld = [f"\t\t\t\tinfrastructure = {infra}"]
     if name in ARMS_FACTORY:
         bld.append(f"\t\t\t\tarms_factory = {ARMS_FACTORY[name]}")
@@ -672,6 +671,11 @@ for sid, c in enumerate(COUNTIES, start=1):
         lines.append(b if b == "" else b)
     lines.append("\t\t\t}")
     lines.append("\t\t}")
+    if vp_pairs:
+        lines.append("\t\tvictory_points = {")
+        for pk in sorted(vp_pairs):
+            lines.append(f"\t\t\t{pk} {vp_pairs[pk]}")
+        lines.append("\t\t}")
     lines.append("\t}")
     lines.append(f"\tprovinces = {{ {' '.join(str(k) for k in keys)} }}")
     lines.append("\tlocal_supplies = 0.0")

@@ -241,3 +241,69 @@ module equipment ids, which cannot be verified without the game files).
   simply stopped. Seven news events now fire from `on_capitulation`, one per tag,
   using the four existing news paintings.
 
+## Cycle 11 — triage of a real `error.log`  ✔
+
+A player pasted the tail of a HOI4 `error.log` from a running install. Every line was
+traced to a cause; only one of them was ours, and it turned out to be a plausible
+cause of a much worse symptom (victory points never being applied).
+
+* **`set victory points takes 2 parameters: victory_points`** — the log repeats this
+  for every state file. The cause was in our own data, not the engine: the map
+  builder wrote `victory_points = { … }` *inside* the dated `1642.8.22 = { }` history
+  block. Inside an effect block that syntax is not a definition at all, it is the
+  script command `set_victory_points`, which takes one province and one value — so a
+  two-pair block failed and, worse, no scenario victory point was ever recorded. The
+  same pass found two further defects in the block: several states listed the same
+  province twice (`4 2` and `4 2`, `73 6` / `73 3` / `73 1`, …) and a handful listed
+  a province that belonged to a *different* state, because the province was looked
+  up from the town's latitude/longitude without checking that it fell inside this
+  county. `tools/build_map.py` now collects victory points into a
+  `{province: value}` map (maximum value wins, provinces not in the state are
+  dropped) and emits the block once, directly under `history = { }`, sorted. The
+  eleven broken blocks are gone; 139 victory points remain and all of them are in
+  the state that claims them.
+
+* **The validator had the bug in its sights and did not fire** — `parse_states()`
+  had an unused `vps = re.findall(…)` line and a `has_vp` flag that nothing read.
+  It now walks the brace tree of every state, records the scope chain of every
+  `victory_points` block, and fails the build on four things: a block that is not a
+  direct child of `history`, an odd number of tokens, a duplicate province, or a
+  province that is not in the state's `provinces` list. Feeding it the old blocks
+  reproduces the error text verbatim, so the check is not theoretical.
+
+* **`history/states/1-bedfordshire.txt` is not one of our files** — the log names
+  the file that produced the error, and that name is neither vanilla (vanilla calls
+  it `1 - Bedfordshire.txt`) nor ours (we ship four regional files, not 121). The
+  same log names `338-Gloucestershire.txt` next to our own Gloucestershire. Our
+  `descriptor.mod` replaces `history/states` outright, so with Kernow alone installed
+  none of those files exist and vanilla's ~1,000 state files are ignored. The log
+  therefore comes from an install with an older Kernow build (before the states were
+  consolidated into four files) or from a second state mod loading alongside. Nothing
+  to fix in the current tree; do not re-add per-county files to chase the message.
+
+* **`Malformed token` on four- and five-digit numbers** — every one of those numbers
+  is a vanilla province id (1–13413) inside a `provinces = { }` list. Our provinces
+  are 1–403 and every id in our state files resolves against `map/definition.csv`,
+  which `validate.py` checks both ways (no state references a missing province, no
+  land province is in no state). Same conclusion: other mod's states, not ours.
+
+* **`… Region has overlapping temperature intervals` / `temperature doesn't cover the
+  whole year, ending on 11.0 instead of 30.11`** — these come from the game's own
+  `common/` weather data. Kernow ships no weather or temperature file at all
+  (`find . -iname '*weather*' -o -iname '*temperature*'` is empty) and none of the
+  region names in the message are ours (ours are the counties, plus `Ireland`,
+  `Cornwall`, …). With `descriptor.mod` replacing only the folders listed in
+  `docs/STAGES.md`, vanilla weather keeps loading unchanged. Engine/vanilla noise.
+
+* **`bel_fr_idle_001 already added`, `aus_de_*`, `ui_raid_*`, `Duplicate texture
+  GER_paratrooper_*`, `incorrect checksum for DLC`** — German, Austrian, Belgian and
+  Dutch voice lines, German paratrooper textures and DLC checksums. Kernow ships no
+  `sound/` directory and no `.asset` file (checked), so these are the base game and
+  its DLC talking to each other. Nothing to do.
+
+The lesson worth keeping: an `error.log` names the file that failed, so always map the
+name back to a real path before believing it. Three of the six items above were
+another mod's or vanilla's, and only the victory points were ours — but those were
+ours in the worst way, because they would have silently emptied every scenario
+victory point on the map.
+

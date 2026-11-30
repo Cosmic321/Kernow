@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.5.1 — the paintings and victory points release
+
+Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all
+three report no errors.
+
+### Art
+* The three generated loading screens are replaced by five real public-domain
+  paintings of the period — the Edge Hill engraving, Gow's *Cromwell at Dunbar*,
+  Landseer's *The Eve of the Battle of Edge Hill*, a 19th-century cavalry melee
+  and Van Dyck's equestrian Charles I — cropped to 1280 × 720 DXT1.
+* New `docs/ART_CREDITS.md`: artist, date, collection, licence and the exact
+  crop/convert command for every texture in the mod, plus an explicit statement
+  that no AI-generated or stock art ships.
+* `docs/previews/loading_0…4.jpg` replaced with previews of the new screens,
+  written from the shipped DDS.
+
+### Fixes
+* **Victory points were never being set.** `victory_points` was written inside the
+  dated `1642.8.22 = { }` history block, where the engine reads it as the effect
+  `set_victory_points` and errors out ("takes 2 parameters"). Eleven blocks also
+  listed the same province twice or listed a province from another state. All 121
+  states now carry one sorted, de-duplicated block at history level; 139 victory
+  points, every one inside the state that claims it.
+* `validate.py`: new brace-walking victory-point check (nesting, odd token count,
+  duplicate province, province outside the state) that reproduces the engine's
+  error on the old data.
+* `docs/BUGCHECK.md` Cycle 11: triage of a player's whole `error.log`, separating
+  our one real bug from vanilla weather/voice/DLC noise and from a second state
+  mod's files (`1-bedfordshire.txt`, the "Malformed token" province ids).
+
 ## 0.5.0 — the cabinets, doctrines and decisions release
 
 Everything below is checked by `tools/validate.py`, `tools/check_focus.py` and
