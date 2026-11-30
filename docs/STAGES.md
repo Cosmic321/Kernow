@@ -273,6 +273,28 @@ eight news events with four generated period paintings registered as sprites; an
 strategy file (arms-works and dockyard weighting, no air bases); and starting
 experience, equipment and manpower factors on every division template.
 
+## Stage 6r — Real portraits — DONE
+
+Twenty-one of the sixty-three characters now carry a real period likeness instead of
+the flat placeholder: Charles I (Van Dyck), Cromwell (Cooper's unfinished miniature),
+Rupert and Newcastle (after Van Dyck), Montrose (after Dobson), Essex, Fairfax
+(Faithorne), Pym (Glover), Hopton, Henrietta Maria, Prince Maurice (Honthorst),
+Goring, Waller, Ireton (Walker), Argyll (Scougal), Leven, David Leslie, Owen Roe
+O'Neill, Inchiquin, Warwick (Van Dyck, the Met's picture) and Skippon (NPG).
+
+Each is cut by `tools/make_portraits.py` from a crop box recorded, with its credit, in
+`tools/data/portraits.py`; the portraits are 156 x 210 uncompressed TGA, the size the
+game draws. `build_characters.py` now leaves those files alone and only paints
+placeholders for the other forty-two, so re-running the build cannot overwrite a
+painting. `docs/previews/portraits.jpg` is a contact sheet at game size and
+`docs/ART_CREDITS.md` credits every one.
+
+The stage also fixed a bug that had been in the tree since the first art pass: Pillow
+stores TGA rows bottom-up while the engine reads them top-down, so every portrait and
+all 78 flags were rendering flipped. `tools/data/tga.py` writes top-down files and
+`validate.py` checks the header of every TGA in `gfx/`. See Cycle 12 of
+`docs/BUGCHECK.md`.
+
 ## Stage 6q — Real art, and a victory-point bug that mattered — DONE
 
 Two jobs in one pass: replace the placeholder loading screens with paintings, and fix

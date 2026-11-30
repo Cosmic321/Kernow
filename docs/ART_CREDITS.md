@@ -56,6 +56,51 @@ without launching the game. Screen 3 is the only upscaled one (944 px wide sourc
 Loading screens are selected by `gfx/loadingscreens/loadingscreen_settings.txt`,
 which lists all five with equal weight.
 
+## Character portraits
+
+Twenty-one of the sixty-three characters have a real portrait cut from a
+public-domain painting, drawing or engraving; the other forty-two keep the flat
+placeholder until a likeness is found. Each is 156 × 210, uncompressed TGA,
+written top-down by `tools/data/tga.py` (see the note below) and cut by
+`tools/make_portraits.py` from the crop box recorded in
+`tools/data/portraits.py`.
+
+| File | Character | Credit |
+|------|-----------|--------|
+| `ENG_cromwell` | Oliver Cromwell | Samuel Cooper, unfinished miniature of Oliver Cromwell, 1656 |
+| `ENG_essex` | Robert Devereux, Earl of Essex | English school, *Robert Devereux, 3rd Earl of Essex*, 17th century |
+| `ENG_fairfax` | Sir Thomas Fairfax | William Faithorne, engraving of *Thomas, Lord Fairfax*, 17th century |
+| `ENG_ireton` | Henry Ireton | Robert Walker, *Colonel Henry Ireton*, 17th century |
+| `ENG_pym` | John Pym | George Glover, engraving of *John Pym*, 17th century |
+| `ENG_skippon` | Philip Skippon | 17th-century engraving of *Philip Skippon*, National Portrait Gallery |
+| `ENG_waller` | Sir William Waller | English school, *Sir William Waller*, 17th century |
+| `ENG_warwick` | Robert Rich, Earl of Warwick | Anthony van Dyck, *Robert Rich, 2nd Earl of Warwick*, c. 1637, Metropolitan Museum of Art |
+| `IRE_oneill` | Owen Roe O'Neill | 17th-century engraving of *Owen Roe O'Neill* |
+| `IRL_inchiquin` | Murrough O'Brien, Earl of Inchiquin | *Murrough O'Brien, 1st Earl of Inchiquin*, 17th century |
+| `ROY_charles_i` | Charles I | Anthony van Dyck, *Equestrian Portrait of Charles I* (detail), c. 1637–38, National Gallery, London |
+| `ROY_goring` | George Goring, Lord Goring | English school, engraving of *George Goring, Lord Goring*, 17th century |
+| `ROY_henrietta_maria` | Henrietta Maria | Anthony van Dyck, *Queen Henrietta Maria*, 1635 |
+| `ROY_hopton` | Sir Ralph Hopton | English school, *Ralph Hopton, 1st Baron Hopton of Stratton*, 17th century |
+| `ROY_maurice` | Prince Maurice | Gerrit van Honthorst, *Maurice, Prince Palatine*, 1656 |
+| `ROY_newcastle` | William Cavendish, Earl of Newcastle | after Anthony van Dyck, *William Cavendish, Duke of Newcastle*, 17th century |
+| `ROY_rupert` | Prince Rupert of the Rhine | Anthony van Dyck, *Portrait of Prince Rupert of the Rhine*, c. 1637 |
+| `SCO_argyll` | Archibald Campbell, Marquess of Argyll | follower of David Scougall, *Archibald Campbell, 1st Marquess of Argyll*, 17th century, University of St Andrews |
+| `SCO_david_leslie` | David Leslie | 19th-century engraving of *David Leslie, 1st Lord Newark* |
+| `SCO_leven` | Alexander Leslie, Earl of Leven | after Alexander Cooper, *Alexander Leslie, 1st Earl of Leven*, 17th century |
+| `SCT_montrose` | James Graham, Marquess of Montrose | after William Dobson, *James Graham, 1st Marquess of Montrose*, c. 1640 |
+
+`docs/previews/portraits.jpg` is a contact sheet of the twenty-one, at the size
+the game draws them.
+
+### The TGA origin bug
+
+Pillow's TGA writer stores rows bottom-up and declares a bottom-left origin.
+Hearts of Iron IV ignores that declaration and reads every TGA top-down, so
+everything written with `Image.save("*.tga")` — all 63 portraits and all 78 flags
+until this stage — was rendering upside down in game. `tools/data/tga.py` writes
+raw BGRA rows top-down with the matching origin bit, and both generators now use
+it.
+
 ## Everything else
 
 | Asset | How it is made | Licence |

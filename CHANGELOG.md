@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.5.2 — the portraits release
+
+Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all
+three report no errors.
+
+* 21 of the 63 characters now have a real public-domain portrait — Van Dyck's
+  Charles I, Rupert, Warwick and the Newcastle portrait, Cooper's Cromwell,
+  Dobson's Montrose, Faithorne's Fairfax, Glover's Pym, the Honthorst Maurice and
+  a dozen more — cut to 156 × 210 TGA by `tools/make_portraits.py` from the crop
+  boxes and credits in `tools/data/portraits.py`. The rest keep placeholders.
+* `docs/previews/portraits.jpg`: contact sheet of all 21 at game size.
+* **Fixed: every TGA in the mod was upside down.** Pillow writes TGA bottom-up and
+  the engine reads top-down, so all 63 portraits and 78 flags rendered flipped.
+  `tools/data/tga.py` writes top-down BGRA with the origin bit set; both
+  generators use it and `validate.py` now rejects any TGA with a bottom-left
+  origin.
+* `docs/ART_CREDITS.md` gained the portrait table and the explanation of the TGA
+  bug.
+
 ## 0.5.1 — the paintings and victory points release
 
 Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all

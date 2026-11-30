@@ -307,3 +307,29 @@ another mod's or vanilla's, and only the victory points were ours — but those 
 ours in the worst way, because they would have silently emptied every scenario
 victory point on the map.
 
+## Cycle 12 — every TGA in the mod was upside down  ✔
+
+The portraits were the trigger, but the bug was older than them. Cutting 21 real
+portraits out of public-domain paintings produced images that looked correct in
+every preview and were stored inverted on disk:
+
+* **Pillow writes TGA bottom-up.** Its writer sets the image-descriptor origin
+  bit to "bottom left" and stores the first pixel row as the *bottom* row.
+  `Image.save("*.tga")` therefore produced a file whose bytes run upwards.
+* **The engine ignores that bit.** Hearts of Iron IV reads TGA top-down
+  regardless of the descriptor. Everything this mod had ever written through
+  Pillow — 63 portraits and 78 flags — was therefore drawn flipped in game: a
+  flag with a canton in the corner had it in the wrong corner, and a portrait
+  was upside down.
+* **The previews hid it.** ImageMagick honours the origin bit, so the flipped
+  files looked right in `docs/previews/` while being wrong in the game. The
+  Stage 6d DDS fix ("textures were flipped and re-converted") was the same bug
+  seen through a different converter, and it was patched at the DDS stage
+  instead of at the source.
+
+`tools/data/tga.py` now writes uncompressed BGRA rows top-down with the origin
+bit set to match, and both generators (`build_characters.py` for flags and
+placeholders, `make_portraits.py` for real portraits) go through it. `validate.py`
+reads the 18-byte TGA header of every flag and portrait and fails the build if
+the origin bit is clear, so a future `img.save("x.tga")` cannot creep back in.
+

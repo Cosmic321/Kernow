@@ -4,7 +4,9 @@
 Generates characters, portraits, flags and their localisation.
 
     common/characters/<TAG>.txt
-    gfx/leaders/kernow/<id>.tga        placeholder portraits
+    gfx/leaders/kernow/<id>.tga        placeholder portraits (real paintings,
+                                       where they exist, come from
+                                       tools/make_portraits.py and are kept)
     gfx/flags/<TAG>.tga               country flags (82x52)
     gfx/flags/<TAG>_<ideology>.tga    ideology variants
     interface/kernow_portraits.gfx
@@ -20,6 +22,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data.characters import CHARACTERS  # noqa: E402
+from data.portraits import PORTRAITS  # noqa: E402
+from data.tga import write_tga  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -152,18 +156,18 @@ def main():
     for tag in TAGS:
         kind, bg, fg = FLAG_SPECS[tag]
         img = make_flag(tag, kind, bg, fg)
-        img.save(os.path.join(ROOT, "gfx", "flags", f"{tag}.tga"))
+        write_tga(img, os.path.join(ROOT, "gfx", "flags", f"{tag}.tga"))
         for ideol in ("absolutist_royalist", "moderate_parliamentarian",
                       "radical_parliamentarian", "covenanter", "catholic_confederate"):
-            img.save(os.path.join(ROOT, "gfx", "flags", f"{tag}_{ideol}.tga"))
+            write_tga(img, os.path.join(ROOT, "gfx", "flags", f"{tag}_{ideol}.tga"))
 
     # -------------------------------------------------------- cosmetic flags
     for ctag, (kind, bg, fg) in COSMETIC_FLAGS.items():
         img = make_flag(ctag, kind, bg, fg)
-        img.save(os.path.join(ROOT, "gfx", "flags", f"{ctag}.tga"))
+        write_tga(img, os.path.join(ROOT, "gfx", "flags", f"{ctag}.tga"))
         for ideol in ("absolutist_royalist", "moderate_parliamentarian",
                       "radical_parliamentarian", "covenanter", "catholic_confederate"):
-            img.save(os.path.join(ROOT, "gfx", "flags", f"{ctag}_{ideol}.tga"))
+            write_tga(img, os.path.join(ROOT, "gfx", "flags", f"{ctag}_{ideol}.tga"))
 
     # -------------------------------------------------------------- portraits
     sprites = []
@@ -171,8 +175,10 @@ def main():
     for i, c in enumerate(CHARACTERS):
         fn = f"{c['id']}.tga"
         seed = sum(ord(ch) * (j + 1) for j, ch in enumerate(c["id"]))
-        make_portrait(c["id"], c["name"], seed).save(
-            os.path.join(ROOT, "gfx", "leaders", "kernow", fn))
+        if c["id"] not in PORTRAITS:
+            # a real painting lives here; tools/make_portraits.py owns the file
+            write_tga(make_portrait(c["id"], c["name"], seed),
+                      os.path.join(ROOT, "gfx", "leaders", "kernow", fn))
         sprites.append(
             f'\tspriteType = {{\n\t\tname = "GFX_portrait_{c["id"]}"\n'
             f'\t\ttexturefile = "gfx/leaders/kernow/{fn}"\n\t}}')

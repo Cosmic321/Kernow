@@ -100,6 +100,17 @@ def load_definition():
     return rows
 
 
+def read_tga_header(path):
+    """(width, height, image descriptor) from a TGA header."""
+    with open(path, "rb") as f:
+        head = f.read(18)
+    if len(head) < 18:
+        return 0, 0, 0
+    w = head[12] | (head[13] << 8)
+    h = head[14] | (head[15] << 8)
+    return w, h, head[17]
+
+
 # ----------------------------------------------------------------- states ---
 STATE_RE = re.compile(r"state\s*=\s*\{", re.I)
 
@@ -940,9 +951,26 @@ def main():
                 err(f"{os.path.basename(p)}: unknown ideology {ideol}")
     sprite_files = " ".join(open(p).read() for p in
                             glob.glob(path("interface", "*.gfx")))
+    portrait_tex = dict(re.findall(
+        r'name = "GFX_portrait_(\w+)"\s*\n\s*texturefile = "([^"]+)"', sprite_files))
     for cid in chars:
         if f"GFX_portrait_{cid}" not in sprite_files:
             err(f"character {cid} has no portrait sprite")
+            continue
+        tex = portrait_tex.get(cid)
+        if not tex:
+            err(f"character {cid}: portrait sprite has no texturefile")
+            continue
+        fp = os.path.join(ROOT, tex.replace("\\", "/"))
+        if not os.path.exists(fp):
+            err(f"character {cid}: missing portrait texture {tex}")
+            continue
+        w, h, desc = read_tga_header(fp)
+        if (w, h) != (156, 210):
+            err(f"character {cid}: portrait is {w}x{h}, expected 156x210")
+        elif not desc & 0x20:
+            err(f"character {cid}: portrait {os.path.basename(fp)} is stored "
+                f"bottom-up (TGA origin bit clear) and will render upside down")
 
     for p in glob.glob(path("history", "countries", "*.txt")):
         text = strip_comments(open(p).read())
@@ -1007,6 +1035,14 @@ def main():
     for t in sorted(tags):
         if not os.path.exists(path("gfx", "flags", f"{t}.tga")):
             err(f"missing flag gfx/flags/{t}.tga")
+    # every TGA must declare a top-left origin: the engine ignores the flag and
+    # reads top-down, so a bottom-up file shows up flipped in game
+    for fp in sorted(glob.glob(path("gfx", "flags", "*.tga")) +
+                     glob.glob(path("gfx", "leaders", "**", "*.tga"), recursive=True)):
+        w, h, desc = read_tga_header(fp)
+        if not desc & 0x20:
+            err(f"{os.path.relpath(fp, ROOT)}: TGA stored bottom-up; "
+                f"the engine will draw it upside down")
 
     # bookmarks
     bm = strip_comments(open(path("common", "bookmarks", "00_kernow_bookmarks.txt")).read())
