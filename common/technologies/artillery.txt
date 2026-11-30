@@ -1,0 +1,168 @@
+technologies = {
+
+	gw_artillery = {
+		max_dig_in_factor = 0.05
+		path = {
+			leads_to_tech = kw_culverin
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_saker
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = artillery_folder
+			position = { x = 0 y = 0 }
+		}
+		categories = {
+			artillery
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_culverin = {
+		army_org_factor = 0.02
+		dependencies = {
+			gw_artillery = 1
+		}
+		path = {
+			leads_to_tech = kw_field_battery
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_siege_mortar
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = artillery_folder
+			position = { x = 0 y = 2 }
+		}
+		categories = {
+			artillery
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_saker = {
+		army_org_factor = 0.02
+		dependencies = {
+			gw_artillery = 1
+		}
+		path = {
+			leads_to_tech = kw_field_battery
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_bombard
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = artillery_folder
+			position = { x = 2 y = 2 }
+		}
+		categories = {
+			artillery
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_field_battery = {
+		army_org_factor = 0.03
+		planning_speed = 0.05
+		dependencies = {
+			kw_culverin = 1
+			kw_saker = 1
+		}
+		path = {
+			leads_to_tech = kw_ordnance_train
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = artillery_folder
+			position = { x = 1 y = 4 }
+		}
+		categories = {
+			artillery
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_siege_mortar = {
+		max_dig_in_factor = 0.05
+		dependencies = {
+			kw_culverin = 1
+		}
+		path = {
+			leads_to_tech = kw_ordnance_train
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = artillery_folder
+			position = { x = 0 y = 6 }
+		}
+		categories = {
+			artillery
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_bombard = {
+		military_experience_gain_factor = 0.05
+		dependencies = {
+			kw_saker = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = artillery_folder
+			position = { x = 2 y = 6 }
+		}
+		categories = {
+			artillery
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_ordnance_train = {
+		army_org_factor = 0.04
+		dependencies = {
+			kw_field_battery = 1
+			kw_siege_mortar = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = artillery_folder
+			position = { x = 1 y = 8 }
+		}
+		categories = {
+			artillery
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

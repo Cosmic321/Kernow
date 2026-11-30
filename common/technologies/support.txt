@@ -1,0 +1,240 @@
+technologies = {
+
+	tech_support = {
+		max_dig_in_factor = 0.05
+		path = {
+			leads_to_tech = kw_field_works
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = support_folder
+			position = { x = 0 y = 0 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_field_works = {
+		max_dig_in_factor = 0.10
+		dependencies = {
+			tech_support = 1
+		}
+		path = {
+			leads_to_tech = kw_siege_lines
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = support_folder
+			position = { x = 0 y = 2 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_siege_lines = {
+		dig_in_speed_factor = 0.25
+		max_dig_in_factor = 0.10
+		dependencies = {
+			kw_field_works = 1
+		}
+		path = {
+			leads_to_tech = kw_sap_and_mine
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = support_folder
+			position = { x = 0 y = 4 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_sap_and_mine = {
+		dig_in_speed_factor = 0.20
+		dependencies = {
+			kw_siege_lines = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = support_folder
+			position = { x = 0 y = 6 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	motorised_infantry = {
+		supply_consumption_factor = -0.05
+		path = {
+			leads_to_tech = kw_pack_train
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = support_folder
+			position = { x = 3 y = 0 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_pack_train = {
+		supply_consumption_factor = -0.05
+		dependencies = {
+			motorised_infantry = 1
+		}
+		path = {
+			leads_to_tech = kw_commissariat
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = support_folder
+			position = { x = 3 y = 2 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_commissariat = {
+		supply_consumption_factor = -0.05
+		army_morale_factor = 0.02
+		dependencies = {
+			kw_pack_train = 1
+		}
+		path = {
+			leads_to_tech = kw_living_off_the_country
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = support_folder
+			position = { x = 3 y = 4 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_living_off_the_country = {
+		supply_consumption_factor = -0.05
+		dependencies = {
+			kw_commissariat = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = support_folder
+			position = { x = 3 y = 6 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	basic_train = {
+		supply_consumption_factor = -0.03
+		path = {
+			leads_to_tech = kw_baggage_train
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = support_folder
+			position = { x = 6 y = 0 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_baggage_train = {
+		supply_consumption_factor = -0.05
+		planning_speed = 0.05
+		dependencies = {
+			basic_train = 1
+		}
+		path = {
+			leads_to_tech = kw_artillery_train
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = support_folder
+			position = { x = 6 y = 2 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_artillery_train = {
+		supply_consumption_factor = -0.05
+		planning_speed = 0.05
+		dependencies = {
+			kw_baggage_train = 1
+			kw_ordnance_train = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = support_folder
+			position = { x = 6 y = 4 }
+		}
+		categories = {
+			support_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

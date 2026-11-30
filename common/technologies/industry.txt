@@ -1,0 +1,267 @@
+technologies = {
+
+	construction1 = {
+		construction_speed_factor = 0.05
+		path = {
+			leads_to_tech = kw_fortification
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_bastion
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_roads_and_bridges
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = 0 }
+		}
+		categories = {
+			industry
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_fortification = {
+		max_dig_in_factor = 0.05
+		dependencies = {
+			construction1 = 1
+		}
+		path = {
+			leads_to_tech = kw_trace_italienne
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = 2 }
+		}
+		categories = {
+			industry
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_bastion = {
+		max_dig_in_factor = 0.10
+		dependencies = {
+			construction1 = 1
+		}
+		path = {
+			leads_to_tech = kw_trace_italienne
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = industry_folder
+			position = { x = 2 y = 2 }
+		}
+		categories = {
+			industry
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_trace_italienne = {
+		max_dig_in_factor = 0.10
+		dig_in_speed_factor = 0.20
+		dependencies = {
+			kw_fortification = 1
+			kw_bastion = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = industry_folder
+			position = { x = 1 y = 4 }
+		}
+		categories = {
+			industry
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_roads_and_bridges = {
+		construction_speed_factor = 0.05
+		supply_consumption_factor = -0.03
+		dependencies = {
+			construction1 = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = industry_folder
+			position = { x = 4 y = 2 }
+		}
+		categories = {
+			industry
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	basic_machine_tools = {
+		industrial_capacity_factory = 0.05
+		path = {
+			leads_to_tech = kw_weapon_works
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_powder_mills
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = industry_folder
+			position = { x = 7 y = 0 }
+		}
+		categories = {
+			industry
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_weapon_works = {
+		industrial_capacity_factory = 0.05
+		dependencies = {
+			basic_machine_tools = 1
+		}
+		path = {
+			leads_to_tech = kw_clothing
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = industry_folder
+			position = { x = 7 y = 2 }
+		}
+		categories = {
+			industry
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_powder_mills = {
+		production_speed_buildings_factor = 0.05
+		dependencies = {
+			basic_machine_tools = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = industry_folder
+			position = { x = 9 y = 2 }
+		}
+		categories = {
+			industry
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_clothing = {
+		production_speed_buildings_factor = 0.05
+		army_morale_factor = 0.02
+		dependencies = {
+			kw_weapon_works = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = industry_folder
+			position = { x = 7 y = 4 }
+		}
+		categories = {
+			industry
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	fuel_silos = {
+		supply_consumption_factor = -0.03
+		path = {
+			leads_to_tech = kw_storehouses
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = industry_folder
+			position = { x = 12 y = 0 }
+		}
+		categories = {
+			industry
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_storehouses = {
+		supply_consumption_factor = -0.05
+		dependencies = {
+			fuel_silos = 1
+		}
+		path = {
+			leads_to_tech = kw_remount_depots
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = industry_folder
+			position = { x = 12 y = 2 }
+		}
+		categories = {
+			industry
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_remount_depots = {
+		supply_consumption_factor = -0.03
+		planning_speed = 0.05
+		dependencies = {
+			kw_storehouses = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = industry_folder
+			position = { x = 12 y = 4 }
+		}
+		categories = {
+			industry
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

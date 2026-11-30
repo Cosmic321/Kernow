@@ -1,0 +1,159 @@
+technologies = {
+
+	gwtank = {
+		army_org_factor = 0.02
+		path = {
+			leads_to_tech = kw_cuirassiers
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_dragoons
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_scouts
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = armour_folder
+			position = { x = 0 y = 0 }
+		}
+		categories = {
+			armor
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_cuirassiers = {
+		army_org_factor = 0.03
+		dependencies = {
+			gwtank = 1
+		}
+		path = {
+			leads_to_tech = kw_cavalry_charge
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = armour_folder
+			position = { x = 0 y = 2 }
+		}
+		categories = {
+			armor
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_dragoons = {
+		planning_speed = 0.05
+		dependencies = {
+			gwtank = 1
+		}
+		path = {
+			leads_to_tech = kw_mounted_infantry
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = armour_folder
+			position = { x = 2 y = 2 }
+		}
+		categories = {
+			armor
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_scouts = {
+		planning_speed = 0.10
+		dependencies = {
+			gwtank = 1
+		}
+		path = {
+			leads_to_tech = kw_horse_artillery
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = armour_folder
+			position = { x = 4 y = 2 }
+		}
+		categories = {
+			armor
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_cavalry_charge = {
+		army_morale_factor = 0.03
+		military_experience_gain_factor = 0.05
+		dependencies = {
+			kw_cuirassiers = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = armour_folder
+			position = { x = 1 y = 4 }
+		}
+		categories = {
+			armor
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_mounted_infantry = {
+		planning_speed = 0.05
+		supply_consumption_factor = -0.03
+		dependencies = {
+			kw_dragoons = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = armour_folder
+			position = { x = 3 y = 4 }
+		}
+		categories = {
+			armor
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_horse_artillery = {
+		planning_speed = 0.05
+		dependencies = {
+			kw_scouts = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = armour_folder
+			position = { x = 4 y = 4 }
+		}
+		categories = {
+			armor
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

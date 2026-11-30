@@ -145,6 +145,79 @@ def parse_states():
 
 
 # ------------------------------------------------------------------- run ----
+
+def check_technologies(loc_keys):
+    """Technology tree checks: ids, folders, categories, links, localisation."""
+    tags_file = path("common", "technology_tags", "00_technology.txt")
+    folders, categories = set(), set()
+    if os.path.exists(tags_file):
+        text = strip_comments(open(tags_file, encoding="utf-8-sig").read())
+        for block, store in (("technology_folders", folders), ("technology_categories", categories)):
+            m = re.search(block + r"\s*=\s*\{", text)
+            if not m:
+                err(f"00_technology.txt: no {block} block")
+                continue
+            depth, i = 0, m.end() - 1
+            while i < len(text):
+                if text[i] == "{":
+                    depth += 1
+                elif text[i] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                i += 1
+            body = text[m.end():i]
+            if block == "technology_folders":
+                store.update(re.findall(r"([a-zA-Z0-9_]+)\s*=\s*\{", body))
+            else:
+                store.update(re.findall(r"^\s*([a-zA-Z0-9_]+)\s*$", body, re.M))
+
+    ids = {}
+    for p in sorted(glob.glob(path("common", "technologies", "*.txt"))):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        depth = 0
+        current = None
+        for line in text.splitlines():
+            stripped = line.strip()
+            if depth == 1:
+                m = re.match(r"([a-zA-Z0-9_]+)\s*=\s*\{", stripped)
+                if m:
+                    current = m.group(1)
+                    if current in ids:
+                        err(f"technology {current} defined twice ({ids[current]} and {os.path.basename(p)})")
+                    ids[current] = os.path.basename(p)
+            for ch in line:
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+    links = {}
+    for p in sorted(glob.glob(path("common", "technologies", "*.txt"))):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"leads_to_tech\s*=\s*([a-zA-Z0-9_]+)", text):
+            links.setdefault(m.group(1), []).append(os.path.basename(p))
+        for m in re.finditer(r"dependencies\s*=\s*\{([^}]*)\}", text):
+            for dep in re.findall(r"([a-zA-Z0-9_]+)\s*=\s*1", m.group(1)):
+                links.setdefault(dep, []).append(os.path.basename(p))
+        for m in re.finditer(r"folder\s*=\s*\{\s*name\s*=\s*([a-zA-Z0-9_]+)", text):
+            if folders and m.group(1) not in folders:
+                err(f"{os.path.basename(p)}: technology uses undefined folder {m.group(1)}")
+        for m in re.finditer(r"categories\s*=\s*\{([^}]*)\}", text):
+            for cat in re.findall(r"([a-zA-Z0-9_]+)", m.group(1)):
+                if categories and cat not in categories:
+                    err(f"{os.path.basename(p)}: technology uses undefined category {cat}")
+        for m in re.finditer(r"start_year\s*=\s*(\d+)", text):
+            if int(m.group(1)) < 1640:
+                err(f"{os.path.basename(p)}: start_year {m.group(1)} is not a period year")
+    for target, users in links.items():
+        if target not in ids:
+            err(f"{users[0]}: technology link to undefined technology {target}")
+    for tid in ids:
+        if tid not in loc_keys:
+            err(f"technology {tid} has no localisation")
+    return ids
+
+
 def main():
     verbose = "--verbose" in sys.argv
 
@@ -372,6 +445,9 @@ def main():
         if m.group(1) not in tags:
             err(f"bookmark default_country {m.group(1)} is not a tag")
 
+    # 7b. technology tree
+    techs = check_technologies(loc_keys)
+
     # 8. summary json consistency
     jp = path("tools", "build", "state_summary.json")
     if os.path.exists(jp):
@@ -382,6 +458,7 @@ def main():
     print(f"provinces: {len(definition)} ({len(land)} land, {len(sea)} sea)")
     print(f"states:    {len(states)}")
     print(f"manpower:  {total:,} across all states")
+    print(f"technologies: {len(techs)}")
     return report(verbose)
 
 
