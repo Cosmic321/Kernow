@@ -1,0 +1,177 @@
+# Kernow — AI division templates, 1642
+#
+# common/ai_templates is replaced outright (see descriptor.mod), so the vanilla
+# 1936 templates — which ask the AI to build 9-battalion infantry divisions out
+# of tanks-era sub-units — are not loaded. Everything here is built from this
+# mod's nine sub-units and is sized like the starting orders of battle: a
+# regiment of foot is one to two battalions, a troop of horse is one.
+#
+# Only `role = infantry` is used: one role per country, one group per tag, so the
+# AI cannot double-count its line. `upgrade_prio.base` decides which template it
+# converts existing regiments towards.
+
+kw_line = {
+	available_for = {
+		ENG ROY SCO IRE IRL ULS
+	}
+
+	role = infantry
+
+	upgrade_prio = {
+		base = 5
+	}
+
+	# the pike-and-shot regiment is the backbone of every army of the period
+	kw_line_foot = {
+		upgrade_prio = {
+			base = 10
+		}
+
+		target_template = {
+			regiments = {
+				kw_pike_and_shot = 2
+			}
+		}
+	}
+
+	# more shot than pike, as the war goes on and firelocks replace matchlocks
+	kw_line_foot_shot_heavy = {
+		upgrade_prio = {
+			base = 6
+			modifier = {
+				add = 4
+				date > 1644.1.1
+			}
+		}
+
+		target_template = {
+			regiments = {
+				kw_pike_and_shot = 1
+				kw_musketeers = 2
+			}
+		}
+	}
+
+	# county-trained bands: cheap, plentiful, slow
+	kw_line_trained_band = {
+		upgrade_prio = {
+			base = 3
+			modifier = {
+				add = 3
+				has_war = yes
+				manpower > 0.5
+			}
+		}
+
+		target_template = {
+			regiments = {
+				kw_trained_band = 2
+			}
+		}
+	}
+
+	# horse and dragoons, kept as separate regiments
+	kw_line_horse = {
+		upgrade_prio = {
+			base = 5
+		}
+
+		target_template = {
+			regiments = {
+				kw_horse = 1
+			}
+		}
+	}
+
+	kw_line_dragoons = {
+		upgrade_prio = {
+			base = 4
+		}
+
+		target_template = {
+			regiments = {
+				kw_dragoon_regiment = 1
+			}
+		}
+	}
+
+	# a train of ordnance, one per army rather than one per division
+	kw_line_ordnance = {
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				factor = 0
+				num_of_military_factories < 3
+			}
+		}
+
+		target_template = {
+			regiments = {
+				kw_ordnance = 1
+			}
+		}
+	}
+}
+
+# Montrose's army of Irish and Highlanders, and the Ulster Scots who fought it:
+# no trained bands and no artillery train to speak of, but plenty of broadswords.
+kw_highland = {
+	available_for = {
+		SCT
+	}
+
+	role = infantry
+
+	upgrade_prio = {
+		base = 5
+	}
+
+	kw_highland_warband = {
+		upgrade_prio = {
+			base = 10
+		}
+
+		target_template = {
+			regiments = {
+				kw_highlanders = 2
+			}
+		}
+	}
+
+	kw_highland_line = {
+		upgrade_prio = {
+			base = 6
+		}
+
+		target_template = {
+			regiments = {
+				kw_pike_and_shot = 1
+				kw_musketeers = 1
+			}
+		}
+	}
+
+	kw_highland_raiders = {
+		upgrade_prio = {
+			base = 4
+		}
+
+		target_template = {
+			regiments = {
+				kw_seaborne_raiders = 1
+			}
+		}
+	}
+
+	kw_highland_horse = {
+		upgrade_prio = {
+			base = 3
+		}
+
+		target_template = {
+			regiments = {
+				kw_horse = 1
+			}
+		}
+	}
+}

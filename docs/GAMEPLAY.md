@@ -180,3 +180,10 @@ Kilkenny, the Protestant Kingdom in Ulster and the King's Scotland for Montrose.
   manpower pools they can exhaust in a season.
 * **The sea pays.** Whoever holds the Narrow Seas collects the customs, and the
   convoy and privateer doctrines are cheap.
+* **The AI builds the armies of the period, not of 1936.** `common/ai_templates` is
+  replaced outright, so the computer's divisions are mustered from the same nine
+  sub-units you use: a pike-and-shot regiment is two battalions, a troop of horse
+  is one, and a train of ordnance is a single gun. Montrose's army is handled
+  separately and prefers Highland warbands and seaborne raiders. After 1644 the
+  AI shifts towards shot-heavy regiments as firelocks spread, so a long war
+  against the computer does get harder.

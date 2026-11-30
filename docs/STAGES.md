@@ -273,6 +273,31 @@ eight news events with four generated period paintings registered as sprites; an
 strategy file (arms-works and dockyard weighting, no air bases); and starting
 experience, equipment and manpower factors on every division template.
 
+## Stage 6s — AI division templates — DONE
+
+`common/ai_templates` is now replaced and filled from this mod's own sub-units.
+Vanilla's templates were still loading — they ask the AI to build nine-battalion
+infantry divisions with artillery brigades out of `infantry`, `artillery` and the
+rest, sub-units that exist in the base game but are never enabled by this mod's
+technology tree, so the computer was trying to build divisions it could never
+equip.
+
+`common/ai_templates/kernow_templates.txt` defines two groups:
+
+* `kw_line`, for the six tags that raise county armies — pike-and-shot foot as the
+  backbone, a shot-heavy variant that gains weight after 1 January 1644, trained
+  bands as the cheap filler, single-regiment horse and dragoons, and one train of
+  ordnance that is suppressed below three military factories;
+* `kw_highland`, for Montrose's royalists — Highland warbands first, then a small
+  pike-and-shot line, seaborne raiders and a little horse.
+
+Sizes follow the starting orders of battle (one or two battalions a regiment, not
+ten), all ten templates use only ids declared in `common/units`, and the two
+groups are mutually exclusive so no tag can double-count its line.
+`validate.py` walks the folder, checks the role, every tag named in
+`available_for`/`blocked_for`, every sub-unit id and the "exactly one group per
+tag" rule — feeding it a made-up sub-unit fails the build.
+
 ## Stage 6r — Real portraits — DONE
 
 Twenty-one of the sixty-three characters now carry a real period likeness instead of

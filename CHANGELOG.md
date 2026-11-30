@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.5.3 — the AI templates release
+
+Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all
+three report no errors.
+
+* `common/ai_templates` is replaced and filled with two groups, `kw_line` and
+  `kw_highland`: ten division templates built from the mod's own sub-units
+  (pike-and-shot, shot-heavy after 1644, trained bands, horse, dragoons,
+  ordnance; Highland warbands, raiders and horse for Montrose). Sizes match the
+  starting orders of battle rather than vanilla's nine-battalion divisions.
+* The AI no longer tries to build vanilla divisions out of sub-units this mod
+  never enables.
+* `validate.py`: new AI-template check — role, tag coverage (exactly one group
+  per tag), sub-unit ids and division sizes — reported as
+  `ai templates: 2 groups, 10 division templates`.
+* Replaced folders are now 15.
+
 ## 0.5.2 — the portraits release
 
 Checked by `tools/validate.py`, `tools/check_focus.py` and `tools/audit.py`; all

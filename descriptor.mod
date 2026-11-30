@@ -7,7 +7,7 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.5.2"
+version="0.5.3"
 supported_version="1.16.*"
 
 # Total conversion: these folders are replaced outright so that no vanilla 1936
@@ -25,5 +25,6 @@ replace_path="common/national_focus"
 replace_path="common/characters"
 replace_path="common/countries"
 replace_path="common/country_tags"
+replace_path="common/ai_templates"
 replace_path="common/bookmarks"
 replace_path="events"

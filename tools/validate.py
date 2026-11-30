@@ -203,6 +203,75 @@ def state_victory_points(block):
     return sites
 
 
+
+def check_ai_templates(tags):
+    """AI division templates: roles, tag coverage and sub-unit ids."""
+    our_units = set()
+    for p in glob.glob(path("common", "units", "*.txt")):
+        text = strip_comments(open(p, encoding="utf-8-sig").read())
+        for m in re.finditer(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", text, re.M):
+            our_units.add(m.group(1))
+
+    groups, templates, covered = 0, 0, []
+    for fp in sorted(glob.glob(path("common", "ai_templates", "*.txt"))):
+        text = strip_comments(open(fp, encoding="utf-8-sig").read())
+        depth, start, name = 0, None, None
+        for m in re.finditer(r"([a-zA-Z0-9_]+)\s*=\s*\{|[{}]", text):
+            tok = m.group(0)
+            if tok == "{":
+                depth += 1
+            elif m.group(1):
+                if depth == 0:
+                    start = m.end() - 1
+                    name = m.group(1)
+                depth += 1
+            elif tok == "}":
+                depth -= 1
+                if depth == 0 and start is not None:
+                    body = text[start:m.end()]
+                    groups += 1
+                    if "role" not in body:
+                        err(f"{os.path.basename(fp)}: group {name} has no role")
+                    elif not re.search(r"role\s*=\s*([a-z_]+)", body):
+                        err(f"{os.path.basename(fp)}: group {name} has an empty role")
+                    avail = re.search(r"available_for\s*=\s*\{([^}]*)\}", body)
+                    blocked = re.search(r"blocked_for\s*=\s*\{([^}]*)\}", body)
+                    avail_tags = set((avail.group(1) if avail else "").split())
+                    block_tags = set((blocked.group(1) if blocked else "").split())
+                    if not avail_tags and not block_tags:
+                        err(f"{os.path.basename(fp)}: group {name} is available to "
+                            f"every country, including vanilla tags")
+                    for t in avail_tags | block_tags:
+                        if t not in tags:
+                            err(f"{os.path.basename(fp)}: group {name} names "
+                                f"unknown tag {t}")
+                    covered.append((name, avail_tags, block_tags))
+                    for tm in re.finditer(r"regiments\s*=\s*\{([^}]*)\}", body):
+                        templates += 1
+                        for uid, count in re.findall(
+                                r"([a-zA-Z0-9_]+)\s*=\s*(\d+)", tm.group(1)):
+                            if uid not in our_units:
+                                err(f"{os.path.basename(fp)}: group {name} asks the "
+                                    f"AI to build undefined sub-unit {uid}")
+                            if not 1 <= int(count) <= 5:
+                                warn(f"{os.path.basename(fp)}: group {name} builds "
+                                     f"{count} x {uid} per division")
+                    if "target_template" not in body:
+                        err(f"{os.path.basename(fp)}: group {name} has no templates")
+                    start = None
+    # every tag must be covered by exactly one group, or the AI gets no line
+    for tag in sorted(tags):
+        # available_for wins if present, otherwise the group is for everyone the
+        # blocked_for list does not name
+        hits = [n for n, avail, block in covered
+                if (tag in avail if avail else tag not in block)]
+        if not hits:
+            err(f"ai templates: tag {tag} is in no AI template group")
+        elif len(hits) > 1:
+            err(f"ai templates: tag {tag} matches several groups "
+                f"({', '.join(hits)}); the AI would double-count its line")
+    return groups, templates
+
 # ------------------------------------------------------------------- run ----
 
 def check_technologies(loc_keys):
@@ -1066,6 +1135,8 @@ def main():
 
     units, equipment = check_units_and_equipment(loc_keys)
 
+    ai_groups, ai_templates = check_ai_templates(tags)
+
     decisions = check_decisions(loc_keys)
 
     news = check_news_events(loc_keys)
@@ -1118,6 +1189,7 @@ def main():
     print(f"advisors: {advisors} in {traits} period traits")
     print(f"commander traits: {ltraits} defined, {lused} in use")
     print(f"cosmetic tags: {cosmetics} defined, {cos_used} set by focus")
+    print(f"ai templates: {ai_groups} groups, {ai_templates} division templates")
     print(f"doctrines: {doctrines['grand']} grand, {doctrines['tracks']} tracks, "
           f"{doctrines['subdoctrines']} subdoctrines, {doctrines['rewards']} rewards")
     return report(verbose)
