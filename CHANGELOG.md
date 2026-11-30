@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.6.4 — tooling: a loop that runs the game itself
+
+No content change. `tools/autotest.py` closes the loop the last seven rounds were
+spent on by hand: it runs the mod's checks, launches `hoi4.exe -debug
+-crash_data_log` against a generated `.mod` with an absolute path (so no playset is
+involved), waits, copies `crashes\hoi4_*\` and `logs\error.log` into `runs\NNN\`,
+diffs the error signatures against every previous run, applies the one fix that is
+mechanically decidable — a same-name stub for a file a DLC mounts inside a folder
+the mod already replaces — validates, commits, and relaunches. It stops when the
+game survives 150 s (menu reached) or when two runs in a row produce the same
+errors with nothing left to fix.
+
+`--classify <error.log>` runs the whole classification offline against a log you
+already have; `--dry-run` launches once and reports; `--no-fix` only observes.
+It never edits the mod's own script: errors in a Kernow file are reported in
+`runs\NNN\summary.md` for an agent, not guessed at.
+
+`AGENT.md` at the repository root is the instruction file for a local coding agent
+(Claude Code, Codex CLI, Cursor) on the machine with the game: the invariants, the
+rules learned the hard way, and the shape of a good iteration. `docs/AUTOTEST.md`
+is the setup guide.
+
 ## 0.6.3 — the crash: vanilla strategic regions were loading alongside ours
 
 The seventh log is 9,963 lines - down from 39,171 - and **not one of them names a

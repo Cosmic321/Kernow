@@ -185,3 +185,11 @@ this mod actually ships:
 | There is no air doctrine folder | `common/doctrines` is replaced outright and only the land and navy folders are defined | none needed: nothing flies, so nothing needs a doctrine about flying |
 | No music | requires `.ogg` files | add tracks to `music/` and list them in a `.asset` file |
 | Vanilla 1936 equipment still exists in the database | equipment archetypes cannot be deleted, only left unlocked | nothing unlocks them, so they never appear in production |
+
+## Unattended testing
+
+`python tools\autotest.py` (or `tools\autotest.bat`) launches the game, reads the
+log, applies the mechanical fixes and relaunches, ~90 s per iteration. It needs the
+game installed and closed, and nothing else. See `docs/AUTOTEST.md`; for a local
+coding agent working the same loop, `AGENT.md` in the repository root.
+

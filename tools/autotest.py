@@ -1,0 +1,465 @@
+#!/usr/bin/env python3
+"""Unattended launch / read-log / fix / relaunch loop for Kernow.
+
+The bottleneck stopped being reasoning and became the round trip: launch the
+game, read the log, patch, launch again.  This script does that loop on the PC
+where the game is installed, and it applies every fix that is *mechanically*
+decidable - the ones the recent rounds were made of:
+
+  * a file that a DLC mounts inside a folder the mod already replaces
+    (`replace_path` hides the base game's copy but not a DLC's)  -> same-name
+    stub, the job `tools/stub_from_log.py` already does;
+  * a build error in the mod's own script                        -> recorded and
+    left alone: those need judgement, and a guess costs a 90-second relaunch.
+
+Everything else - an access violation with no error line, a broken map
+invariant, a missing localisation key - is *reported*, not guessed at:
+
+    runs/NNN/summary.md   what the run produced, and what the loop could not fix
+    runs/NNN/error.log    the log, kept per run so the next run can be diffed
+    runs/NNN/meta.yml     the crash metadata (-crash_data_log), with LastRead
+
+Usage (Windows, from the repository root, game closed):
+
+    python tools/autotest.py
+
+It finds the game through Steam's library folders and the Paradox user
+directory through Documents; override anything with the flags below.
+`python tools/autotest.py --help` lists them.
+
+The loop stops when
+  * the game is still alive after --success-after seconds (it reached the menu),
+  * the mod's own validators fail (a fix would be built on a broken base),
+  * two runs in a row produce the same errors (nothing mechanical is left),
+  * or --max-runs is reached.
+
+Every automatic change is a git commit, so `git log` is the ledger and
+`git reset --hard autotest/before` (printed at start) undoes the whole session.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOOLS = os.path.join(ROOT, "tools")
+sys.path.insert(0, TOOLS)
+
+import stub_from_log as stubs  # noqa: E402  (needs TOOLS on sys.path)
+
+GAME_CANDIDATES = [
+    r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\hoi4.exe",
+    r"C:\Program Files\Steam\steamapps\common\Hearts of Iron IV\hoi4.exe",
+    r"C:\Games\Steam\steamapps\common\Hearts of Iron IV\hoi4.exe",
+    r"D:\Steam\steamapps\common\Hearts of Iron IV\hoi4.exe",
+    r"D:\SteamLibrary\steamapps\common\Hearts of Iron IV\hoi4.exe",
+    r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV\hoi4.exe",
+]
+
+# error.log lines worth classifying.  Each entry is (kind, regex); the first
+# group is always the item, the second (when present) the file it was found in.
+PATTERNS = [
+    ("unknown_trigger", r"Unknown trigger-type:\s*([^,\"]+),.*?in file:\s*\"([^\"]+)\""),
+    ("unknown_effect", r"Unknown effect-type:\s*([^,\"]+),.*?in file:\s*\"([^\"]+)\""),
+    ("invalid_trigger", r"Invalid trigger '([^']+)' in ([^ ]+) line"),
+    ("invalid_effect", r"Invalid effect '([^']+)' in ([^ ]+) line"),
+    ("missing_item", r"Unable to find item with id:\s*([^:,\"]+).*?in file:\s*\"([^\"]+)\""),
+    ("generic", r"Error:\s*\"([^\"]{0,90})\".*?in file:\s*\"([^\"]+)\""),
+]
+
+
+def log(text):
+    print(text, flush=True)
+
+
+# --------------------------------------------------------------------------- #
+# locating things
+# --------------------------------------------------------------------------- #
+def steam_libraries():
+    roots = [
+        os.path.join(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)"),
+                     "Steam", "steamapps", "libraryfolders.vdf"),
+        os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"),
+                     "Steam", "steamapps", "libraryfolders.vdf"),
+    ]
+    out = []
+    for vdf in roots:
+        if not os.path.exists(vdf):
+            continue
+        text = open(vdf, encoding="utf-8-sig", errors="replace").read()
+        for m in re.finditer(r'"path"\s+"([^"]+)"', text):
+            p = m.group(1).replace("\\\\", "\\")
+            exe = os.path.join(p, "steamapps", "common", "Hearts of Iron IV", "hoi4.exe")
+            if os.path.exists(exe):
+                out.append(exe)
+    return out
+
+
+def find_game(explicit):
+    if explicit:
+        return explicit
+    env = os.environ.get("HOI4_EXE")
+    if env:
+        return env
+    for cand in GAME_CANDIDATES + steam_libraries():
+        if os.path.exists(cand):
+            return cand
+    sys.exit("hoi4.exe not found.  Pass --game \"C:\\...\\Hearts of Iron IV\\hoi4.exe\"")
+
+
+def find_userdir(explicit):
+    if explicit:
+        return explicit
+    env = os.environ.get("HOI4_USERDIR")
+    if env:
+        return env
+    docs = os.path.join(os.path.expanduser("~"), "Documents",
+                        "Paradox Interactive", "Hearts of Iron IV")
+    if os.path.isdir(docs):
+        return docs
+    sys.exit("Paradox user directory not found.  Pass --userdir "
+             "\"%USERPROFILE%\\Documents\\Paradox Interactive\\Hearts of Iron IV\"")
+
+
+def write_mod_file(userdir, mod_root, name="kernow_autotest"):
+    """A .mod with an absolute path, so the loop never depends on a playset."""
+    src = open(os.path.join(ROOT, "kernow.mod"), encoding="utf-8-sig").read()
+    body = re.sub(r'^path\s*=\s*"[^"]*"', 'path="%s"' % mod_root.replace("\\", "/"),
+                  src, count=1, flags=re.M)
+    body = re.sub(r'^name\s*=\s*"[^"]*"', 'name="Kernow (autotest)"',
+                  body, count=1, flags=re.M)
+    os.makedirs(os.path.join(userdir, "mod"), exist_ok=True)
+    dest = os.path.join(userdir, "mod", name + ".mod")
+    with open(dest, "w", encoding="utf-8", newline="\n") as f:
+        f.write(body)
+    return dest
+
+
+# --------------------------------------------------------------------------- #
+# reading what the run produced
+# --------------------------------------------------------------------------- #
+def newest(paths):
+    paths = [p for p in paths if p]
+    return max(paths, key=os.path.getmtime) if paths else None
+
+
+def crash_dir(userdir, since):
+    for d in sorted(glob.glob(os.path.join(userdir, "crashes", "hoi4_*")),
+                    key=os.path.getmtime, reverse=True):
+        if os.path.getmtime(d) >= since - 5:
+            return d
+    return None
+
+
+def classify(text):
+    """signature -> example line.  A signature is stable across runs."""
+    sigs = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if "MAP_ERROR" in line:
+            kind = line.split("MAP_ERROR:", 1)[1].strip()
+            kind = re.sub(r"#\d+", "#N", kind)
+            kind = re.sub(r"\"[^\"]*\"", '"X"', kind)
+            sigs.setdefault(("map_error", kind[:110]), line)
+            continue
+        matched = False
+        for kind, pattern in PATTERNS:
+            m = re.search(pattern, line)
+            if m:
+                item, path = m.group(1).strip(), m.group(2).strip()
+                sigs.setdefault((kind, path, item), line)
+                matched = True
+                break
+        if not matched:
+            m = re.search(r'(?:in file|file):\s*"([^"]+)"', line)
+            if m:
+                sigs.setdefault(("file_error", m.group(1)), line)
+    return sigs
+
+
+STUB_MARK = "Kernow: stub that overrides"
+
+
+def is_stub(path):
+    try:
+        return STUB_MARK in open(os.path.join(ROOT, path), encoding="utf-8-sig",
+                                 errors="replace").read(600)
+    except OSError:
+        return False
+
+
+def our_files(sigs):
+    """(errors in our own script, errors on a file we already stubbed).
+
+    A stub that still produces errors means the override lost the mount race,
+    which is a different problem from a real script error and is reported apart.
+    """
+    ours, stuck = [], []
+    for sig, line in sigs.items():
+        for part in sig[1:]:
+            if not isinstance(part, str) or part.count("/") < 1:
+                continue
+            if not os.path.exists(os.path.join(ROOT, part)):
+                continue
+            if is_stub(part):
+                if not part.endswith("zz_kernow_replaced.txt"):
+                    stuck.append(line[:160])
+            else:
+                ours.append(line[:160])
+            break
+    return ours, stuck
+
+
+# --------------------------------------------------------------------------- #
+# the one automatic fix: same-name stubs for files inside replaced folders
+# --------------------------------------------------------------------------- #
+def autofix(sigs, dry_run=False):
+    replaced = stubs.replaced_folders()
+    written = []
+    for sig, line in sigs.items():
+        if len(sig) < 2 or not isinstance(sig[1], str):
+            continue
+        path = sig[1]
+        if not any(path.startswith(f + "/") for f in replaced):
+            continue
+        target = os.path.join(ROOT, path)
+        if os.path.exists(target):
+            continue
+        if dry_run:
+            written.append(path)
+            continue
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "w", encoding="utf-8", newline="\n") as f:
+            f.write(stubs.STUB)
+        written.append(path)
+    return sorted(set(written))
+
+
+# --------------------------------------------------------------------------- #
+# process helpers
+# --------------------------------------------------------------------------- #
+def git(*args, check=False):
+    return subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True,
+                          text=True, check=check)
+
+
+def run_validators():
+    failures = []
+    for tool in ("validate.py", "audit.py", "check_focus.py"):
+        p = subprocess.run([sys.executable, os.path.join(TOOLS, tool)],
+                           capture_output=True, text=True)
+        tail = (p.stdout or p.stderr).strip().splitlines()[-1:] or [""]
+        if p.returncode != 0 or "OK" not in tail[0]:
+            failures.append(f"{tool}: {tail[0]}")
+    return failures
+
+
+def launch(exe, args, timeout, success_after):
+    log("  launching...")
+    started = time.time()
+    proc = subprocess.Popen([exe] + args, cwd=os.path.dirname(exe))
+    while True:
+        time.sleep(2)
+        elapsed = time.time() - started
+        if proc.poll() is not None:
+            return "exited", proc.returncode, elapsed
+        if elapsed >= success_after:
+            proc.terminate()
+            try:
+                proc.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+            return "alive", None, elapsed
+        if elapsed >= timeout:
+            proc.kill()
+            return "hung", None, elapsed
+
+
+# --------------------------------------------------------------------------- #
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Launch Kernow, read the log, fix, relaunch.")
+    ap.add_argument("--game", help="path to hoi4.exe")
+    ap.add_argument("--userdir", help="Paradox user directory (holds logs/ and mod/)")
+    ap.add_argument("--install", help="where the mod lives (default: this repository)")
+    ap.add_argument("--mod-arg", help="override what is passed to -mod=")
+    ap.add_argument("--extra-args", default="", help="extra launch options")
+    ap.add_argument("--max-runs", type=int, default=20)
+    ap.add_argument("--timeout", type=int, default=420,
+                    help="kill the game after this many seconds (default 420)")
+    ap.add_argument("--success-after", type=int, default=150,
+                    help="alive this long means it reached the menu (default 150)")
+    ap.add_argument("--no-fix", action="store_true", help="classify only, change nothing")
+    ap.add_argument("--dry-run", action="store_true", help="one run, report, no commits")
+    ap.add_argument("--classify", metavar="ERROR_LOG",
+                    help="offline: classify an existing error.log and show what the "
+                         "loop would stub, then exit (no game, no launch)")
+    args = ap.parse_args(argv)
+
+    if args.classify:
+        text = open(args.classify, encoding="utf-8-sig", errors="replace").read()
+        sigs = classify(text)
+        new = autofix(sigs, dry_run=True)
+        ours, stuck = our_files(sigs)
+        log(f"{len(text.splitlines())} lines, {len(sigs)} distinct errors")
+        log(f"{len(ours)} in our own script, {len(stuck)} on a file already stubbed")
+        for line in ours[:10]:
+            log(f"  ours: {line}")
+        for line in stuck[:5]:
+            log(f"  stub lost the race: {line}")
+        log(f"{len(new)} DLC-mounted file(s) inside a replaced folder would be stubbed")
+        for path in new[:15]:
+            log(f"  stub: {path}")
+        kinds = {}
+        for sig in sigs:
+            kinds[sig[0]] = kinds.get(sig[0], 0) + 1
+        log("by class: " + ", ".join(f"{k} {v}" for k, v in
+                                     sorted(kinds.items(), key=lambda kv: -kv[1])))
+        return 0
+
+    exe = find_game(args.game)
+    userdir = find_userdir(args.userdir)
+    mod_root = os.path.abspath(args.install or ROOT)
+    log(f"game     {exe}\nuser dir {userdir}\nmod      {mod_root}")
+
+    failures = run_validators()
+    if failures:
+        log("refusing to launch: the mod does not pass its own checks\n  "
+            + "\n  ".join(failures))
+        return 2
+
+    base = git("rev-parse", "HEAD").stdout.strip()
+    log(f"HEAD before the loop: {base}  (git reset --hard {base} undoes everything)")
+
+    modfile = write_mod_file(userdir, mod_root)
+    mod_arg = args.mod_arg if args.mod_arg else modfile
+    launch_args = ["-debug", "-crash_data_log", f"-mod={mod_arg}"]
+    launch_args += [a for a in args.extra_args.split() if a]
+
+    runs = os.path.join(ROOT, "runs")
+    os.makedirs(runs, exist_ok=True)
+    previous = set()
+    stall = 0
+
+    for n in range(1, args.max_runs + 1):
+        started = time.time()
+        log(f"\n=== run {n} ===")
+        outcome, code, elapsed = launch(exe, launch_args, args.timeout, args.success_after)
+        rd = os.path.join(runs, f"{n:03d}")
+        os.makedirs(rd, exist_ok=True)
+
+        err_src = os.path.join(userdir, "logs", "error.log")
+        text = ""
+        if os.path.exists(err_src):
+            shutil.copy2(err_src, os.path.join(rd, "error.log"))
+            text = open(err_src, encoding="utf-8-sig", errors="replace").read()
+
+        cdir = crash_dir(userdir, started)
+        meta = ""
+        if cdir:
+            for name in ("meta.yml", "exception.txt", "dump.bin"):
+                src = os.path.join(cdir, name)
+                if os.path.exists(src):
+                    shutil.copy2(src, os.path.join(rd, name))
+            if os.path.exists(os.path.join(cdir, "meta.yml")):
+                meta = open(os.path.join(cdir, "meta.yml"), encoding="utf-8-sig",
+                            errors="replace").read()
+
+        if outcome == "alive":
+            log(f"  still running after {elapsed:.0f}s - it reached the menu.  Done.")
+            write_summary(rd, f"## Run {n}: SUCCESS\n\nAlive after {elapsed:.0f} s, "
+                              f"no crash directory.\n")
+            return 0
+
+        log(f"  {outcome} after {elapsed:.0f}s"
+            + (f", return code {code}" if code is not None else "")
+            + (", crash directory copied" if cdir else ", no crash directory"))
+        if "kernow" not in (text + meta).lower():
+            log("  WARNING: 'kernow' appears nowhere in the log or meta - the mod was")
+            log("           probably not loaded.  Enable it in the launcher playset or")
+            log("           pass --mod-arg, then run again.")
+
+        sigs = classify(text)
+        new = {k: v for k, v in sigs.items() if k not in previous}
+        ours, stuck = our_files(sigs)
+        log(f"  {len(text.splitlines())} log lines, {len(sigs)} distinct errors, "
+            f"{len(new)} new, {len(ours)} in our own script, {len(stuck)} on a file "
+            f"we already stubbed")
+
+        fixes = [] if args.no_fix else autofix(new, dry_run=args.dry_run)
+        if fixes:
+            log(f"  stubbed {len(fixes)} DLC-mounted file(s): {', '.join(fixes[:4])}"
+                + (" ..." if len(fixes) > 4 else ""))
+        for line in ours[:8]:
+            log(f"    ours: {line}")
+        for line in stuck[:4]:
+            log(f"    stub lost the mount race: {line}")
+
+        write_summary(rd, summary(n, outcome, elapsed, text, sigs, new, ours, stuck, meta))
+
+        previous |= set(sigs)
+        if not fixes:
+            stall += 1
+        else:
+            stall = 0
+        if stall >= 2:
+            log("\nnothing mechanical left: two runs with the same errors and no fix")
+            log("available.  runs/ is on disk for an agent or a human; see")
+            log("docs/AUTOTEST.md for what it should look at first.")
+            return 3
+
+        if fixes and not args.dry_run:
+            failures = run_validators()
+            if failures:
+                log("  the stubs broke a check, not committing:\n  " + "\n  ".join(failures))
+                return 2
+            git("add", "-A")
+            git("commit", "-m", f"autotest {n}: stub {len(fixes)} DLC-mounted file(s)")
+            log(f"  committed: {git('rev-parse', '--short', 'HEAD').stdout.strip()}")
+        if args.dry_run:
+            log("\n--dry-run: stopping after one launch.")
+            return 0
+
+    log(f"\n--max-runs ({args.max_runs}) reached without success.")
+    return 3
+
+
+def summary(n, outcome, elapsed, text, sigs, new, ours, stuck, meta):
+    lines = [f"## Run {n}", "",
+             f"* outcome: **{outcome}** after {elapsed:.0f} s",
+             f"* {len(text.splitlines())} log lines, {len(sigs)} distinct errors, "
+             f"{len(new)} new this run",
+             f"* {len(ours)} error(s) naming a Kernow file", ""]
+    if "LastRead:" in meta:
+        lines += ["last file the engine read before dying:", "",
+                  "    " + [l for l in meta.splitlines() if "LastRead:" in l][0].strip(), ""]
+    if ours:
+        lines += ["errors in our own script (not auto-fixable mechanically):", ""]
+        lines += [f"    {l}" for l in ours[:20]] + [""]
+    if stuck:
+        lines += ["errors on a file we already stubbed - the stub lost the mount "
+                  "race, so a same-name override is not enough here:", ""]
+        lines += [f"    {l}" for l in stuck[:10]] + [""]
+    if new:
+        lines += ["new this run:", ""]
+        lines += [f"    {v[:150]}" for v in list(new.values())[:20]] + [""]
+    if not new:
+        lines += ["no new error signatures: the crash is not a script error the log "
+                  "reports - compare runs/ between runs and check meta.yml above.", ""]
+    return "\n".join(lines)
+
+
+def write_summary(rd, body):
+    with open(os.path.join(rd, "summary.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(body)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

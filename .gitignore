@@ -6,3 +6,6 @@ art_src/
 
 # raw image-search downloads (not shipped)
 image-search/
+
+# tools/autotest.py artifacts (logs and crash dumps per run)
+runs/
