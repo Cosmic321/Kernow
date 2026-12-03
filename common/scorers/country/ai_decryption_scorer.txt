@@ -1,8 +1,0 @@
-# Kernow: the engine looks this scorer up by name (error.log: "non existing
-# country scorer ai_decryption_target_scorer" when it is missing), so the stub
-# that blanked this file is replaced with a minimal definition.
-ai_decryption_target_scorer = {
-	score = {
-		base = 1
-	}
-}

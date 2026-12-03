@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.6.16 - stop emptying the AI databases
+
+0.6.15 loaded (its bookmark and Mexico fixes show in the log) and still crashed
+at `0x…03BD`; the flags are ruled out too (crashed with `gfx/flags` renamed).
+The 0.6.6 bisect found that this crash depends on the replace_path set: with
+no replacements the game gets further and dies somewhere else. Several
+replacements still left an engine database completely empty: every
+`common/ai_equipment` file was hidden or blanked, including the generic
+`generic_naval.txt`, so the AI had no equipment-design roles at all. The
+crash meta keeps naming the equipment-designs file.
+
+- No longer replaced, and their 122 blank stubs deleted: `common/ai_equipment`,
+  `common/ai_strategy`, `common/ai_strategy_plans`, `common/ai_navy`,
+  `common/ai_faction_theaters`, `common/scorers`,
+  `common/military_industrial_organization` (and its `organizations` and
+  `policies`), `common/peace_conference/ai_peace`, `common/scripted_guis`. The
+  base game's versions load again. Expect error lines about 1936 tags from
+  them; those are harmless.
+- `common/ai_strategy/kernow_ai.txt` (the mod's own AI weighting) is kept.
+- 28 replace_path entries remain, all for folders the mod fills itself or
+  whose 1936 content is purely tag-specific.
+
 ## 0.6.15 - every state had no owner
 
 - **Main crash suspect.** None of the 121 states had an undated owner: each
