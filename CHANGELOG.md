@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.13
+
+- Blank-override the base game's country-specific scripted effects, triggers
+  and localisation files (109 files, e.g. `JAP_scripted_effects.txt` and
+  `FR_SCRIPTING_FULL_AUTOMATED.txt`). They referenced 1936 tags, focuses and
+  ideas and produced about 9,000 error lines in 0.6.12.
+- Keep the generic files (`00_scripted_effects.txt`, `00_scripted_triggers.txt`,
+  `00_scripted_localisation.txt`, `diplomacy_scripted_triggers.txt`,
+  `laws_war_support.txt`, `zz_debug_effects.txt`) from the base game. Vanilla
+  factions, medals, raids and peace files need their triggers.
+
 ## 0.6.12
 
 - Restore the base game's scripted triggers, scripted effects and scripted
