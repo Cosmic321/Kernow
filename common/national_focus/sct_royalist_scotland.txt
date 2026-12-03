@@ -108,7 +108,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_the_northern_rising
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 0
 		y = 8
 		cost = 15
@@ -136,7 +136,7 @@ focus_tree = {
 	# --- branch B: the Highland war -----------------------------------------
 	focus = {
 		id = SCT_the_highland_war
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 9
 		y = 2
 		cost = 8
@@ -161,7 +161,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_the_highland_charge
-		icon = GFX_goal_generic_army_doctrine
+		icon = GFX_goal_generic_army_doctrines
 		x = 11
 		y = 4
 		cost = 10
@@ -174,7 +174,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_tippermuir
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 8
 		y = 6
 		cost = 12
@@ -200,7 +200,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_auldearn
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 8
 		y = 8
 		cost = 15
@@ -230,7 +230,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_the_highland_army
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 9
 		y = 10
 		cost = 20
@@ -259,7 +259,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_the_irish_regiment
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 14
 		y = 4
 		cost = 10
@@ -323,7 +323,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_the_irish_brigade_lands
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 16
 		y = 10
 		cost = 20
@@ -379,7 +379,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_hamiltons_march
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 21
 		y = 6
 		cost = 12
@@ -392,7 +392,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_the_gentry_rises
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 23
 		y = 6
 		cost = 12
@@ -435,7 +435,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_the_lowland_raid
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 9
 		y = 8
 		cost = 15
@@ -448,13 +448,13 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_the_scots_horse
-		icon = GFX_goal_generic_army_doctrine
+		icon = GFX_goal_generic_army_doctrines
 		x = 11
 		y = 6
 		cost = 12
 		prerequisite = { focus = SCT_the_highland_charge }
 		completion_reward = {
-			add_equipment_to_stockpile = { type = cavalry_equipment amount = 1500 }
+			add_equipment_to_stockpile = { type = kw_swords_and_pistols amount = 1500 }
 			army_experience = 15
 		}
 	}
@@ -486,7 +486,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_the_border_ride
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 20
 		y = 8
 		cost = 15
@@ -512,7 +512,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_the_muster
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 19
 		y = 4
 		cost = 10
@@ -563,7 +563,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCT_the_clyde
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 25
 		y = 6
 		cost = 12

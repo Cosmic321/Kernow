@@ -155,7 +155,7 @@ focus_tree = {
 	# --- branch B: the armies ------------------------------------------------
 	focus = {
 		id = IRE_the_ulster_army
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 9
 		y = 2
 		cost = 8
@@ -168,7 +168,7 @@ focus_tree = {
 	}
 	focus = {
 		id = IRE_owen_roe
-		icon = GFX_goal_generic_army_doctrine
+		icon = GFX_goal_generic_army_doctrines
 		x = 7
 		y = 4
 		cost = 10
@@ -181,7 +181,7 @@ focus_tree = {
 	}
 	focus = {
 		id = IRE_the_leinster_army
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 11
 		y = 4
 		cost = 10
@@ -193,7 +193,7 @@ focus_tree = {
 	}
 	focus = {
 		id = IRE_the_ulster_regiments
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 8
 		y = 6
 		cost = 12
@@ -205,7 +205,7 @@ focus_tree = {
 	}
 	focus = {
 		id = IRE_the_connacht_levies
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 10
 		y = 6
 		cost = 12
@@ -217,7 +217,7 @@ focus_tree = {
 	}
 	focus = {
 		id = IRE_benburb
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 8
 		y = 8
 		cost = 15
@@ -426,7 +426,7 @@ focus_tree = {
 	}
 	focus = {
 		id = IRE_the_papal_brigade
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 23
 		y = 6
 		cost = 12
@@ -496,7 +496,7 @@ focus_tree = {
 	}
 	focus = {
 		id = IRE_the_pale_regiments
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 18
 		y = 6
 		cost = 12

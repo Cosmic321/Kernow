@@ -9,7 +9,7 @@ sub_units = {
 		ai_priority = 400
 		active = yes
 		type = { artillery }
-		group = support
+		group = infantry
 		categories = {
 			category_front_line
 			category_artillery
@@ -43,7 +43,7 @@ sub_units = {
 		ai_priority = 300
 		active = yes
 		type = { artillery }
-		group = support
+		group = infantry
 		categories = {
 			category_front_line
 			category_artillery

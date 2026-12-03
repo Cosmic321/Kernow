@@ -46,7 +46,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_raise_the_army
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 8
 		y = 2
 		cost = 8
@@ -60,7 +60,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_the_fleet
-		icon = GFX_goal_generic_navy_effort
+		icon = GFX_goal_generic_navy_anchor
 		x = 15
 		y = 2
 		cost = 8
@@ -134,7 +134,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_essex_army
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 7
 		y = 4
 		cost = 10
@@ -148,7 +148,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_eastern_association
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 9
 		y = 4
 		cost = 10
@@ -162,7 +162,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_the_trained_bands
-		icon = GFX_goal_generic_army_doctrine
+		icon = GFX_goal_generic_army_doctrines
 		x = 11
 		y = 4
 		cost = 10
@@ -176,7 +176,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_warwick_fleet
-		icon = GFX_goal_generic_navy_effort
+		icon = GFX_goal_generic_navy_anchor
 		x = 14
 		y = 4
 		cost = 10
@@ -190,7 +190,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_blockade_the_king
-		icon = GFX_goal_generic_navy_effort
+		icon = GFX_goal_generic_navy_anchor
 		x = 17
 		y = 4
 		cost = 10
@@ -272,7 +272,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_the_new_model
-		icon = GFX_goal_generic_army_doctrine
+		icon = GFX_goal_generic_army_doctrines
 		x = 7
 		y = 6
 		cost = 15
@@ -290,7 +290,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_cromwells_ironsides
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 10
 		y = 6
 		cost = 12
@@ -299,14 +299,14 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = kernow_puritan_zeal
 			army_experience = 30
-			add_equipment_to_stockpile = { type = cavalry_equipment amount = 3000 }
+			add_equipment_to_stockpile = { type = kw_swords_and_pistols amount = 3000 }
 			set_country_flag = eng_ironsides
 		}
 	}
 
 	focus = {
 		id = ENG_the_navy_treasury
-		icon = GFX_goal_generic_navy_effort
+		icon = GFX_goal_generic_navy_anchor
 		x = 14
 		y = 6
 		cost = 12
@@ -420,7 +420,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_naseby
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 8
 		y = 8
 		cost = 15
@@ -435,7 +435,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_langport
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 11
 		y = 8
 		cost = 15
@@ -532,7 +532,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_drogheda
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 15
 		y = 10
 		cost = 20
@@ -568,7 +568,7 @@ focus_tree = {
 	# =========================================================================
 	focus = {
 		id = ENG_dunbar
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 9
 		y = 12
 		cost = 20
@@ -634,7 +634,7 @@ focus_tree = {
 	# --- added in the second pass: the fiscal, naval and Irish branches -------
 	focus = {
 		id = ENG_the_ship_money_fleet
-		icon = GFX_goal_generic_navy_effort
+		icon = GFX_goal_generic_navy_anchor
 		x = 0
 		y = 6
 		cost = 12
@@ -715,7 +715,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ENG_the_admiralty
-		icon = GFX_goal_generic_navy_effort
+		icon = GFX_goal_generic_navy_anchor
 		x = 14
 		y = 8
 		cost = 12
@@ -728,7 +728,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ENG_convoys
-		icon = GFX_goal_generic_navy_effort
+		icon = GFX_goal_generic_navy_anchor
 		x = 16
 		y = 8
 		cost = 12
@@ -740,7 +740,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ENG_impressment
-		icon = GFX_goal_generic_navy_effort
+		icon = GFX_goal_generic_navy_anchor
 		x = 18
 		y = 8
 		cost = 12
@@ -753,7 +753,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ENG_the_navy_board
-		icon = GFX_goal_generic_navy_effort
+		icon = GFX_goal_generic_navy_anchor
 		x = 17
 		y = 10
 		cost = 15
@@ -866,7 +866,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_press_gangs
-		icon = GFX_goal_generic_navy_effort
+		icon = GFX_goal_generic_navy_anchor
 		x = 19
 		y = 10
 		cost = 15
@@ -892,7 +892,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ENG_the_downes
-		icon = GFX_goal_generic_navy_effort
+		icon = GFX_goal_generic_navy_anchor
 		x = 15
 		y = 12
 		cost = 20

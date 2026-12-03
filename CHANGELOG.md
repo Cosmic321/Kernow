@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.6.7 — the 07:51 crash: blanked inlay windows, and replace_path is not recursive
+
+The crash uploaded from 30 Nov 07:51 (`0x…BECD2304`, 24,098 log lines,
+`LastRead: common/national_focus/australia_taog.txt (49)`) is the
+`--bisect-replaces` run with **no** replace_path at all: vanilla `1-France.txt`,
+the vanilla decisions and the vanilla focus trees all load, and ENG/IRE/SCO are
+duplicate tags. The last line before the access violation is
+
+```
+Focus inlay window ast_right_vs_left_campaign_inlay_window not found in database
+```
+
+The vanilla Australian tree asks for an inlay window that the mod had blanked with a
+same-name stub, and the engine dereferences the missing window. The three
+inlay-window stubs (`ast_right_vs_left_campaign`, `jap_imperial_influence`,
+`cze_industry_focus`) are deleted. With replace_path on they did nothing (the folder
+is already hidden); with it off they crash the game.
+
+### replace_path does not reach subfolders
+
+The real-config log (`RUN/020`) still loaded 1,670 lines' worth of vanilla
+`common/military_industrial_organization/organizations` (MIOs whose `include`d
+generic MIOs and parent traits had been stubbed away) and vanilla
+`common/doctrines/subdoctrines/land` ("Subdoctrine marines_1 has no track
+assigned"). Ten new entries, each with a placeholder folder (65 in all):
+`common/military_industrial_organization/{organizations,policies}`,
+`common/doctrines/{folders,grand_doctrines,tracks,subdoctrines}` and
+`common/doctrines/subdoctrines/{land,naval,air}`.
+
+### Also
+
+* `common/scorers/country/ai_decryption_scorer.txt` defines
+  `ai_decryption_target_scorer` again. The engine looks it up by name ("non existing
+  country scorer"), so the blank stub left it with nothing;
+* `kw_ordnance` and `kw_siege_train` are line battalions in the regiments grid, so
+  `group = infantry` instead of `support` (which also needs `support` in the type
+  list);
+* four focuses gave `cavalry_equipment`, which does not exist. They now give
+  `kw_swords_and_pistols`;
+* 65 "Missing icon shine" lines: `GFX_goal_generic_army_effort`, `navy_effort` and
+  `army_doctrine` are not vanilla sprites. They are now `allies_build_infantry`,
+  `navy_anchor` and `army_doctrines`.
+
 ## 0.6.6 — vanilla runs, so the mod is the problem: the laws are ours now
 
 The control run is the news: `--no-mod` reached the main menu and stayed there for

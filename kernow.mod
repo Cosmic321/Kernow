@@ -7,7 +7,7 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.6.6"
+version="0.6.7"
 supported_version="1.20.*"
 
 # Total conversion: these folders are replaced outright so that no vanilla 1936
@@ -22,6 +22,13 @@ replace_path="history/provinces"
 replace_path="history/technologies"
 replace_path="common/technologies"
 replace_path="common/doctrines"
+replace_path="common/doctrines/folders"
+replace_path="common/doctrines/grand_doctrines"
+replace_path="common/doctrines/tracks"
+replace_path="common/doctrines/subdoctrines"
+replace_path="common/doctrines/subdoctrines/land"
+replace_path="common/doctrines/subdoctrines/naval"
+replace_path="common/doctrines/subdoctrines/air"
 replace_path="common/ideas"
 replace_path="common/units/names"
 replace_path="common/units/names_ships"
@@ -41,6 +48,8 @@ replace_path="common/ai_navy"
 replace_path="common/ai_faction_theaters"
 replace_path="common/factions"
 replace_path="common/military_industrial_organization"
+replace_path="common/military_industrial_organization/organizations"
+replace_path="common/military_industrial_organization/policies"
 replace_path="common/operations"
 replace_path="common/raids"
 replace_path="common/scorers"
@@ -79,3 +88,9 @@ replace_path="common/peace_conference/ai_peace"
 # them and logs a line each (about 600 lines in the round-five playtest).  The
 # mod ships its own replacements for ideas, decisions, decision categories,
 # advisor traits and the loading screens; the rest get a placeholder file.
+#
+# replace_path is not recursive: it hides the files directly inside a folder,
+# not its subfolders.  That is why the MIO organizations and the doctrine
+# subfolders are listed on their own - left out, vanilla's MIOs loaded against
+# a database the mod had half-blanked (1,600+ broken includes and trait
+# parents) and vanilla subdoctrines loaded with no track to sit in.

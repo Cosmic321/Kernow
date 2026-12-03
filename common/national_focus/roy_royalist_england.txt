@@ -34,7 +34,7 @@ focus_tree = {
 	# =========================================================================
 	focus = {
 		id = ROY_the_kings_army
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 2
 		y = 2
 		cost = 8
@@ -96,7 +96,7 @@ focus_tree = {
 	# --- army branch ---------------------------------------------------------
 	focus = {
 		id = ROY_ruperts_horse
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 0
 		y = 4
 		cost = 10
@@ -104,14 +104,14 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = kernow_cavalier_spirit
 			army_experience = 25
-			add_equipment_to_stockpile = { type = cavalry_equipment amount = 2500 }
+			add_equipment_to_stockpile = { type = kw_swords_and_pistols amount = 2500 }
 			set_country_flag = roy_cavaliers
 		}
 	}
 
 	focus = {
 		id = ROY_the_foot_reformed
-		icon = GFX_goal_generic_army_doctrine
+		icon = GFX_goal_generic_army_doctrines
 		x = 2
 		y = 4
 		cost = 10
@@ -203,7 +203,7 @@ focus_tree = {
 	# --- west branch ---------------------------------------------------------
 	focus = {
 		id = ROY_wales_mustered
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 14
 		y = 4
 		cost = 10
@@ -286,7 +286,7 @@ focus_tree = {
 	# =========================================================================
 	focus = {
 		id = ROY_edgehill
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 0
 		y = 6
 		cost = 12
@@ -302,7 +302,7 @@ focus_tree = {
 
 	focus = {
 		id = ROY_newbury
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 2
 		y = 6
 		cost = 12
@@ -334,7 +334,7 @@ focus_tree = {
 
 	focus = {
 		id = ROY_strike_south
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 5
 		y = 6
 		cost = 12
@@ -428,7 +428,7 @@ focus_tree = {
 
 	focus = {
 		id = ROY_cornwall_rising
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 16
 		y = 6
 		cost = 12
@@ -506,7 +506,7 @@ focus_tree = {
 
 	focus = {
 		id = ROY_lostwithiel
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 3
 		y = 8
 		cost = 15
@@ -697,7 +697,7 @@ focus_tree = {
 
 	focus = {
 		id = ROY_the_new_model_broken
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 15
 		y = 10
 		cost = 20

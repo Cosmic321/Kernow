@@ -142,7 +142,7 @@ focus_tree = {
 	# --- branch B: the army --------------------------------------------------
 	focus = {
 		id = SCO_leven_army
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 9
 		y = 2
 		cost = 8
@@ -155,7 +155,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCO_the_army_of_the_covenant
-		icon = GFX_goal_generic_army_doctrine
+		icon = GFX_goal_generic_army_doctrines
 		x = 7
 		y = 4
 		cost = 10
@@ -168,13 +168,13 @@ focus_tree = {
 	}
 	focus = {
 		id = SCO_the_scottish_horse
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 11
 		y = 4
 		cost = 10
 		prerequisite = { focus = SCO_leven_army }
 		completion_reward = {
-			add_equipment_to_stockpile = { type = cavalry_equipment amount = 2000 }
+			add_equipment_to_stockpile = { type = kw_swords_and_pistols amount = 2000 }
 			army_experience = 15
 		}
 	}
@@ -197,7 +197,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCO_horse_reform
-		icon = GFX_goal_generic_army_doctrine
+		icon = GFX_goal_generic_army_doctrines
 		x = 10
 		y = 6
 		cost = 12
@@ -209,7 +209,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCO_newcastle_1644
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 8
 		y = 8
 		cost = 15
@@ -224,7 +224,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCO_philiphaugh
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 10
 		y = 8
 		cost = 15
@@ -295,7 +295,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCO_highland_levies
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 15
 		y = 6
 		cost = 12
@@ -336,7 +336,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCO_the_highland_host
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 18
 		y = 8
 		cost = 15
@@ -438,7 +438,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCO_hamiltons_army
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 22
 		y = 8
 		cost = 15
@@ -498,7 +498,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCO_the_levies
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 6
 		y = 6
 		cost = 12
@@ -524,7 +524,7 @@ focus_tree = {
 	}
 	focus = {
 		id = SCO_the_scots_brigade
-		icon = GFX_goal_generic_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
 		x = 12
 		y = 8
 		cost = 15
