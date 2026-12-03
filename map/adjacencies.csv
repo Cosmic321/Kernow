@@ -1,0 +1,13 @@
+From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
+43;47;sea;423;-1;-1;-1;-1;;South of Winchester to Isle of Wight
+183;226;sea;421;-1;-1;-1;-1;;Argyllshire to Skye
+184;192;sea;469;-1;-1;-1;-1;;Mull to Argyllshire
+186;201;sea;433;-1;-1;-1;-1;;Argyllshire to Arran
+190;193;sea;662;-1;-1;-1;-1;;Inveraray to Islay
+220;226;sea;421;-1;-1;-1;-1;;North Inverness shire to Skye
+220;260;sea;468;-1;-1;-1;-1;;North Inverness shire to Lewis
+229;232;sea;406;-1;-1;-1;-1;;Fort William to South Inverness shire
+229;265;sea;466;-1;-1;-1;-1;;Fort William to Ross shire
+249;251;sea;446;-1;-1;-1;-1;;Orkney to Orkney
+280;281;sea;678;-1;-1;-1;-1;;Shetland to Lerwick 1
+-1;-1;;-1;-1;-1;-1;-1;-1

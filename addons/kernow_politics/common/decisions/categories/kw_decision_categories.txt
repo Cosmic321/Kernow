@@ -1,0 +1,13 @@
+# Kernow replaces the vanilla decision categories.
+#
+# Every base-game category ("Political Actions", "War Measures", the country
+# packs' own tabs, ...) is gated on 1936 ideologies, parties and focuses, none of
+# which exist in a 1642 total conversion: the engine parses them, rejects the
+# triggers and logs a line per category.  The mod's 24 decisions all belong to
+# the single category below, so that is the only one it needs.
+generic_political_actions = {
+
+	icon = generic_political_actions   # same bare sprite name the base game uses
+	priority = 10
+	visible_when_empty = yes
+}

@@ -1,0 +1,344 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			set_global_flag = kernow_started
+			if = {
+				limit = {
+					date > 1640.10.31
+					NOT = { has_global_flag = kw_war_bishops }
+				}
+				set_global_flag = kw_war_bishops
+				SCO = { declare_war_on = { target = ROY type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1641.10.22
+					NOT = { has_global_flag = kw_war_irish }
+				}
+				set_global_flag = kw_war_irish
+				IRE = { declare_war_on = { target = ENG type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1641.10.22
+					NOT = { has_global_flag = kw_war_irish_ormond }
+				}
+				set_global_flag = kw_war_irish_ormond
+				IRE = { declare_war_on = { target = IRL type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1642.8.21
+					NOT = { has_global_flag = kw_war_england }
+				}
+				set_global_flag = kw_war_england
+				ENG = { declare_war_on = { target = ROY type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1642.8.21
+					NOT = { has_global_flag = kw_war_ulster }
+				}
+				set_global_flag = kw_war_ulster
+				ULS = { declare_war_on = { target = IRE type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1642.8.21
+					NOT = { has_global_flag = kw_war_pale }
+				}
+				set_global_flag = kw_war_pale
+				IRL = { declare_war_on = { target = IRE type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1644.8.1
+					NOT = { has_global_flag = kw_war_scotland }
+				}
+				set_global_flag = kw_war_scotland
+				SCO = { declare_war_on = { target = SCT type = annex_everything } }
+			}
+			if = {
+				limit = { date > 1642.8.20 }
+				set_global_flag = kernow_war_begun
+				ROY = { country_event = { id = kernow_events.1 days = 0 } }
+			}
+			if = {
+				limit = { date > 1641.10.20 date < 1642.8.20 }
+				IRE = { country_event = { id = kernow_events.3 days = 0 } }
+			}
+			# Doctrine experience: every tag opens the war with enough army and navy
+			# experience to buy one grand doctrine, so the doctrine screen is live
+			# from the first day instead of after a year of fighting.
+			every_country = {
+				limit = {
+					OR = {
+						tag = ENG
+						tag = ROY
+						tag = SCO
+						tag = SCT
+						tag = IRE
+						tag = IRL
+						tag = ULS
+					}
+				}
+				army_experience = 25
+				navy_experience = 10
+			}
+		}
+	}
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					date > 1642.8.20
+					NOT = { has_global_flag = kernow_war_begun }
+				}
+				set_global_flag = kernow_war_begun
+				ROY = { country_event = { id = kernow_events.1 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1641.10.20
+					date < 1641.12.31
+					NOT = { has_global_flag = kernow_rebellion_begun }
+				}
+				set_global_flag = kernow_rebellion_begun
+				IRE = { country_event = { id = kernow_events.3 days = 0 } }
+			}
+			every_country = {
+				limit = {
+					OR = {
+						tag = ENG
+						tag = ROY
+						tag = SCO
+						tag = SCT
+						tag = IRE
+						tag = IRL
+						tag = ULS
+					}
+					has_war = yes
+					date > 1644.1.1
+				}
+				if = {
+					limit = {
+						NOT = { has_idea = kernow_war_weariness }
+						OR = {
+							date > 1648.1.1
+							has_stability < 0.45
+						}
+					}
+					add_ideas = kernow_war_weariness
+				}
+			}
+			if = {
+				limit = {
+					date > 1644.7.3
+					NOT = { has_global_flag = kw_news_marston }
+				}
+				set_global_flag = kw_news_marston
+				ENG = { news_event = { id = kernow_news.1 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1645.6.15
+					NOT = { has_global_flag = kw_news_naseby }
+				}
+				set_global_flag = kw_news_naseby
+				ENG = { news_event = { id = kernow_news.2 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1646.5.6
+					NOT = { has_global_flag = kw_news_surrenders }
+				}
+				set_global_flag = kw_news_surrenders
+				ENG = { news_event = { id = kernow_news.3 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1647.6.5
+					NOT = { has_global_flag = kw_news_army_king }
+				}
+				set_global_flag = kw_news_army_king
+				ENG = { news_event = { id = kernow_news.4 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1648.8.18
+					NOT = { has_global_flag = kw_news_preston }
+				}
+				set_global_flag = kw_news_preston
+				ENG = { news_event = { id = kernow_news.5 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1649.1.31
+					NOT = { has_global_flag = kw_news_execution }
+				}
+				set_global_flag = kw_news_execution
+				ENG = { news_event = { id = kernow_news.6 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1649.8.16
+					NOT = { has_global_flag = kw_news_ireland }
+				}
+				set_global_flag = kw_news_ireland
+				ENG = { news_event = { id = kernow_news.7 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1651.9.4
+					NOT = { has_global_flag = kw_news_worcester }
+				}
+				set_global_flag = kw_news_worcester
+				ENG = { news_event = { id = kernow_news.8 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1640.10.31
+					NOT = { has_global_flag = kw_war_bishops }
+				}
+				set_global_flag = kw_war_bishops
+				SCO = { declare_war_on = { target = ROY type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1641.10.22
+					NOT = { has_global_flag = kw_war_irish }
+				}
+				set_global_flag = kw_war_irish
+				IRE = { declare_war_on = { target = ENG type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1641.10.22
+					NOT = { has_global_flag = kw_war_irish_ormond }
+				}
+				set_global_flag = kw_war_irish_ormond
+				IRE = { declare_war_on = { target = IRL type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1642.8.21
+					NOT = { has_global_flag = kw_war_england }
+				}
+				set_global_flag = kw_war_england
+				ENG = { declare_war_on = { target = ROY type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1642.8.21
+					NOT = { has_global_flag = kw_war_ulster }
+				}
+				set_global_flag = kw_war_ulster
+				ULS = { declare_war_on = { target = IRE type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1642.8.21
+					NOT = { has_global_flag = kw_war_pale }
+				}
+				set_global_flag = kw_war_pale
+				IRL = { declare_war_on = { target = IRE type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1644.8.1
+					NOT = { has_global_flag = kw_war_scotland }
+				}
+				set_global_flag = kw_war_scotland
+				SCO = { declare_war_on = { target = SCT type = annex_everything } }
+			}
+			if = {
+				limit = {
+					date > 1643.8.17
+					NOT = { has_global_flag = kw_pol_league }
+					SCO = { exists = yes }
+				}
+				set_global_flag = kw_pol_league
+				SCO = { country_event = { id = kernow_pol.1 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1643.9.15
+					NOT = { has_global_flag = kw_pol_cessation }
+					ROY = { exists = yes }
+				}
+				set_global_flag = kw_pol_cessation
+				ROY = { country_event = { id = kernow_pol.2 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1643.12.1
+					NOT = { has_global_flag = kw_pol_oxford }
+					ROY = { exists = yes }
+				}
+				set_global_flag = kw_pol_oxford
+				ROY = { country_event = { id = kernow_pol.3 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1647.12.26
+					NOT = { has_global_flag = kw_pol_engagement }
+					SCO = { exists = yes }
+				}
+				set_global_flag = kw_pol_engagement
+				SCO = { country_event = { id = kernow_pol.4 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1648.12.6
+					NOT = { has_global_flag = kw_pol_prides_purge }
+					ENG = { exists = yes }
+				}
+				set_global_flag = kw_pol_prides_purge
+				ENG = { country_event = { id = kernow_pol.5 days = 0 } }
+			}
+			if = {
+				limit = {
+					date > 1649.2.1
+					NOT = { has_global_flag = kw_pol_regicide }
+					ROY = { exists = yes }
+				}
+				set_global_flag = kw_pol_regicide
+				ROY = { country_event = { id = kernow_pol.6 days = 0 } }
+			}
+		}
+	}
+
+	# When a tag gives up, the rest of the three kingdoms hears of it.
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = { tag = ENG }
+				news_event = { id = kernow_end.1 }
+			}
+			if = {
+				limit = { tag = ROY }
+				news_event = { id = kernow_end.2 }
+			}
+			if = {
+				limit = { tag = SCO }
+				news_event = { id = kernow_end.3 }
+			}
+			if = {
+				limit = { tag = SCT }
+				news_event = { id = kernow_end.4 }
+			}
+			if = {
+				limit = { tag = IRE }
+				news_event = { id = kernow_end.5 }
+			}
+			if = {
+				limit = { tag = IRL }
+				news_event = { id = kernow_end.6 }
+			}
+			if = {
+				limit = { tag = ULS }
+				news_event = { id = kernow_end.7 }
+			}
+		}
+	}
+}

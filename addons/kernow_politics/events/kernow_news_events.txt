@@ -1,0 +1,113 @@
+add_namespace = kernow_news
+
+# 1644.7.2 - Marston Moor
+news_event = {
+	id = kernow_news.1
+	title = kernow_news.1.t
+	desc = kernow_news.1.d
+	picture = GFX_kw_news_army
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_news.1.a
+	}
+}
+
+# 1645.6.14 - Naseby
+news_event = {
+	id = kernow_news.2
+	title = kernow_news.2.t
+	desc = kernow_news.2.d
+	picture = GFX_kw_news_army
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_news.2.a
+	}
+}
+
+# 1646.5.5 - the King surrenders himself to the Scots
+news_event = {
+	id = kernow_news.3
+	title = kernow_news.3.t
+	desc = kernow_news.3.d
+	picture = GFX_kw_news_siege
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_news.3.a
+	}
+}
+
+# 1647.6.4 - the Army takes the King
+news_event = {
+	id = kernow_news.4
+	title = kernow_news.4.t
+	desc = kernow_news.4.d
+	picture = GFX_kw_news_parliament
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_news.4.a
+	}
+}
+
+# 1648.8.17 - Preston
+news_event = {
+	id = kernow_news.5
+	title = kernow_news.5.t
+	desc = kernow_news.5.d
+	picture = GFX_kw_news_army
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_news.5.a
+	}
+}
+
+# 1649.1.30 - the execution of Charles I
+news_event = {
+	id = kernow_news.6
+	title = kernow_news.6.t
+	desc = kernow_news.6.d
+	picture = GFX_kw_news_execution
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_news.6.a
+	}
+}
+
+# 1649.8.15 - Cromwell lands in Ireland
+news_event = {
+	id = kernow_news.7
+	title = kernow_news.7.t
+	desc = kernow_news.7.d
+	picture = GFX_kw_news_siege
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_news.7.a
+	}
+}
+
+# 1651.9.3 - Worcester
+news_event = {
+	id = kernow_news.8
+	title = kernow_news.8.t
+	desc = kernow_news.8.d
+	picture = GFX_kw_news_army
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_news.8.a
+	}
+}

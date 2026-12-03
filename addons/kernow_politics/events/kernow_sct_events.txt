@@ -1,0 +1,179 @@
+add_namespace = kernow_sct
+
+# 1 - The Northern Rising
+country_event = {
+	id = kernow_sct.1
+	title = kernow_sct.1.t
+	desc = kernow_sct.1.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_sct.1.a
+		add_war_support = 0.05
+		army_experience = 20
+	}
+	option = {
+		name = kernow_sct.1.b
+		add_manpower = 4000
+		add_stability = 0.05
+	}
+}
+
+# 3 - The King's Commission
+country_event = {
+	id = kernow_sct.3
+	title = kernow_sct.3.t
+	desc = kernow_sct.3.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_sct.3.a
+		add_political_power = 60
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_sct.3.b
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+	}
+}
+
+# 4 - Tippermuir
+country_event = {
+	id = kernow_sct.4
+	title = kernow_sct.4.t
+	desc = kernow_sct.4.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_sct.4.a
+		army_experience = 30
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_sct.4.b
+		add_manpower = 5000
+	}
+}
+
+# 5 - Auldearn
+country_event = {
+	id = kernow_sct.5
+	title = kernow_sct.5.t
+	desc = kernow_sct.5.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_sct.5.a
+		army_experience = 30
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_sct.5.b
+		add_stability = 0.05
+		add_manpower = 3000
+	}
+}
+
+# 6 - Kilsyth
+country_event = {
+	id = kernow_sct.6
+	title = kernow_sct.6.t
+	desc = kernow_sct.6.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_sct.6.a
+		army_experience = 40
+		add_war_support = 0.10
+	}
+	option = {
+		name = kernow_sct.6.b
+		add_stability = 0.05
+		add_manpower = 4000
+	}
+}
+
+# 7 - The Irish Brigade Lands
+country_event = {
+	id = kernow_sct.7
+	title = kernow_sct.7.t
+	desc = kernow_sct.7.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_sct.7.a
+		add_manpower = 6000
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_sct.7.b
+		add_stability = 0.05
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+	}
+}
+
+# 8 - Hamilton's March
+country_event = {
+	id = kernow_sct.8
+	title = kernow_sct.8.t
+	desc = kernow_sct.8.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_sct.8.a
+		add_manpower = 7000
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_sct.8.b
+		add_stability = 0.05
+		add_political_power = 40
+	}
+}
+
+# 9 - A Royalist Scotland
+country_event = {
+	id = kernow_sct.9
+	title = kernow_sct.9.t
+	desc = kernow_sct.9.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_sct.9.a
+		add_manpower = 6000
+		add_stability = 0.03
+	}
+	option = {
+		name = kernow_sct.9.b
+		add_stability = 0.10
+		add_political_power = 50
+	}
+}
+
+# 10 - The Royalist Rising
+country_event = {
+	id = kernow_sct.10
+	title = kernow_sct.10.t
+	desc = kernow_sct.10.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_sct.10.a
+		add_war_support = 0.10
+		add_manpower = 8000
+	}
+	option = {
+		name = kernow_sct.10.b
+		army_experience = 25
+		add_manpower = 5000
+	}
+}
+
+# 11 - The Kingdom Won
+country_event = {
+	id = kernow_sct.11
+	title = kernow_sct.11.t
+	desc = kernow_sct.11.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_sct.11.a
+		add_political_power = 100
+		add_manpower = 5000
+	}
+	option = {
+		name = kernow_sct.11.b
+		add_stability = 0.10
+		add_political_power = 60
+	}
+}

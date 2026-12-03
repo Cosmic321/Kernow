@@ -1,0 +1,255 @@
+division_template = {
+	name = "Regiment of Foot"
+	regiments = {
+		kw_pike_and_shot = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Regiment of Horse"
+	regiments = {
+		kw_horse = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.15
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Dragoon Regiment"
+	regiments = {
+		kw_dragoon_regiment = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.15
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Trained Band"
+	regiments = {
+		kw_pike_and_shot = { 0 0 }
+		kw_pike_and_shot = { 1 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Army of the Covenant"
+	regiments = {
+		kw_pike_and_shot = { 0 0 }
+		kw_pike_and_shot = { 1 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Artillery Train"
+	regiments = {
+		kw_ordnance = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+units = {
+	fleet = {
+		name = "The Fleet for the Parliament"
+		naval_base = 45
+		task_force = {
+			name = "The Narrow Seas Squadron"
+			location = 45
+			ship = {
+				name = "Constant Warwick"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = ENG version_name = "Frigate" }
+				}
+			}
+			ship = {
+				name = "Assurance"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = ENG version_name = "Frigate" }
+				}
+			}
+			ship = {
+				name = "Parliament Frigate"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = ENG version_name = "Frigate" }
+				}
+			}
+			ship = {
+				name = "Warwick"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = ENG version_name = "Frigate" }
+				}
+			}
+			ship = {
+				name = "Providence"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = ENG version_name = "Frigate" }
+				}
+			}
+			ship = {
+				name = "Expedition"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = ENG version_name = "Frigate" }
+				}
+			}
+		}
+	}
+	division = {
+		name = "Earl of Essex's Regiment of Foot"
+		location = 73
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Lord Brooke's Regiment of Foot"
+		location = 118
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Denzil Holles's Regiment of Foot"
+		location = 73
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Ballard's Regiment of Foot"
+		location = 7
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Meldrum's Regiment of Foot"
+		location = 83
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Constable's Regiment of Foot"
+		location = 134
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Robartes's Regiment of Foot"
+		location = 36
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Lord Saye and Sele's Regiment of Foot"
+		location = 7
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Charles Essex's Regiment of Foot"
+		location = 83
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Cholmeley's Regiment of Foot"
+		location = 73
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Mandeville's Regiment of Foot"
+		location = 53
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Wharton's Regiment of Foot"
+		location = 139
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Stapleton's Regiment of Horse"
+		location = 73
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Balfour's Regiment of Horse"
+		location = 73
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Fielding's Regiment of Horse"
+		location = 54
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Harley's Regiment of Horse"
+		location = 40
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Browne's Dragoons"
+		location = 73
+		division_template = "Dragoon Regiment"
+	}
+	division = {
+		name = "London Trained Bands"
+		location = 73
+		division_template = "Trained Band"
+	}
+	division = {
+		name = "Lord Fairfax's Northern Army"
+		location = 139
+		division_template = "Army of the Covenant"
+	}
+	division = {
+		name = "Waller's Southern Association"
+		location = 46
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Eastern Association"
+		location = 78
+		division_template = "Army of the Covenant"
+	}
+	division = {
+		name = "Portsmouth Garrison"
+		location = 46
+		division_template = "Trained Band"
+	}
+	division = {
+		name = "Hull Garrison"
+		location = 134
+		division_template = "Trained Band"
+	}
+	division = {
+		name = "Essex Artillery Train"
+		location = 73
+		division_template = "Artillery Train"
+	}
+	division = {
+		name = "Sir Thomas Fairfax's Regiment of Horse"
+		location = 139
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Lord Grey of Warke's Regiment of Horse"
+		location = 22
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "John Hampden's Regiment of Foot"
+		location = 7
+		division_template = "Regiment of Foot"
+	}
+}

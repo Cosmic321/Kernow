@@ -1,0 +1,342 @@
+# Period decisions, one set per tag.
+#
+# Everything here uses the ordinary political-action category, costs political
+# power, has a cooldown and is weighted for the AI.  The generic war measures
+# (raise the trained bands, quarter a regiment, impose a contribution, storm or
+# starve, call out the posse) live in kernow_decisions.txt.
+
+generic_political_actions = {
+
+	# ------------------------------------------------- common to the seven tags
+	kernow_call_a_fast = {
+		icon = generic_political_actions
+		cost = 20
+		days_re_enable = 150
+		available = {
+			has_war = yes
+			OR = {
+				tag = ENG
+				tag = ROY
+				tag = SCO
+				tag = SCT
+				tag = IRE
+				tag = IRL
+				tag = ULS
+			}
+		}
+		visible = { has_war = yes }
+		complete_effect = {
+			add_stability = 0.03
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	kernow_hold_a_council_of_war = {
+		icon = generic_political_actions
+		cost = 30
+		days_re_enable = 120
+		available = {
+			has_war = yes
+			OR = {
+				tag = ENG
+				tag = ROY
+				tag = SCO
+				tag = SCT
+				tag = IRE
+				tag = IRL
+				tag = ULS
+			}
+		}
+		visible = { has_war = yes }
+		complete_effect = {
+			army_experience = 25
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	kernow_appeal_for_volunteers = {
+		icon = generic_political_actions
+		cost = 40
+		days_re_enable = 180
+		available = {
+			has_war = yes
+			OR = {
+				tag = ENG
+				tag = ROY
+				tag = SCO
+				tag = SCT
+				tag = IRE
+				tag = IRL
+				tag = ULS
+			}
+		}
+		visible = { has_war = yes }
+		complete_effect = {
+			add_manpower = 5000
+			add_stability = -0.01
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	kernow_impress_seamen = {
+		icon = generic_political_actions
+		cost = 30
+		days_re_enable = 180
+		available = {
+			has_war = yes
+			OR = {
+				tag = ENG
+				tag = ROY
+				tag = SCO
+				tag = SCT
+				tag = IRE
+				tag = IRL
+				tag = ULS
+			}
+		}
+		visible = { has_war = yes }
+		complete_effect = {
+			navy_experience = 15
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	kernow_read_the_articles = {
+		icon = generic_political_actions
+		cost = 25
+		days_re_enable = 120
+		available = {
+			has_war = yes
+			OR = {
+				tag = ENG
+				tag = ROY
+				tag = SCO
+				tag = SCT
+				tag = IRE
+				tag = IRL
+				tag = ULS
+			}
+		}
+		visible = { has_war = yes }
+		complete_effect = {
+			army_experience = 15
+			add_war_support = 0.01
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# ------------------------------------------------------------- Parliament
+	kernow_borrow_from_the_city = {
+		icon = generic_political_actions
+		cost = 35
+		days_re_enable = 240
+		available = { tag = ENG }
+		visible = { tag = ENG }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = kw_matchlock_eq amount = 3000 }
+			add_equipment_to_stockpile = { type = kw_pikes amount = 2000 }
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	kernow_sequester_an_estate = {
+		icon = generic_political_actions
+		cost = 20
+		days_re_enable = 150
+		available = { tag = ENG }
+		visible = { tag = ENG }
+		complete_effect = {
+			add_political_power = 45
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	# --------------------------------------------------------------- Royalists
+	kernow_commission_of_array = {
+		icon = generic_political_actions
+		cost = 30
+		days_re_enable = 180
+		available = { tag = ROY }
+		visible = { tag = ROY }
+		complete_effect = {
+			add_manpower = 4000
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	kernow_the_queens_purse = {
+		icon = generic_political_actions
+		cost = 25
+		days_re_enable = 240
+		available = { tag = ROY }
+		visible = { tag = ROY }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = kw_culverin_eq amount = 60 }
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# ------------------------------------------------------------- Covenanters
+	kernow_enforce_the_covenant = {
+		icon = generic_political_actions
+		cost = 25
+		days_re_enable = 180
+		available = { tag = SCO }
+		visible = { tag = SCO }
+		complete_effect = {
+			add_stability = 0.03
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	kernow_call_the_committee = {
+		icon = generic_political_actions
+		cost = 20
+		days_re_enable = 120
+		available = { tag = SCO }
+		visible = { tag = SCO }
+		complete_effect = {
+			add_political_power = 40
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	kernow_highland_levy = {
+		icon = generic_political_actions
+		cost = 30
+		days_re_enable = 180
+		available = {
+			OR = {
+				tag = SCO
+				tag = SCT
+			}
+		}
+		visible = {
+			OR = {
+				tag = SCO
+				tag = SCT
+			}
+		}
+		complete_effect = {
+			add_manpower = 4000
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# ------------------------------------------------------------ Confederates
+	kernow_convene_the_assembly = {
+		icon = generic_political_actions
+		cost = 25
+		days_re_enable = 180
+		available = { tag = IRE }
+		visible = { tag = IRE }
+		complete_effect = {
+			add_political_power = 40
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	kernow_appeal_to_rome = {
+		icon = generic_political_actions
+		cost = 30
+		days_re_enable = 300
+		available = { tag = IRE }
+		visible = { tag = IRE }
+		complete_effect = {
+			add_political_power = 30
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# ------------------------------------------------------------ the Pale
+	kernow_garrison_the_pale = {
+		icon = generic_political_actions
+		cost = 20
+		days_re_enable = 150
+		available = { tag = IRL }
+		visible = { tag = IRL }
+		complete_effect = {
+			add_manpower = 2500
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# ----------------------------------------------------------------- Ulster
+	kernow_muster_the_laggan = {
+		icon = generic_political_actions
+		cost = 30
+		days_re_enable = 180
+		available = { tag = ULS }
+		visible = { tag = ULS }
+		complete_effect = {
+			add_manpower = 4500
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	kernow_call_in_the_scots = {
+		icon = generic_political_actions
+		cost = 25
+		days_re_enable = 240
+		available = { tag = ULS }
+		visible = { tag = ULS }
+		complete_effect = {
+			army_experience = 20
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# ------------------------------------------------- the Cornish army (ROY)
+	# Cornwall raised the King's best foot in 1643. The musters that won Stratton
+	# are still there to be called on, and the tin mines still pay for powder.
+	kernow_the_cornish_muster = {
+		icon = generic_political_actions
+		cost = 25
+		days_re_enable = 180
+		available = {
+			tag = ROY
+			has_war = yes
+		}
+		visible = {
+			tag = ROY
+		}
+		complete_effect = {
+			add_manpower = 3500
+			army_experience = 10
+			add_stability = -0.02
+			country_event = { id = kernow_roy.24 days = 3 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	kernow_coin_the_tin = {
+		icon = generic_political_actions
+		cost = 30
+		days_re_enable = 200
+		available = {
+			tag = ROY
+			has_war = yes
+		}
+		visible = {
+			tag = ROY
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = kw_matchlock_eq amount = 600 }
+			add_political_power = 20
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

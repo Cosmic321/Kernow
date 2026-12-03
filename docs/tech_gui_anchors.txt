@@ -1,0 +1,51 @@
+# Technology-tree GUI anchors (Stage 4 reference)
+#
+# Fact: the tech screen renders one gridbox per "tree", and the gridbox name is
+# the ROOT technology id with "_tree" appended (wiki: Technology modding; verified
+# against Kaiserreich's interface/countrytechtreeview.gui). Therefore a total
+# conversion does NOT have to rewrite the .gui file: it only has to reuse the
+# vanilla root technology ids, and the vanilla gridboxes will draw the new trees.
+#
+# Vanilla gridbox names (root ids) available, grouped by their tab:
+#   infantry_folder   : infantry_weapons, support_weapons, marines,
+#                       tech_mountaineers, paratroopers, rangers_tech,
+#                       night_vision, tech_special_forces
+#   support_folder    : tech_support, motorised_infantry, tech_trucks, basic_train
+#   artillery_folder  : gw_artillery
+#   armour_folder     : gwtank, gwtank_chassis
+#   electronics_folder: radio, electronic_mechanical_engineering
+#   industry_folder   : construction1, basic_machine_tools, fuel_silos
+#   naval (mtg)       : early_ship_hull_light, early_ship_hull_cruiser,
+#                       early_ship_hull_heavy, early_ship_hull_submarine,
+#                       basic_battery, damage_control_1, fire_control_methods_1,
+#                       mtg_transport, basic_naval_mines, basic_torpedo
+#   air tab           : early_fighter, early_bomber, strategic_bomber1,
+#                       scout_plane1, early_transport_plane
+#   doctrine tabs     : separate GUI (countrydoctrinetreeview.gui)
+#
+# Mapping chosen for the 1642 mod (code ids stay vanilla, loc is period):
+#   infantry_folder  infantry_weapons -> Foot (pike & shot)
+#                    support_weapons  -> Firelocks & small arms
+#                    tech_mountaineers-> Highland and clan infantry
+#                    marines          -> Seaborne raids / amphibious landing
+#   support_folder   tech_support     -> Engineers, sappers, entrenchment
+#                    motorised_infantry-> Logistics, pack horses, baggage train
+#                    basic_train      -> Baggage and artillery train transport
+#   artillery_folder gw_artillery     -> Ordnance: culverins, sakers, siege mortars
+#   armour_folder    gwtank           -> Horse: cavaliers, cuirassiers, dragoons
+#   electronics      radio            -> Signalling, scouts, intelligence
+#                    electronic_mechanical_engineering -> Natural philosophy
+#   industry         construction1    -> Fortification and works
+#                    basic_machine_tools -> Manufactures (weapons, powder)
+#                    fuel_silos       -> Magazines, storehouses, remounts
+#   naval            early_ship_hull_light  -> Frigates and pinnaces
+#                    early_ship_hull_cruiser-> Great ships and second rates
+#                    basic_battery    -> Naval ordnance
+#   air tab          early_fighter    -> Siegecraft (approaches, mines, trenches)
+#                    early_bomber     -> Siege ordnance (mortars, petards)
+#
+# Removing armour/air content: the mod will overwrite the vanilla technology
+# files that define tanks and aircraft with empty `technologies = { }` blocks, and
+# will not define armour/air *equipment* archetypes (Stage 5). The vanilla tabs
+# stay in the .gui, which is why the air tab is reused for siegecraft rather than
+# left empty.

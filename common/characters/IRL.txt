@@ -1,0 +1,52 @@
+# Kernow core: the people of 1642 - rulers, generals and admirals, without the add-on traits
+# and advisor roles (those are in the Politics add-on's copy of this file).
+characters = {
+	ROY_ormond = {
+		name = ROY_ormond
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_ormond }
+			army = { large = GFX_portrait_ROY_ormond }
+			navy = { large = GFX_portrait_ROY_ormond }
+		}
+		country_leader = {
+			ideology = absolutist_royalist_creed
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 4
+		}
+	}
+	IRL_inchiquin = {
+		name = IRL_inchiquin
+		portraits = {
+			civilian = { large = GFX_portrait_IRL_inchiquin }
+			army = { large = GFX_portrait_IRL_inchiquin }
+			navy = { large = GFX_portrait_IRL_inchiquin }
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	IRL_taaffe = {
+		name = IRL_taaffe
+		portraits = {
+			civilian = { large = GFX_portrait_IRL_taaffe }
+			army = { large = GFX_portrait_IRL_taaffe }
+			navy = { large = GFX_portrait_IRL_taaffe }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+}

@@ -1,0 +1,37 @@
+# Cosmetic tags: a country that changes what it *is* without changing its tag.
+#
+# Each one is set by `set_cosmetic_tag` in a focus completion reward — the
+# Commonwealth and Protectorate in the Parliament tree, the Covenanted Kingdom,
+# the Confederation of Kilkenny, the Protestant Kingdom in Ulster and the King's
+# Scotland for Montrose.  `common/countries` is a replaced folder, so these are
+# the only cosmetic tags in the game.
+
+ENG_commonwealth = {
+	color = rgb { 150 26 34 }
+	color_ui = rgb { 200 60 60 }
+}
+
+ENG_protectorate = {
+	color = rgb { 90 60 40 }
+	color_ui = rgb { 140 100 60 }
+}
+
+SCO_covenant_kingdom = {
+	color = rgb { 28 62 130 }
+	color_ui = rgb { 60 110 200 }
+}
+
+IRE_confederation = {
+	color = rgb { 26 110 62 }
+	color_ui = rgb { 60 150 90 }
+}
+
+ULS_protestant_kingdom = {
+	color = rgb { 238 236 230 }
+	color_ui = rgb { 220 215 200 }
+}
+
+SCT_kings_scotland = {
+	color = rgb { 28 62 130 }
+	color_ui = rgb { 176 34 44 }
+}

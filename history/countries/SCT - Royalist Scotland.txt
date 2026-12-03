@@ -1,0 +1,38 @@
+# Kernow core: base-game technologies and laws only.  The Armies add-on ships its own
+# copy of this file with the 1642 technologies and the fleets' ship designs.
+set_politics = {
+	ruling_party = absolutist_royalist
+	elections_allowed = no
+}
+set_popularities = {
+	absolutist_royalist = 60
+	covenanter = 40
+	moderate_parliamentarian = 0
+	radical_parliamentarian = 0
+	catholic_confederate = 0
+}
+capital = 55
+set_stability = 0.4
+set_war_support = 0.65
+set_research_slots = 3
+set_technology = {
+	infantry_weapons = 1
+	support_weapons = 1
+	tech_support = 1
+	gw_artillery = 1
+	motorised_infantry = 1
+	basic_train = 1
+}
+add_ideas = {
+	volunteer_only
+	undisturbed_isolation
+	free_trade
+}
+# characters
+recruit_character = SCT_montrose
+recruit_character = SCT_macolla
+# SCT does not exist until the 1642 start (it owns no state in 1640), so its
+# order of battle is loaded on that date rather than unconditionally.
+1642.8.22 = {
+	load_oob = "SCT_1642"
+}

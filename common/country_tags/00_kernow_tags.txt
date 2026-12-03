@@ -1,0 +1,10 @@
+# 1642 tags.  n.b. the value is the path of the country file, not the colour:
+# colours live in common/countries/<TAG>.txt (see 1.20 vanilla and Millennium
+# Dawn, both of which use this split).
+ENG = "countries/ENG.txt"
+IRE = "countries/IRE.txt"
+IRL = "countries/IRL.txt"
+ROY = "countries/ROY.txt"
+SCO = "countries/SCO.txt"
+SCT = "countries/SCT.txt"
+ULS = "countries/ULS.txt"

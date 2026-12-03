@@ -1,0 +1,180 @@
+technologies = {
+
+	radio = {
+		planning_speed = 0.05
+		path = {
+			leads_to_tech = kw_scouts_and_patrols
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_ciphers
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 0 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_scouts_and_patrols = {
+		planning_speed = 0.05
+		dependencies = {
+			radio = 1
+		}
+		path = {
+			leads_to_tech = kw_field_intelligence
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 2 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_ciphers = {
+		research_speed_factor = 0.02
+		dependencies = {
+			radio = 1
+		}
+		path = {
+			leads_to_tech = kw_field_intelligence
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 2 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_field_intelligence = {
+		planning_speed = 0.10
+		dependencies = {
+			kw_scouts_and_patrols = 1
+			kw_ciphers = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = electronics_folder
+			position = { x = 1 y = 4 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	electronic_mechanical_engineering = {
+		research_speed_factor = 0.03
+		path = {
+			leads_to_tech = kw_gunfoundry
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = electronics_folder
+			position = { x = 5 y = 0 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_gunfoundry = {
+		research_speed_factor = 0.02
+		dependencies = {
+			electronic_mechanical_engineering = 1
+		}
+		path = {
+			leads_to_tech = kw_ballistics
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = electronics_folder
+			position = { x = 5 y = 2 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_ballistics = {
+		research_speed_factor = 0.03
+		experience_gain_army_factor = 0.05
+		dependencies = {
+			kw_gunfoundry = 1
+		}
+		path = {
+			leads_to_tech = kw_engineering_science
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = electronics_folder
+			position = { x = 5 y = 4 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_engineering_science = {
+		research_speed_factor = 0.03
+		production_speed_buildings_factor = 0.05
+		dependencies = {
+			kw_ballistics = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = electronics_folder
+			position = { x = 5 y = 6 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

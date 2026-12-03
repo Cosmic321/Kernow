@@ -1,0 +1,201 @@
+# Kernow core: the 1642 armies in base-game infantry, cavalry and artillery, without
+# fleets.  The Armies add-on replaces this file with the 1642 regiments and ships.
+division_template = {
+	name = "Regiment of Foot"
+	regiments = {
+		infantry = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Regiment of Horse"
+	regiments = {
+		cavalry = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.15
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Army of the Covenant"
+	regiments = {
+		infantry = { 0 0 }
+		infantry = { 1 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Artillery Train"
+	regiments = {
+		artillery_brigade = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Trained Band"
+	regiments = {
+		infantry = { 0 0 }
+		infantry = { 1 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Dragoon Regiment"
+	regiments = {
+		cavalry = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.15
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+units = {
+	division = {
+		name = "Fielding's Regiment of Foot"
+		location = 99
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Lunsford's Regiment of Foot"
+		location = 99
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Fitton's Regiment of Foot"
+		location = 12
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Stradling's Regiment of Foot"
+		location = 164
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Bolle's Regiment of Foot"
+		location = 104
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Byron's Regiment of Foot"
+		location = 60
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Gerard's Regiment of Foot"
+		location = 99
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Wentworth's Regiment of Foot"
+		location = 130
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Belasyse's Regiment of Foot"
+		location = 130
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Prince Rupert's Regiment of Horse"
+		location = 99
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Wilmot's Regiment of Horse"
+		location = 127
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Digby's Regiment of Horse"
+		location = 92
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Grandison's Regiment of Horse"
+		location = 92
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Maurice's Regiment of Horse"
+		location = 127
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Goring's Regiment of Horse"
+		location = 90
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Newcastle's Northern Army"
+		location = 130
+		division_template = "Army of the Covenant"
+	}
+	division = {
+		name = "Hopton's Cornish Army"
+		location = 16
+		division_template = "Army of the Covenant"
+	}
+	division = {
+		name = "The King's Artillery Train"
+		location = 99
+		division_template = "Artillery Train"
+	}
+	division = {
+		name = "Oxford Garrison"
+		location = 92
+		division_template = "Trained Band"
+	}
+	division = {
+		name = "Newark Garrison"
+		location = 90
+		division_template = "Trained Band"
+	}
+	division = {
+		name = "The King's Lifeguard of Foot"
+		location = 92
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Lord Molyneux's Regiment of Foot"
+		location = 60
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Colonel Thomas Tyldesley's Regiment of Foot"
+		location = 60
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Sir Thomas Aston's Regiment of Foot"
+		location = 12
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Sir Marmaduke Langdale's Regiment of Horse"
+		location = 130
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Lord Loughborough's Regiment of Horse"
+		location = 104
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Colonel Henry Washington's Dragoons"
+		location = 99
+		division_template = "Dragoon Regiment"
+	}
+}

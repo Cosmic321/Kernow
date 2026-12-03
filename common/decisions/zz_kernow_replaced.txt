@@ -1,0 +1,3 @@
+# Kernow core: the base game's decisions are written for the countries of 1936,
+# which do not exist here, so this folder is replaced (descriptor.mod).  The
+# Politics add-on puts the decisions of 1642 here.

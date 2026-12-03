@@ -1,0 +1,199 @@
+add_namespace = kernow_uls
+
+# 1 - The Province Takes Sides
+country_event = {
+	id = kernow_uls.1
+	title = kernow_uls.1.t
+	desc = kernow_uls.1.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_uls.1.a
+		add_political_power = 50
+		add_war_support = 0.05
+	}
+	option = {
+		name = kernow_uls.1.b
+		add_political_power = 50
+		add_stability = 0.05
+	}
+}
+
+# 2 - The Cessation
+country_event = {
+	id = kernow_uls.2
+	title = kernow_uls.2.t
+	desc = kernow_uls.2.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_uls.2.a
+		add_political_power = 60
+		add_stability = 0.05
+	}
+	option = {
+		name = kernow_uls.2.b
+		add_manpower = 4000
+		add_war_support = 0.08
+	}
+}
+
+# 3 - Regiments for England
+country_event = {
+	id = kernow_uls.3
+	title = kernow_uls.3.t
+	desc = kernow_uls.3.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_uls.3.a
+		add_manpower = 6000
+		add_war_support = 0.03
+	}
+	option = {
+		name = kernow_uls.3.b
+		add_manpower = 3000
+		add_stability = 0.05
+	}
+}
+
+# 4 - Benburb
+country_event = {
+	id = kernow_uls.4
+	title = kernow_uls.4.t
+	desc = kernow_uls.4.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_uls.4.a
+		add_manpower = 3000
+		add_stability = 0.05
+	}
+	option = {
+		name = kernow_uls.4.b
+		add_political_power = 40
+		add_manpower = 6000
+	}
+}
+
+# 5 - A New Army
+country_event = {
+	id = kernow_uls.5
+	title = kernow_uls.5.t
+	desc = kernow_uls.5.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_uls.5.a
+		add_war_support = 0.05
+		army_experience = 25
+	}
+	option = {
+		name = kernow_uls.5.b
+		add_manpower = 5000
+		add_stability = 0.05
+	}
+}
+
+# 6 - The Scots Break
+country_event = {
+	id = kernow_uls.6
+	title = kernow_uls.6.t
+	desc = kernow_uls.6.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_uls.6.a
+		add_manpower = 4000
+		army_experience = 30
+	}
+	option = {
+		name = kernow_uls.6.b
+		add_political_power = 50
+		add_stability = 0.08
+	}
+}
+
+# 7 - A Protestant Province
+country_event = {
+	id = kernow_uls.7
+	title = kernow_uls.7.t
+	desc = kernow_uls.7.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_uls.7.a
+		add_political_power = 70
+		add_stability = 0.05
+	}
+	option = {
+		name = kernow_uls.7.b
+		add_manpower = 6000
+		add_war_support = 0.03
+	}
+}
+
+# 8 - The Scots Break Off
+country_event = {
+	id = kernow_uls.8
+	title = kernow_uls.8.t
+	desc = kernow_uls.8.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_uls.8.a
+		add_political_power = 40
+		add_stability = 0.05
+	}
+	option = {
+		name = kernow_uls.8.b
+		add_political_power = 40
+		add_manpower = 5000
+	}
+}
+
+# 9 - The Province Settled
+country_event = {
+	id = kernow_uls.9
+	title = kernow_uls.9.t
+	desc = kernow_uls.9.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_uls.9.a
+		add_manpower = 5000
+		add_stability = 0.05
+	}
+	option = {
+		name = kernow_uls.9.b
+		add_political_power = 80
+		add_stability = 0.08
+	}
+}
+
+# 10 - The New Model
+country_event = {
+	id = kernow_uls.10
+	title = kernow_uls.10.t
+	desc = kernow_uls.10.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_uls.10.a
+		add_manpower = 6000
+		army_experience = 20
+	}
+	option = {
+		name = kernow_uls.10.b
+		add_war_support = 0.05
+		army_experience = 15
+	}
+}
+
+# 11 - The Kingdom Settled
+country_event = {
+	id = kernow_uls.11
+	title = kernow_uls.11.t
+	desc = kernow_uls.11.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_uls.11.a
+		add_political_power = 80
+		add_stability = 0.1
+	}
+	option = {
+		name = kernow_uls.11.b
+		add_political_power = 40
+		add_manpower = 5000
+	}
+}

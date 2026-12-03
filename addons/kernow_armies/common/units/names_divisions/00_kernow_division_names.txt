@@ -1,0 +1,115 @@
+# Kernow: regiment name lists for the 1642 countries.  The base game's
+# division name lists are keyed to 1936 countries and are hidden with
+# replace_path in descriptor.mod.
+
+ENG_KW_FOOT = {
+	name = "Parliament Foot"
+	for_countries = { ENG }
+	can_use = { always = yes }
+	division_types = { "kw_musketeers" "kw_pike_and_shot" "kw_trained_band" "kw_highlanders" "kw_seaborne_raiders" "kw_ordnance" "kw_siege_train" }
+	fallback_name = "%d Parliament Regiment of Foot"
+}
+
+ENG_KW_HORSE = {
+	name = "Parliament Horse"
+	for_countries = { ENG }
+	can_use = { always = yes }
+	division_types = { "kw_horse" "kw_dragoon_regiment" }
+	fallback_name = "%d Parliament Regiment of Horse"
+}
+
+IRE_KW_FOOT = {
+	name = "Confederate Foot"
+	for_countries = { IRE }
+	can_use = { always = yes }
+	division_types = { "kw_musketeers" "kw_pike_and_shot" "kw_trained_band" "kw_highlanders" "kw_seaborne_raiders" "kw_ordnance" "kw_siege_train" }
+	fallback_name = "%d Confederate Regiment of Foot"
+}
+
+IRE_KW_HORSE = {
+	name = "Confederate Horse"
+	for_countries = { IRE }
+	can_use = { always = yes }
+	division_types = { "kw_horse" "kw_dragoon_regiment" }
+	fallback_name = "%d Confederate Regiment of Horse"
+}
+
+IRL_KW_FOOT = {
+	name = "Royalist Irish Foot"
+	for_countries = { IRL }
+	can_use = { always = yes }
+	division_types = { "kw_musketeers" "kw_pike_and_shot" "kw_trained_band" "kw_highlanders" "kw_seaborne_raiders" "kw_ordnance" "kw_siege_train" }
+	fallback_name = "%d Royalist Irish Regiment of Foot"
+}
+
+IRL_KW_HORSE = {
+	name = "Royalist Irish Horse"
+	for_countries = { IRL }
+	can_use = { always = yes }
+	division_types = { "kw_horse" "kw_dragoon_regiment" }
+	fallback_name = "%d Royalist Irish Regiment of Horse"
+}
+
+ROY_KW_FOOT = {
+	name = "Royalist Foot"
+	for_countries = { ROY }
+	can_use = { always = yes }
+	division_types = { "kw_musketeers" "kw_pike_and_shot" "kw_trained_band" "kw_highlanders" "kw_seaborne_raiders" "kw_ordnance" "kw_siege_train" }
+	fallback_name = "%d Royalist Regiment of Foot"
+}
+
+ROY_KW_HORSE = {
+	name = "Royalist Horse"
+	for_countries = { ROY }
+	can_use = { always = yes }
+	division_types = { "kw_horse" "kw_dragoon_regiment" }
+	fallback_name = "%d Royalist Regiment of Horse"
+}
+
+SCO_KW_FOOT = {
+	name = "Covenanter Foot"
+	for_countries = { SCO }
+	can_use = { always = yes }
+	division_types = { "kw_musketeers" "kw_pike_and_shot" "kw_trained_band" "kw_highlanders" "kw_seaborne_raiders" "kw_ordnance" "kw_siege_train" }
+	fallback_name = "%d Covenanter Regiment of Foot"
+}
+
+SCO_KW_HORSE = {
+	name = "Covenanter Horse"
+	for_countries = { SCO }
+	can_use = { always = yes }
+	division_types = { "kw_horse" "kw_dragoon_regiment" }
+	fallback_name = "%d Covenanter Regiment of Horse"
+}
+
+SCT_KW_FOOT = {
+	name = "Royalist Scots Foot"
+	for_countries = { SCT }
+	can_use = { always = yes }
+	division_types = { "kw_musketeers" "kw_pike_and_shot" "kw_trained_band" "kw_highlanders" "kw_seaborne_raiders" "kw_ordnance" "kw_siege_train" }
+	fallback_name = "%d Royalist Scots Regiment of Foot"
+}
+
+SCT_KW_HORSE = {
+	name = "Royalist Scots Horse"
+	for_countries = { SCT }
+	can_use = { always = yes }
+	division_types = { "kw_horse" "kw_dragoon_regiment" }
+	fallback_name = "%d Royalist Scots Regiment of Horse"
+}
+
+ULS_KW_FOOT = {
+	name = "Ulster Foot"
+	for_countries = { ULS }
+	can_use = { always = yes }
+	division_types = { "kw_musketeers" "kw_pike_and_shot" "kw_trained_band" "kw_highlanders" "kw_seaborne_raiders" "kw_ordnance" "kw_siege_train" }
+	fallback_name = "%d Ulster Regiment of Foot"
+}
+
+ULS_KW_HORSE = {
+	name = "Ulster Horse"
+	for_countries = { ULS }
+	can_use = { always = yes }
+	division_types = { "kw_horse" "kw_dragoon_regiment" }
+	fallback_name = "%d Ulster Regiment of Horse"
+}

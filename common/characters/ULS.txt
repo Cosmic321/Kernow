@@ -1,0 +1,67 @@
+# Kernow core: the people of 1642 - rulers, generals and admirals, without the add-on traits
+# and advisor roles (those are in the Politics add-on's copy of this file).
+characters = {
+	ULS_montgomery = {
+		name = ULS_montgomery
+		portraits = {
+			civilian = { large = GFX_portrait_ULS_montgomery }
+			army = { large = GFX_portrait_ULS_montgomery }
+			navy = { large = GFX_portrait_ULS_montgomery }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	ULS_stewart_r = {
+		name = ULS_stewart_r
+		portraits = {
+			civilian = { large = GFX_portrait_ULS_stewart_r }
+			army = { large = GFX_portrait_ULS_stewart_r }
+			navy = { large = GFX_portrait_ULS_stewart_r }
+		}
+		country_leader = {
+			ideology = covenanter_creed
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	ULS_stewart_w = {
+		name = ULS_stewart_w
+		portraits = {
+			civilian = { large = GFX_portrait_ULS_stewart_w }
+			army = { large = GFX_portrait_ULS_stewart_w }
+			navy = { large = GFX_portrait_ULS_stewart_w }
+		}
+		corps_commander = {
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	ULS_monro = {
+		name = ULS_monro
+		portraits = {
+			civilian = { large = GFX_portrait_ULS_monro }
+			army = { large = GFX_portrait_ULS_monro }
+			navy = { large = GFX_portrait_ULS_monro }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+}

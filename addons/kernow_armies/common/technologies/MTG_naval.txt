@@ -1,0 +1,234 @@
+technologies = {
+
+	early_ship_hull_light = {
+		naval_speed_factor = 0.05
+		enable_equipments = { ship_hull_light_1 ship_light_battery_1 light_ship_engine_1 }
+		path = {
+			leads_to_tech = kw_frigate_squadron
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_fire_ships
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 0 y = 0 }
+		}
+		categories = {
+			naval_equipment
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_frigate_squadron = {
+		naval_speed_factor = 0.05
+		dependencies = {
+			early_ship_hull_light = 1
+		}
+		path = {
+			leads_to_tech = kw_convoy_escort
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 0 y = 2 }
+		}
+		categories = {
+			naval_equipment
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_fire_ships = {
+		naval_speed_factor = 0.05
+		dependencies = {
+			early_ship_hull_light = 1
+		}
+		path = {
+			leads_to_tech = kw_convoy_escort
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 2 y = 2 }
+		}
+		categories = {
+			naval_equipment
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_convoy_escort = {
+		supply_consumption_factor = -0.03
+		dependencies = {
+			kw_frigate_squadron = 1
+			kw_fire_ships = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 1 y = 4 }
+		}
+		categories = {
+			naval_equipment
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	early_ship_hull_cruiser = {
+		naval_speed_factor = 0.05
+		path = {
+			leads_to_tech = kw_second_rate
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 6 y = 0 }
+		}
+		categories = {
+			naval_equipment
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_second_rate = {
+		naval_speed_factor = 0.05
+		dependencies = {
+			early_ship_hull_cruiser = 1
+		}
+		path = {
+			leads_to_tech = kw_first_rate
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 6 y = 2 }
+		}
+		categories = {
+			naval_equipment
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_first_rate = {
+		naval_speed_factor = 0.05
+		dependencies = {
+			kw_second_rate = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 6 y = 4 }
+		}
+		categories = {
+			naval_equipment
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	basic_battery = {
+		naval_speed_factor = 0.05
+		path = {
+			leads_to_tech = kw_broadside
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 10 y = 0 }
+		}
+		categories = {
+			naval_equipment
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_broadside = {
+		naval_speed_factor = 0.05
+		dependencies = {
+			basic_battery = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 10 y = 2 }
+		}
+		categories = {
+			naval_equipment
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	mtg_transport = {
+		supply_consumption_factor = -0.03
+		path = {
+			leads_to_tech = kw_transport_service
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 12 y = 0 }
+		}
+		categories = {
+			naval_equipment
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_transport_service = {
+		supply_consumption_factor = -0.03
+		dependencies = {
+			mtg_transport = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 12 y = 2 }
+		}
+		categories = {
+			naval_equipment
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

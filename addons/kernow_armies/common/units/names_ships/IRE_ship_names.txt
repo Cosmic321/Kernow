@@ -1,0 +1,19 @@
+# 1642 ship names for IRE: the Confederation's cruisers.
+# The descriptor replaces common/units/names_ships, so these are the
+# only names a new hull can draw for this tag.
+
+IRE_KW_FRIGATE_NAMES_1 = {
+	name = KW_SHIP_NAMES_IRE
+	for_countries = { IRE }
+
+	type = ship
+	ship_types = { ship_hull_light }
+
+
+	unique = {
+		"Providence" "St Michael" "St Anne" "Falcon" "Lily" "Harp"
+		"Confederation" "Kilkenny" "Wexford" "Galway" "Waterford" "Cork"
+		"St Malo Rose" "Mariana" "Sancta Maria" "Dungannon" "Athlone" "Drogheda"
+		"Roscommon" "St Laurence" "Elphin"
+	}
+}

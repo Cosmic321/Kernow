@@ -1,0 +1,362 @@
+technologies = {
+
+	infantry_weapons = {
+		army_org_factor = 0.02
+		enable_equipments = { kw_matchlock_eq kw_pikes }
+		enable_subunits = { kw_pike_and_shot kw_trained_band }
+		path = {
+			leads_to_tech = kw_pike_drill
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = kw_shot_drill
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 1 y = 0 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_pike_drill = {
+		max_dig_in_factor = 0.10
+		army_morale_factor = 0.02
+		dependencies = {
+			infantry_weapons = 1
+		}
+		path = {
+			leads_to_tech = kw_battalion
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 0 y = 2 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_shot_drill = {
+		army_org_factor = 0.03
+		enable_subunits = { kw_musketeers }
+		dependencies = {
+			infantry_weapons = 1
+		}
+		path = {
+			leads_to_tech = kw_battalion
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 2 y = 2 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_battalion = {
+		army_org_factor = 0.04
+		planning_speed = 0.05
+		dependencies = {
+			kw_pike_drill = 1
+			kw_shot_drill = 1
+		}
+		path = {
+			leads_to_tech = kw_drill_and_discipline
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 1 y = 4 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_drill_and_discipline = {
+		army_morale_factor = 0.05
+		planning_speed = 0.10
+		dependencies = {
+			kw_battalion = 1
+		}
+		path = {
+			leads_to_tech = kw_veteran_regiments
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 1 y = 6 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_veteran_regiments = {
+		experience_gain_army_factor = 0.15
+		army_org_factor = 0.03
+		dependencies = {
+			kw_drill_and_discipline = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 1 y = 8 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	support_weapons = {
+		experience_gain_army_factor = 0.05
+		path = {
+			leads_to_tech = kw_matchlock
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 4 y = 0 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_matchlock = {
+		army_org_factor = 0.02
+		dependencies = {
+			support_weapons = 1
+		}
+		path = {
+			leads_to_tech = kw_flintlock
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 4 y = 2 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_flintlock = {
+		army_morale_factor = 0.03
+		experience_gain_army_factor = 0.05
+		enable_equipments = { kw_firelock_eq }
+		dependencies = {
+			kw_matchlock = 1
+		}
+		path = {
+			leads_to_tech = kw_bayonet
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 4 y = 4 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_bayonet = {
+		army_org_factor = 0.05
+		enable_equipments = { kw_flintlock_eq }
+		dependencies = {
+			kw_flintlock = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 4 y = 6 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	tech_mountaineers = {
+		planning_speed = 0.05
+		path = {
+			leads_to_tech = kw_clan_levy
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 7 y = 0 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_clan_levy = {
+		army_morale_factor = 0.03
+		enable_subunits = { kw_highlanders }
+		dependencies = {
+			tech_mountaineers = 1
+		}
+		path = {
+			leads_to_tech = kw_highland_charge
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 7 y = 2 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_highland_charge = {
+		army_org_factor = 0.03
+		experience_gain_army_factor = 0.10
+		dependencies = {
+			kw_clan_levy = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 7 y = 4 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	marines = {
+		naval_speed_factor = 0.05
+		path = {
+			leads_to_tech = kw_amphibious_raid
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 9 y = 0 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_amphibious_raid = {
+		naval_speed_factor = 0.05
+		enable_subunits = { kw_seaborne_raiders }
+		dependencies = {
+			marines = 1
+		}
+		path = {
+			leads_to_tech = kw_combined_operations
+			research_cost_coeff = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 9 y = 2 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	kw_combined_operations = {
+		naval_speed_factor = 0.05
+		planning_speed = 0.05
+		dependencies = {
+			kw_amphibious_raid = 1
+		}
+		research_cost = 1.0
+		start_year = 1642
+		folder = {
+			name = infantry_folder
+			position = { x = 9 y = 4 }
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

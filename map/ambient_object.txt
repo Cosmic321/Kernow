@@ -1,0 +1,2 @@
+# Kernow: no ambient objects.  The base game's file places them at 1936
+# map coordinates, over what is open sea on this map.

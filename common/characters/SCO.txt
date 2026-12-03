@@ -1,0 +1,61 @@
+# Kernow core: the people of 1642 - rulers, generals and admirals, without the add-on traits
+# and advisor roles (those are in the Politics add-on's copy of this file).
+characters = {
+	SCO_argyll = {
+		name = SCO_argyll
+		portraits = {
+			civilian = { large = GFX_portrait_SCO_argyll }
+			army = { large = GFX_portrait_SCO_argyll }
+			navy = { large = GFX_portrait_SCO_argyll }
+		}
+		country_leader = {
+			ideology = covenanter_creed
+			expire = "1661.5.27"
+		}
+	}
+	SCO_leven = {
+		name = SCO_leven
+		portraits = {
+			civilian = { large = GFX_portrait_SCO_leven }
+			army = { large = GFX_portrait_SCO_leven }
+			navy = { large = GFX_portrait_SCO_leven }
+		}
+		corps_commander = {
+			skill = 5
+			attack_skill = 4
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 4
+		}
+	}
+	SCO_david_leslie = {
+		name = SCO_david_leslie
+		portraits = {
+			civilian = { large = GFX_portrait_SCO_david_leslie }
+			army = { large = GFX_portrait_SCO_david_leslie }
+			navy = { large = GFX_portrait_SCO_david_leslie }
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+	SCO_baillie = {
+		name = SCO_baillie
+		portraits = {
+			civilian = { large = GFX_portrait_SCO_baillie }
+			army = { large = GFX_portrait_SCO_baillie }
+			navy = { large = GFX_portrait_SCO_baillie }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+}

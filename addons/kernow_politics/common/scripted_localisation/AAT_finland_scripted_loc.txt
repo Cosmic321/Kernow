@@ -1,0 +1,2 @@
+# Kernow: blank override of the base game's AAT_finland_scripted_loc.txt.
+# Its content is written for 1936 countries that do not exist in 1642.

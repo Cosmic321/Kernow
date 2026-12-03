@@ -1,0 +1,18 @@
+opinion_modifiers = {
+	kernow_rebellion_outrage = {
+		value = -50
+		decay = 1
+	}
+	kernow_royalist_trust = {
+		value = 25
+		decay = 1
+	}
+	kernow_covenant_bond_opinion = {
+		value = 40
+		decay = 0.5
+	}
+	kernow_betrayal = {
+		value = -75
+		decay = 0.5
+	}
+}

@@ -1,0 +1,75 @@
+# Kernow core: the 1642 armies in base-game infantry, cavalry and artillery, without
+# fleets.  The Armies add-on replaces this file with the 1642 regiments and ships.
+division_template = {
+	name = "Regiment of Foot"
+	regiments = {
+		infantry = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Regiment of Horse"
+	regiments = {
+		cavalry = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.15
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Trained Band"
+	regiments = {
+		infantry = { 0 0 }
+		infantry = { 1 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+units = {
+	division = {
+		name = "Owen Roe O'Neill's Regiment"
+		location = 294
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Preston's Leinster Regiment"
+		location = 333
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Netterville's Regiment"
+		location = 385
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Cork Munster Regiment"
+		location = 300
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Connacht Levies"
+		location = 320
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Ulster Regiment"
+		location = 379
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Confederate Horse"
+		location = 333
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Kilkenny Guard"
+		location = 333
+		division_template = "Trained Band"
+	}
+}

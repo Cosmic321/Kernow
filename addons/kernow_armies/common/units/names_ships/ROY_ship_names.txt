@@ -1,0 +1,20 @@
+# 1642 ship names for ROY: the King's ships.
+# The descriptor replaces common/units/names_ships, so these are the
+# only names a new hull can draw for this tag.
+
+ROY_KW_FRIGATE_NAMES_1 = {
+	name = KW_SHIP_NAMES_ROY
+	for_countries = { ROY }
+
+	type = ship
+	ship_types = { ship_hull_light }
+
+
+	unique = {
+		"Sovereign of the Seas" "Henrietta Maria" "Loyalty" "Leopard" "Swallow" "Fortune"
+		"George" "Andrew" "Marie" "Bonaventure" "Spy" "Nightingale"
+		"Hector" "Convertine" "Little George" "Culpepper" "Guinea" "Assurance"
+		"Providence" "Exeter" "Dorothy" "Rainbow" "Vanguard" "Constant"
+		"Reformation" "James" "Katherine" "Swiftsure"
+	}
+}

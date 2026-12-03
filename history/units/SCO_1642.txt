@@ -1,0 +1,86 @@
+# Kernow core: the 1642 armies in base-game infantry, cavalry and artillery, without
+# fleets.  The Armies add-on replaces this file with the 1642 regiments and ships.
+division_template = {
+	name = "Regiment of Foot"
+	regiments = {
+		infantry = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Army of the Covenant"
+	regiments = {
+		infantry = { 0 0 }
+		infantry = { 1 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Regiment of Horse"
+	regiments = {
+		cavalry = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.15
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Trained Band"
+	regiments = {
+		infantry = { 0 0 }
+		infantry = { 1 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+units = {
+	division = {
+		name = "Leven's Regiment of Foot"
+		location = 211
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Baillie's Regiment of Foot"
+		location = 239
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Loudoun's Regiment of Foot"
+		location = 195
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Lindsay's Regiment of Foot"
+		location = 217
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Army of the Covenant"
+		location = 211
+		division_template = "Army of the Covenant"
+	}
+	division = {
+		name = "Leslie's Regiment of Horse"
+		location = 246
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Argyll's Highlanders"
+		location = 190
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Edinburgh Castle Garrison"
+		location = 211
+		division_template = "Trained Band"
+	}
+}

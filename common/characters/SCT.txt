@@ -1,0 +1,38 @@
+# Kernow core: the people of 1642 - rulers, generals and admirals, without the add-on traits
+# and advisor roles (those are in the Politics add-on's copy of this file).
+characters = {
+	SCT_montrose = {
+		name = SCT_montrose
+		portraits = {
+			civilian = { large = GFX_portrait_SCT_montrose }
+			army = { large = GFX_portrait_SCT_montrose }
+			navy = { large = GFX_portrait_SCT_montrose }
+		}
+		country_leader = {
+			ideology = absolutist_royalist_creed
+			expire = "1650.5.21"
+		}
+		corps_commander = {
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+	SCT_macolla = {
+		name = SCT_macolla
+		portraits = {
+			civilian = { large = GFX_portrait_SCT_macolla }
+			army = { large = GFX_portrait_SCT_macolla }
+			navy = { large = GFX_portrait_SCT_macolla }
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+}

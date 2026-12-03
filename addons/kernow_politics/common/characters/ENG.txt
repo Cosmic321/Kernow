@@ -1,0 +1,276 @@
+characters = {
+	ENG_pym = {
+		name = ENG_pym
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_pym }
+			army = { large = GFX_portrait_ENG_pym }
+			navy = { large = GFX_portrait_ENG_pym }
+		}
+		country_leader = {
+			ideology = moderate_parliamentarian_creed
+			expire = "1643.12.8"
+		}
+	}
+	ENG_essex = {
+		name = ENG_essex
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_essex }
+			army = { large = GFX_portrait_ENG_essex }
+			navy = { large = GFX_portrait_ENG_essex }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { kw_trait_old_soldier }
+		}
+	}
+	ENG_fairfax = {
+		name = ENG_fairfax
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_fairfax }
+			army = { large = GFX_portrait_ENG_fairfax }
+			navy = { large = GFX_portrait_ENG_fairfax }
+		}
+		corps_commander = {
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 4
+			traits = { kw_trait_ironside }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ENG_fairfax_advisor
+			traits = { kw_hc_new_model }
+			cost = 100
+		}
+	}
+	ENG_cromwell = {
+		name = ENG_cromwell
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_cromwell }
+			army = { large = GFX_portrait_ENG_cromwell }
+			navy = { large = GFX_portrait_ENG_cromwell }
+		}
+		corps_commander = {
+			skill = 5
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 5
+			logistics_skill = 4
+			traits = { kw_trait_ironside kw_trait_psalm_singer }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ENG_cromwell_advisor
+			traits = { kw_army_chief_drill }
+			cost = 100
+		}
+	}
+	ENG_manchester = {
+		name = ENG_manchester
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_manchester }
+			army = { large = GFX_portrait_ENG_manchester }
+			navy = { large = GFX_portrait_ENG_manchester }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { kw_trait_psalm_singer }
+		}
+	}
+	ENG_skippon = {
+		name = ENG_skippon
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_skippon }
+			army = { large = GFX_portrait_ENG_skippon }
+			navy = { large = GFX_portrait_ENG_skippon }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { kw_trait_old_soldier kw_trait_psalm_singer }
+		}
+	}
+	ENG_ireton = {
+		name = ENG_ireton
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_ireton }
+			army = { large = GFX_portrait_ENG_ireton }
+			navy = { large = GFX_portrait_ENG_ireton }
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			traits = { kw_trait_ironside }
+		}
+	}
+	ENG_fairfax_snr = {
+		name = ENG_fairfax_snr
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_fairfax_snr }
+			army = { large = GFX_portrait_ENG_fairfax_snr }
+			navy = { large = GFX_portrait_ENG_fairfax_snr }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			traits = { kw_trait_old_soldier }
+		}
+	}
+	ENG_waller = {
+		name = ENG_waller
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_waller }
+			army = { large = GFX_portrait_ENG_waller }
+			navy = { large = GFX_portrait_ENG_waller }
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { kw_trait_ironside }
+		}
+	}
+	ENG_warwick = {
+		name = ENG_warwick
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_warwick }
+			army = { large = GFX_portrait_ENG_warwick }
+			navy = { large = GFX_portrait_ENG_warwick }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = ENG_warwick_advisor
+			traits = { kw_navy_chief_squadron }
+			cost = 100
+		}
+		navy_leader = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			coordination_skill = 4
+			traits = { kw_trait_sea_dog }
+		}
+	}
+	ENG_batten = {
+		name = ENG_batten
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_batten }
+			army = { large = GFX_portrait_ENG_batten }
+			navy = { large = GFX_portrait_ENG_batten }
+		}
+		navy_leader = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			coordination_skill = 3
+			traits = { kw_trait_convoy_commander }
+		}
+	}
+	ENG_holles = {
+		name = ENG_holles
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_holles }
+			army = { large = GFX_portrait_ENG_holles }
+			navy = { large = GFX_portrait_ENG_holles }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_holles_advisor
+			traits = { kw_peace_party }
+			cost = 150
+		}
+	}
+	ENG_vane = {
+		name = ENG_vane
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_vane }
+			army = { large = GFX_portrait_ENG_vane }
+			navy = { large = GFX_portrait_ENG_vane }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_vane_advisor
+			traits = { kw_committee_fixer }
+			cost = 150
+		}
+	}
+	ENG_lilburne = {
+		name = ENG_lilburne
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_lilburne }
+			army = { large = GFX_portrait_ENG_lilburne }
+			navy = { large = GFX_portrait_ENG_lilburne }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_lilburne_advisor
+			traits = { kw_leveller_agitator }
+			cost = 150
+		}
+	}
+	ENG_st_john = {
+		name = ENG_st_john
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_st_john }
+			army = { large = GFX_portrait_ENG_st_john }
+			navy = { large = GFX_portrait_ENG_st_john }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_st_john_advisor
+			traits = { kw_settlement_man }
+			cost = 150
+		}
+	}
+	ENG_hesilrige = {
+		name = ENG_hesilrige
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_hesilrige }
+			army = { large = GFX_portrait_ENG_hesilrige }
+			navy = { large = GFX_portrait_ENG_hesilrige }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_hesilrige_advisor
+			traits = { kw_lord_treasurer }
+			cost = 150
+		}
+	}
+	ENG_peters = {
+		name = ENG_peters
+		portraits = {
+			civilian = { large = GFX_portrait_ENG_peters }
+			army = { large = GFX_portrait_ENG_peters }
+			navy = { large = GFX_portrait_ENG_peters }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = ENG_peters_advisor
+			traits = { kw_theorist_scripture }
+			cost = 100
+		}
+	}
+}

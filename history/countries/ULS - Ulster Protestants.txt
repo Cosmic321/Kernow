@@ -1,0 +1,39 @@
+# Kernow core: base-game technologies and laws only.  The Armies add-on ships its own
+# copy of this file with the 1642 technologies and the fleets' ship designs.
+set_politics = {
+	ruling_party = covenanter
+	elections_allowed = no
+}
+set_popularities = {
+	covenanter = 60
+	moderate_parliamentarian = 25
+	absolutist_royalist = 15
+	radical_parliamentarian = 0
+	catholic_confederate = 0
+}
+capital = 120
+set_stability = 0.55
+set_war_support = 0.7
+set_research_slots = 3
+set_technology = {
+	infantry_weapons = 1
+	support_weapons = 1
+	tech_support = 1
+	gw_artillery = 1
+	motorised_infantry = 1
+	basic_train = 1
+}
+add_ideas = {
+	limited_conscription
+	civilian_economy
+	export_focus
+}
+# characters
+recruit_character = ULS_stewart_r
+recruit_character = ULS_stewart_w
+recruit_character = ULS_monro
+# ULS does not exist until the 1642 start (it owns no state in 1640), so its
+# order of battle is loaded on that date rather than unconditionally.
+1642.8.22 = {
+	load_oob = "ULS_1642"
+}

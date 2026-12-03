@@ -1,0 +1,789 @@
+state = {
+	id = 55
+	name = "STATE_ABERDEENSHIRE"
+	manpower = 10800
+	state_category = town
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCT
+			add_core_of = SCT
+			add_core_of = SCO
+			buildings = {
+				infrastructure = 2
+
+				179 = { naval_base = 2 }
+			}
+		}
+		victory_points = { 179 3 }
+	}
+	provinces = { 176 177 178 179 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 56
+	name = "STATE_ANGUS"
+	manpower = 9900
+	state_category = town
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+			}
+		}
+		victory_points = { 180 1 }
+		victory_points = { 181 1 }
+	}
+	provinces = { 180 181 182 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 57
+	name = "STATE_ARGYLLSHIRE"
+	manpower = 5400
+	state_category = rural
+	resources = {
+		oil = 2
+	}
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 190 1 }
+	}
+	provinces = { 183 184 185 186 187 188 189 190 191 192 193 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 58
+	name = "STATE_AYRSHIRE"
+	manpower = 9900
+	state_category = town
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+			}
+		}
+		victory_points = { 194 2 }
+	}
+	provinces = { 194 195 196 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 59
+	name = "STATE_BANFFSHIRE"
+	manpower = 4500
+	state_category = rural
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCT
+			add_core_of = SCT
+			add_core_of = SCO
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 198 1 }
+	}
+	provinces = { 197 198 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 60
+	name = "STATE_BERWICKSHIRE"
+	manpower = 3600
+	state_category = rural
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+			}
+		}
+		victory_points = { 200 1 }
+	}
+	provinces = { 199 200 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 61
+	name = "STATE_BUTESHIRE"
+	manpower = 1440
+	state_category = pastoral
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 201 202 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 62
+	name = "STATE_CAITHNESS"
+	manpower = 2160
+	state_category = pastoral
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 203 1 }
+	}
+	provinces = { 203 204 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 63
+	name = "STATE_CLACKMANNANSHIRE"
+	manpower = 1440
+	state_category = pastoral
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+			}
+		}
+		victory_points = { 205 1 }
+	}
+	provinces = { 205 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 64
+	name = "STATE_DUMBARTONSHIRE"
+	manpower = 2700
+	state_category = pastoral
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+
+				207 = { bunker = 2 }
+			}
+		}
+		victory_points = { 207 1 }
+	}
+	provinces = { 206 207 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 65
+	name = "STATE_DUMFRIESSHIRE"
+	manpower = 5400
+	state_category = rural
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+			}
+		}
+		victory_points = { 210 2 }
+	}
+	provinces = { 208 209 210 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 66
+	name = "STATE_EDINBURGHSHIRE"
+	manpower = 10800
+	state_category = town
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 3
+				arms_factory = 1
+				dockyard = 1
+
+				211 = { bunker = 4 naval_base = 3 }
+			}
+		}
+		victory_points = { 211 5 }
+	}
+	provinces = { 211 212 213 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 67
+	name = "STATE_ELGINSHIRE"
+	manpower = 4500
+	state_category = rural
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 215 1 }
+	}
+	provinces = { 214 215 216 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 68
+	name = "STATE_FIFESHIRE"
+	manpower = 9000
+	state_category = town
+	resources = {
+		steel = 1
+	}
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+
+				218 = { naval_base = 2 }
+			}
+		}
+		victory_points = { 218 1 }
+		victory_points = { 219 1 }
+	}
+	provinces = { 217 218 219 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 69
+	name = "STATE_NORTH_INVERNESS_SHIRE"
+	manpower = 3600
+	state_category = rural
+	resources = {
+		oil = 3
+	}
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+
+				226 = { naval_base = 1 }
+			}
+		}
+		victory_points = { 225 2 }
+	}
+	provinces = { 220 221 222 223 224 225 226 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 70
+	name = "STATE_SOUTH_INVERNESS_SHIRE"
+	manpower = 3600
+	state_category = rural
+	resources = {
+		oil = 2
+	}
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 227 1 }
+	}
+	provinces = { 227 228 229 230 231 232 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 71
+	name = "STATE_KINCARDINESHIRE"
+	manpower = 3600
+	state_category = rural
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 233 1 }
+	}
+	provinces = { 233 234 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 72
+	name = "STATE_KINROSS_SHIRE"
+	manpower = 900
+	state_category = pastoral
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 235 1 }
+	}
+	provinces = { 235 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 73
+	name = "STATE_KIRKCUDBRIGHTSHIRE"
+	manpower = 3600
+	state_category = rural
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 236 237 238 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 74
+	name = "STATE_LANARKSHIRE"
+	manpower = 10800
+	state_category = town
+	resources = {
+		steel = 2
+	}
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+
+				241 = { bunker = 2 }
+			}
+		}
+		victory_points = { 241 1 }
+	}
+	provinces = { 239 240 241 242 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 75
+	name = "STATE_LINLITHGOWSHIRE"
+	manpower = 2700
+	state_category = pastoral
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+			}
+		}
+		victory_points = { 243 1 }
+	}
+	provinces = { 243 244 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 76
+	name = "STATE_HADDINGTONSHIRE"
+	manpower = 4500
+	state_category = rural
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+			}
+		}
+		victory_points = { 245 1 }
+	}
+	provinces = { 245 246 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 77
+	name = "STATE_NAIRNSHIRE"
+	manpower = 900
+	state_category = pastoral
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 247 1 }
+	}
+	provinces = { 247 248 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 78
+	name = "STATE_ORKNEY"
+	manpower = 1440
+	state_category = pastoral
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+
+				250 = { bunker = 1 naval_base = 1 }
+			}
+		}
+		victory_points = { 250 1 }
+	}
+	provinces = { 249 250 251 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 79
+	name = "STATE_PEEBLESSHIRE"
+	manpower = 1440
+	state_category = pastoral
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 253 1 }
+	}
+	provinces = { 252 253 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 80
+	name = "STATE_PERTHSHIRE"
+	manpower = 8100
+	state_category = town
+	resources = {
+		steel = 1
+	}
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+			}
+		}
+		victory_points = { 257 2 }
+	}
+	provinces = { 254 255 256 257 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 81
+	name = "STATE_RENFREWSHIRE"
+	manpower = 4500
+	state_category = rural
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+			}
+		}
+		victory_points = { 259 2 }
+	}
+	provinces = { 258 259 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 82
+	name = "STATE_ROSS_SHIRE"
+	manpower = 4500
+	state_category = rural
+	resources = {
+		oil = 2
+	}
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 263 1 }
+		victory_points = { 260 1 }
+	}
+	provinces = { 260 261 262 263 264 265 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 83
+	name = "STATE_ROXBURGHSHIRE"
+	manpower = 4500
+	state_category = rural
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 267 1 }
+	}
+	provinces = { 266 267 268 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 84
+	name = "STATE_SELKIRKSHIRE"
+	manpower = 1080
+	state_category = pastoral
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 269 1 }
+	}
+	provinces = { 269 270 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 85
+	name = "STATE_STIRLINGSHIRE"
+	manpower = 3600
+	state_category = rural
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 2
+
+				272 = { bunker = 4 }
+			}
+		}
+		victory_points = { 272 3 }
+	}
+	provinces = { 271 272 273 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 86
+	name = "STATE_SUTHERLAND"
+	manpower = 2700
+	state_category = pastoral
+	resources = {
+		oil = 1
+	}
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+		victory_points = { 276 1 }
+	}
+	provinces = { 274 275 276 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 87
+	name = "STATE_WIGTOWNSHIRE"
+	manpower = 2700
+	state_category = pastoral
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 277 278 279 }
+	local_supplies = 0.0
+}
+
+state = {
+	id = 88
+	name = "STATE_SHETLAND"
+	manpower = 1080
+	state_category = pastoral
+	history = {
+		owner = SCO
+		add_core_of = SCO
+		1642.8.22 = {
+			owner = SCO
+			add_core_of = SCO
+			add_core_of = SCT
+			buildings = {
+				infrastructure = 1
+			}
+		}
+	}
+	provinces = { 280 281 282 }
+	local_supplies = 0.0
+}
+

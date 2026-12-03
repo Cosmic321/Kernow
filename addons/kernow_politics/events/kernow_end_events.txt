@@ -1,0 +1,102 @@
+add_namespace = kernow_end
+
+# Fired from on_capitulation in common/on_actions/00_kernow_on_actions.txt: when
+# one of the seven tags gives up, the rest of the three kingdoms hears of it.
+
+# Parliament capitulates
+news_event = {
+	id = kernow_end.1
+	title = kernow_end.1.t
+	desc = kernow_end.1.d
+	picture = GFX_kw_news_parliament
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_end.1.a
+	}
+}
+
+# The King capitulates
+news_event = {
+	id = kernow_end.2
+	title = kernow_end.2.t
+	desc = kernow_end.2.d
+	picture = GFX_kw_news_execution
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_end.2.a
+	}
+}
+
+# The Covenanters capitulate
+news_event = {
+	id = kernow_end.3
+	title = kernow_end.3.t
+	desc = kernow_end.3.d
+	picture = GFX_kw_news_parliament
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_end.3.a
+	}
+}
+
+# Montrose capitulates
+news_event = {
+	id = kernow_end.4
+	title = kernow_end.4.t
+	desc = kernow_end.4.d
+	picture = GFX_kw_news_army
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_end.4.a
+	}
+}
+
+# The Confederation capitulates
+news_event = {
+	id = kernow_end.5
+	title = kernow_end.5.t
+	desc = kernow_end.5.d
+	picture = GFX_kw_news_siege
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_end.5.a
+	}
+}
+
+# Ormond's Pale capitulates
+news_event = {
+	id = kernow_end.6
+	title = kernow_end.6.t
+	desc = kernow_end.6.d
+	picture = GFX_kw_news_siege
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_end.6.a
+	}
+}
+
+# Ulster capitulates
+news_event = {
+	id = kernow_end.7
+	title = kernow_end.7.t
+	desc = kernow_end.7.d
+	picture = GFX_kw_news_army
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = kernow_end.7.a
+	}
+}
