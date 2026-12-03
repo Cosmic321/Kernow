@@ -52,4 +52,6 @@ recruit_character = SCO_leven
 recruit_character = SCO_david_leslie
 recruit_character = SCO_baillie
 recruit_character = SCO_hamilton
-oob = "SCO_1642"
+1642.8.22 = {
+	load_oob = "SCO_1642"
+}

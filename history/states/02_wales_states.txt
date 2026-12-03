@@ -4,10 +4,8 @@ state = {
 	manpower = 2700
 	state_category = pastoral
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -29,10 +27,8 @@ state = {
 	manpower = 6300
 	state_category = rural
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -53,10 +49,8 @@ state = {
 	manpower = 5400
 	state_category = rural
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -76,10 +70,8 @@ state = {
 	manpower = 8100
 	state_category = town
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -105,10 +97,8 @@ state = {
 		oil = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -134,10 +124,8 @@ state = {
 		steel = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -160,10 +148,8 @@ state = {
 	manpower = 3600
 	state_category = rural
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -187,10 +173,8 @@ state = {
 		steel = 3
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -217,10 +201,8 @@ state = {
 		oil = 2
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -244,10 +226,8 @@ state = {
 		oil = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -268,10 +248,8 @@ state = {
 	manpower = 7200
 	state_category = rural
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -295,10 +273,8 @@ state = {
 	manpower = 3240
 	state_category = pastoral
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY

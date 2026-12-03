@@ -6,6 +6,57 @@ bookmarks = {
 		picture = "GFX_select_date_1939"
 		default_country = "ROY"
 		default = yes
+		"ROY" = {
+			history = "ROY_KERNOW_1642_DESC"
+			ideology = absolutist_royalist
+			ideas = { }
+			focuses = { }
+		}
+		"ENG" = {
+			history = "ENG_KERNOW_1642_DESC"
+			ideology = moderate_parliamentarian
+			ideas = { }
+			focuses = { }
+		}
+		"SCO" = {
+			history = "SCO_KERNOW_1642_DESC"
+			ideology = covenanter
+			ideas = { }
+			focuses = { }
+		}
+		"IRE" = {
+			history = "IRE_KERNOW_1642_DESC"
+			ideology = catholic_confederate
+			ideas = { }
+			focuses = { }
+		}
+		"SCT" = {
+			minor = yes
+			history = "SCT_KERNOW_1642_DESC"
+			ideology = absolutist_royalist
+			ideas = { }
+			focuses = { }
+		}
+		"IRL" = {
+			minor = yes
+			history = "IRL_KERNOW_1642_DESC"
+			ideology = absolutist_royalist
+			ideas = { }
+			focuses = { }
+		}
+		"ULS" = {
+			minor = yes
+			history = "ULS_KERNOW_1642_DESC"
+			ideology = covenanter
+			ideas = { }
+			focuses = { }
+		}
+		"---" = {
+			history = "OTHER_KERNOW_1642_DESC"
+		}
+		effect = {
+			randomize_weather = 22345
+		}
 	}
 	bookmark = {
 		name = "BK_KERNOW_1640"
@@ -13,5 +64,36 @@ bookmarks = {
 		date = 1640.11.1.12
 		picture = "GFX_select_date_1936"
 		default_country = "ROY"
+		"ROY" = {
+			history = "ROY_KERNOW_1640_DESC"
+			ideology = absolutist_royalist
+			ideas = { }
+			focuses = { }
+		}
+		"ENG" = {
+			history = "ENG_KERNOW_1640_DESC"
+			ideology = moderate_parliamentarian
+			ideas = { }
+			focuses = { }
+		}
+		"SCO" = {
+			history = "SCO_KERNOW_1640_DESC"
+			ideology = covenanter
+			ideas = { }
+			focuses = { }
+		}
+		"IRL" = {
+			minor = yes
+			history = "IRL_KERNOW_1640_DESC"
+			ideology = absolutist_royalist
+			ideas = { }
+			focuses = { }
+		}
+		"---" = {
+			history = "OTHER_KERNOW_1640_DESC"
+		}
+		effect = {
+			randomize_weather = 22345
+		}
 	}
 }

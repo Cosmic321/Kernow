@@ -7,10 +7,8 @@ state = {
 		steel = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -31,10 +29,8 @@ state = {
 	manpower = 10800
 	state_category = town
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -55,10 +51,8 @@ state = {
 	manpower = 13500
 	state_category = town
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -79,10 +73,8 @@ state = {
 	manpower = 12600
 	state_category = town
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -107,10 +99,8 @@ state = {
 		steel = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -137,10 +127,8 @@ state = {
 		chromium = 6
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -167,10 +155,8 @@ state = {
 		steel = 2
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -194,10 +180,8 @@ state = {
 		steel = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -221,10 +205,8 @@ state = {
 		chromium = 3
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -251,10 +233,8 @@ state = {
 	manpower = 12600
 	state_category = town
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -279,10 +259,8 @@ state = {
 		steel = 2
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -309,10 +287,8 @@ state = {
 		tungsten = 2
 	}
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -336,10 +312,8 @@ state = {
 		steel = 3
 	}
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -364,10 +338,8 @@ state = {
 	manpower = 19800
 	state_category = large_town
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -398,10 +370,8 @@ state = {
 		steel = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -422,10 +392,8 @@ state = {
 	manpower = 10800
 	state_category = town
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -447,10 +415,8 @@ state = {
 	manpower = 5400
 	state_category = rural
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -471,10 +437,8 @@ state = {
 	manpower = 32400
 	state_category = city
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -506,10 +470,8 @@ state = {
 		steel = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -533,10 +495,8 @@ state = {
 	manpower = 14400
 	state_category = town
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -561,10 +521,8 @@ state = {
 		tungsten = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -592,10 +550,8 @@ state = {
 		tungsten = 4
 	}
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -623,10 +579,8 @@ state = {
 		steel = 2
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -651,10 +605,8 @@ state = {
 		tungsten = 2
 	}
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -675,10 +627,8 @@ state = {
 	manpower = 16200
 	state_category = large_town
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -702,10 +652,8 @@ state = {
 		steel = 2
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -731,10 +679,8 @@ state = {
 		steel = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -757,10 +703,8 @@ state = {
 	manpower = 14400
 	state_category = town
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -783,10 +727,8 @@ state = {
 	manpower = 2160
 	state_category = pastoral
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -810,10 +752,8 @@ state = {
 		steel = 2
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -838,10 +778,8 @@ state = {
 		rubber = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -867,10 +805,8 @@ state = {
 		steel = 3
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -895,10 +831,8 @@ state = {
 		rubber = 2
 	}
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -922,10 +856,8 @@ state = {
 	manpower = 18000
 	state_category = large_town
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -950,10 +882,8 @@ state = {
 		oil = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -974,10 +904,8 @@ state = {
 	manpower = 14400
 	state_category = town
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -1002,10 +930,8 @@ state = {
 	manpower = 4500
 	state_category = rural
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -1026,10 +952,8 @@ state = {
 	manpower = 23400
 	state_category = large_town
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -1056,10 +980,8 @@ state = {
 		steel = 1
 	}
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -1080,10 +1002,8 @@ state = {
 	manpower = 21600
 	state_category = large_town
 	history = {
-		1640.11.1 = {
-			owner = ROY
-			add_core_of = ROY
-		}
+		owner = ROY
+		add_core_of = ROY
 		1642.8.22 = {
 			owner = ROY
 			add_core_of = ROY
@@ -1106,10 +1026,8 @@ state = {
 	manpower = 16200
 	state_category = large_town
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG
@@ -1136,10 +1054,8 @@ state = {
 		steel = 2
 	}
 	history = {
-		1640.11.1 = {
-			owner = ENG
-			add_core_of = ENG
-		}
+		owner = ENG
+		add_core_of = ENG
 		1642.8.22 = {
 			owner = ENG
 			add_core_of = ENG

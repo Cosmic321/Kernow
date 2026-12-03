@@ -60,4 +60,6 @@ recruit_character = ENG_batten
 recruit_character = ENG_holles
 recruit_character = ENG_vane
 recruit_character = ENG_lilburne
-oob = "ENG_1642"
+1642.8.22 = {
+	load_oob = "ENG_1642"
+}

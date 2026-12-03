@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6.15 - every state had no owner
+
+- **Main crash suspect.** None of the 121 states had an undated owner: each
+  state's history began with `1640.11.1 = { owner = X add_core_of = X }`. The
+  base game always gives a state an undated `owner =`, and a state with no
+  owner is a known crash at game initialisation. This has been the case since
+  the map was first generated, which fits a crash that survived every other
+  change, including removing the map folder. The 1640 owners and cores are now
+  undated; the `1642.8.22` blocks are unchanged.
+- The two bookmarks now list their countries with ideologies, as the base
+  game's bookmarks do. The 1640 bookmark lists only the four countries that own
+  land in 1640 (ROY, ENG, SCO, IRL).
+- ENG, IRL, ROY and SCO now load their 1642 armies in a `1642.8.22` block, like
+  IRE, SCT and ULS already did, so the 1640 start does not place 1642 regiments
+  in provinces their country does not yet own.
+
 ## 0.6.14
 
 - Crash suspect: each of the five ideologies had a single type with the same

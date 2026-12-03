@@ -63,4 +63,6 @@ recruit_character = ROY_trevanion
 recruit_character = ROY_arundell
 recruit_character = ROY_grenville_r
 recruit_character = ROY_godolphin
-oob = "ROY_1642"
+1642.8.22 = {
+	load_oob = "ROY_1642"
+}

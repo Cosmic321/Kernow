@@ -47,4 +47,6 @@ add_ideas = {
 # characters
 recruit_character = ROY_ormond
 recruit_character = IRL_inchiquin
-oob = "IRL_1642"
+1642.8.22 = {
+	load_oob = "IRL_1642"
+}
