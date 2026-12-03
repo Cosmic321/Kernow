@@ -9,7 +9,7 @@ set_popularities = {
 	radical_parliamentarian = 0
 	covenanter = 0
 }
-capital = 289
+capital = 97
 set_stability = 0.45
 set_war_support = 0.5
 set_research_slots = 3

@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.6.10 — the start date, the capitals, and the dynamic tags
+
+The 04:42 crash files (`exception.txt`, `meta.yml`) show the same crash as every
+full-mod run since round four: `0x…03BD`, `PHYSFS_swapULE64 (+921293)`, in the
+loader thread, right after `session_persistence/equipment_designs.txt`. It happens
+whether that file holds the player's designs (line 9) or is empty (line 1). So the
+designs are not the cause; the crash is the next step, where the game builds its
+starting world from the history files.
+
+### The game built its world in 1936
+
+The mod never set `NDefines.NGame.START_DATE`, so it stayed at vanilla's
+1936.1.1. By 1936 the ruling-party leaders of four countries have expired: Pym
+(1643), Charles I (1649), Montrose (1650) and Argyll (1661). The engine then
+generates replacement leaders, drawing their faces from the `portraits` database,
+which up to 0.6.8 was an empty folder. New
+`common/defines/00_kernow_defines.lua` sets `START_DATE = "1640.11.1.12"` (the
+earliest bookmark) and `END_DATE = "1700.1.1.1"`.
+
+### Every capital was a province ID
+
+`capital =` in country history takes a **state** ID. All seven files gave a
+province ID instead. England's `capital = 69` pointed at North Inverness-shire, a
+Covenanter state, and the other six (`308`, `289`, `200`, `173`, `370`, `91`)
+pointed at states that do not exist or are not theirs. They are now London (state
+22), Oxford (28), Edinburgh (66), Aberdeen (55), Dublin (97), Kilkenny (102) and
+Londonderry (120). Each is owned by its country on the 1642 date.
+
+### Armies of countries that do not exist yet
+
+With the world now built in 1640, IRE, SCT and ULS own no state at the start, yet
+their history files loaded their armies unconditionally. Their orders of battle
+now load in a `1642.8.22 = { load_oob = ... }` block instead.
+
+### Dynamic tags
+
+`replace_path="common/country_tags"` also hid the base game's `D01`-`D50`, the
+pool of dynamic tags the engine uses for civil wars, collaboration governments and
+released countries. They are now declared in
+`common/country_tags/01_kernow_dynamic_tags.txt`, with a country file for each.
+
+### Two more vanilla overrides removed
+
+* `common/technology_tags/00_technology.txt` replaced the base game's file of the
+  same name with a cut-down copy written for an older version. Every 1.20
+  technology category and folder it omitted was missing (the log's "Unknown
+  technology category" lines). The mod's techs only use 8 standard categories and
+  8 standard folders, so the copy is deleted and vanilla's file loads again.
+* `common/achievements.txt` blanked the achievements list; deleted.
+
 ## 0.6.9 — stop emptying the databases the engine reads
 
 The 04:42 log (971 lines) confirms both 0.6.8 fixes. The ten error lines are gone,

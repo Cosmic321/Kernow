@@ -9,7 +9,7 @@ set_popularities = {
 	radical_parliamentarian = 0
 	catholic_confederate = 0
 }
-capital = 173
+capital = 55
 set_stability = 0.4
 set_war_support = 0.65
 set_research_slots = 3
@@ -50,4 +50,8 @@ add_ideas = {
 recruit_character = SCT_montrose
 recruit_character = SCT_macolla
 recruit_character = SCT_aboyne
-oob = "SCT_1642"
+# SCT does not exist until the 1642 start (it owns no state in 1640), so its
+# order of battle is loaded on that date rather than unconditionally.
+1642.8.22 = {
+	load_oob = "SCT_1642"
+}

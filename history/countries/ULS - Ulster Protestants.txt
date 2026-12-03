@@ -9,7 +9,7 @@ set_popularities = {
 	radical_parliamentarian = 0
 	catholic_confederate = 0
 }
-capital = 370
+capital = 120
 set_stability = 0.55
 set_war_support = 0.7
 set_research_slots = 3
@@ -49,4 +49,8 @@ add_ideas = {
 recruit_character = ULS_stewart_r
 recruit_character = ULS_stewart_w
 recruit_character = ULS_monro
-oob = "ULS_1642"
+# ULS does not exist until the 1642 start (it owns no state in 1640), so its
+# order of battle is loaded on that date rather than unconditionally.
+1642.8.22 = {
+	load_oob = "ULS_1642"
+}

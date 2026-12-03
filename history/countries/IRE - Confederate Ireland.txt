@@ -9,7 +9,7 @@ set_popularities = {
 	radical_parliamentarian = 0
 	covenanter = 0
 }
-capital = 308
+capital = 102
 set_stability = 0.5
 set_war_support = 0.6
 set_research_slots = 3
@@ -51,4 +51,8 @@ recruit_character = IRE_oneill
 recruit_character = IRE_preston
 recruit_character = IRE_barry
 recruit_character = IRE_rinuccini
-oob = "IRE_1642"
+# IRE does not exist until the 1642 start (it owns no state in 1640), so its
+# order of battle is loaded on that date rather than unconditionally.
+1642.8.22 = {
+	load_oob = "IRE_1642"
+}

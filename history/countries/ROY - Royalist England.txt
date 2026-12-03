@@ -9,7 +9,7 @@ set_popularities = {
 	covenanter = 5
 	catholic_confederate = 0
 }
-capital = 91
+capital = 28
 set_stability = 0.55
 set_war_support = 0.6
 set_research_slots = 3
