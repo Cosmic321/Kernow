@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.6.12
+
+- Restore the base game's scripted triggers, scripted effects and scripted
+  localisation. The mod no longer replaces those folders, and its 86 blank stubs
+  are gone. Vanilla factions, unit medals, raids, operations and peace files call
+  triggers such as `is_controlled_by_ROOT_or_ally`. With the stubs those calls
+  were undefined, which caused about 1,500 "Unknown trigger/effect" errors.
+- Ship 1642 regiment name lists (`common/units/names_divisions`) for the seven
+  countries, with Foot and Horse groups. Hide vanilla's 1936 division name lists
+  (about 1,060 error lines).
+- Hide vanilla's 1936-specific balance-of-power files (`common/bop`) and
+  equipment name lists (`common/units/names`).
+- Empty `common/achievements.txt` again. Every vanilla achievement is keyed to
+  1936 countries (367 error lines).
+
 ## 0.6.11 — the flags, the naval focus icons, and the doctrine regression
 
 The 19:24 crash is unchanged: `0x…03BD`, `PHYSFS_swapULE64 (+921293)`, in a loader

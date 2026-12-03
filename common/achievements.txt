@@ -1,0 +1,4 @@
+# Kernow: the base game's achievements are all keyed to 1936 countries
+# and their focus trees, which this conversion removes.
+achievements = {
+}

@@ -7,7 +7,7 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.6.11"
+version="0.6.12"
 supported_version="1.20.*"
 
 # Total conversion: these folders are replaced outright so that no vanilla 1936
@@ -41,9 +41,6 @@ replace_path="common/military_industrial_organization"
 replace_path="common/military_industrial_organization/organizations"
 replace_path="common/military_industrial_organization/policies"
 replace_path="common/scorers"
-replace_path="common/scripted_localisation"
-replace_path="common/scripted_effects"
-replace_path="common/scripted_triggers"
 replace_path="common/on_actions"
 replace_path="common/ai_strategy"
 replace_path="common/ai_strategy_plans"
@@ -53,6 +50,9 @@ replace_path="common/focus_inlay_windows"
 replace_path="common/ai_equipment"
 replace_path="common/scripted_guis"
 replace_path="common/peace_conference/ai_peace"
+replace_path="common/bop"
+replace_path="common/units/names"
+replace_path="common/units/names_divisions"
 
 # Throughout: these folders hold 1936 content a 1642 conversion has no use for
 # (ideas, decisions, MIOs, AI strategies, scripted triggers and effects), and the
