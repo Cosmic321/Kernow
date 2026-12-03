@@ -32,10 +32,10 @@ division_template = {
 units = {
 	fleet = {
 		name = "The Confederate Squadron"
-		naval_base = 298
+		naval_base = 314
 		task_force = {
 			name = "The Galway Squadron"
-			location = 298
+			location = 314
 			ship = {
 				name = "St Patrick"
 				definition = destroyer
@@ -56,42 +56,42 @@ units = {
 	}
 	division = {
 		name = "Owen Roe O'Neill's Regiment"
-		location = 268
+		location = 288
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Preston's Leinster Regiment"
-		location = 308
+		location = 327
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Netterville's Regiment"
-		location = 360
+		location = 379
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Cork Munster Regiment"
-		location = 275
+		location = 294
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Connacht Levies"
-		location = 295
+		location = 315
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Ulster Regiment"
-		location = 353
+		location = 374
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Confederate Horse"
-		location = 308
+		location = 327
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "Kilkenny Guard"
-		location = 308
+		location = 327
 		division_template = "Trained Band"
 	}
 }

@@ -16,14 +16,13 @@ state = {
 			buildings = {
 				infrastructure = 2
 
-				262 = { bunker = 3 naval_base = 2 }
-				260 = { naval_base = 1 }
+				280 = { bunker = 3 naval_base = 2 }
 			}
 		}
-		victory_points = { 260 2 }
-		victory_points = { 262 3 }
+		victory_points = { 278 2 }
+		victory_points = { 280 3 }
 	}
-	provinces = { 259 260 261 262 }
+	provinces = { 278 279 280 281 }
 	local_supplies = 0.0
 }
 
@@ -42,9 +41,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 263 2 }
+		victory_points = { 284 2 }
 	}
-	provinces = { 263 264 265 }
+	provinces = { 282 283 284 }
 	local_supplies = 0.0
 }
 
@@ -63,9 +62,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 266 1 }
+		victory_points = { 286 1 }
 	}
-	provinces = { 266 267 }
+	provinces = { 285 286 }
 	local_supplies = 0.0
 }
 
@@ -84,9 +83,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 270 1 }
+		victory_points = { 287 1 }
 	}
-	provinces = { 268 269 270 }
+	provinces = { 287 288 289 }
 	local_supplies = 0.0
 }
 
@@ -105,9 +104,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 274 1 }
+		victory_points = { 293 1 }
 	}
-	provinces = { 271 272 273 274 }
+	provinces = { 290 291 292 293 }
 	local_supplies = 0.0
 }
 
@@ -125,13 +124,13 @@ state = {
 			buildings = {
 				infrastructure = 2
 
-				278 = { bunker = 3 naval_base = 2 }
+				298 = { bunker = 3 naval_base = 2 }
 			}
 		}
-		victory_points = { 276 1 }
-		victory_points = { 278 4 }
+		victory_points = { 298 1 }
+		victory_points = { 298 4 }
 	}
-	provinces = { 275 276 277 278 279 280 }
+	provinces = { 294 295 296 297 298 299 }
 	local_supplies = 0.0
 }
 
@@ -153,9 +152,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 282 1 }
+		victory_points = { 301 1 }
 	}
-	provinces = { 281 282 283 284 }
+	provinces = { 300 301 302 303 }
 	local_supplies = 0.0
 }
 
@@ -178,9 +177,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 287 2 }
+		victory_points = { 304 2 }
 	}
-	provinces = { 285 286 287 288 }
+	provinces = { 304 305 306 307 }
 	local_supplies = 0.0
 }
 
@@ -200,12 +199,12 @@ state = {
 				arms_factory = 1
 				dockyard = 1
 
-				291 = { bunker = 4 naval_base = 3 }
+				308 = { bunker = 4 naval_base = 3 }
 			}
 		}
-		victory_points = { 291 5 }
+		victory_points = { 310 5 }
 	}
-	provinces = { 289 290 291 }
+	provinces = { 308 309 310 }
 	local_supplies = 0.0
 }
 
@@ -224,9 +223,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 294 2 }
+		victory_points = { 313 2 }
 	}
-	provinces = { 292 293 294 }
+	provinces = { 311 312 313 }
 	local_supplies = 0.0
 }
 
@@ -247,12 +246,12 @@ state = {
 			buildings = {
 				infrastructure = 1
 
-				298 = { naval_base = 2 }
+				314 = { naval_base = 2 }
 			}
 		}
-		victory_points = { 298 3 }
+		victory_points = { 314 3 }
 	}
-	provinces = { 295 296 297 298 299 }
+	provinces = { 314 315 316 317 318 }
 	local_supplies = 0.0
 }
 
@@ -271,9 +270,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 304 1 }
+		victory_points = { 322 1 }
 	}
-	provinces = { 300 301 302 303 304 }
+	provinces = { 319 320 321 322 323 }
 	local_supplies = 0.0
 }
 
@@ -292,9 +291,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 307 1 }
+		victory_points = { 325 1 }
 	}
-	provinces = { 305 306 307 }
+	provinces = { 324 325 326 }
 	local_supplies = 0.0
 }
 
@@ -312,12 +311,12 @@ state = {
 			buildings = {
 				infrastructure = 2
 
-				311 = { bunker = 3 }
+				327 = { bunker = 3 }
 			}
 		}
-		victory_points = { 311 4 }
+		victory_points = { 327 4 }
 	}
-	provinces = { 308 309 310 311 }
+	provinces = { 327 328 329 330 }
 	local_supplies = 0.0
 }
 
@@ -336,9 +335,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 314 1 }
+		victory_points = { 332 1 }
 	}
-	provinces = { 312 313 314 }
+	provinces = { 331 332 333 }
 	local_supplies = 0.0
 }
 
@@ -357,9 +356,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 317 1 }
+		victory_points = { 334 1 }
 	}
-	provinces = { 315 316 317 }
+	provinces = { 334 335 336 }
 	local_supplies = 0.0
 }
 
@@ -377,12 +376,12 @@ state = {
 			buildings = {
 				infrastructure = 2
 
-				321 = { bunker = 2 }
+				337 = { bunker = 2 }
 			}
 		}
-		victory_points = { 321 3 }
+		victory_points = { 337 3 }
 	}
-	provinces = { 318 319 320 321 }
+	provinces = { 337 338 339 340 }
 	local_supplies = 0.0
 }
 
@@ -401,9 +400,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 322 1 }
+		victory_points = { 342 1 }
 	}
-	provinces = { 322 323 }
+	provinces = { 341 342 }
 	local_supplies = 0.0
 }
 
@@ -422,9 +421,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 324 2 }
+		victory_points = { 344 2 }
 	}
-	provinces = { 324 325 }
+	provinces = { 343 344 }
 	local_supplies = 0.0
 }
 
@@ -446,9 +445,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 330 1 }
+		victory_points = { 345 1 }
 	}
-	provinces = { 326 327 328 329 330 }
+	provinces = { 345 346 347 348 349 }
 	local_supplies = 0.0
 }
 
@@ -466,12 +465,12 @@ state = {
 			buildings = {
 				infrastructure = 2
 
-				332 = { bunker = 2 }
+				351 = { bunker = 2 }
 			}
 		}
-		victory_points = { 332 2 }
+		victory_points = { 351 2 }
 	}
-	provinces = { 331 332 333 }
+	provinces = { 350 351 352 }
 	local_supplies = 0.0
 }
 
@@ -490,9 +489,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 336 1 }
+		victory_points = { 354 1 }
 	}
-	provinces = { 334 335 336 }
+	provinces = { 353 354 355 }
 	local_supplies = 0.0
 }
 
@@ -511,9 +510,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 338 1 }
+		victory_points = { 356 1 }
 	}
-	provinces = { 337 338 339 }
+	provinces = { 356 357 358 }
 	local_supplies = 0.0
 }
 
@@ -532,9 +531,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 342 1 }
+		victory_points = { 359 1 }
 	}
-	provinces = { 340 341 342 343 }
+	provinces = { 359 360 361 362 }
 	local_supplies = 0.0
 }
 
@@ -553,9 +552,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 345 2 }
+		victory_points = { 365 2 }
 	}
-	provinces = { 344 345 346 }
+	provinces = { 363 364 365 }
 	local_supplies = 0.0
 }
 
@@ -574,9 +573,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 352 2 }
+		victory_points = { 369 2 }
 	}
-	provinces = { 347 348 349 350 351 352 }
+	provinces = { 366 367 368 369 370 371 }
 	local_supplies = 0.0
 }
 
@@ -595,9 +594,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 356 2 }
+		victory_points = { 373 2 }
 	}
-	provinces = { 353 354 355 356 }
+	provinces = { 372 373 374 375 }
 	local_supplies = 0.0
 }
 
@@ -615,12 +614,12 @@ state = {
 			buildings = {
 				infrastructure = 2
 
-				359 = { bunker = 3 naval_base = 2 }
+				377 = { bunker = 3 naval_base = 2 }
 			}
 		}
-		victory_points = { 359 3 }
+		victory_points = { 377 3 }
 	}
-	provinces = { 357 358 359 }
+	provinces = { 376 377 378 }
 	local_supplies = 0.0
 }
 
@@ -639,9 +638,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 360 1 }
+		victory_points = { 379 1 }
 	}
-	provinces = { 360 361 362 }
+	provinces = { 379 380 381 }
 	local_supplies = 0.0
 }
 
@@ -659,12 +658,12 @@ state = {
 			buildings = {
 				infrastructure = 2
 
-				366 = { bunker = 2 naval_base = 1 }
+				385 = { bunker = 2 naval_base = 1 }
 			}
 		}
-		victory_points = { 366 3 }
+		victory_points = { 385 3 }
 	}
-	provinces = { 363 364 365 366 }
+	provinces = { 382 383 384 385 }
 	local_supplies = 0.0
 }
 
@@ -687,7 +686,7 @@ state = {
 			}
 		}
 	}
-	provinces = { 367 368 369 }
+	provinces = { 386 387 388 }
 	local_supplies = 0.0
 }
 
@@ -709,12 +708,12 @@ state = {
 			buildings = {
 				infrastructure = 1
 
-				372 = { bunker = 3 naval_base = 2 }
+				390 = { bunker = 3 naval_base = 2 }
 			}
 		}
-		victory_points = { 372 3 }
+		victory_points = { 390 3 }
 	}
-	provinces = { 370 371 372 }
+	provinces = { 389 390 391 }
 	local_supplies = 0.0
 }
 
@@ -733,12 +732,12 @@ state = {
 			buildings = {
 				infrastructure = 1
 
-				375 = { bunker = 2 naval_base = 1 }
+				392 = { bunker = 2 naval_base = 1 }
 			}
 		}
-		victory_points = { 375 1 }
+		victory_points = { 392 1 }
 	}
-	provinces = { 374 375 }
+	provinces = { 392 393 }
 	local_supplies = 0.0
 }
 

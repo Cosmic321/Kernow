@@ -32,10 +32,10 @@ division_template = {
 units = {
 	fleet = {
 		name = "The Aberdeen Squadron"
-		naval_base = 175
+		naval_base = 179
 		task_force = {
 			name = "The Aberdeen Frigates"
-			location = 175
+			location = 179
 			ship = {
 				name = "Aberdeen"
 				definition = destroyer
@@ -56,27 +56,27 @@ units = {
 	}
 	division = {
 		name = "Montrose's Regiment of Foot"
-		location = 173
+		location = 179
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Mac Colla's Irish Brigade"
-		location = 173
+		location = 179
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Gordon Levies"
-		location = 173
+		location = 179
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Huntly's Horse"
-		location = 187
+		location = 195
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "Atholl Highlanders"
-		location = 187
+		location = 195
 		division_template = "Trained Band"
 	}
 }

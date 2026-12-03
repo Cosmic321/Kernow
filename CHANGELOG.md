@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.7.0 - a new map
+
+The map is rebuilt from scratch on the real geography of the British Isles.
+Preview: `docs/previews/map.png`.
+
+- **Coastline:** Natural Earth 10 m land and minor islands (public domain),
+  projected onto the same 2048 x 2048 map. Orkney, Shetland, the Hebrides,
+  Skye, Mull, Islay, Arran, Anglesey, Man and Wight are all real islands now.
+  Islands under about 75 km2 are left out, and lakes are filled.
+- **Counties:** the same 121 states with the same ids, names, owners, cores,
+  manpower and buildings. Each is grown from its historic county's
+  approximate centre, sized by its approximate historic area.
+- **Provinces:** 499 (393 land, 106 sea), each one contiguous, with no
+  X-crossings. Land provinces per county are as before, and every land
+  province keeps one of the old province names. Sea provinces are smaller
+  near the coast.
+- **Relief and terrain:** a new heightmap from the main uplands (Highlands,
+  Southern Uplands, Lakes, Pennines, Wales, the moors, and the Irish
+  mountains), with 21 mountain, 64 hills, 3 forest and 2 marsh provinces.
+  `world_normal.bmp` is now half the map size, as the engine expects.
+- **Every coordinate file is regenerated** in one convention (z measured from
+  the bottom of the map): `positions.txt`, `unitstacks.txt`, `buildings.txt`
+  (all building types, with ports facing their sea province) and
+  `weatherpositions.txt`. The old `buildings.txt` and `positions.txt` measured
+  z from the top, which put every building in the wrong place.
+- **Supply:** 121 supply hubs (`supply_nodes.txt`, one per county seat) joined
+  by 115 roads (`railways.txt`). Both files were empty before.
+- **Other files:** 11 island straits in `adjacencies.csv`. The 16 strategic
+  regions are reassigned; the four sea regions now follow the real seas. One
+  airport and rocket site per county seat. An empty `ambient_object.txt`, so
+  the base game's 1936 objects are not placed off the map. `rivers.bmp` uses
+  white for land and grey for sea.
+- **History:** `history/states` and `history/units` point at the new province
+  ids. Ports, forts, victory points and starting armies stay in their own
+  county, at the new province nearest the old one. The old Anglesey fort that
+  sat on a province outside Anglesey is fixed.
+
 ## 0.6.16 - stop emptying the AI databases
 
 0.6.15 loaded (its bookmark and Mexico fixes show in the log) and still crashed

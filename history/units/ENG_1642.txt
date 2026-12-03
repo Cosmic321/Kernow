@@ -63,10 +63,10 @@ division_template = {
 units = {
 	fleet = {
 		name = "The Fleet for the Parliament"
-		naval_base = 44
+		naval_base = 45
 		task_force = {
 			name = "The Narrow Seas Squadron"
-			location = 44
+			location = 45
 			ship = {
 				name = "Constant Warwick"
 				definition = destroyer
@@ -119,137 +119,137 @@ units = {
 	}
 	division = {
 		name = "Earl of Essex's Regiment of Foot"
-		location = 69
+		location = 73
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Lord Brooke's Regiment of Foot"
-		location = 117
+		location = 118
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Denzil Holles's Regiment of Foot"
-		location = 69
+		location = 73
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Ballard's Regiment of Foot"
-		location = 5
+		location = 7
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Meldrum's Regiment of Foot"
-		location = 82
+		location = 83
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Constable's Regiment of Foot"
-		location = 133
+		location = 134
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Robartes's Regiment of Foot"
-		location = 35
+		location = 36
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Lord Saye and Sele's Regiment of Foot"
-		location = 5
+		location = 7
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Charles Essex's Regiment of Foot"
-		location = 82
+		location = 83
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Cholmeley's Regiment of Foot"
-		location = 69
+		location = 73
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Mandeville's Regiment of Foot"
-		location = 51
+		location = 53
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Wharton's Regiment of Foot"
-		location = 136
+		location = 139
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Stapleton's Regiment of Horse"
-		location = 69
+		location = 73
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "Balfour's Regiment of Horse"
-		location = 69
+		location = 73
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "Fielding's Regiment of Horse"
-		location = 53
+		location = 54
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "Harley's Regiment of Horse"
-		location = 39
+		location = 40
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "Browne's Dragoons"
-		location = 69
+		location = 73
 		division_template = "Dragoon Regiment"
 	}
 	division = {
 		name = "London Trained Bands"
-		location = 69
+		location = 73
 		division_template = "Trained Band"
 	}
 	division = {
 		name = "Lord Fairfax's Northern Army"
-		location = 136
+		location = 139
 		division_template = "Army of the Covenant"
 	}
 	division = {
 		name = "Waller's Southern Association"
-		location = 43
+		location = 46
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Eastern Association"
-		location = 77
+		location = 78
 		division_template = "Army of the Covenant"
 	}
 	division = {
 		name = "Portsmouth Garrison"
-		location = 43
+		location = 46
 		division_template = "Trained Band"
 	}
 	division = {
 		name = "Hull Garrison"
-		location = 133
+		location = 134
 		division_template = "Trained Band"
 	}
 	division = {
 		name = "Essex Artillery Train"
-		location = 69
+		location = 73
 		division_template = "Artillery Train"
 	}
 	division = {
 		name = "Sir Thomas Fairfax's Regiment of Horse"
-		location = 136
+		location = 139
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "Lord Grey of Warke's Regiment of Horse"
-		location = 21
+		location = 22
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "John Hampden's Regiment of Foot"
-		location = 5
+		location = 7
 		division_template = "Regiment of Foot"
 	}
 }

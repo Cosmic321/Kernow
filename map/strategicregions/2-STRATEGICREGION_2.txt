@@ -3,7 +3,7 @@ strategic_region={
 	name="STRATEGICREGION_2"
 	provinces={
 		14 15 16 17 24 25 26 27 28 29 30 31 39 40 41
-		42 99 100 101 102 122 123 124 125
+		42 100 101 102 103 123 124 125 126
 	}
 	weather={
 		period={

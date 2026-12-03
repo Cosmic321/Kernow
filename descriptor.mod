@@ -6,7 +6,7 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.6.16"
+version="0.7.0"
 supported_version="1.20.*"
 
 # Total conversion: these folders are replaced outright so that no vanilla 1936

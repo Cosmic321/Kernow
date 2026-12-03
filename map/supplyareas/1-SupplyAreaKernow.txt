@@ -1,6 +1,6 @@
-# Kernow: one supply area over the whole kingdom.  1.20 supply comes from
-# the supply_node rows in map/buildings.txt (one per land province); this
-# file only has to exist and must not name vanilla states.
+# Kernow: one supply area over the whole kingdom.  Supply itself comes from the
+# hubs in map/supply_nodes.txt and the roads in map/railways.txt; this file only
+# has to exist and must not name vanilla states.
 supply_area = {
 	id = 1
 	name = "SUPPLYAREA_1"

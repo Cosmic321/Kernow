@@ -22,10 +22,10 @@ division_template = {
 units = {
 	fleet = {
 		name = "The Ulster Squadron"
-		naval_base = 260
+		naval_base = 280
 		task_force = {
 			name = "The Antrim Squadron"
-			location = 260
+			location = 280
 			ship = {
 				name = "Carrickfergus"
 				definition = destroyer
@@ -46,27 +46,27 @@ units = {
 	}
 	division = {
 		name = "Laggan Regiment"
-		location = 370
+		location = 390
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Derry Garrison"
-		location = 370
+		location = 390
 		division_template = "Trained Band"
 	}
 	division = {
 		name = "Enniskillen Garrison"
-		location = 285
+		location = 306
 		division_template = "Trained Band"
 	}
 	division = {
 		name = "Monro's Regiment"
-		location = 285
+		location = 306
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Carrickfergus Garrison"
-		location = 259
+		location = 279
 		division_template = "Trained Band"
 	}
 }

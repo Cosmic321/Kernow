@@ -32,10 +32,10 @@ division_template = {
 units = {
 	fleet = {
 		name = "The Dublin Squadron"
-		naval_base = 291
+		naval_base = 308
 		task_force = {
 			name = "The Dublin Frigates"
-			location = 291
+			location = 308
 			ship = {
 				name = "Dublin Frigate"
 				definition = destroyer
@@ -56,27 +56,27 @@ units = {
 	}
 	division = {
 		name = "Ormond's Regiment of Foot"
-		location = 289
+		location = 309
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Dublin Garrison"
-		location = 289
+		location = 309
 		division_template = "Trained Band"
 	}
 	division = {
 		name = "Inchiquin's Regiment of Horse"
-		location = 305
+		location = 324
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "Trim Garrison"
-		location = 331
+		location = 352
 		division_template = "Trained Band"
 	}
 	division = {
 		name = "Drogheda Garrison"
-		location = 324
+		location = 344
 		division_template = "Trained Band"
 	}
 }

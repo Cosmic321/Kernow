@@ -13,12 +13,12 @@ state = {
 			buildings = {
 				infrastructure = 2
 
-				175 = { naval_base = 2 }
+				179 = { naval_base = 2 }
 			}
 		}
-		victory_points = { 175 3 }
+		victory_points = { 179 3 }
 	}
-	provinces = { 173 174 175 176 }
+	provinces = { 176 177 178 179 }
 	local_supplies = 0.0
 }
 
@@ -38,10 +38,10 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 178 1 }
-		victory_points = { 179 1 }
+		victory_points = { 180 1 }
+		victory_points = { 181 1 }
 	}
-	provinces = { 177 178 179 }
+	provinces = { 180 181 182 }
 	local_supplies = 0.0
 }
 
@@ -64,9 +64,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 183 1 }
+		victory_points = { 185 1 }
 	}
-	provinces = { 180 181 182 183 384 385 }
+	provinces = { 183 184 185 186 187 188 189 190 191 }
 	local_supplies = 0.0
 }
 
@@ -86,9 +86,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 186 2 }
+		victory_points = { 194 2 }
 	}
-	provinces = { 184 185 186 }
+	provinces = { 192 193 194 }
 	local_supplies = 0.0
 }
 
@@ -108,9 +108,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 187 1 }
+		victory_points = { 195 1 }
 	}
-	provinces = { 187 188 }
+	provinces = { 195 196 }
 	local_supplies = 0.0
 }
 
@@ -130,9 +130,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 189 1 }
+		victory_points = { 198 1 }
 	}
-	provinces = { 189 190 }
+	provinces = { 197 198 }
 	local_supplies = 0.0
 }
 
@@ -153,7 +153,7 @@ state = {
 			}
 		}
 	}
-	provinces = { 386 387 }
+	provinces = { 199 200 }
 	local_supplies = 0.0
 }
 
@@ -173,9 +173,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 192 1 }
+		victory_points = { 201 1 }
 	}
-	provinces = { 191 192 }
+	provinces = { 201 202 }
 	local_supplies = 0.0
 }
 
@@ -195,9 +195,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 194 1 }
+		victory_points = { 203 1 }
 	}
-	provinces = { 193 194 }
+	provinces = { 203 }
 	local_supplies = 0.0
 }
 
@@ -216,12 +216,12 @@ state = {
 			buildings = {
 				infrastructure = 2
 
-				196 = { bunker = 2 }
+				205 = { bunker = 2 }
 			}
 		}
-		victory_points = { 196 1 }
+		victory_points = { 205 1 }
 	}
-	provinces = { 195 196 }
+	provinces = { 204 205 }
 	local_supplies = 0.0
 }
 
@@ -241,9 +241,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 198 2 }
+		victory_points = { 208 2 }
 	}
-	provinces = { 197 198 199 }
+	provinces = { 206 207 208 }
 	local_supplies = 0.0
 }
 
@@ -264,12 +264,12 @@ state = {
 				arms_factory = 1
 				dockyard = 1
 
-				200 = { bunker = 4 naval_base = 3 }
+				210 = { bunker = 4 naval_base = 3 }
 			}
 		}
-		victory_points = { 200 5 }
+		victory_points = { 210 5 }
 	}
-	provinces = { 200 201 202 }
+	provinces = { 209 210 211 }
 	local_supplies = 0.0
 }
 
@@ -289,9 +289,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 203 1 }
+		victory_points = { 212 1 }
 	}
-	provinces = { 203 204 205 }
+	provinces = { 212 213 214 }
 	local_supplies = 0.0
 }
 
@@ -313,13 +313,13 @@ state = {
 			buildings = {
 				infrastructure = 2
 
-				206 = { naval_base = 2 }
+				215 = { naval_base = 2 }
 			}
 		}
-		victory_points = { 207 1 }
-		victory_points = { 208 1 }
+		victory_points = { 215 1 }
+		victory_points = { 216 1 }
 	}
-	provinces = { 206 207 208 }
+	provinces = { 215 216 217 }
 	local_supplies = 0.0
 }
 
@@ -341,12 +341,12 @@ state = {
 			buildings = {
 				infrastructure = 1
 
-				212 = { naval_base = 1 }
+				223 = { naval_base = 1 }
 			}
 		}
-		victory_points = { 212 2 }
+		victory_points = { 222 2 }
 	}
-	provinces = { 209 210 211 212 383 }
+	provinces = { 218 219 220 221 222 223 }
 	local_supplies = 0.0
 }
 
@@ -369,9 +369,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 215 1 }
+		victory_points = { 224 1 }
 	}
-	provinces = { 213 214 215 216 }
+	provinces = { 224 225 226 227 228 }
 	local_supplies = 0.0
 }
 
@@ -391,9 +391,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 218 1 }
+		victory_points = { 229 1 }
 	}
-	provinces = { 217 218 }
+	provinces = { 229 230 }
 	local_supplies = 0.0
 }
 
@@ -413,9 +413,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 219 1 }
+		victory_points = { 231 1 }
 	}
-	provinces = { 219 220 }
+	provinces = { 231 }
 	local_supplies = 0.0
 }
 
@@ -436,7 +436,7 @@ state = {
 			}
 		}
 	}
-	provinces = { 221 222 223 }
+	provinces = { 232 233 234 }
 	local_supplies = 0.0
 }
 
@@ -458,12 +458,12 @@ state = {
 			buildings = {
 				infrastructure = 2
 
-				227 = { bunker = 2 }
+				238 = { bunker = 2 }
 			}
 		}
-		victory_points = { 227 1 }
+		victory_points = { 238 1 }
 	}
-	provinces = { 224 225 226 227 }
+	provinces = { 235 236 237 238 }
 	local_supplies = 0.0
 }
 
@@ -483,9 +483,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 228 1 }
+		victory_points = { 239 1 }
 	}
-	provinces = { 228 229 }
+	provinces = { 239 240 }
 	local_supplies = 0.0
 }
 
@@ -505,9 +505,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 231 1 }
+		victory_points = { 241 1 }
 	}
-	provinces = { 230 231 }
+	provinces = { 241 242 }
 	local_supplies = 0.0
 }
 
@@ -527,9 +527,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 232 1 }
+		victory_points = { 244 1 }
 	}
-	provinces = { 232 233 }
+	provinces = { 243 244 }
 	local_supplies = 0.0
 }
 
@@ -548,12 +548,12 @@ state = {
 			buildings = {
 				infrastructure = 1
 
-				379 = { bunker = 1 naval_base = 1 }
+				245 = { bunker = 1 naval_base = 1 }
 			}
 		}
-		victory_points = { 379 1 }
+		victory_points = { 245 1 }
 	}
-	provinces = { 378 379 }
+	provinces = { 245 246 247 }
 	local_supplies = 0.0
 }
 
@@ -573,9 +573,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 234 1 }
+		victory_points = { 249 1 }
 	}
-	provinces = { 234 235 }
+	provinces = { 248 249 }
 	local_supplies = 0.0
 }
 
@@ -598,9 +598,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 237 2 }
+		victory_points = { 252 2 }
 	}
-	provinces = { 236 237 238 239 }
+	provinces = { 250 251 252 253 }
 	local_supplies = 0.0
 }
 
@@ -620,9 +620,9 @@ state = {
 				infrastructure = 2
 			}
 		}
-		victory_points = { 240 2 }
+		victory_points = { 255 2 }
 	}
-	provinces = { 240 241 }
+	provinces = { 254 255 }
 	local_supplies = 0.0
 }
 
@@ -645,10 +645,10 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 244 1 }
-		victory_points = { 382 1 }
+		victory_points = { 258 1 }
+		victory_points = { 256 1 }
 	}
-	provinces = { 242 243 244 382 }
+	provinces = { 256 257 258 259 260 }
 	local_supplies = 0.0
 }
 
@@ -668,9 +668,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 245 1 }
+		victory_points = { 262 1 }
 	}
-	provinces = { 245 246 247 }
+	provinces = { 261 262 263 }
 	local_supplies = 0.0
 }
 
@@ -690,9 +690,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 248 1 }
+		victory_points = { 264 1 }
 	}
-	provinces = { 248 249 }
+	provinces = { 264 265 }
 	local_supplies = 0.0
 }
 
@@ -711,12 +711,12 @@ state = {
 			buildings = {
 				infrastructure = 2
 
-				252 = { bunker = 4 }
+				267 = { bunker = 4 }
 			}
 		}
-		victory_points = { 252 3 }
+		victory_points = { 267 3 }
 	}
-	provinces = { 250 251 252 }
+	provinces = { 266 267 268 }
 	local_supplies = 0.0
 }
 
@@ -739,9 +739,9 @@ state = {
 				infrastructure = 1
 			}
 		}
-		victory_points = { 254 1 }
+		victory_points = { 270 1 }
 	}
-	provinces = { 253 254 255 }
+	provinces = { 269 270 271 }
 	local_supplies = 0.0
 }
 
@@ -762,7 +762,7 @@ state = {
 			}
 		}
 	}
-	provinces = { 256 257 258 }
+	provinces = { 272 273 274 }
 	local_supplies = 0.0
 }
 
@@ -783,7 +783,7 @@ state = {
 			}
 		}
 	}
-	provinces = { 380 381 }
+	provinces = { 275 276 277 }
 	local_supplies = 0.0
 }
 

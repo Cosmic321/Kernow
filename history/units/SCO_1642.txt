@@ -43,10 +43,10 @@ division_template = {
 units = {
 	fleet = {
 		name = "The Scottish Squadron"
-		naval_base = 206
+		naval_base = 215
 		task_force = {
 			name = "The Forth Squadron"
-			location = 206
+			location = 215
 			ship = {
 				name = "Unicorn"
 				definition = destroyer
@@ -75,42 +75,42 @@ units = {
 	}
 	division = {
 		name = "Leven's Regiment of Foot"
-		location = 200
+		location = 210
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Baillie's Regiment of Foot"
-		location = 224
+		location = 237
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Loudoun's Regiment of Foot"
-		location = 184
+		location = 193
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Lindsay's Regiment of Foot"
-		location = 206
+		location = 217
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Army of the Covenant"
-		location = 200
+		location = 210
 		division_template = "Army of the Covenant"
 	}
 	division = {
 		name = "Leslie's Regiment of Horse"
-		location = 230
+		location = 242
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "Argyll's Highlanders"
-		location = 180
+		location = 185
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Edinburgh Castle Garrison"
-		location = 200
+		location = 210
 		division_template = "Trained Band"
 	}
 }
