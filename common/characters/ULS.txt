@@ -29,7 +29,7 @@ characters = {
 			navy = { large = GFX_portrait_ULS_stewart_r }
 		}
 		country_leader = {
-			ideology = covenanter
+			ideology = covenanter_creed
 		}
 		corps_commander = {
 			skill = 3

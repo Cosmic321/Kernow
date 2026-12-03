@@ -45,7 +45,7 @@ characters = {
 			navy = { large = GFX_portrait_ROY_charles_i }
 		}
 		country_leader = {
-			ideology = absolutist_royalist
+			ideology = absolutist_royalist_creed
 			expire = "1649.1.30"
 		}
 		corps_commander = {

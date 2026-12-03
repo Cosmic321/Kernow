@@ -83,7 +83,7 @@ characters = {
 			navy = { large = GFX_portrait_IRE_bellings }
 		}
 		country_leader = {
-			ideology = catholic_confederate
+			ideology = catholic_confederate_creed
 		}
 	}
 	IRE_rinuccini = {

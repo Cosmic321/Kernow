@@ -5,14 +5,16 @@
 # country can actually have).  Our earlier file put the can_*/modifiers keys
 # inside the type, which is what the load thread rejected 40 times: rules belong
 # in a `rules = { }` block on the ideology, and the tension weights and
-# modifiers on the ideology itself.  Each ideology here has exactly one type of
-# the same name, so `has_government = covenanter` and `ruling_party =
-# covenanter` keep working.
+# modifiers on the ideology itself.  Each ideology here has exactly one type,
+# named <ideology>_creed.  A type must NOT share its ideology's name (the base
+# game names its type fascism_ideology for this reason): characters take the
+# type (`ideology = covenanter_creed`), while `has_government` and
+# `ruling_party` take the ideology (`covenanter`).
 ideologies = {
 
 	absolutist_royalist = {
 		types = {
-			absolutist_royalist = { }
+			absolutist_royalist_creed = { }
 		}
 
 		color = { 122 24 32 }
@@ -43,7 +45,7 @@ ideologies = {
 
 	moderate_parliamentarian = {
 		types = {
-			moderate_parliamentarian = { }
+			moderate_parliamentarian_creed = { }
 		}
 
 		color = { 190 140 60 }
@@ -74,7 +76,7 @@ ideologies = {
 
 	radical_parliamentarian = {
 		types = {
-			radical_parliamentarian = { }
+			radical_parliamentarian_creed = { }
 		}
 
 		color = { 200 90 40 }
@@ -106,7 +108,7 @@ ideologies = {
 
 	covenanter = {
 		types = {
-			covenanter = { }
+			covenanter_creed = { }
 		}
 
 		color = { 30 70 140 }
@@ -137,7 +139,7 @@ ideologies = {
 
 	catholic_confederate = {
 		types = {
-			catholic_confederate = { }
+			catholic_confederate_creed = { }
 		}
 
 		color = { 30 120 70 }

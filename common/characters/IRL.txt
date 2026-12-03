@@ -7,7 +7,7 @@ characters = {
 			navy = { large = GFX_portrait_ROY_ormond }
 		}
 		country_leader = {
-			ideology = absolutist_royalist
+			ideology = absolutist_royalist_creed
 		}
 		corps_commander = {
 			skill = 4

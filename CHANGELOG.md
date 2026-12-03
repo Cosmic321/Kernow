@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.14
+
+- Crash suspect: each of the five ideologies had a single type with the same
+  name as the ideology itself (`covenanter = { types = { covenanter = { } } }`).
+  The base game never does this; its fascist type is called `fascism_ideology`
+  for this reason. A character's `ideology = covenanter` could resolve to the
+  ideology instead of a type. The types are now `<ideology>_creed`, the seven
+  country leaders use them, and they have localisation. `ruling_party` and
+  `has_government` still take the ideology names.
+- Blank-override the base game's `MEX_scripted_effects .txt` (the file name
+  contains a space; 26 error lines).
+
 ## 0.6.13
 
 - Blank-override the base game's country-specific scripted effects, triggers

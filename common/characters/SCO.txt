@@ -7,7 +7,7 @@ characters = {
 			navy = { large = GFX_portrait_SCO_argyll }
 		}
 		country_leader = {
-			ideology = covenanter
+			ideology = covenanter_creed
 			expire = "1661.5.27"
 		}
 	}

@@ -7,7 +7,7 @@ characters = {
 			navy = { large = GFX_portrait_ENG_pym }
 		}
 		country_leader = {
-			ideology = moderate_parliamentarian
+			ideology = moderate_parliamentarian_creed
 			expire = "1643.12.8"
 		}
 	}
