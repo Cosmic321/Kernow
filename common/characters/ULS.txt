@@ -1,3 +1,5 @@
+# Kernow core: the people of 1642 - rulers, generals and admirals, without the add-on traits
+# and advisor roles (those are in the Politics add-on's copy of this file).
 characters = {
 	ULS_montgomery = {
 		name = ULS_montgomery
@@ -12,13 +14,6 @@ characters = {
 			defense_skill = 2
 			planning_skill = 3
 			logistics_skill = 2
-			traits = { kw_trait_ironside }
-		}
-		advisor = {
-			slot = high_command
-			idea_token = ULS_montgomery_advisor
-			traits = { kw_hc_field_general }
-			cost = 100
 		}
 	}
 	ULS_stewart_r = {
@@ -37,7 +32,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { kw_trait_old_soldier }
 		}
 	}
 	ULS_stewart_w = {
@@ -53,7 +47,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { kw_trait_siege_master }
 		}
 	}
 	ULS_monro = {
@@ -69,41 +62,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { kw_trait_old_soldier }
-		}
-		advisor = {
-			slot = army_chief
-			idea_token = ULS_monro_advisor
-			traits = { kw_army_chief_drill }
-			cost = 100
-		}
-	}
-	ULS_mervyn = {
-		name = ULS_mervyn
-		portraits = {
-			civilian = { large = GFX_portrait_ULS_mervyn }
-			army = { large = GFX_portrait_ULS_mervyn }
-			navy = { large = GFX_portrait_ULS_mervyn }
-		}
-		advisor = {
-			slot = political_advisor
-			idea_token = ULS_mervyn_advisor
-			traits = { kw_settlement_man }
-			cost = 150
-		}
-	}
-	ULS_leslie = {
-		name = ULS_leslie
-		portraits = {
-			civilian = { large = GFX_portrait_ULS_leslie }
-			army = { large = GFX_portrait_ULS_leslie }
-			navy = { large = GFX_portrait_ULS_leslie }
-		}
-		advisor = {
-			slot = theorist
-			idea_token = ULS_leslie_advisor
-			traits = { kw_theorist_scripture }
-			cost = 100
 		}
 	}
 }

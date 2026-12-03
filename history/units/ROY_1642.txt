@@ -1,7 +1,9 @@
+# Kernow core: the 1642 armies in base-game infantry, cavalry and artillery, without
+# fleets.  The Armies add-on replaces this file with the 1642 regiments and ships.
 division_template = {
 	name = "Regiment of Foot"
 	regiments = {
-		kw_pike_and_shot = { 0 0 }
+		infantry = { 0 0 }
 	}
 	support = { }
 	start_experience_factor = 0.1
@@ -11,7 +13,7 @@ division_template = {
 division_template = {
 	name = "Regiment of Horse"
 	regiments = {
-		kw_horse = { 0 0 }
+		cavalry = { 0 0 }
 	}
 	support = { }
 	start_experience_factor = 0.15
@@ -21,8 +23,8 @@ division_template = {
 division_template = {
 	name = "Army of the Covenant"
 	regiments = {
-		kw_pike_and_shot = { 0 0 }
-		kw_pike_and_shot = { 1 0 }
+		infantry = { 0 0 }
+		infantry = { 1 0 }
 	}
 	support = { }
 	start_experience_factor = 0.1
@@ -32,7 +34,7 @@ division_template = {
 division_template = {
 	name = "Artillery Train"
 	regiments = {
-		kw_ordnance = { 0 0 }
+		artillery_brigade = { 0 0 }
 	}
 	support = { }
 	start_experience_factor = 0.1
@@ -42,8 +44,8 @@ division_template = {
 division_template = {
 	name = "Trained Band"
 	regiments = {
-		kw_pike_and_shot = { 0 0 }
-		kw_pike_and_shot = { 1 0 }
+		infantry = { 0 0 }
+		infantry = { 1 0 }
 	}
 	support = { }
 	start_experience_factor = 0.1
@@ -53,7 +55,7 @@ division_template = {
 division_template = {
 	name = "Dragoon Regiment"
 	regiments = {
-		kw_dragoon_regiment = { 0 0 }
+		cavalry = { 0 0 }
 	}
 	support = { }
 	start_experience_factor = 0.15
@@ -61,38 +63,6 @@ division_template = {
 	start_manpower_factor = 0.9
 }
 units = {
-	fleet = {
-		name = "The King's Ships"
-		naval_base = 24
-		task_force = {
-			name = "The Western Squadron"
-			location = 24
-			ship = {
-				name = "Assurance Royal"
-				definition = destroyer
-				start_experience_factor = 0.2
-				equipment = {
-					ship_hull_light_1 = { amount = 1 owner = ROY version_name = "Frigate" }
-				}
-			}
-			ship = {
-				name = "Charles"
-				definition = destroyer
-				start_experience_factor = 0.2
-				equipment = {
-					ship_hull_light_1 = { amount = 1 owner = ROY version_name = "Frigate" }
-				}
-			}
-			ship = {
-				name = "Antelope"
-				definition = destroyer
-				start_experience_factor = 0.2
-				equipment = {
-					ship_hull_light_1 = { amount = 1 owner = ROY version_name = "Frigate" }
-				}
-			}
-		}
-	}
 	division = {
 		name = "Fielding's Regiment of Foot"
 		location = 99

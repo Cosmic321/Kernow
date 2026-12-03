@@ -1,0 +1,116 @@
+division_template = {
+	name = "Regiment of Foot"
+	regiments = {
+		kw_pike_and_shot = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Army of the Covenant"
+	regiments = {
+		kw_pike_and_shot = { 0 0 }
+		kw_pike_and_shot = { 1 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Regiment of Horse"
+	regiments = {
+		kw_horse = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.15
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Trained Band"
+	regiments = {
+		kw_pike_and_shot = { 0 0 }
+		kw_pike_and_shot = { 1 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+units = {
+	fleet = {
+		name = "The Scottish Squadron"
+		naval_base = 218
+		task_force = {
+			name = "The Forth Squadron"
+			location = 218
+			ship = {
+				name = "Unicorn"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = SCO version_name = "Frigate" }
+				}
+			}
+			ship = {
+				name = "Covenant"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = SCO version_name = "Frigate" }
+				}
+			}
+			ship = {
+				name = "Leith Frigate"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = SCO version_name = "Frigate" }
+				}
+			}
+		}
+	}
+	division = {
+		name = "Leven's Regiment of Foot"
+		location = 211
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Baillie's Regiment of Foot"
+		location = 239
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Loudoun's Regiment of Foot"
+		location = 195
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Lindsay's Regiment of Foot"
+		location = 217
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Army of the Covenant"
+		location = 211
+		division_template = "Army of the Covenant"
+	}
+	division = {
+		name = "Leslie's Regiment of Horse"
+		location = 246
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Argyll's Highlanders"
+		location = 190
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Edinburgh Castle Garrison"
+		location = 211
+		division_template = "Trained Band"
+	}
+}

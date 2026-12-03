@@ -1,3 +1,5 @@
+# Kernow core: the people of 1642 - rulers, generals and admirals, without the add-on traits
+# and advisor roles (those are in the Politics add-on's copy of this file).
 characters = {
 	SCT_montrose = {
 		name = SCT_montrose
@@ -16,7 +18,6 @@ characters = {
 			defense_skill = 5
 			planning_skill = 4
 			logistics_skill = 3
-			traits = { kw_trait_charging_leader }
 		}
 	}
 	SCT_macolla = {
@@ -32,55 +33,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { kw_trait_charging_leader }
-		}
-		advisor = {
-			slot = army_chief
-			idea_token = SCT_macolla_advisor
-			traits = { kw_army_chief_highland }
-			cost = 100
-		}
-	}
-	SCT_aboyne = {
-		name = SCT_aboyne
-		portraits = {
-			civilian = { large = GFX_portrait_SCT_aboyne }
-			army = { large = GFX_portrait_SCT_aboyne }
-			navy = { large = GFX_portrait_SCT_aboyne }
-		}
-		advisor = {
-			slot = political_advisor
-			idea_token = SCT_aboyne_advisor
-			traits = { kw_highland_chief }
-			cost = 150
-		}
-	}
-	SCT_airlie = {
-		name = SCT_airlie
-		portraits = {
-			civilian = { large = GFX_portrait_SCT_airlie }
-			army = { large = GFX_portrait_SCT_airlie }
-			navy = { large = GFX_portrait_SCT_airlie }
-		}
-		advisor = {
-			slot = political_advisor
-			idea_token = SCT_airlie_advisor
-			traits = { kw_highland_chief }
-			cost = 150
-		}
-	}
-	SCT_wishart = {
-		name = SCT_wishart
-		portraits = {
-			civilian = { large = GFX_portrait_SCT_wishart }
-			army = { large = GFX_portrait_SCT_wishart }
-			navy = { large = GFX_portrait_SCT_wishart }
-		}
-		advisor = {
-			slot = theorist
-			idea_token = SCT_wishart_advisor
-			traits = { kw_theorist_highland }
-			cost = 100
 		}
 	}
 }

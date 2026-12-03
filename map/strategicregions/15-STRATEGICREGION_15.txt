@@ -2,8 +2,7 @@ strategic_region={
 	id=15
 	name="STRATEGICREGION_15"
 	provinces={
-		401 406 411 412 413 417 425 427 428 435 436 446 447 450 452
-		462 469
+		401 404 408 416 420 430 431 434 436 438 453 457 459 461 462
 	}
 	naval_terrain=water_deep_ocean
 	weather={

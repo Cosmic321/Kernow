@@ -1,7 +1,9 @@
+# Kernow core: the 1642 armies in base-game infantry, cavalry and artillery, without
+# fleets.  The Armies add-on replaces this file with the 1642 regiments and ships.
 division_template = {
 	name = "Regiment of Foot"
 	regiments = {
-		kw_pike_and_shot = { 0 0 }
+		infantry = { 0 0 }
 	}
 	support = { }
 	start_experience_factor = 0.1
@@ -11,8 +13,8 @@ division_template = {
 division_template = {
 	name = "Trained Band"
 	regiments = {
-		kw_pike_and_shot = { 0 0 }
-		kw_pike_and_shot = { 1 0 }
+		infantry = { 0 0 }
+		infantry = { 1 0 }
 	}
 	support = { }
 	start_experience_factor = 0.1
@@ -22,7 +24,7 @@ division_template = {
 division_template = {
 	name = "Regiment of Horse"
 	regiments = {
-		kw_horse = { 0 0 }
+		cavalry = { 0 0 }
 	}
 	support = { }
 	start_experience_factor = 0.15
@@ -30,53 +32,29 @@ division_template = {
 	start_manpower_factor = 0.9
 }
 units = {
-	fleet = {
-		name = "The Dublin Squadron"
-		naval_base = 308
-		task_force = {
-			name = "The Dublin Frigates"
-			location = 308
-			ship = {
-				name = "Dublin Frigate"
-				definition = destroyer
-				start_experience_factor = 0.2
-				equipment = {
-					ship_hull_light_1 = { amount = 1 owner = IRL version_name = "Frigate" }
-				}
-			}
-			ship = {
-				name = "St Lawrence"
-				definition = destroyer
-				start_experience_factor = 0.2
-				equipment = {
-					ship_hull_light_1 = { amount = 1 owner = IRL version_name = "Frigate" }
-				}
-			}
-		}
-	}
 	division = {
 		name = "Ormond's Regiment of Foot"
-		location = 309
+		location = 315
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Dublin Garrison"
-		location = 309
+		location = 315
 		division_template = "Trained Band"
 	}
 	division = {
 		name = "Inchiquin's Regiment of Horse"
-		location = 324
+		location = 331
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "Trim Garrison"
-		location = 352
+		location = 355
 		division_template = "Trained Band"
 	}
 	division = {
 		name = "Drogheda Garrison"
-		location = 344
+		location = 348
 		division_template = "Trained Band"
 	}
 }

@@ -1,5 +1,88 @@
 # Changelog
 
+## 0.8.0 - rebuilt as a core mod and four add-ons
+
+Every build since round four has died at the same address (`0x…03BD`) while
+initialising the game. Fixing the errors the logs named did not move it, and
+neither did rebuilding the map on the real coastline in 0.7.0. So this version
+changes what every one of those builds had in common.
+
+### The map is now the base game's size
+
+Every Kernow map so far was 2048 × 2048. The base game's is 5632 × 2048, and
+every map texture the mod does not ship (`map/terrain`, the colour and water
+maps, the city lights) is made for that size. The map is now 5632 × 2048 with
+the islands in the middle:
+
+* `provinces`, `heightmap`, `terrain` and `rivers` 5632 × 2048,
+  `world_normal` 2816 × 1024, and `trees` 1650 × 600, all at the base game's sizes;
+* 398 land provinces (the same counties and coastline as 0.7.0) and 826 sea zones;
+* every province's bounding box is under the engine's 256 px limit. 0.7.0's open
+  sea zones went over it, which is the `TOO LARGE BOX` warning;
+* two new sea regions for the open water: 17 *The Western Ocean* and
+  18 *The German Ocean*;
+* all state, building, port, victory-point, railway, supply, airport and army
+  references moved to the new province ids, and checked against the new map.
+
+### A core that runs on the base game's systems
+
+The mod is split in five, so that the first launch carries as little of our own
+content as possible, and so that a crash names the part that causes it:
+
+* **Core** (`Kernow: The Wars of the Three Kingdoms`, the repository root): the
+  map, 121 states, the seven countries, 45 rulers, generals and admirals, the five
+  creeds and the two bookmarks. Technologies, doctrines, units, equipment, laws,
+  national spirits and advisor traits are the base game's own. The starting armies
+  are the same regiments in base-game infantry, cavalry and artillery, without
+  fleets. `replace_path` drops from 27 folders to 15.
+* **Armies of 1642** (`addons/kernow_armies`): units, equipment, the
+  technology tree, AI templates, the 1642 regiments and fleets, ship and division
+  names.
+* **Doctrines of 1642** (`addons/kernow_doctrines`).
+* **Politics of 1642** (`addons/kernow_politics`): focus trees, events,
+  decisions, laws and spirits, advisors, traits, cosmetic names, AI plans, and the
+  blank copies of the base game's scripted triggers and effects.
+* **Menu and Loading Screens** (`addons/kernow_frontend`).
+
+Each add-on is its own mod, with a `dependencies` line naming the core and a
+`.mod` file for the launcher in `addons/`. Install and test order are in the
+README.
+
+### Other changes
+
+* **The doctrine add-on no longer redefines the base game's doctrine folders.**
+  `common/doctrines/folders/00_kernow_folders.txt` defined `land` and `naval`
+  under a different file name from the base game's. `replace_path` does not reach
+  that subfolder, so both definitions loaded. The file is gone, and the 1642
+  grand doctrines now sit in the base game's own folders.
+* **Four names were shared between two game databases.** They are renamed on the
+  doctrine and opinion side:
+  * subdoctrine `kw_siege_train` (also an Armies unit) is now `kw_sd_siege_train`;
+  * `kw_ordnance_train` and `kw_fire_ships` (also technologies) are now
+    `kw_sd_ordnance_train` and `kw_sd_fire_ships`;
+  * opinion modifier `kernow_covenant_bond` (also a national spirit) is now
+    `kernow_covenant_bond_opinion`.
+* **Ideologies** are rewritten in the shape of the base game's: each has
+  `dynamic_faction_names` (with localisation) and an AI flag (`ai_neutral` or
+  `ai_democratic`), as the base game's four do.
+* **`common/countries/colors.txt`** is new. `common/countries` is a replaced
+  folder, which hid the base game's copy, so the core now ships one for all 57
+  tags.
+* **Dropped**:
+  * `common/achievements.txt`, an empty override of an engine database;
+  * the frontend overrides (`base_backgrounds.txt`, `small_background.gfx`), which
+    are now only in the optional Menu add-on.
+* **Characters**: the core's copy keeps rulers, generals and admirals without
+  add-on traits. Politics ships the full files (traits and advisors). The ten
+  advisor-only characters that the country histories used to recruit are now
+  recruited by a Politics `on_startup` action, so the core's and the Armies
+  add-on's country histories name only characters the core defines.
+* `docs/INSTALL.md` and the README are rewritten for the new layout. The old map
+  previews (`docs/map_preview_*.png`) are removed, and `docs/previews/map.png` is
+  redrawn from the new map.
+
+Untested in the game. Start with the core alone.
+
 ## 0.7.0 - a new map
 
 The map is rebuilt from scratch on the real geography of the British Isles.

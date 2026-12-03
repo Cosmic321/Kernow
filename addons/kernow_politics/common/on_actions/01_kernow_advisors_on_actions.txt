@@ -1,0 +1,30 @@
+# Kernow Politics add-on: recruit the advisors who hold no command.
+# The core's country history recruits only the rulers, generals and admirals
+# it defines; the advisor-only characters exist in this add-on's copy of
+# common/characters, so they are recruited here, once, at the start.
+on_actions = {
+	on_startup = {
+		effect = {
+			ENG = {
+				recruit_character = ENG_holles
+				recruit_character = ENG_vane
+				recruit_character = ENG_lilburne
+			}
+			IRE = {
+				recruit_character = IRE_rinuccini
+			}
+			ROY = {
+				recruit_character = ROY_henrietta_maria
+				recruit_character = ROY_digby
+				recruit_character = ROY_hyde
+				recruit_character = ROY_godolphin
+			}
+			SCO = {
+				recruit_character = SCO_hamilton
+			}
+			SCT = {
+				recruit_character = SCT_aboyne
+			}
+		}
+	}
+}

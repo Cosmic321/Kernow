@@ -1,0 +1,72 @@
+division_template = {
+	name = "Regiment of Foot"
+	regiments = {
+		kw_pike_and_shot = { 0 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Trained Band"
+	regiments = {
+		kw_pike_and_shot = { 0 0 }
+		kw_pike_and_shot = { 1 0 }
+	}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+units = {
+	fleet = {
+		name = "The Ulster Squadron"
+		naval_base = 283
+		task_force = {
+			name = "The Antrim Squadron"
+			location = 283
+			ship = {
+				name = "Carrickfergus"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = ULS version_name = "Frigate" }
+				}
+			}
+			ship = {
+				name = "Belfast Frigate"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = ULS version_name = "Frigate" }
+				}
+			}
+		}
+	}
+	division = {
+		name = "Laggan Regiment"
+		location = 394
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Derry Garrison"
+		location = 394
+		division_template = "Trained Band"
+	}
+	division = {
+		name = "Enniskillen Garrison"
+		location = 310
+		division_template = "Trained Band"
+	}
+	division = {
+		name = "Monro's Regiment"
+		location = 310
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Carrickfergus Garrison"
+		location = 286
+		division_template = "Trained Band"
+	}
+}

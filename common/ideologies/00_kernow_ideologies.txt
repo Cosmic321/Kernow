@@ -1,21 +1,17 @@
-# The five creeds of 1642.
+# Kernow core: the five creeds of 1642, written in the shape of the base game's
+# common/ideologies/00_ideologies.txt.  They load beside its four ideologies.
 #
-# 1.20 splits an ideology into an outer block (colour, rules, world-tension
-# weights, country modifiers) and a list of *types* inside it (the parties a
-# country can actually have).  Our earlier file put the can_*/modifiers keys
-# inside the type, which is what the load thread rejected 40 times: rules belong
-# in a `rules = { }` block on the ideology, and the tension weights and
-# modifiers on the ideology itself.  Each ideology here has exactly one type,
-# named <ideology>_creed.  A type must NOT share its ideology's name (the base
-# game names its type fascism_ideology for this reason): characters take the
-# type (`ideology = covenanter_creed`), while `has_government` and
-# `ruling_party` take the ideology (`covenanter`).
+# Each ideology has one type, <ideology>_creed.  A type must not share its
+# ideology's name: characters take the type (`ideology = covenanter_creed`),
+# while has_government and ruling_party take the ideology (`covenanter`).
 ideologies = {
 
 	absolutist_royalist = {
 		types = {
 			absolutist_royalist_creed = { }
 		}
+
+		dynamic_faction_names = { "FACTION_NAME_ABSOLUTIST_ROYALIST_1" "FACTION_NAME_ABSOLUTIST_ROYALIST_2" }
 
 		color = { 122 24 32 }
 
@@ -40,13 +36,19 @@ ideologies = {
 			stability_factor = 0.05
 		}
 
+		faction_modifiers = {
+		}
+
 		can_be_boosted = yes
+		ai_neutral = yes
 	}
 
 	moderate_parliamentarian = {
 		types = {
 			moderate_parliamentarian_creed = { }
 		}
+
+		dynamic_faction_names = { "FACTION_NAME_MODERATE_PARLIAMENTARIAN_1" "FACTION_NAME_MODERATE_PARLIAMENTARIAN_2" }
 
 		color = { 190 140 60 }
 
@@ -71,13 +73,19 @@ ideologies = {
 			political_power_factor = 0.05
 		}
 
+		faction_modifiers = {
+		}
+
 		can_be_boosted = yes
+		ai_democratic = yes
 	}
 
 	radical_parliamentarian = {
 		types = {
 			radical_parliamentarian_creed = { }
 		}
+
+		dynamic_faction_names = { "FACTION_NAME_RADICAL_PARLIAMENTARIAN_1" "FACTION_NAME_RADICAL_PARLIAMENTARIAN_2" }
 
 		color = { 200 90 40 }
 
@@ -103,13 +111,19 @@ ideologies = {
 			stability_factor = -0.05
 		}
 
+		faction_modifiers = {
+		}
+
 		can_be_boosted = yes
+		ai_democratic = yes
 	}
 
 	covenanter = {
 		types = {
 			covenanter_creed = { }
 		}
+
+		dynamic_faction_names = { "FACTION_NAME_COVENANTER_1" "FACTION_NAME_COVENANTER_2" }
 
 		color = { 30 70 140 }
 
@@ -134,13 +148,19 @@ ideologies = {
 			army_morale_factor = 0.05
 		}
 
+		faction_modifiers = {
+		}
+
 		can_be_boosted = yes
+		ai_neutral = yes
 	}
 
 	catholic_confederate = {
 		types = {
 			catholic_confederate_creed = { }
 		}
+
+		dynamic_faction_names = { "FACTION_NAME_CATHOLIC_CONFEDERATE_1" "FACTION_NAME_CATHOLIC_CONFEDERATE_2" }
 
 		color = { 30 120 70 }
 
@@ -165,6 +185,10 @@ ideologies = {
 			army_org_factor = 0.05
 		}
 
+		faction_modifiers = {
+		}
+
 		can_be_boosted = yes
+		ai_neutral = yes
 	}
 }

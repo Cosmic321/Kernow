@@ -1,3 +1,5 @@
+# Kernow core: the people of 1642 - rulers, generals and admirals, without the add-on traits
+# and advisor roles (those are in the Politics add-on's copy of this file).
 characters = {
 	ROY_astley = {
 		name = ROY_astley
@@ -12,13 +14,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 3
 			logistics_skill = 2
-			traits = { kw_trait_old_soldier }
-		}
-		advisor = {
-			slot = high_command
-			idea_token = ROY_astley_advisor
-			traits = { kw_hc_field_general }
-			cost = 100
 		}
 	}
 	ROY_loughborough = {
@@ -34,7 +29,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 2
-			traits = { kw_trait_ironside }
 		}
 	}
 	ROY_charles_i = {
@@ -54,7 +48,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { kw_trait_royal_presence }
 		}
 	}
 	ROY_rupert = {
@@ -70,13 +63,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 4
 			logistics_skill = 3
-			traits = { kw_trait_cavalry_leader }
-		}
-		advisor = {
-			slot = army_chief
-			idea_token = ROY_rupert_advisor
-			traits = { kw_army_chief_field }
-			cost = 100
 		}
 	}
 	ROY_maurice = {
@@ -92,7 +78,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { kw_trait_cavalry_leader }
 		}
 	}
 	ROY_newcastle = {
@@ -108,13 +93,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { kw_trait_old_soldier }
-		}
-		advisor = {
-			slot = theorist
-			idea_token = ROY_newcastle_advisor
-			traits = { kw_theorist_manege }
-			cost = 100
 		}
 	}
 	ROY_hopton = {
@@ -130,7 +108,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { kw_trait_ironside }
 		}
 	}
 	ROY_goring = {
@@ -146,7 +123,6 @@ characters = {
 			defense_skill = 2
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { kw_trait_cavalry_leader }
 		}
 	}
 	ROY_lindsey = {
@@ -162,7 +138,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { kw_trait_old_soldier }
 		}
 	}
 	ROY_derby = {
@@ -178,7 +153,6 @@ characters = {
 			defense_skill = 2
 			planning_skill = 2
 			logistics_skill = 3
-			traits = { kw_trait_charging_leader }
 		}
 	}
 	ROY_pennington = {
@@ -188,61 +162,12 @@ characters = {
 			army = { large = GFX_portrait_ROY_pennington }
 			navy = { large = GFX_portrait_ROY_pennington }
 		}
-		advisor = {
-			slot = navy_chief
-			idea_token = ROY_pennington_advisor
-			traits = { kw_navy_chief_convoy }
-			cost = 100
-		}
 		navy_leader = {
 			skill = 2
 			attack_skill = 3
 			defense_skill = 3
 			planning_skill = 2
 			coordination_skill = 3
-			traits = { kw_trait_sea_dog }
-		}
-	}
-	ROY_henrietta_maria = {
-		name = ROY_henrietta_maria
-		portraits = {
-			civilian = { large = GFX_portrait_ROY_henrietta_maria }
-			army = { large = GFX_portrait_ROY_henrietta_maria }
-			navy = { large = GFX_portrait_ROY_henrietta_maria }
-		}
-		advisor = {
-			slot = political_advisor
-			idea_token = ROY_henrietta_maria_advisor
-			traits = { kw_court_intriguer }
-			cost = 150
-		}
-	}
-	ROY_digby = {
-		name = ROY_digby
-		portraits = {
-			civilian = { large = GFX_portrait_ROY_digby }
-			army = { large = GFX_portrait_ROY_digby }
-			navy = { large = GFX_portrait_ROY_digby }
-		}
-		advisor = {
-			slot = political_advisor
-			idea_token = ROY_digby_advisor
-			traits = { kw_war_party }
-			cost = 150
-		}
-	}
-	ROY_hyde = {
-		name = ROY_hyde
-		portraits = {
-			civilian = { large = GFX_portrait_ROY_hyde }
-			army = { large = GFX_portrait_ROY_hyde }
-			navy = { large = GFX_portrait_ROY_hyde }
-		}
-		advisor = {
-			slot = political_advisor
-			idea_token = ROY_hyde_advisor
-			traits = { kw_settlement_man }
-			cost = 150
 		}
 	}
 	ROY_bevill_grenville = {
@@ -258,7 +183,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 3
 			logistics_skill = 3
-			traits = { kw_trait_charging_leader }
 		}
 	}
 	ROY_slanning = {
@@ -274,7 +198,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { kw_trait_ironside }
 		}
 	}
 	ROY_trevanion = {
@@ -290,7 +213,6 @@ characters = {
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { kw_trait_old_soldier }
 		}
 	}
 	ROY_arundell = {
@@ -306,7 +228,6 @@ characters = {
 			defense_skill = 4
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { kw_trait_siege_master }
 		}
 	}
 	ROY_grenville_r = {
@@ -322,21 +243,6 @@ characters = {
 			defense_skill = 2
 			planning_skill = 2
 			logistics_skill = 2
-			traits = { kw_trait_siege_master }
-		}
-	}
-	ROY_godolphin = {
-		name = ROY_godolphin
-		portraits = {
-			civilian = { large = GFX_portrait_ROY_godolphin }
-			army = { large = GFX_portrait_ROY_godolphin }
-			navy = { large = GFX_portrait_ROY_godolphin }
-		}
-		advisor = {
-			slot = political_advisor
-			idea_token = ROY_godolphin_advisor
-			traits = { kw_lord_treasurer }
-			cost = 150
 		}
 	}
 }

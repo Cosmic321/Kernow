@@ -1,7 +1,9 @@
+# Kernow core: the 1642 armies in base-game infantry, cavalry and artillery, without
+# fleets.  The Armies add-on replaces this file with the 1642 regiments and ships.
 division_template = {
 	name = "Regiment of Foot"
 	regiments = {
-		kw_pike_and_shot = { 0 0 }
+		infantry = { 0 0 }
 	}
 	support = { }
 	start_experience_factor = 0.1
@@ -11,7 +13,7 @@ division_template = {
 division_template = {
 	name = "Regiment of Horse"
 	regiments = {
-		kw_horse = { 0 0 }
+		cavalry = { 0 0 }
 	}
 	support = { }
 	start_experience_factor = 0.15
@@ -21,8 +23,8 @@ division_template = {
 division_template = {
 	name = "Trained Band"
 	regiments = {
-		kw_pike_and_shot = { 0 0 }
-		kw_pike_and_shot = { 1 0 }
+		infantry = { 0 0 }
+		infantry = { 1 0 }
 	}
 	support = { }
 	start_experience_factor = 0.1
@@ -30,68 +32,44 @@ division_template = {
 	start_manpower_factor = 0.9
 }
 units = {
-	fleet = {
-		name = "The Confederate Squadron"
-		naval_base = 314
-		task_force = {
-			name = "The Galway Squadron"
-			location = 314
-			ship = {
-				name = "St Patrick"
-				definition = destroyer
-				start_experience_factor = 0.2
-				equipment = {
-					ship_hull_light_1 = { amount = 1 owner = IRE version_name = "Frigate" }
-				}
-			}
-			ship = {
-				name = "Galway Frigate"
-				definition = destroyer
-				start_experience_factor = 0.2
-				equipment = {
-					ship_hull_light_1 = { amount = 1 owner = IRE version_name = "Frigate" }
-				}
-			}
-		}
-	}
 	division = {
 		name = "Owen Roe O'Neill's Regiment"
-		location = 288
-		division_template = "Regiment of Foot"
-	}
-	division = {
-		name = "Preston's Leinster Regiment"
-		location = 327
-		division_template = "Regiment of Foot"
-	}
-	division = {
-		name = "Netterville's Regiment"
-		location = 379
-		division_template = "Regiment of Foot"
-	}
-	division = {
-		name = "Cork Munster Regiment"
 		location = 294
 		division_template = "Regiment of Foot"
 	}
 	division = {
+		name = "Preston's Leinster Regiment"
+		location = 333
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Netterville's Regiment"
+		location = 385
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Cork Munster Regiment"
+		location = 300
+		division_template = "Regiment of Foot"
+	}
+	division = {
 		name = "Connacht Levies"
-		location = 315
+		location = 320
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Ulster Regiment"
-		location = 374
+		location = 379
 		division_template = "Regiment of Foot"
 	}
 	division = {
 		name = "Confederate Horse"
-		location = 327
+		location = 333
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "Kilkenny Guard"
-		location = 327
+		location = 333
 		division_template = "Trained Band"
 	}
 }

@@ -1,97 +1,83 @@
 # Kernow: The Wars of the Three Kingdoms (1642–1651)
 
 A total conversion for **Hearts of Iron IV 1.20.x** set in the English, Scottish and
-Irish civil wars. The map covers **Great Britain and Ireland only** — 121 states,
-387 land provinces, 130 sea zones.
+Irish civil wars, on a map of Great Britain and Ireland: 121 county states, 398 land
+provinces and 826 sea zones. The map is the game's own size (5632 × 2048), with the
+islands in the middle and open sea around them.
 
-```
-descriptor.mod            mod manifest (inside the folder)
-kernow.mod                launcher manifest + replace_path list (goes in mod/)
-map/                      custom 2048x2048 map (provinces, heightmap, terrain, regions)
-history/states/           121 county states, 1640 / 1641 / 1642 history
-history/countries/        the seven factions
-history/units/            historical orders of battle
-common/ideologies/        five period ideologies (no fascism/democracy/communism)
-common/characters/        69 leaders, generals, admirals and advisors
-common/ai_templates/      the AI's period division templates (vanilla's are replaced)
-common/country_leader/    advisor traits
-common/unit_leader/       commander traits
-common/doctrines/         five period grand doctrines, 26 subdoctrines
-common/national_focus/    292 focuses across seven trees
-common/decisions/         24 political actions
-gfx/loadingscreens/       five real period paintings as loading screens
-gfx/main_menu/            the frontend background (a sixth painting)
-events/                   the war, the rebellion, the Covenant
-docs/                     player guide, design notes, stage tracker
-```
+![The map in August 1642](docs/previews/map.png)
 
-## Status
+## One core mod and four add-ons
 
-| Stage | Content | State |
+From 0.8.0 the mod is split in five. The **core** is the map and the people. It
+runs on the base game's own technologies, doctrines, units, laws and traits. Each
+**add-on** is a separate mod that needs the core, and puts back one part of the
+period content.
+
+| Mod (as the launcher lists it) | Folder | What it adds |
 |---|---|---|
-| 1 | Map: 121 county states, 518 provinces, VPs, resources, strategic regions | **done** |
-| 2 | 7 factions, 5 ideologies, 69 characters, 39 advisors, 9 commander traits | **done** |
-| 3 | Seven focus trees (292 focuses), 125 events, 15 news events, 24 decisions | **done** |
-| 4 | 81 period technologies; tanks, aircraft and 1944 doctrines removed | **done** |
-| 5 | 9 pike-and-shot units, 8 equipment types, era org/speed/supply, war weariness | **done** |
-| 6 | War declarations, AI, art, 5 doctrines, 6 cosmetic tags, 160 ship names | **done** except music |
+| **Kernow: The Wars of the Three Kingdoms** | repository root | the map, 121 states, 7 countries, 45 rulers, generals and admirals, 5 creeds, 2 bookmarks |
+| Kernow: Armies of 1642 | `addons/kernow_armies` | pike and shot, horse, dragoons, ordnance; 1642 equipment and technologies; the regiments and fleets of August 1642; AI templates; ship and division names |
+| Kernow: Doctrines of 1642 | `addons/kernow_doctrines` | five grand doctrines, 26 subdoctrines, 13 tracks, in the base game's land and naval doctrine tabs |
+| Kernow: Politics of 1642 | `addons/kernow_politics` | seven focus trees, events and news events, decisions, laws and spirits, advisors and their traits, commander traits, cosmetic names, AI plans |
+| Kernow: Menu and Loading Screens | `addons/kernow_frontend` | five period paintings as loading screens and a sixth as the main menu |
 
-New to the mod? Start with **`docs/GAMEPLAY.md`** — a player's guide to the seven
-factions, the doctrine system, the cabinet and the historical timeline. Recent
-changes are in `CHANGELOG.md`.
-
-Known limitations (and the workaround for each) are listed in `docs/STAGES.md`:
-music needs `.ogg` assets that cannot be generated here, and the Air technology tab
-holds the Siegecraft tree rather than aircraft because a mod cannot delete GUI tabs
-without shipping a replacement `countrytechtreeview.gui`. The army and navy doctrine
-tabs now carry period doctrines of their own.
+Politics hands out the Armies add-on's muskets and pikes in some focuses, so use
+the two together.
 
 ## Installing
 
-1. Copy this folder to `Documents/Paradox Interactive/Hearts of Iron IV/mod/kernow`.
-2. Copy `kernow.mod` to `Documents/Paradox Interactive/Hearts of Iron IV/mod/kernow.mod`
-   — it carries the `replace_path` list, without which vanilla's 1936 content
-   loads on top of ours.
-3. Enable **Kernow: The Wars of the Three Kingdoms** in the launcher.
-4. Start a new game and pick *The Standard at Nottingham* (22 August 1642) or
-   *The Long Parliament* (1 November 1640).
+The game's mod folder is `Documents/Paradox Interactive/Hearts of Iron IV/mod`.
 
-## Design decisions
+1. **Delete any old copy first**: the `mod/kernow` folder *and* `mod/kernow.mod`.
+   Files from an older version that are left in place still load, and 0.8.0 moved
+   most of the mod into `addons/`.
+2. Copy this whole folder to `mod/kernow`, so that `descriptor.mod` ends up at
+   `mod/kernow/descriptor.mod`.
+3. Copy `kernow.mod` from the folder into `mod/`.
+4. Copy the four files in `addons/` that end in `.mod` into `mod/` too:
+   `kernow_armies.mod`, `kernow_doctrines.mod`, `kernow_politics.mod` and
+   `kernow_frontend.mod`.
 
-* **One state per historic county, with the requested large-county exception.**
-  Yorkshire is split into its three ridings and Inverness-shire into north and
-  south, giving 42 English and 34 Scottish states (total 121 including the Isle of
-  Man, which is a separate lordship and a real naval prize).
+`mod/` should then hold one `kernow` folder and five `.mod` files.
+
+## First launch: core alone, then one add-on at a time
+
+1. In the launcher, make a new playset that contains **only**
+   *Kernow: The Wars of the Three Kingdoms*. Start the game and pick
+   *The Standard at Nottingham* (22 August 1642) or *The Long Parliament*
+   (1 November 1640).
+2. If that starts, add **one** add-on, launch, and repeat in this order: Armies,
+   Doctrines, Politics, Menu and Loading Screens.
+3. If a launch crashes, the add-on you just added holds the fault. Send
+   `exception.txt`, `meta.yml` and `error.log` from that crash, and say which mods
+   were in the playset.
+
+If the core alone crashes, send the same three files and say so: the fault is
+then in the map, the states, the countries or the characters.
+
+## Design notes
+
+* **One state per historic county.** Yorkshire is split into its three ridings
+  and Inverness-shire into north and south. The Isle of Man is a separate
+  lordship.
 * **Population, not fantasy manpower.** Every state carries an estimate of its
-  1642 population; state manpower is 18% of that (men of military age). England
-  and Wales total 4.9 m, Scotland 0.84 m, Ireland 1.88 m — 1.25 m manpower in
-  total, so a 5% recruitment law yields about 60,000 men under arms, which is the
-  right order of magnitude for 1642–46.
-* **Both English parties core every English state**, exactly like a vanilla civil
-  war, so occupation and re-occupation behave properly.
-* **Ireland changes hands on 23 October 1641**, not 1642: the state history has a
-  separate date block for the rebellion.
-* **Resources are relocalised, not replaced** (steel → iron, tungsten → saltpetre,
-  chromium → tin, aluminium → copper, oil → timber, rubber → hemp) because resource
-  *types* are hardcoded. See `docs/MAP.md`.
-* **The 1640 bookmark is a political standoff**, not a second civil war: the
-  factions already exist as power blocs and the shooting starts in 1642. The
-  Confederate and Royalist-Scottish tags are dormant until their events.
+  1642 population, and state manpower is 18% of it.
+* **Both English parties core every English state**, as in a vanilla civil war.
+* **Ireland changes hands on 23 October 1641**, in its own dated block in the
+  state history.
+* **Resources are relocalised, not replaced** (steel is iron, tungsten is
+  saltpetre, and so on), because resource types are fixed by the engine.
 
-## Known limitations (honest list)
+More detail: `docs/GAMEPLAY.md` (player's guide), `docs/INSTALL.md` (install and
+crash reports), `CHANGELOG.md` (what changed and why).
 
-* The map is **generated**, not hand-painted. Shapes are Voronoi counties on a
-  coarse coastline; it is recognisable and geographically sane but not survey
-  accurate. Rivers are flat (no river combat penalty yet) and the relief shading
-  is procedural. Validate in the map editor before release.
-* Advisors are not implemented yet: HOI4 advisors need idea tokens, which arrive
-  with the political mechanics in Stage 5.
-* Technology is still vanilla until Stage 4, so units use 1936 equipment names.
-* Nothing has been loaded in the actual game yet in this environment — the
-  validator catches syntax and reference errors, not runtime behaviour.
+## Known limitations
 
-## Roadmap
-
-Stages 3, 4 and 5 are complete and Stage 6 is nearly done: seven focus trees (292 focuses), 81 period technologies, nine period sub-units and eight equipment types, 125 events and 24 decisions, five real period paintings for the loading screens plus a main-menu background, 21 real portraits, and the AI's own division templates. What is left is music — which needs `.ogg` tracks that cannot be generated here — and a per-county second pass on the orders of battle. The whole list is in docs/STAGES.md.
-focuses per branch, four mutually exclusive decision points per tree, merge and
-cross-branch links, and a self-check table for every tree. See `docs/STAGES.md`.
+* The map is generated from the real coastline (Natural Earth), with counties
+  grown from their historic centres. It is not survey-accurate, the relief is
+  procedural and the rivers are flat.
+* No music.
+* Nothing in this repository has been run in the game from here. The checks are
+  static: syntax, references and map consistency. A crash report from your
+  machine is the only real test.

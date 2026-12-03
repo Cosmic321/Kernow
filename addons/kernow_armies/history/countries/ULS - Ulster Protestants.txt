@@ -1,0 +1,56 @@
+set_politics = {
+	ruling_party = covenanter
+	elections_allowed = no
+}
+set_popularities = {
+	covenanter = 60
+	moderate_parliamentarian = 25
+	absolutist_royalist = 15
+	radical_parliamentarian = 0
+	catholic_confederate = 0
+}
+capital = 120
+set_stability = 0.55
+set_war_support = 0.7
+set_research_slots = 3
+set_technology = {
+	infantry_weapons = 1
+	support_weapons = 1
+	tech_support = 1
+	motorised_infantry = 1
+	basic_train = 1
+	gw_artillery = 1
+	gwtank = 1
+	radio = 1
+	electronic_mechanical_engineering = 1
+	construction1 = 1
+	basic_machine_tools = 1
+	fuel_silos = 1
+	early_ship_hull_light = 1
+	early_ship_hull_cruiser = 1
+	basic_battery = 1
+	mtg_transport = 1
+	tech_mountaineers = 1
+}
+create_equipment_variant = {
+	name = "Frigate"
+	type = ship_hull_light_1
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_1
+		fixed_ship_engine_slot = light_ship_engine_1
+	}
+}
+add_ideas = {
+	limited_conscription
+	civilian_economy
+	export_focus
+}
+# characters
+recruit_character = ULS_stewart_r
+recruit_character = ULS_stewart_w
+recruit_character = ULS_monro
+# ULS does not exist until the 1642 start (it owns no state in 1640), so its
+# order of battle is loaded on that date rather than unconditionally.
+1642.8.22 = {
+	load_oob = "ULS_1642"
+}

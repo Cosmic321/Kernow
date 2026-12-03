@@ -1,7 +1,9 @@
+# Kernow core: the 1642 armies in base-game infantry, cavalry and artillery, without
+# fleets.  The Armies add-on replaces this file with the 1642 regiments and ships.
 division_template = {
 	name = "Regiment of Foot"
 	regiments = {
-		kw_pike_and_shot = { 0 0 }
+		infantry = { 0 0 }
 	}
 	support = { }
 	start_experience_factor = 0.1
@@ -11,7 +13,7 @@ division_template = {
 division_template = {
 	name = "Regiment of Horse"
 	regiments = {
-		kw_horse = { 0 0 }
+		cavalry = { 0 0 }
 	}
 	support = { }
 	start_experience_factor = 0.15
@@ -21,8 +23,8 @@ division_template = {
 division_template = {
 	name = "Trained Band"
 	regiments = {
-		kw_pike_and_shot = { 0 0 }
-		kw_pike_and_shot = { 1 0 }
+		infantry = { 0 0 }
+		infantry = { 1 0 }
 	}
 	support = { }
 	start_experience_factor = 0.1
@@ -30,30 +32,6 @@ division_template = {
 	start_manpower_factor = 0.9
 }
 units = {
-	fleet = {
-		name = "The Aberdeen Squadron"
-		naval_base = 179
-		task_force = {
-			name = "The Aberdeen Frigates"
-			location = 179
-			ship = {
-				name = "Aberdeen"
-				definition = destroyer
-				start_experience_factor = 0.2
-				equipment = {
-					ship_hull_light_1 = { amount = 1 owner = SCT version_name = "Frigate" }
-				}
-			}
-			ship = {
-				name = "Gordon"
-				definition = destroyer
-				start_experience_factor = 0.2
-				equipment = {
-					ship_hull_light_1 = { amount = 1 owner = SCT version_name = "Frigate" }
-				}
-			}
-		}
-	}
 	division = {
 		name = "Montrose's Regiment of Foot"
 		location = 179
@@ -71,12 +49,12 @@ units = {
 	}
 	division = {
 		name = "Huntly's Horse"
-		location = 195
+		location = 198
 		division_template = "Regiment of Horse"
 	}
 	division = {
 		name = "Atholl Highlanders"
-		location = 195
+		location = 198
 		division_template = "Trained Band"
 	}
 }

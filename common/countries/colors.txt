@@ -1,0 +1,232 @@
+# Kernow core: map and interface colours for every country in common/country_tags.
+# common/countries is a replaced folder, which hides the base game's copy of
+# this file; the colours match the `color` line in each country's own file.
+
+ENG = {
+	color = rgb { 214 122 32 }
+	color_ui = rgb { 255 172 60 }
+}
+IRE = {
+	color = rgb { 26 110 62 }
+	color_ui = rgb { 52 157 97 }
+}
+IRL = {
+	color = rgb { 210 74 74 }
+	color_ui = rgb { 255 112 112 }
+}
+ROY = {
+	color = rgb { 150 26 34 }
+	color_ui = rgb { 207 52 62 }
+}
+SCO = {
+	color = rgb { 28 62 130 }
+	color_ui = rgb { 55 97 182 }
+}
+SCT = {
+	color = rgb { 120 40 52 }
+	color_ui = rgb { 170 70 85 }
+}
+ULS = {
+	color = rgb { 232 232 224 }
+	color_ui = rgb { 255 255 255 }
+}
+D01 = {
+	color = rgb { 105 130 191 }
+	color_ui = rgb { 151 182 255 }
+}
+D02 = {
+	color = rgb { 155 191 105 }
+	color_ui = rgb { 213 255 151 }
+}
+D03 = {
+	color = rgb { 191 105 180 }
+	color_ui = rgb { 255 151 245 }
+}
+D04 = {
+	color = rgb { 105 191 176 }
+	color_ui = rgb { 151 255 240 }
+}
+D05 = {
+	color = rgb { 191 151 105 }
+	color_ui = rgb { 255 208 151 }
+}
+D06 = {
+	color = rgb { 126 105 191 }
+	color_ui = rgb { 177 151 255 }
+}
+D07 = {
+	color = rgb { 108 191 105 }
+	color_ui = rgb { 155 255 151 }
+}
+D08 = {
+	color = rgb { 191 105 134 }
+	color_ui = rgb { 255 151 187 }
+}
+D09 = {
+	color = rgb { 105 159 191 }
+	color_ui = rgb { 151 218 255 }
+}
+D10 = {
+	color = rgb { 184 191 105 }
+	color_ui = rgb { 250 255 151 }
+}
+D11 = {
+	color = rgb { 173 105 191 }
+	color_ui = rgb { 236 151 255 }
+}
+D12 = {
+	color = rgb { 105 191 147 }
+	color_ui = rgb { 151 255 203 }
+}
+D13 = {
+	color = rgb { 191 122 105 }
+	color_ui = rgb { 255 172 151 }
+}
+D14 = {
+	color = rgb { 105 112 191 }
+	color_ui = rgb { 151 160 255 }
+}
+D15 = {
+	color = rgb { 137 191 105 }
+	color_ui = rgb { 191 255 151 }
+}
+D16 = {
+	color = rgb { 191 105 163 }
+	color_ui = rgb { 255 151 223 }
+}
+D17 = {
+	color = rgb { 105 188 191 }
+	color_ui = rgb { 151 255 255 }
+}
+D18 = {
+	color = rgb { 191 169 105 }
+	color_ui = rgb { 255 231 151 }
+}
+D19 = {
+	color = rgb { 144 105 191 }
+	color_ui = rgb { 200 151 255 }
+}
+D20 = {
+	color = rgb { 105 191 118 }
+	color_ui = rgb { 151 255 167 }
+}
+D21 = {
+	color = rgb { 191 105 116 }
+	color_ui = rgb { 255 151 165 }
+}
+D22 = {
+	color = rgb { 105 141 191 }
+	color_ui = rgb { 151 196 255 }
+}
+D23 = {
+	color = rgb { 166 191 105 }
+	color_ui = rgb { 227 255 151 }
+}
+D24 = {
+	color = rgb { 190 105 191 }
+	color_ui = rgb { 255 151 255 }
+}
+D25 = {
+	color = rgb { 105 191 165 }
+	color_ui = rgb { 151 255 226 }
+}
+D26 = {
+	color = rgb { 191 140 105 }
+	color_ui = rgb { 255 195 151 }
+}
+D27 = {
+	color = rgb { 115 105 191 }
+	color_ui = rgb { 163 151 255 }
+}
+D28 = {
+	color = rgb { 120 191 105 }
+	color_ui = rgb { 170 255 151 }
+}
+D29 = {
+	color = rgb { 191 105 145 }
+	color_ui = rgb { 255 151 201 }
+}
+D30 = {
+	color = rgb { 105 170 191 }
+	color_ui = rgb { 151 232 255 }
+}
+D31 = {
+	color = rgb { 191 186 105 }
+	color_ui = rgb { 255 252 151 }
+}
+D32 = {
+	color = rgb { 161 105 191 }
+	color_ui = rgb { 221 151 255 }
+}
+D33 = {
+	color = rgb { 105 191 136 }
+	color_ui = rgb { 151 255 190 }
+}
+D34 = {
+	color = rgb { 191 111 105 }
+	color_ui = rgb { 255 158 151 }
+}
+D35 = {
+	color = rgb { 105 124 191 }
+	color_ui = rgb { 151 175 255 }
+}
+D36 = {
+	color = rgb { 149 191 105 }
+	color_ui = rgb { 206 255 151 }
+}
+D37 = {
+	color = rgb { 191 105 174 }
+	color_ui = rgb { 255 151 237 }
+}
+D38 = {
+	color = rgb { 105 191 182 }
+	color_ui = rgb { 151 255 247 }
+}
+D39 = {
+	color = rgb { 191 157 105 }
+	color_ui = rgb { 255 216 151 }
+}
+D40 = {
+	color = rgb { 132 105 191 }
+	color_ui = rgb { 185 151 255 }
+}
+D41 = {
+	color = rgb { 105 191 107 }
+	color_ui = rgb { 151 255 153 }
+}
+D42 = {
+	color = rgb { 191 105 127 }
+	color_ui = rgb { 255 151 178 }
+}
+D43 = {
+	color = rgb { 105 153 191 }
+	color_ui = rgb { 151 211 255 }
+}
+D44 = {
+	color = rgb { 178 191 105 }
+	color_ui = rgb { 242 255 151 }
+}
+D45 = {
+	color = rgb { 179 105 191 }
+	color_ui = rgb { 243 151 255 }
+}
+D46 = {
+	color = rgb { 105 191 154 }
+	color_ui = rgb { 151 255 212 }
+}
+D47 = {
+	color = rgb { 191 128 105 }
+	color_ui = rgb { 255 180 151 }
+}
+D48 = {
+	color = rgb { 105 106 191 }
+	color_ui = rgb { 151 152 255 }
+}
+D49 = {
+	color = rgb { 131 191 105 }
+	color_ui = rgb { 183 255 151 }
+}
+D50 = {
+	color = rgb { 191 105 156 }
+	color_ui = rgb { 255 151 215 }
+}

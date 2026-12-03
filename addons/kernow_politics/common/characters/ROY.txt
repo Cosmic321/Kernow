@@ -1,0 +1,342 @@
+characters = {
+	ROY_astley = {
+		name = ROY_astley
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_astley }
+			army = { large = GFX_portrait_ROY_astley }
+			navy = { large = GFX_portrait_ROY_astley }
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			traits = { kw_trait_old_soldier }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ROY_astley_advisor
+			traits = { kw_hc_field_general }
+			cost = 100
+		}
+	}
+	ROY_loughborough = {
+		name = ROY_loughborough
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_loughborough }
+			army = { large = GFX_portrait_ROY_loughborough }
+			navy = { large = GFX_portrait_ROY_loughborough }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			traits = { kw_trait_ironside }
+		}
+	}
+	ROY_charles_i = {
+		name = ROY_charles_i
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_charles_i }
+			army = { large = GFX_portrait_ROY_charles_i }
+			navy = { large = GFX_portrait_ROY_charles_i }
+		}
+		country_leader = {
+			ideology = absolutist_royalist_creed
+			expire = "1649.1.30"
+		}
+		corps_commander = {
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { kw_trait_royal_presence }
+		}
+	}
+	ROY_rupert = {
+		name = ROY_rupert
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_rupert }
+			army = { large = GFX_portrait_ROY_rupert }
+			navy = { large = GFX_portrait_ROY_rupert }
+		}
+		corps_commander = {
+			skill = 5
+			attack_skill = 6
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			traits = { kw_trait_cavalry_leader }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ROY_rupert_advisor
+			traits = { kw_army_chief_field }
+			cost = 100
+		}
+	}
+	ROY_maurice = {
+		name = ROY_maurice
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_maurice }
+			army = { large = GFX_portrait_ROY_maurice }
+			navy = { large = GFX_portrait_ROY_maurice }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { kw_trait_cavalry_leader }
+		}
+	}
+	ROY_newcastle = {
+		name = ROY_newcastle
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_newcastle }
+			army = { large = GFX_portrait_ROY_newcastle }
+			navy = { large = GFX_portrait_ROY_newcastle }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { kw_trait_old_soldier }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = ROY_newcastle_advisor
+			traits = { kw_theorist_manege }
+			cost = 100
+		}
+	}
+	ROY_hopton = {
+		name = ROY_hopton
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_hopton }
+			army = { large = GFX_portrait_ROY_hopton }
+			navy = { large = GFX_portrait_ROY_hopton }
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { kw_trait_ironside }
+		}
+	}
+	ROY_goring = {
+		name = ROY_goring
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_goring }
+			army = { large = GFX_portrait_ROY_goring }
+			navy = { large = GFX_portrait_ROY_goring }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { kw_trait_cavalry_leader }
+		}
+	}
+	ROY_lindsey = {
+		name = ROY_lindsey
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_lindsey }
+			army = { large = GFX_portrait_ROY_lindsey }
+			navy = { large = GFX_portrait_ROY_lindsey }
+		}
+		corps_commander = {
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { kw_trait_old_soldier }
+		}
+	}
+	ROY_derby = {
+		name = ROY_derby
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_derby }
+			army = { large = GFX_portrait_ROY_derby }
+			navy = { large = GFX_portrait_ROY_derby }
+		}
+		corps_commander = {
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			traits = { kw_trait_charging_leader }
+		}
+	}
+	ROY_pennington = {
+		name = ROY_pennington
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_pennington }
+			army = { large = GFX_portrait_ROY_pennington }
+			navy = { large = GFX_portrait_ROY_pennington }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = ROY_pennington_advisor
+			traits = { kw_navy_chief_convoy }
+			cost = 100
+		}
+		navy_leader = {
+			skill = 2
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			coordination_skill = 3
+			traits = { kw_trait_sea_dog }
+		}
+	}
+	ROY_henrietta_maria = {
+		name = ROY_henrietta_maria
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_henrietta_maria }
+			army = { large = GFX_portrait_ROY_henrietta_maria }
+			navy = { large = GFX_portrait_ROY_henrietta_maria }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROY_henrietta_maria_advisor
+			traits = { kw_court_intriguer }
+			cost = 150
+		}
+	}
+	ROY_digby = {
+		name = ROY_digby
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_digby }
+			army = { large = GFX_portrait_ROY_digby }
+			navy = { large = GFX_portrait_ROY_digby }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROY_digby_advisor
+			traits = { kw_war_party }
+			cost = 150
+		}
+	}
+	ROY_hyde = {
+		name = ROY_hyde
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_hyde }
+			army = { large = GFX_portrait_ROY_hyde }
+			navy = { large = GFX_portrait_ROY_hyde }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROY_hyde_advisor
+			traits = { kw_settlement_man }
+			cost = 150
+		}
+	}
+	ROY_bevill_grenville = {
+		name = ROY_bevill_grenville
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_bevill_grenville }
+			army = { large = GFX_portrait_ROY_bevill_grenville }
+			navy = { large = GFX_portrait_ROY_bevill_grenville }
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { kw_trait_charging_leader }
+		}
+	}
+	ROY_slanning = {
+		name = ROY_slanning
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_slanning }
+			army = { large = GFX_portrait_ROY_slanning }
+			navy = { large = GFX_portrait_ROY_slanning }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { kw_trait_ironside }
+		}
+	}
+	ROY_trevanion = {
+		name = ROY_trevanion
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_trevanion }
+			army = { large = GFX_portrait_ROY_trevanion }
+			navy = { large = GFX_portrait_ROY_trevanion }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { kw_trait_old_soldier }
+		}
+	}
+	ROY_arundell = {
+		name = ROY_arundell
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_arundell }
+			army = { large = GFX_portrait_ROY_arundell }
+			navy = { large = GFX_portrait_ROY_arundell }
+		}
+		corps_commander = {
+			skill = 2
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { kw_trait_siege_master }
+		}
+	}
+	ROY_grenville_r = {
+		name = ROY_grenville_r
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_grenville_r }
+			army = { large = GFX_portrait_ROY_grenville_r }
+			navy = { large = GFX_portrait_ROY_grenville_r }
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { kw_trait_siege_master }
+		}
+	}
+	ROY_godolphin = {
+		name = ROY_godolphin
+		portraits = {
+			civilian = { large = GFX_portrait_ROY_godolphin }
+			army = { large = GFX_portrait_ROY_godolphin }
+			navy = { large = GFX_portrait_ROY_godolphin }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROY_godolphin_advisor
+			traits = { kw_lord_treasurer }
+			cost = 150
+		}
+	}
+}

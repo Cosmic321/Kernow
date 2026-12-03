@@ -1,0 +1,128 @@
+add_namespace = kernow_pol
+
+# 1643.8.17 - The Solemn League and Covenant
+country_event = {
+	id = kernow_pol.1
+	title = kernow_pol.1.t
+	desc = kernow_pol.1.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_pol.1.a
+		add_political_power = 60
+		add_ideas = kernow_covenant_bond
+		add_manpower = 6000
+		add_war_support = 0.05
+		ENG = { add_opinion_modifier = { target = SCO modifier = kernow_covenant_bond_opinion } }
+		set_country_flag = sco_league
+	}
+	option = {
+		name = kernow_pol.1.b
+		add_political_power = 40
+		add_stability = 0.05
+		ENG = { add_opinion_modifier = { target = SCO modifier = kernow_betrayal } }
+	}
+}
+
+# 1643.9.15 - The Cessation in Ireland
+country_event = {
+	id = kernow_pol.2
+	title = kernow_pol.2.t
+	desc = kernow_pol.2.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_pol.2.a
+		add_political_power = 50
+		add_manpower = 4000
+		IRE = { add_opinion_modifier = { target = ROY modifier = kernow_royalist_trust } }
+		set_country_flag = roy_cessation
+	}
+	option = {
+		name = kernow_pol.2.b
+		add_war_support = 0.05
+		add_stability = -0.03
+		IRE = { add_opinion_modifier = { target = ROY modifier = kernow_rebellion_outrage } }
+	}
+}
+
+# 1643.12.1 - The Treaty of Oxford
+country_event = {
+	id = kernow_pol.3
+	title = kernow_pol.3.t
+	desc = kernow_pol.3.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_pol.3.a
+		add_stability = 0.06
+		add_war_support = -0.03
+		ENG = { add_opinion_modifier = { target = ROY modifier = kernow_royalist_trust } }
+	}
+	option = {
+		name = kernow_pol.3.b
+		add_war_support = 0.06
+		add_political_power = 30
+		ENG = { add_opinion_modifier = { target = ROY modifier = kernow_betrayal } }
+	}
+}
+
+# 1647.12.26 - The Engagement
+country_event = {
+	id = kernow_pol.4
+	title = kernow_pol.4.t
+	desc = kernow_pol.4.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_pol.4.a
+		add_manpower = 8000
+		add_war_support = 0.05
+		set_country_flag = sco_engaged
+		ROY = { add_opinion_modifier = { target = SCO modifier = kernow_royalist_trust } }
+	}
+	option = {
+		name = kernow_pol.4.b
+		add_stability = 0.06
+		add_political_power = 40
+		set_country_flag = sco_refused_engagement
+	}
+}
+
+# 1648.12.6 - Pride's Purge
+country_event = {
+	id = kernow_pol.5
+	title = kernow_pol.5.t
+	desc = kernow_pol.5.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_pol.5.a
+		add_political_power = 80
+		add_war_support = 0.05
+		add_stability = -0.04
+		set_country_flag = eng_purged
+	}
+	option = {
+		name = kernow_pol.5.b
+		add_stability = 0.05
+		add_war_support = -0.04
+		set_country_flag = eng_house_protected
+	}
+}
+
+# 1649.2.1 - The Regicide
+country_event = {
+	id = kernow_pol.6
+	title = kernow_pol.6.t
+	desc = kernow_pol.6.d
+	is_triggered_only = yes
+	option = {
+		name = kernow_pol.6.a
+		add_manpower = 8000
+		add_war_support = 0.08
+		add_political_power = 60
+		set_country_flag = roy_proclaimed_charles_ii
+	}
+	option = {
+		name = kernow_pol.6.b
+		add_stability = 0.05
+		add_political_power = 40
+		set_country_flag = roy_seeking_terms
+	}
+}
