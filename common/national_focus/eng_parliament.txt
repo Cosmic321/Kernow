@@ -60,7 +60,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_the_fleet
-		icon = GFX_goal_generic_navy_anchor
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 15
 		y = 2
 		cost = 8
@@ -176,7 +176,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_warwick_fleet
-		icon = GFX_goal_generic_navy_anchor
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 14
 		y = 4
 		cost = 10
@@ -190,7 +190,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_blockade_the_king
-		icon = GFX_goal_generic_navy_anchor
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 17
 		y = 4
 		cost = 10
@@ -306,7 +306,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_the_navy_treasury
-		icon = GFX_goal_generic_navy_anchor
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 14
 		y = 6
 		cost = 12
@@ -634,7 +634,7 @@ focus_tree = {
 	# --- added in the second pass: the fiscal, naval and Irish branches -------
 	focus = {
 		id = ENG_the_ship_money_fleet
-		icon = GFX_goal_generic_navy_anchor
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 0
 		y = 6
 		cost = 12
@@ -715,7 +715,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ENG_the_admiralty
-		icon = GFX_goal_generic_navy_anchor
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 14
 		y = 8
 		cost = 12
@@ -728,7 +728,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ENG_convoys
-		icon = GFX_goal_generic_navy_anchor
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 16
 		y = 8
 		cost = 12
@@ -740,7 +740,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ENG_impressment
-		icon = GFX_goal_generic_navy_anchor
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 18
 		y = 8
 		cost = 12
@@ -753,7 +753,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ENG_the_navy_board
-		icon = GFX_goal_generic_navy_anchor
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 17
 		y = 10
 		cost = 15
@@ -866,7 +866,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_press_gangs
-		icon = GFX_goal_generic_navy_anchor
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 19
 		y = 10
 		cost = 15
@@ -892,7 +892,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ENG_the_downes
-		icon = GFX_goal_generic_navy_anchor
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 15
 		y = 12
 		cost = 20

@@ -7,7 +7,7 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.6.10"
+version="0.6.11"
 supported_version="1.20.*"
 
 # Total conversion: these folders are replaced outright so that no vanilla 1936
@@ -22,13 +22,6 @@ replace_path="history/provinces"
 replace_path="history/technologies"
 replace_path="common/technologies"
 replace_path="common/doctrines"
-replace_path="common/doctrines/folders"
-replace_path="common/doctrines/grand_doctrines"
-replace_path="common/doctrines/tracks"
-replace_path="common/doctrines/subdoctrines"
-replace_path="common/doctrines/subdoctrines/land"
-replace_path="common/doctrines/subdoctrines/naval"
-replace_path="common/doctrines/subdoctrines/air"
 replace_path="common/ideas"
 replace_path="common/units/names_ships"
 replace_path="common/national_focus"
@@ -74,7 +67,6 @@ replace_path="common/peace_conference/ai_peace"
 # for them, but an empty database is a crash, and an error line is not.
 #
 # replace_path is not recursive: it hides the files directly inside a folder,
-# not its subfolders.  That is why the MIO organizations and the doctrine
-# subfolders are listed on their own - left out, vanilla's MIOs loaded against
-# a database the mod had half-blanked (1,600+ broken includes and trait
-# parents) and vanilla subdoctrines loaded with no track to sit in.
+# not its subfolders, so the MIO organizations and policies are listed on their
+# own.  The doctrine subfolders are deliberately left alone: some vanilla
+# subdoctrines are mounted from DLC files and need the base game's tracks.

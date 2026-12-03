@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.6.11 — the flags, the naval focus icons, and the doctrine regression
+
+The 19:24 crash is unchanged: `0x…03BD`, `PHYSFS_swapULE64 (+921293)`, in a loader
+thread, after `equipment_designs.txt`. The 0.6.10 fixes loaded (the log is 6,043
+lines now that vanilla's portraits, traits and factions are back), but none of
+them was the crash. The crash has been identical in every run since round four,
+including the one with the map folder removed. So it comes from content that
+never changed between those runs.
+
+### Flags: wrong format, and two of three sizes missing
+
+All 78 flags were 24-bit TGAs with no alpha channel, and only the large size
+(82x52) existed. HOI4 flags are 32-bit TGAs in three sizes: `gfx/flags`,
+`gfx/flags/medium` (41x26) and `gfx/flags/small` (10x7). The game packs every flag
+into texture sheets in a loader thread right after the database loads, which is
+where the crash happens, and a 24-bit image read as 32-bit runs past its own data.
+
+Every flag is now an uncompressed 32-bit BGRA TGA with bottom-left origin, the
+format Photoshop and GIMP export, in all three sizes (234 files). The 69 portraits
+got the same encoding. The decoded pixels are identical to the old files; only
+the encoding changed.
+
+### Naval focus icons
+
+0.6.7 swapped `GFX_goal_generic_navy_effort` for `GFX_goal_generic_navy_anchor`,
+which does not exist either: 11 "Missing icon for focus" lines in the Parliament
+tree. They now use `GFX_goal_generic_construct_naval_dockyard`.
+
+### Doctrine change from 0.6.7 reverted
+
+Replacing the doctrine subfolders did not remove vanilla's naval subdoctrines:
+they come from DLC files a mod cannot hide. It only removed the tracks they belong
+to, which took the "Subdoctrine ... has no track assigned" lines from 8 to 34.
+The seven doctrine `replace_path` entries and the empty air folder are gone (39
+entries remain). The 8 special-forces lines were there even in the run with no
+`replace_path` at all.
+
 ## 0.6.10 — the start date, the capitals, and the dynamic tags
 
 The 04:42 crash files (`exception.txt`, `meta.yml`) show the same crash as every
