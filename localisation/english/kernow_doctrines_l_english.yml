@@ -2,6 +2,8 @@
  KW_LAND_DOCTRINE_FOLDER:0 "Land Doctrine"
  KW_LAND_DOCTRINE_FOLDER_DESC:0 "How the war is to be fought in the field: posts, motion, or the new model."
  KW_NAVAL_DOCTRINE_FOLDER:0 "Naval Doctrine"
+ KW_AIR_DOCTRINE_FOLDER:0 "Air Doctrine"
+ KW_AIR_DOCTRINE_FOLDER_DESC:0 "There is no air arm in 1642."
  KW_NAVAL_DOCTRINE_FOLDER_DESC:0 "How the Narrow Seas are to be held: squadron, convoy, or letters of marque."
  KW_GD_WAR_OF_POSTS:0 "The War of Posts"
  KW_GD_WAR_OF_POSTS_DESC:0 "Hold the towns, the crossings and the great houses, and let the enemy break his army against walls. The war of the cautious council: Oxford and Westminster both think in garrisons, and neither will risk the field army it cannot replace."

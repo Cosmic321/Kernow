@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.6.9 — stop emptying the databases the engine reads
+
+The 04:42 log (971 lines) confirms both 0.6.8 fixes. The ten error lines are gone,
+and nothing left in it names a Kernow file. The game still dies right after
+its post-load checks, with no error line, which points to the engine itself
+reading something that is missing.
+
+### Map: airports and rocket sites
+
+`map/airports.txt` and `map/rocketsites.txt` were never shipped, so the base game's
+copies loaded. They name a 1936 province for each state (state 1 -> province
+#11666, and so on up to #13,000) on a map with 518 provinces. Both files are now
+generated for the 121 states, using each state's victory-point province.
+
+### Folders no longer replaced (19)
+
+Earlier rounds replaced these folders, or blanked their files by name, to cut error
+lines. Each one left the engine with an empty database it reads on its own:
+
+* `portraits` - the random-portrait pools the game draws from when it creates a
+  character without a picture;
+* `common/unit_leader` plus the blank `00_traits.txt` stub (the mod's own
+  `kernow_traits.txt` says vanilla's traits are meant to stay);
+* `common/autonomous_states`, `common/operations`, `common/intelligence_agencies`,
+  `common/intelligence_agency_upgrades`, `common/raids`, `common/bop`,
+  `common/technology_sharing`, `common/special_projects`,
+  `common/peace_conference/cost_modifiers`;
+* `common/factions`, `common/factions/templates` and the three blank faction-goal
+  stubs - the focus trees call `add_to_faction` and every ideology can create
+  factions, but even the generic template had been blanked;
+* `common/collections`, `common/unit_medals`, the seven blank `common/ai_navy/goals`
+  stubs;
+* `common/units/names`, `names_divisions`, `codenames_operatives`,
+  `names_railway_guns`.
+
+Their vanilla files mention 1936 tags and log errors for them. An error line is
+harmless; an empty database is not. 46 `replace_path` entries remain.
+
+### Doctrines
+
+0.6.7 replaced the vanilla doctrine folders, which removed vanilla's `air`
+folder. `00_kernow_folders.txt` now defines an empty `air` folder alongside
+`land` and `naval`, in case the engine or the GUI looks it up by name.
+
 ## 0.6.8 — repository cleanup, and two errors in our own laws
 
 * `AGENT.md`, `RUN/`, `tools/` and `docs/AUTOTEST.md` removed: the repository now

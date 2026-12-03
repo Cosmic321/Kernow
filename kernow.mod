@@ -7,7 +7,7 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-version="0.6.8"
+version="0.6.9"
 supported_version="1.20.*"
 
 # Total conversion: these folders are replaced outright so that no vanilla 1936
@@ -30,9 +30,7 @@ replace_path="common/doctrines/subdoctrines/land"
 replace_path="common/doctrines/subdoctrines/naval"
 replace_path="common/doctrines/subdoctrines/air"
 replace_path="common/ideas"
-replace_path="common/units/names"
 replace_path="common/units/names_ships"
-replace_path="common/units/names_divisions"
 replace_path="common/national_focus"
 replace_path="common/characters"
 replace_path="common/countries"
@@ -46,48 +44,34 @@ replace_path="common/decisions/categories"
 replace_path="common/country_leader"
 replace_path="common/ai_navy"
 replace_path="common/ai_faction_theaters"
-replace_path="common/factions"
 replace_path="common/military_industrial_organization"
 replace_path="common/military_industrial_organization/organizations"
 replace_path="common/military_industrial_organization/policies"
-replace_path="common/operations"
-replace_path="common/raids"
 replace_path="common/scorers"
-replace_path="common/technology_sharing"
-replace_path="common/units/codenames_operatives"
-replace_path="common/units/names_railway_guns"
-replace_path="portraits"
 replace_path="common/scripted_localisation"
 replace_path="common/scripted_effects"
 replace_path="common/scripted_triggers"
 replace_path="common/on_actions"
 replace_path="common/ai_strategy"
 replace_path="common/ai_strategy_plans"
-replace_path="common/unit_leader"
 replace_path="map/strategicregions"
 replace_path="map/supplyareas"
-replace_path="common/unit_medals"
-replace_path="common/factions/templates"
 replace_path="common/focus_inlay_windows"
 replace_path="common/ai_equipment"
-replace_path="common/collections"
 replace_path="common/scripted_guis"
-replace_path="common/autonomous_states"
-replace_path="common/intelligence_agencies"
-replace_path="common/intelligence_agency_upgrades"
-replace_path="common/bop"
-replace_path="common/peace_conference/cost_modifiers"
-replace_path="common/special_projects"
 replace_path="common/peace_conference/ai_peace"
 
-# Throughout: these folders hold base-game systems a 1642 conversion has no use
-# for - 1936 ideas, decisions and their categories, leader traits, naval AI
-# goals, faction goals, MIOs, operations, raids, tech-sharing groups, operative
-# codenames and railway-gun names.  Every vanilla file in them is keyed to tags,
-# ideologies and focuses this mod removes, so the engine parses them, rejects
-# them and logs a line each (about 600 lines in the round-five playtest).  The
-# mod ships its own replacements for ideas, decisions, decision categories,
-# advisor traits and the loading screens; the rest get a placeholder file.
+# Throughout: these folders hold 1936 content a 1642 conversion has no use for
+# (ideas, decisions, MIOs, AI strategies, scripted triggers and effects), and the
+# mod ships its own replacement or a placeholder file for each.
+#
+# Deliberately NOT replaced: databases the engine itself reads at start-up or
+# during play - portraits, unit leader traits, autonomy states, operations,
+# intelligence agencies and their upgrades, raids, balance of power, tech
+# sharing, special projects, peace conference costs, faction templates and
+# goals, collections, unit medals and the unit / division / operative /
+# railway-gun name lists.  Their vanilla files mention 1936 tags and log errors
+# for them, but an empty database is a crash, and an error line is not.
 #
 # replace_path is not recursive: it hides the files directly inside a folder,
 # not its subfolders.  That is why the MIO organizations and the doctrine

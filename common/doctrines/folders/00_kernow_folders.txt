@@ -1,5 +1,6 @@
 # Doctrine folders.  common/doctrines is replaced outright by the
-# descriptor, so these are the only folders in the game.
+# descriptor (folders, grand_doctrines, tracks and subdoctrines each by name,
+# since replace_path is not recursive), so these are the only folders in the game.
 
 land = {
 	allowed = {
@@ -23,4 +24,18 @@ naval = {
 	tab_gfx = GFX_navaldoctrine_tab_large
 	color_frame = 2
 	sound = ui_doctrine_tab_naval
+}
+
+# 1642 has no air arm, but the base game always has an air folder and the
+# engine's air ledger expects one to exist.  It holds no grand doctrines.
+air = {
+	allowed = {
+		always = yes
+	}
+	name = "KW_AIR_DOCTRINE_FOLDER"
+	ledger = air
+	ledger_gfx = GFX_air_doctrine_folder_icon
+	tab_gfx = GFX_airdoctrine_tab_large
+	color_frame = 3
+	sound = ui_doctrine_tab_air
 }
