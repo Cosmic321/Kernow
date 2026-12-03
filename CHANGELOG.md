@@ -9,6 +9,14 @@
   ideology instead of a type. The types are now `<ideology>_creed`, the seven
   country leaders use them, and they have localisation. `ruling_party` and
   `has_government` still take the ideology names.
+- Crash suspect: the seven starting armies in `history/units/` were each
+  wrapped in a `TAG_1642 = { ... }` block. An order-of-battle file must have
+  `division_template`, `units` and `instant_effect` at the top level, so the
+  game was not reading them as intended. The wrapper is removed.
+- Crash suspect: all 20 starting ships used `definition = ship_hull_light_1`.
+  `definition` takes a ship unit type, not a hull, so each ship had no valid
+  type. They are now `definition = destroyer`, keeping the `Frigate` design on
+  `ship_hull_light_1` that each country's history creates.
 - Blank-override the base game's `MEX_scripted_effects .txt` (the file name
   contains a space; 26 error lines).
 

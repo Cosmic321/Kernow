@@ -1,99 +1,97 @@
-IRE_1642 = {
-	division_template = {
-		name = "Regiment of Foot"
-		regiments = {
-			kw_pike_and_shot = { 0 0 }
-		}
-		support = { }
-		start_experience_factor = 0.1
-		start_equipment_factor = 0.9
-		start_manpower_factor = 0.9
+division_template = {
+	name = "Regiment of Foot"
+	regiments = {
+		kw_pike_and_shot = { 0 0 }
 	}
-	division_template = {
-		name = "Regiment of Horse"
-		regiments = {
-			kw_horse = { 0 0 }
-		}
-		support = { }
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.9
-		start_manpower_factor = 0.9
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Regiment of Horse"
+	regiments = {
+		kw_horse = { 0 0 }
 	}
-	division_template = {
-		name = "Trained Band"
-		regiments = {
-			kw_pike_and_shot = { 0 0 }
-			kw_pike_and_shot = { 1 0 }
-		}
-		support = { }
-		start_experience_factor = 0.1
-		start_equipment_factor = 0.9
-		start_manpower_factor = 0.9
+	support = { }
+	start_experience_factor = 0.15
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+division_template = {
+	name = "Trained Band"
+	regiments = {
+		kw_pike_and_shot = { 0 0 }
+		kw_pike_and_shot = { 1 0 }
 	}
-	units = {
-		fleet = {
-			name = "The Confederate Squadron"
-			naval_base = 298
-			task_force = {
-				name = "The Galway Squadron"
-				location = 298
-				ship = {
-					name = "St Patrick"
-					definition = ship_hull_light_1
-					start_experience_factor = 0.2
-					equipment = {
-						ship_hull_light_1 = { amount = 1 owner = IRE version_name = "Frigate" }
-					}
+	support = { }
+	start_experience_factor = 0.1
+	start_equipment_factor = 0.9
+	start_manpower_factor = 0.9
+}
+units = {
+	fleet = {
+		name = "The Confederate Squadron"
+		naval_base = 298
+		task_force = {
+			name = "The Galway Squadron"
+			location = 298
+			ship = {
+				name = "St Patrick"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = IRE version_name = "Frigate" }
 				}
-				ship = {
-					name = "Galway Frigate"
-					definition = ship_hull_light_1
-					start_experience_factor = 0.2
-					equipment = {
-						ship_hull_light_1 = { amount = 1 owner = IRE version_name = "Frigate" }
-					}
+			}
+			ship = {
+				name = "Galway Frigate"
+				definition = destroyer
+				start_experience_factor = 0.2
+				equipment = {
+					ship_hull_light_1 = { amount = 1 owner = IRE version_name = "Frigate" }
 				}
 			}
 		}
-		division = {
-			name = "Owen Roe O'Neill's Regiment"
-			location = 268
-			division_template = "Regiment of Foot"
-		}
-		division = {
-			name = "Preston's Leinster Regiment"
-			location = 308
-			division_template = "Regiment of Foot"
-		}
-		division = {
-			name = "Netterville's Regiment"
-			location = 360
-			division_template = "Regiment of Foot"
-		}
-		division = {
-			name = "Cork Munster Regiment"
-			location = 275
-			division_template = "Regiment of Foot"
-		}
-		division = {
-			name = "Connacht Levies"
-			location = 295
-			division_template = "Regiment of Foot"
-		}
-		division = {
-			name = "Ulster Regiment"
-			location = 353
-			division_template = "Regiment of Foot"
-		}
-		division = {
-			name = "Confederate Horse"
-			location = 308
-			division_template = "Regiment of Horse"
-		}
-		division = {
-			name = "Kilkenny Guard"
-			location = 308
-			division_template = "Trained Band"
-		}
+	}
+	division = {
+		name = "Owen Roe O'Neill's Regiment"
+		location = 268
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Preston's Leinster Regiment"
+		location = 308
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Netterville's Regiment"
+		location = 360
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Cork Munster Regiment"
+		location = 275
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Connacht Levies"
+		location = 295
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Ulster Regiment"
+		location = 353
+		division_template = "Regiment of Foot"
+	}
+	division = {
+		name = "Confederate Horse"
+		location = 308
+		division_template = "Regiment of Horse"
+	}
+	division = {
+		name = "Kilkenny Guard"
+		location = 308
+		division_template = "Trained Band"
 	}
 }
