@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.8 — repository cleanup, and two errors in our own laws
+
+* `AGENT.md`, `RUN/`, `tools/` and `docs/AUTOTEST.md` removed: the repository now
+  holds the mod itself, plus the docs and this changelog.
+* The 04:37 log (981 lines, down from 24,098) has 7 errors in a Kernow file:
+  `unit_limit_law_bonus` is not a modifier in 1.20, so it has been dropped from the
+  mobilisation laws in `common/ideas/00_kernow_laws.txt`.
+* Vanilla special projects add `special_project_consumer_costs_low/medium/high` as
+  timed ideas. Those ideas lived in the vanilla ideas this mod replaces, so they are
+  now defined in `00_kernow_laws.txt`.
+
 ## 0.6.7 — the 07:51 crash: blanked inlay windows, and replace_path is not recursive
 
 The crash uploaded from 30 Nov 07:51 (`0x…BECD2304`, 24,098 log lines,

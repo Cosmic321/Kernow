@@ -56,7 +56,6 @@ ideas = {
 			allowed = { always = yes }
 			modifier = {
 				political_power_gain = 0.1
-				unit_limit_law_bonus = 4
 				consumer_goods_expected_value = 0.3
 				production_speed_industrial_complex_factor = -0.1
 				production_speed_arms_factory_factor = -0.1
@@ -70,7 +69,6 @@ ideas = {
 			allowed = { always = yes }
 			modifier = {
 				political_power_gain = 0.05
-				unit_limit_law_bonus = 8
 				consumer_goods_expected_value = 0.25
 				production_speed_arms_factory_factor = 0.1
 				conversion_cost_civ_to_mil_factor = -0.1
@@ -83,7 +81,6 @@ ideas = {
 			level = 4
 			allowed = { always = yes }
 			modifier = {
-				unit_limit_law_bonus = 12
 				consumer_goods_expected_value = 0.2
 				production_speed_arms_factory_factor = 0.2
 				conversion_cost_civ_to_mil_factor = -0.2
@@ -97,7 +94,6 @@ ideas = {
 			allowed = { always = yes }
 			modifier = {
 				political_power_gain = -0.1
-				unit_limit_law_bonus = 20
 				consumer_goods_expected_value = 0.15
 				conscription = -0.03
 				production_speed_arms_factory_factor = 0.3
@@ -112,7 +108,6 @@ ideas = {
 			allowed = { always = yes }
 			modifier = {
 				political_power_gain = 0.1
-				unit_limit_law_bonus = 4
 				consumer_goods_expected_value = 0.3
 				production_speed_industrial_complex_factor = -0.1
 				production_speed_arms_factory_factor = -0.1
@@ -126,7 +121,6 @@ ideas = {
 			allowed = { always = yes }
 			modifier = {
 				political_power_gain = 0.05
-				unit_limit_law_bonus = 8
 				consumer_goods_expected_value = 0.25
 				production_speed_arms_factory_factor = 0.1
 				conversion_cost_civ_to_mil_factor = -0.1
@@ -140,7 +134,6 @@ ideas = {
 			allowed = { always = yes }
 			modifier = {
 				political_power_gain = -0.1
-				unit_limit_law_bonus = 20
 				consumer_goods_expected_value = 0.15
 				conscription = -0.03
 				production_speed_arms_factory_factor = 0.3
@@ -300,6 +293,23 @@ ideas = {
 				training_time_factor = 0.5
 			}
 			ai_will_do = { factor = 0 }
+		}
+	}
+}
+
+# Vanilla's special projects (common/special_projects/projects, still loaded) add
+# these as timed ideas.  They lived in the vanilla ideas that this mod replaces,
+# so they are restated here, otherwise the projects reference ideas that do not exist.
+ideas = {
+	country = {
+		special_project_consumer_costs_low = {
+			modifier = { consumer_goods_expected_value = 0.02 }
+		}
+		special_project_consumer_costs_medium = {
+			modifier = { consumer_goods_expected_value = 0.04 }
+		}
+		special_project_consumer_costs_high = {
+			modifier = { consumer_goods_expected_value = 0.06 }
 		}
 	}
 }
